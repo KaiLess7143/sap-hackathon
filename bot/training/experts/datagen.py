@@ -1,9 +1,11 @@
 """Imitation data from teacher rule bots through the v6 interface (train-strategy-experts task 2.1).
 
-    python3 -m bot.training.experts.datagen --teacher multi_supplier --games 40 --out DIR [--workers 8] [--seed 0]
+    python3 -m bot.training.experts.datagen --teacher multi_supplier --games 40 --out DIR [--workers N] [--seed 0]
+        [--records DIR --records-games 20]
 
 Each game has 20 teams: the teacher in 2 random seats (wrapped in InterfaceBot), the rest sampled from
-STYLES minus the teacher. One shard per worker: `shard_XX.pt` (torch) or `shard_XX.json.gz` (no torch;
+STYLES minus the teacher and minus HELD_OUT_STYLES. Game seeds in EXCLUDED_SEEDS are refused (evaluation seeds).
+With --records, the first --records-games games of the teacher also write a game_records JSON (others do not). One shard per worker: `shard_XX.pt` (torch) or `shard_XX.json.gz` (no torch;
 `json_to_pt` converts it later).
 """
 from __future__ import annotations
@@ -11,12 +13,14 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import random
 import time
 from array import array
 from multiprocessing import Pool
 from pathlib import Path
 
+from .. import game_records
 from ..env_v6 import auction_step_ms, collect_auction_requests, submit_shuffled
 from ..interface import (HEADS, MAX_SLOTS, InterfaceBot, auction_masks, bid_mask, encode, playing_masks)
 from ..simulator.engine import AUCTION, PLAYING, Engine
@@ -25,6 +29,18 @@ from ..simulator.rival_styles import STYLES
 from ..simulator.rules import GameRules
 
 TEACHER_SEATS, TEAMS = 2, 20
+HELD_OUT_STYLES = frozenset({"style_switcher", "zone_portfolio", "fast_adaptive"})  # evaluation-only rivals
+EXCLUDED_SEEDS = (range(5000, 5050), range(10000, 10050))  # evaluation seeds, never used for data
+
+
+def check_seeds(seeds) -> None:
+    bad = sorted(s for s in seeds if any(s in r for r in EXCLUDED_SEEDS))
+    if bad:
+        raise ValueError(f"game seeds {bad[:5]} are in the excluded evaluation ranges 5000:5050 / 10000:10050")
+
+
+def rival_pool(teacher: str) -> list[str]:
+    return [s for s in STYLES if s != teacher and s not in HELD_OUT_STYLES]
 PHASE_ID = {AUCTION: 0, PLAYING: 1}
 
 
@@ -48,19 +64,24 @@ class Recorder:
                           "seat": team_id})
 
 
-def play_game(teacher: str, seed: int, game: int, game_map=None) -> list[dict]:
+def play_game(teacher: str, seed: int, game: int, game_map=None, ticks: int = 50, records_dir=None) -> list[dict]:
+    check_seeds([seed])
     rng = random.Random(seed)
-    others = [s for s in STYLES if s != teacher]
+    others = rival_pool(teacher)
     seats = rng.sample(range(TEAMS), TEACHER_SEATS)
     rec = Recorder(seed, game)
-    bots = []
+    bots, specs = [], []
     for t in range(TEAMS):
         if t in seats:
             bots.append(InterfaceBot(STYLES[teacher](t), on_record=rec))
             rec.bots[t] = bots[-1]
+            specs.append(f"rule:{teacher}")
         else:
-            bots.append(STYLES[rng.choice(others)](t))
-    e = Engine(game_map or load_map(), list(range(TEAMS)), starting_balance=100_000, playing_ticks=50,
+            name = rng.choice(others)
+            bots.append(STYLES[name](t))
+            specs.append(f"rule:{name}")
+    gr = game_records.make(records_dir, f"{teacher}_s{seed}", specs, seed, f"datagen:{teacher}")
+    e = Engine(game_map or load_map(), list(range(TEAMS)), starting_balance=100_000, playing_ticks=ticks,
                rng=random.Random(seed), rules=GameRules(auction_round_duration_ms=10_000))
     while e.phase == AUCTION:
         submit_shuffled(e, collect_auction_requests(e, bots))
@@ -70,7 +91,13 @@ def play_game(teacher: str, seed: int, game: int, game_map=None) -> list[dict]:
         e.rng.shuffle(order)
         for b in order:
             b.act_playing(e)
+        if gr:
+            gr.pre_tick(e)
         e.step_tick()
+        if gr:
+            gr.post_tick(e)
+    if gr:
+        gr.finish(e)
     return rec.rows
 
 
@@ -140,21 +167,24 @@ def save_shard(d: dict, base: Path) -> Path:
 
 
 def _worker(args):
-    teacher, games, base_seed, out, k = args
+    teacher, games, base_seed, out, k, ticks, records, records_games = args
     rows = []
     for g in games:
-        rows += play_game(teacher, base_seed + g, g)
+        rows += play_game(teacher, base_seed + g, g, ticks=ticks, records_dir=records if g < records_games else None)
     path = save_shard(pack(rows, teacher), Path(out) / f"shard_{k:02d}")
     return str(path), len(rows), len(games)
 
 
-def generate(teacher: str, games: int, out, workers: int = 8, seed: int = 0) -> list[tuple]:
+def generate(teacher: str, games: int, out, workers: int | None = None, seed: int = 0, ticks: int = 50,
+             records=None, records_games: int = 20) -> list[tuple]:
     if teacher not in STYLES:
         raise SystemExit(f"unknown teacher {teacher!r}; choose from {sorted(STYLES)}")
+    check_seeds(range(seed, seed + games))
+    workers = workers or os.cpu_count() or 1
     Path(out).mkdir(parents=True, exist_ok=True)
     workers = max(1, min(workers, games))
     chunks = [list(range(k, games, workers)) for k in range(workers)]
-    jobs = [(teacher, c, seed, str(out), k) for k, c in enumerate(chunks)]
+    jobs = [(teacher, c, seed, str(out), k, ticks, records and str(records), records_games) for k, c in enumerate(chunks)]
     with Pool(workers) as pool:
         return pool.map(_worker, jobs)
 
@@ -164,11 +194,14 @@ def main() -> None:
     ap.add_argument("--teacher", required=True)
     ap.add_argument("--games", type=int, required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--ticks", type=int, default=50)
+    ap.add_argument("--records", default=None, help="dir for game_records JSON of the first --records-games games")
+    ap.add_argument("--records-games", type=int, default=20)
     a = ap.parse_args()
     t0 = time.time()
-    results = generate(a.teacher, a.games, a.out, a.workers, a.seed)
+    results = generate(a.teacher, a.games, a.out, a.workers, a.seed, a.ticks, a.records, a.records_games)
     dt = time.time() - t0
     records = sum(r[1] for r in results)
     print(f"{a.games} games, {records} records, {dt:.1f}s, {a.games / dt:.2f} games/s, "
