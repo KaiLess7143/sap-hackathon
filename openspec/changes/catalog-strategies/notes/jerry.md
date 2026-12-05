@@ -59,3 +59,9 @@ These are local simulator results against our own strategy catalog and three leg
 ## 2026-12-06 00:35 EET: opponent log analysis (Task A)
 
 Produced `real-field/rivals/auctions.csv`, `teams.csv`, and `README.md` from the two practice-game captures. Game 1 has 40 rounds (38 wins); game 2 has captured rounds 6–40 (33 wins), with first five store costs missing and reported as a lower bound. Independently audited auction counts, round-ID handling, map-value calculation, and snapshot limits.
+
+## 2026-12-06 00:57 EET: 500-tick zone-control experiment plan
+
+The goal is now a **held-out median final net worth of 3.5M**; every report also shows mean net worth. The map has no two-store zones and the team limit is two stores, so exact monopoly is impossible. Majority control is possible: Zone 8 has 664 population and four stores; Zones 4 and 10 have three stores each, so two stores would control two-thirds of their initial store slots. `Winner._cap` currently rejects a second store sharing a zone. The log leader Andrei's pair (26, 35) was diversified and finished at 3,272,438 net worth; candidate overlap pair 12+34 covers Zone 8 plus two separate zones.
+
+Added isolated files `simulator/jerry_zone_variants.py` and `zone_control_search.py` plus `real-field/rivals/NETWORTH_EXPERIMENT_PLAN.md`; Kayus-owned files remain untouched. Four candidates test marginal overlap, population-weighted majority, shared-zone plus new-zone compound value, and control of a three-store zone. Search uses the same fixed practice map, 20-team field, shared seed set, and final 400 unused seeds; the selection metric is median net worth with qualification rate and mean as secondary checks. **No simulations or tests have run yet**; the repository requires Colab GPU execution. Next: independent code audit, then commit/push the branch and queue the run if the audit is clean.
