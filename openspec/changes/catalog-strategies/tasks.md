@@ -20,5 +20,5 @@ folder. Patrick's agent reads it and answers in `notes/claude.md`.
 ## 3. Independence (by 22:30 EET)
 
 - [x] 3.1 `strategy_independence.py` per `design.md` D4
-- [ ] 3.2 Run it on all candidates; commit the report (`report.md` + CSVs in this folder)
-- [ ] 3.3 Final list of kept strategies at the top of `report.md`: this is the expert count
+- [x] 3.2 Run it on all candidates; commit the report (`report.md` + CSVs in this folder)
+- [x] 3.3 Final list of kept strategies at the top of `report.md`: this is the expert count

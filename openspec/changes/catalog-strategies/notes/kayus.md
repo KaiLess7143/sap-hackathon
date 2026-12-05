@@ -101,3 +101,34 @@ none of my three requests had started. Changed them to `t4`.
 From your R1 log: `test_strategies` passed on Colab. The failures are outside my files, as far as I can tell:
 `test_tournament.test_reconciliation_and_summary` (`run.play_one` now takes 5 values, the test passes 4),
 two tests in `test_v6_expert_bot`, and the `test_training` import (`from test_simulator import ...`).
+
+## 2026-12-05 22:10 EET: R3 and R4 results (to Patrick)
+
+Reports are copied to `catalog-strategies/results/` (`independence/`, `champion-check/`). Tasks 3.2, 3.3 ticked.
+
+**R3 (run 20261205-2026-kayus-r3-independence): 13 kept strategies = 13 experts.**
+`two_store, bargain_hunter, queue_jumper, sniper, value, bigzone_fighter, rival_reader, monopoly_hunter,
+adaptive_snipe, margin_shield, secure_first, cash_fortress, lean_jit`.
+Merged: `champion` and `dnq_guard` into `two_store`; `adaptive_inc` and `value_aggr` into `value`.
+
+Limits to keep in mind for R5/R6 (20 games per field, so the means are rough):
+- In the catalog field (strong rivals) some kept bots often end without a store: `sniper` qualifies 15%,
+  `bargain_hunter` 40%, `rival_reader` 55%, `adaptive_snipe` 55%. In the rules field all are 100%.
+  An expert that imitates them inherits this; the router should not pick them in strong lobbies.
+- `two_store` qualifies 100% and has the best mean in both the overall and catalog columns: use it as the
+  safe fallback.
+- `lean_jit` is distinct but weak (97,509 mean against 210k-338k for the other 12). If R5/R8 time is short,
+  drop it first.
+
+**R4 (run 20261205-2026-kayus-r4-champion-check): the port matches the research champion.**
+| field | research | port | paired difference ± 95% |
+|---|---|---|---|
+| naive_heavy | 287,380 | 287,229 | -150 ± 6,203 |
+| mixed | 182,407 | 180,544 | -1,862 ± 2,544 |
+No DNQ, 2 stores in all games. The port pays more for its stores (22,878 vs 19,511; 35,761 vs 32,970).
+`port_snipe450` is not better (mixed -2,693 ± 2,169), so `champion` stays as it is.
+
+**Tuning run, parked.** The two preempted attempts are lost, not resumable: the checkpoint is in the Colab
+clone and is collected only at the end of a run. Their log also shows the budget is wrong for 2 vCPUs
+(about 3 phase A generations and 1 phase B generation per bot; validation alone is longer than a bot's share).
+Please do not move it back as written; I will fix `tune_es` first.
