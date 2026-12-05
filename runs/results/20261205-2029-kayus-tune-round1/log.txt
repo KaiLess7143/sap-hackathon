@@ -1,1 +1,16 @@
+requirements unchanged: skip pip install
+test_random_maps_are_playable (bot.training.tests.test_param_mlp.MapAndSeriesTests.test_random_maps_are_playable) ... ok
+test_series_is_deterministic_and_bounded (bot.training.tests.test_param_mlp.MapAndSeriesTests.test_series_is_deterministic_and_bounded) ... ok
+test_bias_slice_moves_the_parameters (bot.training.tests.test_param_mlp.ParamMLPTests.test_bias_slice_moves_the_parameters) ... ok
+test_new_network_gives_the_bot_defaults_for_any_input (bot.training.tests.test_param_mlp.ParamMLPTests.test_new_network_gives_the_bot_defaults_for_any_input) ... ok
+test_save_and_load_keep_the_output (bot.training.tests.test_param_mlp.ParamMLPTests.test_save_and_load_keep_the_output) ... ok
+test_untrained_tuned_bot_plays_exactly_like_the_rule_bot (bot.training.tests.test_param_mlp.ParamMLPTests.test_untrained_tuned_bot_plays_exactly_like_the_rule_bot) ... ok
 
+----------------------------------------------------------------------
+Ran 6 tests in 2.392s
+
+OK
+champion A 1/30 best=1.232 current=1.103
+champion A 2/30 best=1.265 current=1.019
+champion A 3/30 best=1.301 current=0.818
+champion B 1/100 mean=1.067 best=1.120
