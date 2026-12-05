@@ -164,3 +164,4 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 21:34 EET | 20261205-2141-patrick-r5-datagen-two_store | [spicerush-runner-0] cmd 0: python -m bot.training.experts.r5 datagen --experts two_store --games 200 --workers 2
 21:34 EET | 20261205-2141-patrick-r5-datagen-two_store | [spicerush-runner-0] cmd 0 FAILED rc=1 after 1.0s
 21:34 EET | 20261205-2141-patrick-r5-datagen-two_store | [spicerush-runner-0] run end failed in 11s, CU 0.0
+21:34 EET | 20261205-2142-patrick-r5-datagen-bargain_hunter | [spicerush-runner-0] run start commit=484ce61 runtime=t4 timeout=2400s
