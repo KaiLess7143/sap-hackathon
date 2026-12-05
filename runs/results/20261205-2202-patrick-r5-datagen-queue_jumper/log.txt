@@ -1,1 +1,4 @@
-
+requirements unchanged: skip pip install
++ /content/bin/python -m bot.training.experts.datagen --teacher queue_jumper --games 200 --out r5_work/data/queue_jumper --workers 2 --seed 22000 --records games/20261205-2202-patrick-r5-datagen-queue_jumper --records-games 20
+200 games, 146500 records, 184.9s, 1.08 games/s, 732 records/game; shards: ['r5_work/data/queue_jumper/shard_00.pt', 'r5_work/data/queue_jumper/shard_01.pt']
+[datagen] queue_jumper: uploaded -> r5/data/queue_jumper

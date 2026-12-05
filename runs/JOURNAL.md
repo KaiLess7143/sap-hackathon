@@ -448,3 +448,4 @@ rule:sniper leads with mean net worth 150,070 and 5 wins in 17 seats, 5% above r
 rule:dynamic_economist is last (mean 4,170, mean rank 18.2); 2 bots had seats that ended with no store.
 
 22:18 EET | 20261205-2202-patrick-r5-datagen-queue_jumper | [spicerush-runner-0] journal batch 004 (games 1-20)
+22:20 EET | 20261205-2202-patrick-r5-datagen-queue_jumper | [spicerush-runner-0] run end passed in 219s, CU 0.11
