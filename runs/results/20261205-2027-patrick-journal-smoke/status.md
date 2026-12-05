@@ -1,11 +1,11 @@
 # 20261205-2027-patrick-journal-smoke
 
-state: running
+state: failed
 commit: 920f25340cc88c12d1bbc5472538bcec0892ded5
 runtime: t4
-gpu: Tesla T4 (15360 MB)
-vcpus: 2
-ram_mb: 12975
+gpu: ? (? MB)
+vcpus: ?
+ram_mb: ?
 wall_time_s: 0
 cu_spent: ?
 author: patrick
@@ -18,3 +18,5 @@ why: R0 smoke, game-record exporter and journal renderer, 20 short games
 - `python -m runs.journal.render --games games/20261205-2027-patrick-journal-smoke --out runs/journal/batch-001 --batch 1 --prev games/20261205-2027-patrick-journal-smoke`
 - `du -sh games/20261205-2027-patrick-journal-smoke`
 - `ls -l games/20261205-2027-patrick-journal-smoke | head -5`
+
+Runner error: TypeError: TarFile.extractall() got an unexpected keyword argument 'filter'

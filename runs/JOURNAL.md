@@ -23,3 +23,10 @@ Written by runs/runner/runner.py. One line per event.
 20:43 EET | 20261205-2150-patrick-r2-bench-t4 | unavailable before run: Unavailable: colab new failed: [colab] Allocation refused (precondition failed). This can mean too many active sessions, or a temporary usage or capacity limit for the requested runtime. Run `colab stop` to free up a session, wait and retry, or try a different accelerator.
 20:43 EET | - | session start t4 Tesla T4 15360MB vram, 2 vCPU, 12975MB RAM
 20:43 EET | 20261205-2027-patrick-journal-smoke | run start commit=920f25340cc88c12d1bbc5472538bcec0892ded5 runtime=t4 timeout=1800s
+20:44 EET | 20261205-2027-patrick-journal-smoke | cmd 0: pip install -q "matplotlib>=3.7"
+20:44 EET | 20261205-2027-patrick-journal-smoke | cmd 1: python -m unittest bot.training.tests.test_game_records -v
+20:44 EET | 20261205-2027-patrick-journal-smoke | cmd 2: python -m bot.training.tournament.run --participants rule:champion,rule:strong,rule:adaptive,rule:mu
+20:44 EET | 20261205-2027-patrick-journal-smoke | cmd 3: python -m runs.journal.render --games games/20261205-2027-patrick-journal-smoke --out runs/journal/b
+20:44 EET | 20261205-2027-patrick-journal-smoke | cmd 4: du -sh games/20261205-2027-patrick-journal-smoke
+20:44 EET | 20261205-2027-patrick-journal-smoke | cmd 5: ls -l games/20261205-2027-patrick-journal-smoke | head -5
+20:44 EET | 20261205-2027-patrick-journal-smoke | failed before run: TypeError: TarFile.extractall() got an unexpected keyword argument 'filter'
