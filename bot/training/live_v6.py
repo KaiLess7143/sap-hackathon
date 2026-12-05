@@ -191,7 +191,8 @@ class LiveV6Bot:
     def prepare(self, engine, client=None) -> None:
         """Capacity check and RTT calibration; call once before the first auction round."""
         try:
-            interface.check_caps(engine)
+            if isinstance(self.primary, V6Agent):  # rule bots do not use the fixed-size tensors
+                interface.check_caps(engine)
         except InterfaceCapacityError as exc:
             self.switch_to_fallback(f"capacity: {exc}")
         if client is not None:

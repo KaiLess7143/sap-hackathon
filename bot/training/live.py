@@ -175,6 +175,8 @@ class LiveEngine(Engine):
         if ev["status"] == "OPEN" and self.phase not in (AUCTION, PLAYING, FINISHED):
             self.phase = AUCTION  # lobby -> auction; no tick event marks it
         closed = ev["status"] != "OPEN" and r.status == "OPEN"
+        if closed and leader and ev["currentHighBid"] and self.team_index.get(leader) not in (None, self.team_id):
+            self.teams[self.team_index[leader]].balance -= int(ev["currentHighBid"])  # no tick events during the auction
         r.status = "OPEN" if ev["status"] == "OPEN" else "CLOSED"
         self._auction_index = sum(x.status == "CLOSED" for x in self.auction_rounds.values())
         self.public_memory.observe_auction_poll(self.open_rounds)
@@ -186,7 +188,8 @@ class LiveEngine(Engine):
             t = self.team_index.get(row["teamName"])
             if t is None:
                 continue
-            self.teams[t].balance = int(row["balance"])
+            if self.phase in (PLAYING, FINISHED):  # the lobby board shows balance 0: keep the starting balance
+                self.teams[t].balance = int(row["balance"])
             self.teams[t].total_revenue = int(row["totalRevenue"])
             self.scores[t] = int(row["score"])
             self.teams[t].disqualified = row.get("classificationStatus") == "DSQ"

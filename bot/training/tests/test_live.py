@@ -60,6 +60,45 @@ class LiveEngineTests(unittest.TestCase):
         self.assertTrue(closed)
         self.assertEqual(e.open_rounds, [])
 
+    def test_lobby_leaderboard_keeps_balances_and_closed_rounds_charge_rivals(self):
+        # Game 1: the lobby board says balance 0 for all; champion read richest rival = 0 and bid 1 all game.
+        from bot.training.simulator.rival_styles import STYLES
+        e = self.engine
+        e.on_tick({"tick": 0, "phase": "LOBBY", "leaderboard": [
+            {"teamName": "Team Alpha", "score": 0, "balance": 0, "totalRevenue": 0},
+            {"teamName": "Team Beta", "score": 0, "balance": 0, "totalRevenue": 0}]})
+        self.assertEqual((e.teams[0].balance, e.teams[1].balance), (100000, 100000))
+        ev = {"roundId": 9, "storeName": "North", "currentHighBid": 700, "currentLeader": "Team Alpha",
+              "endsAtEpochMs": e.now_ms + 500, "status": "OPEN"}
+        e.on_auction(ev)
+        e.teams[0].balance = 100000
+        sid, amount = STYLES["champion"](0).decide_auction(e)
+        self.assertGreater(amount or 0, 1)
+        e.on_auction({**ev, "status": "CLOSED"})
+        self.assertEqual(e.teams[1].balance, 99300)
+
+    def test_rule_bot_runs_on_a_40_store_map(self):
+        # Game 1: 40 stores / 14 zones tripped the tensor caps and the rule bot was replaced by a fallback.
+        import random
+        from bot.training import interface
+        from bot.training.live_v6 import build_bot
+        from bot.training.simulator.engine import Engine
+        from bot.training.simulator.map_loader import load_runtime_map
+        from bot.training.simulator.rules import GameRules
+        state = {"stores": [{"id": i + 1, "name": f"S{i}"} for i in range(40)],
+                 "zones": [{"id": z + 1, "name": f"Z{z}", "population": 400 + z,
+                            "storeIds": [(3 * z + k) % 40 + 1 for k in range(4)]} for z in range(14)]}
+        gm = load_runtime_map({"state": state, "stores": [{"id": i + 1, "shelfCapacity": 400} for i in range(40)],
+                               "suppliers": [{"id": 1, "name": "S", "pricePerUnit": 20, "capacityPerTick": 500}]})
+        e = Engine(gm, list(range(20)), starting_balance=100000, playing_ticks=500, rng=random.Random(1),
+                   rules=GameRules(auction_round_duration_ms=10000))
+        bot = build_bot("rule:champion", 0, log=lambda m: None)
+        bot.prepare(e)
+        self.assertIsNone(bot.fallback_reason)
+        self.assertIs(bot.active, bot.primary)
+        with self.assertRaises(interface.InterfaceCapacityError):
+            interface.check_caps(e)
+
     def test_playing_sync_and_actions_use_server_ids(self):
         e, c = self.engine, self.client
         c.state = {**STATE, "phase": "PLAYING", "tick": 1,
