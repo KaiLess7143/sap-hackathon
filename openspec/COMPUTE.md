@@ -26,8 +26,8 @@ Whole pipeline: about 8-10 CU. Balance seen at 21:00: 275 CU, so CU is not the c
 | l4 | request ends `unavailable` (allocation hangs/503) |
 | a100 | `colab new` fails (503 Service Unavailable); runner error text hides the cause behind the keyring warning |
 
-`colab new --gpu` accepts T4, L4, G4, H100, A100. Plan is T4 only. L4/A100 are retried by
-`runs/requests/*-r2b-bench-{l4,a100}.md`; if they pass, fill the columns below and revisit the sim-heavy stages.
+`colab new --gpu` accepts T4, L4, G4, H100, A100. Plan is T4 only. L4/A100 were to be retried by
+a later request; if they pass, fill the columns below and revisit the sim-heavy stages.
 
 ## Measured: T4 (run `20261205-2150-patrick-r2-bench-t4`, 30 s total)
 
