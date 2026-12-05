@@ -1,25 +1,17 @@
 # 20261205-2029-kayus-tune-round1
 
-state: queued
-runner: -
-commit: 046dece22f7e307a5fd29bec2f8780b646774404
+state: running
+runner: colab
+commit: main
 runtime: t4
-gpu: Tesla T4 (15360 MB)
-vcpus: 2
-ram_mb: 12975
-wall_time_s: 898
-cu_spent: 0.27
+gpu: ? (? MB)
+vcpus: ?
+ram_mb: ?
+wall_time_s: 0
+cu_spent: ?
 author: kayus
 why: first tuning pass of four catalog bots; run after the critical path (not blocking it); code never run yet
 
 ## Commands
 - `python -m unittest bot.training.tests.test_param_mlp -v`
 - `OMP_NUM_THREADS=1 python -m bot.training.tune_es --bots champion,bargain_hunter,sniper,queue_jumper --minutes 45 --workers $(nproc)`
-
-## Test report
-| module | passed | failed | skipped |
-|---|---|---|---|
-| bot.training.tests.test_param_mlp | 6 | 0 | 0 |
-| **total** | 6 | 0 | 0 |
-
-Run interrupted by runner shutdown; will be retried.
