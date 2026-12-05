@@ -1,0 +1,471 @@
+#!/usr/bin/env python3
+"""Central Colab runner (protocol: openspec/RUNS.md). Stdlib only. See runs/runner/README.md."""
+import argparse, collections, json, os, queue, re, shutil, signal, subprocess, sys, tempfile, threading, time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RUNS = ROOT / "runs"
+REMOTE = Path(__file__).with_name("remote.py")
+SESSION = "spicerush-runner"
+REPO_SLUG = "KaiLess7143/sap-hackathon"
+GPU = {"t4": "T4", "l4": "L4", "a100": "A100"}  # never H100
+MIN_GPU_MB, MIN_RAM_MB = 8000, 8000
+TERMINAL = {"passed", "failed", "timeout"}
+IDLE_STOP = 300
+POLL = 30
+EET = timezone(timedelta(hours=2))
+SECRETS = []  # redacted from every log/status/journal/stdout line
+stop_flag = threading.Event()
+ONLY = ""  # --only substring filter on request ids
+
+
+def redact(s):
+    for t in SECRETS:
+        if t:
+            s = s.replace(t, "***")
+    return s
+
+
+def now():
+    return datetime.now(EET).strftime("%H:%M EET")
+
+
+def say(rid, msg):
+    print(redact(f"RUNNER {rid} {msg}"), flush=True)
+
+
+def run(cmd, timeout=None, check=False):
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if check and r.returncode:
+        raise RuntimeError(redact(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed: {r.stderr[-300:]}"))
+    return r
+
+
+def colab(*args, **kw):
+    return run(["colab", *args], **kw)
+
+
+# ---------- git ----------
+def git(*args):
+    return run(["git", "-C", str(ROOT), *args])
+
+
+def sync(msg, paths):
+    """Commit `paths` and push, with pull --rebase retries. Never forces."""
+    git("add", "--", *[str(p) for p in paths])
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    r = git("commit", "-q", "-m", msg)
+    if r.returncode:
+        print("RUNNER git commit failed:", redact(r.stderr[-200:]), flush=True)
+        return
+    for _ in range(5):
+        git("pull", "--rebase", "--autostash", "-q")
+        if git("push", "-q", "origin", "HEAD:main").returncode == 0:
+            return
+        time.sleep(3)
+    print("RUNNER push failed after retries (will retry on next sync)", flush=True)
+
+
+# ---------- journal ----------
+class Journal:
+    def __init__(self):
+        self.path = RUNS / "JOURNAL.md"
+        self.dirty = False
+        self.last_push = time.time()
+
+    def line(self, rid, event):
+        if not self.path.exists():
+            self.path.write_text("# Run journal\n\nWritten by runs/runner/runner.py. One line per event.\n\n")
+        with self.path.open("a") as f:
+            f.write(redact(f"{now()} | {rid} | {event}") + "\n")
+        self.dirty = True
+
+    def section(self, md):
+        with self.path.open("a") as f:
+            f.write("\n" + redact(md.rstrip()) + "\n\n")
+        self.dirty = True
+
+    def push(self, msg="journal", extra=()):
+        if self.dirty or extra:
+            sync(f"runs: {msg}", [self.path, *extra])
+            self.dirty = False
+        self.last_push = time.time()
+
+
+J = Journal()
+
+
+# ---------- requests ----------
+def parse_request(path):
+    d = {"id": path.stem, "commands": [], "collect": []}
+    cur = None
+    for raw in path.read_text().splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#") and not raw.startswith(" "):
+            continue
+        m = re.match(r"^(\w+):\s*(.*?)\s*(#.*)?$", raw) if not raw.startswith((" ", "-")) else None
+        if m:
+            k, v = m.group(1), m.group(2)
+            if k in ("commands", "collect"):
+                cur = k
+            else:
+                cur, d[k] = None, v
+        elif cur and raw.strip().startswith("- "):
+            v = raw.strip()[2:].strip()
+            if len(v) > 1 and v[0] == v[-1] and v[0] in "'\"":
+                v = v[1:-1]
+            d[cur].append(v)
+    d.setdefault("commit", "main")
+    d["runtime"] = d.get("runtime", "auto").lower()
+    d["priority"] = d.get("priority", "normal").lower()
+    d["timeout_s"] = parse_dur(d.get("timeout", "30m"))
+    return d
+
+
+def parse_dur(s):
+    n = 0
+    for v, u in re.findall(r"(\d+)\s*([hms]?)", s):
+        n += int(v) * {"h": 3600, "m": 60, "s": 1, "": 60}[u]
+    return n or 1800
+
+
+def status_state(rid):
+    p = RUNS / "results" / rid / "status.md"
+    if p.exists():
+        m = re.search(r"^state:\s*(\w+)", p.read_text(), re.M)
+        if m:
+            return m.group(1)
+    return None
+
+
+def pending():
+    git("pull", "--rebase", "--autostash", "-q")
+    reqs = []
+    for p in sorted((RUNS / "requests").glob("*.md")):
+        if status_state(p.stem) in TERMINAL:
+            continue
+        try:
+            reqs.append(parse_request(p))
+        except Exception as e:
+            say(p.stem, f"unparsable request: {e}")
+    def rank(r):  # R0 smoke, then R1, then critical, then normal; oldest first (ids start with a timestamp)
+        i = r["id"]
+        return ("-r0-" not in i, "-r1-" not in i, r["priority"] != "critical", i)
+    reqs.sort(key=rank)
+    if ONLY:
+        reqs = [r for r in reqs if ONLY in r["id"]]
+    return reqs
+
+
+def pick_runtime(req):
+    rt = req["runtime"]
+    if rt in GPU:
+        return rt
+    if rt != "auto":
+        raise ValueError(f"runtime {rt!r} not allowed (GPU t4/l4/a100 only)")
+    cf = ROOT / "openspec" / "COMPUTE.md"
+    keys = set(re.findall(r"\br\d+\b", req["id"].lower())) | set(req["id"].lower().split("-"))
+    if cf.exists():
+        for line in cf.read_text().splitlines():
+            low = line.lower()
+            hit = {w for w in re.findall(r"[a-z0-9]+", low)} & keys - {"patrick", "kayus", "jerry"}
+            m = re.search(r"\b(t4|l4|a100)\b", low)
+            if hit and m and line.startswith("|"):
+                return m.group(1)
+    return "t4"
+
+
+# ---------- colab session ----------
+class Session:
+    def __init__(self):
+        self.runtime = None
+        self.hw = None
+        self.since = 0
+        self.cu0 = None
+
+    @property
+    def alive(self):
+        return self.runtime is not None
+
+    def start(self, runtime):
+        self.cu0 = balance()
+        r = colab("new", "-s", SESSION, "--gpu", GPU[runtime], timeout=600)
+        if r.returncode:
+            raise RuntimeError(f"colab new failed: {r.stderr[-300:]}")
+        self.runtime, self.since = runtime, time.time()
+        self.hw = None
+        try:
+            self.hw = remote({"mode": "probe"}, {}, 120)["hw"]
+        except Exception:
+            self.stop("probe failed")
+            raise
+        hw = self.hw
+        J.line("-", f"session start {runtime} {hw['gpu']} {hw['gpu_mb']}MB vram, {hw['vcpus']} vCPU, {hw['ram_mb']}MB RAM")
+        say("-", f"session start {runtime} {hw['gpu']}")
+        if hw["gpu_mb"] < MIN_GPU_MB or hw["ram_mb"] < MIN_RAM_MB:
+            self.stop("below minimum hardware")
+            raise RuntimeError(f"runtime below minimum (GPU {hw['gpu_mb']} MB, RAM {hw['ram_mb']} MB)")
+
+    def stop(self, why="done"):
+        if not self.alive and not any(SESSION in l for l in colab("sessions").stdout.splitlines()):
+            return
+        colab("stop", "-s", SESSION, timeout=120)
+        spent = None
+        if self.cu0 is not None and (b := balance()) is not None:
+            spent = round(self.cu0 - b, 2)
+        J.line("-", f"session stop ({why}), {round((time.time() - self.since) / 60, 1)} min, CU spent {spent}")
+        say("-", f"session stop ({why}) CU {spent}")
+        self.runtime = None
+        J.push("session stop")
+
+
+def balance():
+    m = re.search(r"balance:\s*([\d.]+)", colab("usage").stdout)
+    return float(m.group(1)) if m else None
+
+
+def remote(spec, env, timeout, on_line=None):
+    """Run remote.py on the VM; return parsed events. on_line(raw) sees each non-event line."""
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
+        f.write(REMOTE.read_text())
+    args = ["colab", "exec", "-s", SESSION, "-f", f.name, "--timeout", "0", "--env", "RUN_SPEC=" + json.dumps(spec)]
+    for k, v in env.items():
+        args += ["--env", f"{k}={v}"]
+    p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    q = queue.Queue()
+    threading.Thread(target=lambda: ([q.put(l) for l in p.stdout], q.put(None)), daemon=True).start()
+    res = {"events": [], "lines": []}
+    t_end = time.time() + timeout + 120
+    while True:
+        try:
+            l = q.get(timeout=5)
+        except queue.Empty:
+            l = ""
+            if stop_flag.is_set() or time.time() > t_end:
+                p.kill()
+                colab("restart-kernel", "-s", SESSION, timeout=120)
+                res["aborted"] = "interrupted" if stop_flag.is_set() else "watchdog"
+                break
+            if on_line:
+                on_line(None)
+            continue
+        if l is None:
+            break
+        l = l.rstrip("\n")
+        if "keyring" in l.lower():
+            continue
+        if l.startswith("##R "):
+            e = json.loads(l[4:])
+            res["events"].append(e)
+            res[e["ev"]] = e
+            if on_line:
+                on_line(e)
+        else:
+            res["lines"].append(redact(l))
+            if on_line:
+                on_line(l)
+    p.wait()
+    os.unlink(f.name)
+    res["rc"] = p.returncode
+    return res
+
+
+# ---------- results ----------
+def test_report(lines):
+    mods = collections.defaultdict(lambda: collections.Counter())
+    for l in lines:
+        m = re.search(r"\(([\w.]+?)\.\w+\.\w+\)\s.*\.\.\. (ok|FAIL|ERROR|skipped)", l)  # unittest -v
+        if m:
+            mods[m.group(1)][{"ok": "passed", "FAIL": "failed", "ERROR": "failed", "skipped": "skipped"}[m.group(2)]] += 1
+            continue
+        m = re.match(r"^(PASSED|FAILED|ERROR|SKIPPED)\s+([\w/.]+?)\.py::", l) or re.match(r"^([\w/.]+?)\.py::\S+\s+(PASSED|FAILED|ERROR|SKIPPED)", l)
+        if m:
+            a, b = m.groups()
+            st, mod = (a, b) if a.isupper() else (b, a)
+            mods[mod.replace("/", ".")][{"PASSED": "passed", "FAILED": "failed", "ERROR": "failed", "SKIPPED": "skipped"}[st]] += 1
+    if not mods:
+        return ""
+    rows = ["| module | passed | failed | skipped |", "|---|---|---|---|"]
+    tot = collections.Counter()
+    for k in sorted(mods):
+        c = mods[k]
+        tot.update(c)
+        rows.append(f"| {k} | {c['passed']} | {c['failed']} | {c['skipped']} |")
+    rows.append(f"| **total** | {tot['passed']} | {tot['failed']} | {tot['skipped']} |")
+    return "\n".join(rows)
+
+
+def write_results(req, state, info, lines, secs, cu, extra=""):
+    d = RUNS / "results" / req["id"]
+    d.mkdir(parents=True, exist_ok=True)
+    hw = info.get("hw") or {}
+    fm = (f"state: {state}\ncommit: {info.get('sha', req['commit'])}\nruntime: {info.get('runtime', req['runtime'])}\n"
+          f"gpu: {hw.get('gpu', '?')} ({hw.get('gpu_mb', '?')} MB)\nvcpus: {hw.get('vcpus', '?')}\nram_mb: {hw.get('ram_mb', '?')}\n"
+          f"wall_time_s: {secs}\ncu_spent: {cu}\nauthor: {req.get('author', '?')}\nwhy: {req.get('why', '')}\n")
+    body = "\n## Commands\n" + "\n".join(f"- `{c}`" for c in req["commands"]) + "\n"
+    tr = test_report(lines)
+    if tr:
+        body += "\n## Test report\n" + tr + "\n"
+    body += extra
+    (d / "status.md").write_text(redact(f"# {req['id']}\n\n{fm}{body}"))
+    log = lines[-500:]
+    if state in ("failed", "timeout"):
+        idx = max((i for i, l in enumerate(lines) if "Traceback (most recent call last)" in l), default=None)
+        if idx is not None and idx < len(lines) - 500:
+            log += ["", "===== full traceback (last) ====="] + lines[idx:idx + 300]
+    (d / "log.txt").write_text(redact("\n".join(log)) + "\n")
+    return d
+
+
+def download(remote_path, local_path):
+    Path(local_path).parent.mkdir(parents=True, exist_ok=True)
+    r = colab("download", "-s", SESSION, remote_path, str(local_path), timeout=600)
+    return r.returncode == 0
+
+
+def untar(tgz, dest):
+    import tarfile
+    with tarfile.open(tgz) as t:
+        t.extractall(dest, filter="data")
+
+
+# ---------- one run ----------
+def execute(req, sess, tokens):
+    rid = req["id"]
+    t0 = time.time()
+    cu0 = balance()
+    J.line(rid, f"run start commit={req['commit']} runtime={sess.runtime} timeout={req['timeout_s']}s")
+    say(rid, f"running {sess.runtime}")
+    info = {"hw": sess.hw, "runtime": sess.runtime}
+    d = write_results(req, "running", info, [], 0, "?")
+    sync(f"runs: {rid} running", [d, J.path])
+    nb = len(list((RUNS / "journal").glob("batch-*"))) + 1 if (RUNS / "journal").exists() else 1
+    spec = {"mode": "run", "id": rid, "repo": REPO_SLUG, "commit": req["commit"], "commands": req["commands"],
+            "collect": req["collect"], "timeout": req["timeout_s"], "batch_start": nb}
+    batches = []
+
+    def on_line(x):
+        if time.time() - J.last_push > 300:
+            J.line(rid, f"still running ({round((time.time() - t0) / 60)} min)")
+            J.push("journal heartbeat")
+        if isinstance(x, dict):
+            e = x["ev"]
+            if e == "cmd":
+                J.line(rid, f"cmd {x['i']}: {x['cmd'][:100]}")
+            elif e == "cmd_end" and x["rc"] != 0:
+                J.line(rid, f"cmd {x['i']} FAILED rc={x['rc']} after {x['secs']}s")
+                say(rid, f"cmd {x['i']} failed rc={x['rc']}")
+            elif e == "renderer_missing":
+                J.line(rid, "renderer missing")
+                say(rid, "renderer missing")
+            elif e == "batch":
+                dest = RUNS / "journal"
+                tgz = Path(tempfile.gettempdir()) / f"batch-{x['n']}.tar.gz"
+                if download(x["tar"], tgz):
+                    untar(tgz, dest)
+                    tgz.unlink()
+                J.section(x["md"])
+                J.line(rid, f"journal batch {x['n']:03d} (games {x['a']}-{x['b']})")
+                batches.append(dest / f"batch-{x['n']:03d}")
+                say(rid, f"batch {x['n']:03d} rendered")
+                J.push(f"journal batch {x['n']:03d}", [dest / f"batch-{x['n']:03d}"])
+
+    env = {"GH_TOKEN": tokens["gh"], "HF_TOKEN": tokens["hf"]}
+    res = remote(spec, env, req["timeout_s"], on_line)
+    lines = res["lines"]
+    done = res.get("done", {})
+    state = done.get("state", "failed")
+    extra = ""
+    if res.get("aborted") == "interrupted":
+        state = "queued"
+        extra = "\nRun interrupted by runner shutdown; will be retried.\n"
+    elif res.get("aborted"):
+        state, extra = "timeout", "\nRunner watchdog killed the run.\n"
+    elif not done:
+        lines.append(f"[runner] no result event from VM (exec rc={res['rc']})")
+        extra = "\nVM script ended without a result (session lost?).\n"
+    if done.get("why"):
+        extra += f"\n{done['why']}\n"
+    if "renderer_missing" in res:
+        extra += "\nNote: renderer missing (runs.journal.render not found).\n"
+    if done.get("games"):
+        extra += f"\nGame records: {done['games']}\n"
+    d = RUNS / "results" / rid
+    d.mkdir(parents=True, exist_ok=True)
+    if done.get("tar"):
+        tgz = Path(tempfile.gettempdir()) / f"{rid}.tar.gz"
+        if download(done["tar"], tgz):
+            untar(tgz, d / "collected")
+            tgz.unlink()
+            extra += "\nCollected files: `collected/`\n"
+        else:
+            extra += "\nCollect download FAILED.\n"
+    if done.get("hf"):
+        extra += "\nLarge files on HF `UPBee/spicerush-moe`:\n" + "".join(f"- {h}\n" for h in done["hf"])
+    secs = round(time.time() - t0)
+    cu1 = balance()
+    cu = round(cu0 - cu1, 2) if cu0 is not None and cu1 is not None else "?"
+    if "hf_failed" in res:
+        extra += "\nHF upload FAILED.\n"
+    info["sha"] = res.get("commit", {}).get("sha", req["commit"])
+    d = write_results(req, state, info, lines, secs, cu, extra)
+    J.line(rid, f"run end {state} in {secs}s, CU {cu}")
+    say(rid, f"{state} {secs // 60}m{secs % 60:02d}s {sess.runtime}")
+    sync(f"runs: {rid} {state}", [d, J.path, *(RUNS / "journal").glob("batch-*")])
+    J.dirty = False
+
+
+def tokens():
+    gh = run(["gh", "auth", "token"]).stdout.strip()
+    hfp = Path.home() / ".cache/huggingface/token"
+    hf = hfp.read_text().strip() if hfp.exists() else ""
+    SECRETS[:] = [gh, hf]
+    return {"gh": gh, "hf": hf}
+
+
+# ---------- main loop ----------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true", help="drain the queue, then exit")
+    ap.add_argument("--only", default="", help="only run requests whose id contains this")
+    a = ap.parse_args()
+    global ONLY
+    ONLY = a.only
+    sess, tok = Session(), tokens()
+    signal.signal(signal.SIGTERM, lambda *_: stop_flag.set())
+    signal.signal(signal.SIGINT, lambda *_: stop_flag.set())
+    idle_since = time.time()
+    try:
+        while not stop_flag.is_set():
+            q = pending()
+            if not q:
+                if a.once or (sess.alive and time.time() - idle_since > IDLE_STOP):
+                    if sess.alive:
+                        sess.stop("idle" if not a.once else "queue empty")
+                    if a.once:
+                        break
+                stop_flag.wait(POLL)
+                continue
+            req = q[0]
+            try:
+                rt = pick_runtime(req)
+                if sess.alive and sess.runtime != rt:
+                    sess.stop("runtime change")
+                if not sess.alive:
+                    sess.start(rt)
+                execute(req, sess, tok)
+            except Exception as e:
+                msg = redact(f"{type(e).__name__}: {e}")
+                say(req["id"], f"failed: {msg}")
+                J.line(req["id"], f"failed before run: {msg}")
+                d = write_results(req, "failed", {}, [msg], 0, "?", f"\nRunner error: {msg}\n")
+                sync(f"runs: {req['id']} failed", [d, J.path])
+            idle_since = time.time()
+    finally:
+        sess.stop("exit")
+        J.push("journal")
+
+
+if __name__ == "__main__":
+    main()

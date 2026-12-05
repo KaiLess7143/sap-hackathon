@@ -1,0 +1,17 @@
+# Colab runner
+
+Implements `openspec/RUNS.md`. Stdlib only, runs on Patrick's laptop; needs `colab`, `gh` (logged in) and `~/.cache/huggingface/token`.
+
+    python3 runs/runner/runner.py --once            # drain the queue, stop the session, exit
+    python3 runs/runner/runner.py                   # daemon: poll every 30 s, stop session after 5 min idle
+    python3 runs/runner/runner.py --once --only r0  # only requests whose id contains "r0"
+
+Order: `-r0-` request, then `-r1-`, then critical, then normal; oldest first. One GPU session (`spicerush-runner`) is reused across runs and replaced only when the requested runtime differs. SIGTERM/SIGINT interrupts the current run (state back to `queued`) and stops the session.
+
+Per run: clone/fetch the repo on the VM at the commit (`main` is resolved to a sha, recorded in `status.md`), `pip install -r bot/training/requirements.txt` (skipped if the file hash was installed before), run each command with `bash -lc` (so `$(nproc)` expands) from the repo root, stop at the first failing command. `runtime: auto` looks for a COMPUTE.md table row mentioning the request id's stage (for example `r3`), else t4. Runtimes below 8 GB GPU memory or 8 GB RAM are refused; H100 is never used.
+
+Outputs: `runs/results/<id>/{status.md,log.txt,collected/}`, `runs/JOURNAL.md`, `runs/journal/batch-NNN/`. Each state change is committed and pushed (pull --rebase, no force). Files over 5 MB in `collect` are uploaded from the VM to HF `UPBee/spicerush-moe` under `runs/<id>/`.
+
+Journal batches: a VM thread watches `games/<id>/*.json` and, per 20 new games, runs `nice -n 19 python -m runs.journal.render --games D --out O --batch N` in parallel with the commands (so it does not block them). If the module is missing the journal logs "renderer missing" and the run continues. Batch markdown is assumed to be the first `*.md` in the output dir.
+
+Secrets: the GitHub token goes to the VM only as an env var (git `extraheader`, never in the remote URL), is dropped from the kernel env before commands run, and is redacted from all output. The HF token stays in the VM env for commands. Limits: tokens appear in the local `colab` process argv and possibly in `~/.config/colab-cli/history`.
