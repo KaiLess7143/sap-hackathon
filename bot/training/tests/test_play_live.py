@@ -97,7 +97,7 @@ class PlayLiveTests(unittest.TestCase):
         self.assertLessEqual({"start", "open", "event", "heartbeat", "parse_error", "closed"}, kinds)
         self.assertEqual([e["event"] for e in ev if e["kind"] == "event"].count("tick"), 3)
         dec = [json.loads(x) for x in texts["decisions.jsonl"].splitlines()]
-        self.assertTrue(any(r["kind"] == "auction" for r in dec))
+        self.assertTrue(any(r["kind"] == "auction" for r in dec), (dec[:3], texts["errors.log"][:1500], ev[:12]))
         self.assertEqual(sum(r["kind"] == "playing" for r in dec), 2)
         self.assertTrue(all({"tick", "phase", "obs", "action", "compute_ms", "deadline_margin_ms"} <= set(r) for r in dec))
         self.assertIn("rank: 1 of 2", texts["summary.md"])
