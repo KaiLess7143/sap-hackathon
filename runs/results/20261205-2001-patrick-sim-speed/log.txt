@@ -1,1 +1,42 @@
+requirements unchanged: skip pip install
+         31863038 function calls (30881909 primitive calls) in 17.016 seconds
 
+   Ordered by: internal time
+   List reduced from 338 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  1414172    1.573    0.000    5.180    0.000 {built-in method builtins.sum}
+  2249992    1.146    0.000    2.343    0.000 /content/repo/bot/training/simulator/rival_styles.py:308(<genexpr>)
+3705279/2724485    1.036    0.000    5.898    0.000 {built-in method builtins.max}
+  2682068    0.896    0.000    1.296    0.000 /content/repo/bot/training/simulator/rules.py:14(java_round)
+  1002942    0.892    0.000    4.063    0.000 /content/repo/bot/training/simulator/rival_styles.py:306(_willing)
+   971750    0.752    0.000    4.872    0.000 /content/repo/bot/training/simulator/rival_styles.py:323(<lambda>)
+  1933527    0.731    0.000    1.267    0.000 {built-in method builtins.min}
+    20000    0.697    0.000    9.900    0.000 /content/repo/bot/training/interface.py:453(capture_playing)
+   664000    0.585    0.000    0.908    0.000 /content/repo/bot/training/interface.py:334(price_for)
+    14651    0.527    0.000    1.011    0.000 /content/repo/bot/training/simulator/rival_styles.py:567(_supply)
+    60960    0.488    0.000    2.118    0.000 /content/repo/bot/training/simulator/rival_styles.py:447(decide_auction)
+  2893323    0.439    0.000    0.439    0.000 {built-in method math.floor}
+     1000    0.370    0.000    1.003    0.001 /content/repo/bot/training/simulator/engine.py:174(step_tick)
+   123697    0.318    0.000    0.749    0.000 {built-in method builtins.sorted}
+    26286    0.315    0.000    0.583    0.000 /content/repo/bot/training/interface.py:287(bid_amounts)
+   237486    0.315    0.000    0.370    0.000 /content/repo/bot/training/simulator/auction.py:78(open_rounds)
+   824160    0.299    0.000    0.415    0.000 /content/repo/bot/training/interface.py:396(<lambda>)
+  1438334    0.252    0.000    0.252    0.000 {built-in method builtins.len}
+    96000    0.225    0.000    4.500    0.000 /content/repo/bot/training/interface.py:512(decide_auction)
+    12700    0.198    0.000    6.826    0.001 /content/repo/bot/training/simulator/rival_styles.py:519(act_playing)
+   211255    0.198    0.000    0.315    0.000 /content/repo/bot/training/simulator/engine.py:120(max_duration_ticks)
+   122286    0.197    0.000    0.504    0.000 /content/repo/bot/training/simulator/auction.py:86(round_for_store)
+   287301    0.164    0.000    0.261    0.000 /content/repo/bot/training/simulator/rival_styles.py:371(<genexpr>)
+  1036964    0.152    0.000    0.152    0.000 {built-in method builtins.abs}
+    13768    0.148    0.000    1.350    0.000 /content/repo/bot/training/simulator/rival_styles.py:396(_cap)
+
+
+20 games 17.04s
+20 games 4.43s
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 136.3/136.3 kB 7.4 MB/s eta 0:00:00
+20 games 10.24s
+60 games 18.74s
+60 games 14.97s
+BIT_IDENTICAL True
+HF upload failed: ValueError

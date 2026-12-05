@@ -463,3 +463,8 @@ rule:dynamic_economist is last (mean 4,170, mean rank 18.2); 2 bots had seats th
 22:45 EET | 20261205-2001-patrick-play-live-real | [spicerush-runner-0] cmd 0 FAILED rc=22 after 243.2s
 22:45 EET | 20261205-2001-patrick-play-live-real | [spicerush-runner-0] run end failed in 250s, CU 0.03
 22:45 EET | 20261205-2001-patrick-sim-speed | [spicerush-runner-0] run start commit=main runtime=t4 timeout=1200s
+22:45 EET | 20261205-2001-patrick-sim-speed | [spicerush-runner-0] cmd 0: mkdir -p /tmp/sp && python -m bot.training.sim_bench --games 20 --profile 2>&1 | head -60
+22:45 EET | 20261205-2001-patrick-sim-speed | [spicerush-runner-0] cmd 1: python -m bot.training.sim_bench --games 20 --out /tmp/sp/cpy.json
+22:45 EET | 20261205-2001-patrick-sim-speed | [spicerush-runner-0] cmd 2: bash runs/runner/pypy_bench.sh
+22:47 EET | 20261205-2001-patrick-sim-speed | [spicerush-runner-0] collect failed: unsafe tar member '../../tmp/sp/pypy.json'
+22:47 EET | 20261205-2001-patrick-sim-speed | [spicerush-runner-0] run end passed in 122s, CU 0.11
