@@ -550,3 +550,4 @@ rule:high_bidder is last (mean 2,170, mean rank 19.7); 0 bots had seats that end
 
 22:58 EET | 20261205-2203-patrick-r5-bc-two_store-v3 | [spicerush-runner-0] journal batch 005 (games 1-20)
 22:59 EET | 20261205-2203-patrick-r5-bc-two_store-v3 | [spicerush-runner-0] run end passed in 178s, CU 0.11
+22:59 EET | 20261205-2003-patrick-sim-speed-final | [spicerush-runner-0] run start commit=main runtime=t4 timeout=900s
