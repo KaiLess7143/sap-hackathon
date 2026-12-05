@@ -272,3 +272,4 @@ rule:sniper leads with mean net worth 151,095 and 11 wins in 23 seats, 13% above
 rule:conservative_investor is last (mean 4,694, mean rank 17.9); 2 bots had seats that ended with no store.
 
 22:09 EET | 20261205-2200-patrick-r5-datagen-two_store | [spicerush-runner-0] journal batch 002 (games 1-20)
+22:10 EET | 20261205-2200-patrick-r5-datagen-two_store | [spicerush-runner-0] run end passed in 216s, CU 0.0

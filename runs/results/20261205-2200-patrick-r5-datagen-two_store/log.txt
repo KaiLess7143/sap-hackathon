@@ -1,1 +1,4 @@
-
+Cloning into '/content/repo'...
++ /content/bin/python -m bot.training.experts.datagen --teacher two_store --games 200 --out r5_work/data/two_store --workers 2 --seed 20000 --records games/20261205-2200-patrick-r5-datagen-two_store --records-games 20
+200 games, 147400 records, 180.3s, 1.11 games/s, 737 records/game; shards: ['r5_work/data/two_store/shard_00.pt', 'r5_work/data/two_store/shard_01.pt']
+[datagen] two_store: uploaded -> r5/data/two_store
