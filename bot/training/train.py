@@ -47,6 +47,8 @@ def main() -> None:
     parser.add_argument("--resume", default=None)
     parser.add_argument("--init-policy", default=None,
                         help="Initialize policy weights from a compatible checkpoint, with a fresh optimizer/run")
+    parser.add_argument("--opponent-checkpoint", action="append", default=[],
+                        help="Seed the self-play league with a compatible frozen policy; may be repeated")
     args = parser.parse_args()
 
     with open(args.config) as f:
@@ -94,6 +96,14 @@ def main() -> None:
         device=cfg["league"].get("device", device),
     )
     league.add_snapshot(policy)  # seed self-play with the untrained policy
+    for path in args.opponent_checkpoint:
+        state = torch.load(path, map_location=device)
+        validate_checkpoint(state, sizes=sizes, game_map=game_map)
+        opponent = SpiceRushPolicy(sizes).to(league.device)
+        opponent.load_state_dict(state["policy"])
+        opponent.eval()
+        league.add_snapshot(opponent)
+        print(f"Added frozen self-play opponent {path}")
 
     ppo_cfg = PPOConfig(
         num_envs=cfg["ppo"]["num_envs"], learning_rate=cfg["ppo"]["learning_rate"],
