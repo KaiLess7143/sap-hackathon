@@ -119,7 +119,12 @@ def sample_action(out: PolicyOutput, phase: str) -> tuple[dict, torch.Tensor]:
     return action, log_prob
 
 
-def sample_action_batch(out: PolicyOutput, phase: str) -> tuple[list[dict], torch.Tensor]:
+def _active_slots(obs: torch.Tensor) -> torch.Tensor:
+    owned = obs[:, 6 + 1:6 + MAX_STORES * STORE_FEATURES:STORE_FEATURES].sum(dim=1)
+    return torch.arange(MAX_STORE_SLOTS, device=obs.device)[None, :] < owned[:, None]
+
+
+def sample_action_batch(out: PolicyOutput, phase: str, obs: torch.Tensor | None = None) -> tuple[list[dict], torch.Tensor]:
     """Like sample_action, but for a whole batch at once — used during
     rollout collection where every env in the batch is at the same phase
     (lockstep: AUCTION has a fixed number of rounds, PLAYING a fixed number
@@ -127,30 +132,32 @@ def sample_action_batch(out: PolicyOutput, phase: str) -> tuple[list[dict], torc
     batch = out.value.shape[0]
     device = out.value.device
     log_prob = torch.zeros(batch, device=device)
-    actions: list[dict] = [dict() for _ in range(batch)]
-
+    samples: dict[str, torch.Tensor] = {}
     if phase == "AUCTION":
         for name in AUCTION_HEADS:
             dist = Categorical(logits=out.logits[name])
-            sample = dist.sample()
-            log_prob += dist.log_prob(sample)
-            for i in range(batch):
-                actions[i][name] = int(sample[i].item())
+            samples[name] = dist.sample()
+            weight = samples["participate"] if name == "bid_bucket" else 1
+            log_prob += dist.log_prob(samples[name]) * weight
+        packed = torch.stack([samples[name] for name in AUCTION_HEADS], dim=1).cpu().tolist()
+        actions = [dict(zip(AUCTION_HEADS, row)) for row in packed]
     else:
-        for i in range(batch):
-            actions[i]["playing"] = [dict() for _ in range(MAX_STORE_SLOTS)]
-        for slot in range(MAX_STORE_SLOTS):
-            for name in PLAYING_HEADS:
-                dist = Categorical(logits=out.logits[name][:, slot])
-                sample = dist.sample()
-                log_prob += dist.log_prob(sample)
-                for i in range(batch):
-                    actions[i]["playing"][slot][name] = int(sample[i].item())
+        active = _active_slots(obs) if obs is not None else torch.ones(batch, MAX_STORE_SLOTS, dtype=torch.bool, device=device)
+        for name in PLAYING_HEADS:
+            dist = Categorical(logits=out.logits[name])
+            samples[name] = dist.sample()
+            weight = active
+            if name in ("supplier", "qty_bucket", "markup_bucket", "duration_bucket"):
+                weight = active & (samples["contract_action"] == 1)
+            log_prob += (dist.log_prob(samples[name]) * weight).sum(dim=1)
+        packed = torch.stack([samples[name] for name in PLAYING_HEADS], dim=2).cpu().tolist()
+        actions = [{"playing": [dict(zip(PLAYING_HEADS, slot)) for slot in row]} for row in packed]
 
     return actions, log_prob
 
 
-def log_prob_of(out: PolicyOutput, phase_mask_auction: torch.Tensor, actions: list[dict]) -> tuple[torch.Tensor, torch.Tensor]:
+def log_prob_of(out: PolicyOutput, phase_mask_auction: torch.Tensor, actions: list[dict],
+                obs: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor]:
     """Batched log-prob + entropy recomputation for PPO's update step.
     phase_mask_auction: bool tensor [batch], True where that timestep was an
     AUCTION decision (vs. PLAYING). actions: the list of action dicts that
@@ -160,21 +167,25 @@ def log_prob_of(out: PolicyOutput, phase_mask_auction: torch.Tensor, actions: li
     total_log_prob = torch.zeros(batch, device=device)
     total_entropy = torch.zeros(batch, device=device)
 
-    for i in range(batch):
-        a = actions[i]
-        if bool(phase_mask_auction[i]):
-            for name in AUCTION_HEADS:
-                dist = Categorical(logits=out.logits[name][i])
-                t = torch.as_tensor(a[name], device=device)
-                total_log_prob[i] += dist.log_prob(t)
-                total_entropy[i] += dist.entropy()
-        else:
-            for slot in range(MAX_STORE_SLOTS):
-                sub = a["playing"][slot]
-                for name in PLAYING_HEADS:
-                    dist = Categorical(logits=out.logits[name][i, slot])
-                    t = torch.as_tensor(sub[name], device=device)
-                    total_log_prob[i] += dist.log_prob(t)
-                    total_entropy[i] += dist.entropy()
+    auction_rows = [a if "participate" in a else {name: 0 for name in AUCTION_HEADS} for a in actions]
+    playing_rows = [a["playing"] if "playing" in a else [{name: 0 for name in PLAYING_HEADS}] * MAX_STORE_SLOTS for a in actions]
+    auction_values = torch.tensor([[a[name] for name in AUCTION_HEADS] for a in auction_rows], device=device)
+    playing_values = torch.tensor([[[slot[name] for name in PLAYING_HEADS] for slot in row]
+                                   for row in playing_rows], device=device)
+    active = _active_slots(obs) if obs is not None else torch.ones(batch, MAX_STORE_SLOTS, dtype=torch.bool, device=device)
+    for j, name in enumerate(AUCTION_HEADS):
+        dist = Categorical(logits=out.logits[name])
+        weight = phase_mask_auction
+        if name == "bid_bucket":
+            weight = weight & (auction_values[:, 1] == 1)
+        total_log_prob += dist.log_prob(auction_values[:, j]) * weight
+        total_entropy += dist.entropy() * weight
+    for j, name in enumerate(PLAYING_HEADS):
+        dist = Categorical(logits=out.logits[name])
+        weight = active & ~phase_mask_auction[:, None]
+        if name in ("supplier", "qty_bucket", "markup_bucket", "duration_bucket"):
+            weight = weight & (playing_values[:, :, 1] == 1)
+        total_log_prob += (dist.log_prob(playing_values[:, :, j]) * weight).sum(dim=1)
+        total_entropy += (dist.entropy() * weight).sum(dim=1)
 
     return total_log_prob, total_entropy

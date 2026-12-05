@@ -59,22 +59,22 @@ def collect_rollout(envs: list[SpiceRushEnv], policy: SpiceRushPolicy, device: s
         is_auction = phase == AUCTION
         obs_t = torch.tensor(obs_list, dtype=torch.float32, device=device)
         out: PolicyOutput = policy(obs_t)
-        actions, log_prob = sample_action_batch(out, "AUCTION" if is_auction else "PLAYING")
+        actions, log_prob = sample_action_batch(out, "AUCTION" if is_auction else "PLAYING", obs_t)
 
-        rewards = torch.zeros(M, device=device)
+        reward_values = []
         next_obs = [None] * M
         done = False
         for i, env in enumerate(envs):
             o, r, d, _info = env.step(actions[i])
             next_obs[i] = o
-            rewards[i] = r
+            reward_values.append(r)
             done = d  # all envs are lockstep: same for every i
 
         obs_steps.append(obs_t)
         action_steps.append(actions)
         log_prob_steps.append(log_prob)
         value_steps.append(out.value)
-        reward_steps.append(rewards)
+        reward_steps.append(torch.tensor(reward_values, dtype=torch.float32, device=device))
         phase_is_auction.append(is_auction)
         obs_list = next_obs
 
@@ -132,7 +132,7 @@ def ppo_update(policy: SpiceRushPolicy, optimizer: torch.optim.Optimizer, rollou
             actions_mb = [flat_actions[i] for i in idx.tolist()]
 
             out = policy(obs_mb)
-            new_log_probs, entropy = log_prob_of(out, phase_mask_mb, actions_mb)
+            new_log_probs, entropy = log_prob_of(out, phase_mask_mb, actions_mb, obs_mb)
 
             ratio = torch.exp(new_log_probs - old_log_probs_mb)
             surr1 = ratio * advantages_mb

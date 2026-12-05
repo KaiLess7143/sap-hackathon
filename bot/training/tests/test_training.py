@@ -42,6 +42,20 @@ class TrainingTests(unittest.TestCase):
             self.assertTrue(torch.allclose(old, new))
             self.assertTrue(torch.isfinite(entropy).all())
 
+    def test_playing_probability_ignores_empty_slots_and_unused_supply_heads(self):
+        obs = torch.tensor([encode_observation(playing(), 0)] * 8)
+        policy = SpiceRushPolicy(ActionSpaceSizes(num_suppliers=1))
+        out = policy(obs)
+        actions, old = sample_action_batch(out, 'PLAYING', obs)
+        new, _ = log_prob_of(out, torch.zeros(8, dtype=torch.bool), actions, obs)
+        self.assertTrue(torch.allclose(old, new))
+        for action in actions:
+            action['playing'][1]['price_bucket'] = (action['playing'][1]['price_bucket'] + 1) % 6
+            if action['playing'][0]['contract_action'] != 1:
+                action['playing'][0]['qty_bucket'] = (action['playing'][0]['qty_bucket'] + 1) % 4
+        masked, _ = log_prob_of(out, torch.zeros(8, dtype=torch.bool), actions, obs)
+        self.assertTrue(torch.allclose(old, masked))
+
     def test_episode_repeated_decisions_and_reward_telescope(self):
         for strategy in ('SEQUENTIAL', 'ZONE_PARALLEL'):
             env = SpiceRushEnv(small_map(), [], playing_ticks=20, auction_decision_ms=500,
