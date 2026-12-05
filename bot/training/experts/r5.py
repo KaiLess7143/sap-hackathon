@@ -170,18 +170,63 @@ def stage_datagen(a, name: str) -> None:
 def stage_bc(a, name: str) -> None:
     d, out = work_dir() / "data" / name, work_dir() / "bc" / name
     remote = f"{HF_INTERMEDIATE}bc/{name}"
-    if (out / "bc.pt").exists() and (out / "metrics.json").exists():
+    if a.force:  # retrain: drop local results; the new upload overwrites HF
+        for f in ("bc.pt", "metrics.json", "playcheck.json"):
+            (out / f).unlink(missing_ok=True)
+    if not a.force and (out / "bc.pt").exists() and (out / "metrics.json").exists():
         print(f"[bc] {name}: local ckpt exists")
-    elif hf_list(remote + "/bc.pt") and hf_download_dir(remote, out):
+    elif not a.force and hf_list(remote + "/bc.pt") and hf_download_dir(remote, out):
         print(f"[bc] {name}: downloaded from HF")
     else:
         if not has_files(d, "shard_*") and not hf_download_dir(f"{HF_INTERMEDIATE}data/{name}", d):
             raise SystemExit(f"[bc] {name}: no data locally or on HF; run datagen first")
         out.mkdir(parents=True, exist_ok=True)
-        run(py_mod("bc", "--teacher", name, "--data", d, "--out", out / "bc.pt", "--metrics", out / "metrics.json"))
-    if not hf_list(remote + "/bc.pt"):
+        run(py_mod("bc", "--teacher", name, "--data", d, "--out", out / "bc.pt", "--metrics", out / "metrics.json", *getattr(a, "bc_args", "").split()))
+    if a.playcheck and (out / "bc.pt").exists() and not (out / "playcheck.json").exists():
+        run_playcheck(a, name, out)  # never raises
+    on_hf = bool(hf_list(remote + "/bc.pt")) and not a.force
+    if not on_hf:
         hf_upload_dir(out, remote)
+    elif (out / "playcheck.json").exists() and not hf_list(remote + "/playcheck.json"):
+        hf_upload_file(out / "playcheck.json", f"{remote}/playcheck.json")
     print(f"[bc] {name}: {summary_bc(read_json(out / 'metrics.json'))}")
+
+
+def tournament_cmd(parts: list[str], lo: int, hi: int, out: Path, workers: int) -> list:
+    """Mixed-lobby tournament over eval-style seeds; the first participant is the reference."""
+    cmd = [sys.executable, "-m", "bot.training.tournament.run", "--participants", ",".join(parts), "--lobby", "mixed",
+           "--seeds", f"{lo}:{hi}", "--out", str(out), "--workers", str(workers), "--reference", parts[0]]
+    if records_dir():
+        cmd += ["--records", records_dir()]
+    return cmd
+
+
+def playcheck_summary(csv_path: Path, teacher: str, bc: str, seeds: list[int]) -> dict:
+    """playcheck.json payload from a tournament summary.csv (teacher vs BC net worth)."""
+    r = parse_summary_csv(csv_path, teacher, bc, None)
+    t, b = r["teacher"], r["bc"]
+    return {"mean_net_worth_teacher": t["mean_net_worth"], "mean_net_worth_bc": b["mean_net_worth"],
+            "ratio": b["ratio_vs_teacher"], "qualified_teacher": t["qualified"], "qualified_bc": b["qualified"],
+            "games": b["games"], "seeds": seeds}
+
+
+def run_playcheck(a, name: str, out: Path) -> None:
+    """Teacher vs BC clone in the eval-seed scheme; writes out/playcheck.json. Errors give ratio null, not a failure."""
+    lo = hi = None
+    try:
+        lo, hi = eval_seeds(name, a.playcheck_games)
+        bc = out / "bc.pt"
+        tdir = work_dir() / "playcheck" / name
+        run(tournament_cmd([f"rule:{name}", f"expert:{bc}"], lo, hi, tdir, a.workers))
+        res = playcheck_summary(tdir / "summary.csv", name, str(bc), [lo, hi])
+    except (Exception, SystemExit) as e:
+        print(f"[playcheck] {name}: ERROR {type(e).__name__}: {e}")
+        res = {"mean_net_worth_teacher": None, "mean_net_worth_bc": None, "ratio": None, "qualified_teacher": None,
+               "qualified_bc": None, "games": a.playcheck_games, "seeds": [lo, hi], "error": f"{type(e).__name__}: {e}"}
+    (out / "playcheck.json").write_text(json.dumps(res, indent=1))
+    if res["ratio"] is not None:
+        print(f"[playcheck] {name} ratio={res['ratio']:.3f} teacher={res['mean_net_worth_teacher']:.0f} "
+              f"bc={res['mean_net_worth_bc']:.0f} qualified bc/teacher={res['qualified_bc']}/{res['qualified_teacher']}")
 
 
 def ppo_finished(state) -> bool:
@@ -249,11 +294,7 @@ def stage_eval(a, name: str) -> None:
     ppo = pick_ppo_ckpt(pdir)
     lo, hi = eval_seeds(name, a.eval_games)
     parts = [f"rule:{name}", f"expert:{bc}"] + ([f"expert:{ppo}"] if ppo else [])
-    cmd = [sys.executable, "-m", "bot.training.tournament.run", "--participants", ",".join(parts), "--lobby", "mixed",
-           "--seeds", f"{lo}:{hi}", "--out", str(out), "--workers", str(a.workers), "--reference", parts[0]]
-    if records_dir():
-        cmd += ["--records", records_dir()]
-    run(cmd)
+    run(tournament_cmd(parts, lo, hi, out, a.workers))
     result = {"expert": name, "seeds": [lo, hi], "lobby": "mixed", "ppo_ckpt": ppo.name if ppo else None,
               "results": parse_summary_csv(out / "summary.csv", name, str(bc), str(ppo) if ppo else None)}
     res.write_text(json.dumps(result, indent=1))
@@ -405,6 +446,9 @@ def parse_args(argv=None):
     ap.add_argument("--max-minutes", type=float, default=60.0, help="ppo: total budget, split evenly over experts")
     ap.add_argument("--updates", type=int, default=1000, help="ppo: update cap")
     ap.add_argument("--eval-games", type=int, default=50)
+    ap.add_argument("--no-playcheck", dest="playcheck", action="store_false", help="bc: skip the teacher-vs-BC play check")
+    ap.add_argument("--playcheck-games", type=int, default=20, help="bc: play-check games (eval seeds, max 100)")
+    ap.add_argument("--bc-args", default="", help="bc: extra flags for bc.py, e.g. '--ordinal-smooth 0.1'")
     ap.add_argument("--force", action="store_true", help="redo ppo/eval/publish even when finished")
     a = ap.parse_args(argv)
     a.experts = [e for e in a.experts.split(",") if e]

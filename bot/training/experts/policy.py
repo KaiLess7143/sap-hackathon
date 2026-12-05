@@ -12,9 +12,10 @@ NEG = -1e9
 
 
 class ExpertPolicy(nn.Module):
-    def __init__(self, hidden: int = 256):
+    def __init__(self, hidden: int = 256, dropout: float = 0.0):
         super().__init__()
         self.hidden = hidden
+        self.drop = nn.Dropout(dropout)  # parameter-free, applied after the trunk; BC regularisation only
         self.trunk = nn.Sequential(nn.Linear(interface.FLAT_DIM + 2, hidden), nn.ReLU(),
                                    nn.Linear(hidden, hidden), nn.ReLU())
         self.heads = nn.ModuleDict({k: nn.Linear(hidden, n) for k, n in interface.HEADS.items()})
@@ -35,7 +36,7 @@ class ExpertPolicy(nn.Module):
         return mean, torch.where(std < eps, torch.ones_like(std), std)
 
     def forward(self, flat: torch.Tensor, slot: torch.Tensor) -> dict[str, torch.Tensor]:
-        h = self.trunk(torch.cat([(flat - self.flat_mean) / self.flat_std, slot], -1))
+        h = self.drop(self.trunk(torch.cat([(flat - self.flat_mean) / self.flat_std, slot], -1)))
         out = {k: head(h) for k, head in self.heads.items()}
         out["value"] = self.value_head(h).squeeze(-1)
         return out

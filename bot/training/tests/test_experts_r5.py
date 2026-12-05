@@ -168,3 +168,70 @@ class StageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlaycheckTests(unittest.TestCase):
+    CSV = ("lobby,participant,games,mean,sd,diff_vs_ref,diff_ci_low,diff_ci_high,qualification_rate,mean_rank,mean_stores\n"
+           "mixed,rule:sniper,20,1000,1,0,,,0.5,3,2\nmixed,expert:/x/bc.pt,20,900,1,-100,,,0.25,4,2\n")
+
+    def test_args(self):
+        a = r5.parse_args(["bc"])
+        self.assertEqual((a.playcheck, a.playcheck_games), (True, 20))
+        a = r5.parse_args(["bc", "--no-playcheck", "--playcheck-games", "5"])
+        self.assertEqual((a.playcheck, a.playcheck_games), (False, 5))
+
+    def test_summary(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "summary.csv"
+            p.write_text(self.CSV)
+            s = r5.playcheck_summary(p, "sniper", "/x/bc.pt", [40400, 40420])
+            self.assertEqual((s["mean_net_worth_teacher"], s["mean_net_worth_bc"]), (1000.0, 900.0))
+            self.assertAlmostEqual(s["ratio"], 0.9)
+            self.assertEqual((s["qualified_teacher"], s["qualified_bc"], s["games"], s["seeds"]), (10, 5, 20, [40400, 40420]))
+
+    def run_stage(self, fake_run, **extra):
+        with tempfile.TemporaryDirectory() as t:
+            fake = Fake()
+            enter(self, fake.patch(t))
+            (Path(t) / "data" / "sniper").mkdir(parents=True)
+            (Path(t) / "data" / "sniper" / "shard_00.pt").write_bytes(b"s")
+            with mock.patch.object(r5, "run", fake_run):
+                r5.stage_bc(r5.parse_args(["bc", "--experts", "sniper", "--workers", "1", *extra]), "sniper")
+            pc = r5.read_json(Path(t) / "bc" / "sniper" / "playcheck.json")
+            return pc, fake.uploads
+
+    def test_stage_runs_playcheck(self):
+        calls = []
+
+        def fake_run(cmd):
+            calls.append(cmd)
+            if "bot.training.experts.bc" in cmd:
+                out = Path(cmd[cmd.index("--out") + 1])
+                out.write_bytes(b"c")
+                Path(cmd[cmd.index("--metrics") + 1]).write_text("{}")
+            else:
+                d = Path(cmd[cmd.index("--out") + 1])
+                d.mkdir(parents=True)
+                bc = cmd[cmd.index("--participants") + 1].split(",")[1][len("expert:"):]
+                (d / "summary.csv").write_text(PlaycheckTests.CSV.replace("/x/bc.pt", bc))
+
+        pc, uploads = self.run_stage(fake_run)
+        lo = r5.eval_seeds("sniper", 20)[0]
+        self.assertEqual(calls[1][calls[1].index("--seeds") + 1], f"{lo}:{lo + 20}")
+        self.assertAlmostEqual(pc["ratio"], 0.9)
+        self.assertEqual(uploads, [("dir", "r5/bc/sniper")])
+
+    def test_stage_survives_playcheck_error_and_can_skip(self):
+        def failing(cmd):
+            if "bot.training.experts.bc" in cmd:
+                Path(cmd[cmd.index("--out") + 1]).write_bytes(b"c")
+                Path(cmd[cmd.index("--metrics") + 1]).write_text("{}")
+            else:
+                raise RuntimeError("boom")
+
+        pc, uploads = self.run_stage(failing)
+        self.assertIsNone(pc["ratio"])
+        self.assertIn("boom", pc["error"])
+        self.assertEqual(uploads, [("dir", "r5/bc/sniper")])
+        pc, _ = self.run_stage(failing, "--no-playcheck")
+        self.assertIsNone(pc)
