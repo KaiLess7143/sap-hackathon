@@ -1,1 +1,66 @@
+requirements unchanged: skip pip install
+test_cli_args (bot.training.tests.test_experts.BcPipelineTests.test_cli_args) ... {"best_epoch": 0, "epochs_run": 0, "train_loss": 0, "val_loss": 0, "heldout_accuracy": 0, "heldout_top3_accuracy": 0, "teacher_conversion_error_mean": 0}
+{"best_epoch": 0, "epochs_run": 0, "train_loss": 0, "val_loss": 0, "heldout_accuracy": 0, "heldout_top3_accuracy": 0, "teacher_conversion_error_mean": 0}
+ok
+test_datagen_bc_checkpoint (bot.training.tests.test_experts.BcPipelineTests.test_datagen_bc_checkpoint) ... epoch 1/1 train_loss 7.4713 val_loss 7.9028 best_epoch 1
+ok
+test_early_stopping_and_metrics (bot.training.tests.test_experts.BcPipelineTests.test_early_stopping_and_metrics) ... epoch 1/40 train_loss 4.2326 val_loss 5.5661 best_epoch 1
+epoch 2/40 train_loss 3.1777 val_loss 2.4964 best_epoch 2
+epoch 3/40 train_loss 2.0811 val_loss 0.6316 best_epoch 3
+epoch 4/40 train_loss 1.5437 val_loss 0.4978 best_epoch 4
+epoch 5/40 train_loss 1.0858 val_loss 0.4929 best_epoch 5
+epoch 6/40 train_loss 0.9494 val_loss 0.3930 best_epoch 6
+epoch 7/40 train_loss 0.8655 val_loss 0.4419 best_epoch 6
+early stop: no val improvement for 1 epochs
+ok
+test_soft_targets (bot.training.tests.test_experts.BcPipelineTests.test_soft_targets) ... ok
+test_excluded_seeds_raise (bot.training.tests.test_experts.GuardTests.test_excluded_seeds_raise) ... ok
+test_rival_pool_excludes_held_out_and_teacher (bot.training.tests.test_experts.GuardTests.test_rival_pool_excludes_held_out_and_teacher) ... ok
+test_defaults_and_flags (bot.training.tests.test_experts_r5.ArgTests.test_defaults_and_flags) ... ok
+test_rejects_unknown (bot.training.tests.test_experts_r5.ArgTests.test_rejects_unknown) ... usage: python -m unittest [-h] [--experts EXPERTS] [--games GAMES]
+                          [--seed-base SEED_BASE] [--workers WORKERS]
+                          [--max-minutes MAX_MINUTES] [--updates UPDATES]
+                          [--eval-games EVAL_GAMES] [--no-playcheck]
+                          [--playcheck-games PLAYCHECK_GAMES]
+                          [--bc-args BC_ARGS] [--force]
+                          {datagen,bc,ppo,eval,publish,summary}
+python -m unittest: error: argument stage: invalid choice: 'nostage' (choose from 'datagen', 'bc', 'ppo', 'eval', 'publish', 'summary')
+ok
+test_choose_final (bot.training.tests.test_experts_r5.CardTests.test_choose_final) ... ok
+test_model_card (bot.training.tests.test_experts_r5.CardTests.test_model_card) ... ok
+test_parse_summary_csv (bot.training.tests.test_experts_r5.CardTests.test_parse_summary_csv) ... ok
+test_bad_seed_args_rejected (bot.training.tests.test_experts_r5.ConstantsTests.test_bad_seed_args_rejected) ... ok
+test_seed_ranges_safe_and_disjoint (bot.training.tests.test_experts_r5.ConstantsTests.test_seed_ranges_safe_and_disjoint) ... ok
+test_thirteen_unique_and_styles_exist (bot.training.tests.test_experts_r5.ConstantsTests.test_thirteen_unique_and_styles_exist) ... ok
+test_args (bot.training.tests.test_experts_r5.PlaycheckTests.test_args) ... ok
+test_stage_runs_playcheck (bot.training.tests.test_experts_r5.PlaycheckTests.test_stage_runs_playcheck) ... [playcheck] sniper ratio=0.900 teacher=1000 bc=900 qualified bc/teacher=5/10
+[bc] sniper: -
+ok
+test_stage_survives_playcheck_error_and_can_skip (bot.training.tests.test_experts_r5.PlaycheckTests.test_stage_survives_playcheck_error_and_can_skip) ... [playcheck] sniper: ERROR RuntimeError: boom
+[bc] sniper: -
+ERROR
+test_summary (bot.training.tests.test_experts_r5.PlaycheckTests.test_summary) ... ok
+test_datagen_runs_then_skips (bot.training.tests.test_experts_r5.StageTests.test_datagen_runs_then_skips) ... [datagen] sniper: uploaded -> r5/data/sniper
+[datagen] sniper: local shards exist
+ok
+test_datagen_skips_when_only_on_hf (bot.training.tests.test_experts_r5.StageTests.test_datagen_skips_when_only_on_hf) ... [datagen] sniper: shards already on HF, skip
+ok
+test_datagen_upload_failure_is_loud_and_keeps_local (bot.training.tests.test_experts_r5.StageTests.test_datagen_upload_failure_is_loud_and_keeps_local) ... ok
+test_ppo_skips_finished_and_uploads_after_run (bot.training.tests.test_experts_r5.StageTests.test_ppo_skips_finished_and_uploads_after_run) ... [ppo] sniper: finished state={"finished": true}
+[ppo] sniper: already finished, skip
+[ppo] sniper: finished state={"finished": true}
+ok
 
+======================================================================
+ERROR: test_stage_survives_playcheck_error_and_can_skip (bot.training.tests.test_experts_r5.PlaycheckTests.test_stage_survives_playcheck_error_and_can_skip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/content/repo/bot/training/tests/test_experts_r5.py", line 236, in test_stage_survives_playcheck_error_and_can_skip
+    pc, _ = self.run_stage(failing, "--no-playcheck")
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: PlaycheckTests.run_stage() takes 2 positional arguments but 3 were given
+
+----------------------------------------------------------------------
+Ran 22 tests in 9.418s
+
+FAILED (errors=1)
