@@ -365,3 +365,4 @@ rule:dynamic_economist is last (mean 5,473, mean rank 17.5); 2 bots had seats th
 22:16 EET | 20261205-2202-patrick-r5-bc-two_store-v2 | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_experts bot.training.tests.test_experts_r5 -v
 22:16 EET | 20261205-2202-patrick-r5-bc-two_store-v2 | [spicerush-runner-0] cmd 0 FAILED rc=1 after 12.4s
 22:16 EET | 20261205-2202-patrick-r5-bc-two_store-v2 | [spicerush-runner-0] run end failed in 20s, CU 0.0
+22:16 EET | 20261205-2202-patrick-r5-datagen-queue_jumper | [spicerush-runner-0] run start commit=7a38ef8 runtime=t4 timeout=2400s
