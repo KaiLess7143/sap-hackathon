@@ -1,14 +1,14 @@
 # 20261205-2002-patrick-sim-speed-check
 
-state: running
+state: passed
 runner: colab
-commit: main
+commit: 0c4a73cb2c5e51222d466bba0caf25c6051e6850
 runtime: t4
 gpu: Tesla T4 (15360 MB)
 vcpus: 2
 ram_mb: 12975
-wall_time_s: 0
-cu_spent: ?
+wall_time_s: 31
+cu_spent: 0.0
 author: patrick
 why: speedup of _best_price/price-table fixes vs baseline 7a7f78e; digest must match; golden values for test_sim_equivalence
 

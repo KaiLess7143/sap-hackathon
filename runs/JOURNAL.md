@@ -487,3 +487,9 @@ rule:dynamic_economist is last (mean 4,170, mean rank 18.2); 2 bots had seats th
 22:55 EET | 20261205-2000-patrick-play-live-v3 | [spicerush-runner-0] run end failed in 8s, CU 0.0
 22:55 EET | 20261205-2002-patrick-sim-speed-check | [spicerush-runner-0] run start commit=main runtime=t4 timeout=900s
 22:55 EET | 20261205-2002-patrick-sim-speed-check | [spicerush-runner-0] still running (0 min)
+22:55 EET | 20261205-2002-patrick-sim-speed-check | [spicerush-runner-0] cmd 0: git worktree add /tmp/base 7a7f78e
+22:55 EET | 20261205-2002-patrick-sim-speed-check | [spicerush-runner-0] cmd 1: cp bot/training/sim_bench.py /tmp/base/bot/training/ && cd /tmp/base && python -m bot.training.sim_b
+22:55 EET | 20261205-2002-patrick-sim-speed-check | [spicerush-runner-0] cmd 2: python -m bot.training.sim_bench --games 20
+22:55 EET | 20261205-2002-patrick-sim-speed-check | [spicerush-runner-0] cmd 3: python -c "import json,sys,subprocess;from bot.training.sim_bench import run;print('GOLD',json.dumps
+22:55 EET | 20261205-2002-patrick-sim-speed-check | [spicerush-runner-0] cmd 4: python -m bot.training.sim_bench --games 20 --profile 2>&1 | head -22
+22:55 EET | 20261205-2002-patrick-sim-speed-check | [spicerush-runner-0] run end passed in 31s, CU 0.0

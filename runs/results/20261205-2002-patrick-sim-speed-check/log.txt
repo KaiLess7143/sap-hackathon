@@ -1,1 +1,30 @@
+requirements unchanged: skip pip install
+Preparing worktree (detached HEAD 7a7f78e)
+HEAD is now at 7a7f78e runs: sim speed request (profile + pypy bench), torch-free sim_bench
+20 games 5.45s
+DIGEST 62c20377481ebd11
+20 games 3.91s
+DIGEST 62c20377481ebd11
+GOLD {"100": [[116846, 8], [65519, 15], [87477, 13], [136160, 5], [123403, 7], [22739, 16], [112128, 10], [132530, 6], [96701, 12], [137838, 4], [150924, 3], [109619, 11], [100000, 20], [100000, 20], [100000, 20], [175262, 1], [112800, 9], [73989, 14], [167545, 2], [100000, 20]], "101": [[143982, 1], [117527, 7], [118846, 6], [109766, 9], [59683, 13], [120938, 5], [4, 20], [124054, 2], [99102, 10], [10, 19], [434, 17], [5287, 16], [10513, 15], [33906, 14], [121538, 3], [121178, 4], [26, 18], [61184, 12], [97979, 11], [114239, 8]], "102": [[118649, 6], [21619, 14], [47, 18], [109244, 11], [114434, 7], [114086, 9], [17892, 15], [80, 17], [2, 20], [128079, 2], [114331, 8], [4946, 16], [3, 19], [146439, 1], [122119, 4], [112464, 10], [118875, 5], [105786, 13], [127436, 3], [109184, 12]], "103": [[26501, 11], [64653, 9], [204292, 1], [16145, 13], [169160, 2], [150374, 5], [19733, 12], [138298, 7], [20, 16], [138541, 6], [100000, 20], [100000, 20], [164799, 4], [56997, 10], [1514, 15], [2637, 14], [100000, 20], [11, 17], [168541, 3], [105175, 8]]}
+         23815300 function calls (23805921 primitive calls) in 13.919 seconds
 
+   Ordered by: internal time
+   List reduced from 339 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  1414172    1.615    0.000    3.738    0.000 {built-in method builtins.sum}
+    14950    1.153    0.000    3.001    0.000 /content/repo/bot/training/simulator/rival_styles.py:321(_best_price)
+  1933527    0.757    0.000    1.281    0.000 {built-in method builtins.min}
+3050361/3041317    0.678    0.000    0.839    0.000 {built-in method builtins.max}
+  2180750    0.588    0.000    0.778    0.000 /content/repo/bot/training/simulator/rival_styles.py:328(<genexpr>)
+    14651    0.538    0.000    1.036    0.000 /content/repo/bot/training/simulator/rival_styles.py:575(_supply)
+    20000    0.509    0.000    6.819    0.000 /content/repo/bot/training/interface.py:464(capture_playing)
+    60960    0.495    0.000    2.121    0.000 /content/repo/bot/training/simulator/rival_styles.py:455(decide_auction)
+     1000    0.384    0.000    1.034    0.001 /content/repo/bot/training/simulator/engine.py:174(step_tick)
+   123697    0.319    0.000    0.734    0.000 {built-in method builtins.sorted}
+   237486    0.318    0.000    0.375    0.000 /content/repo/bot/training/simulator/auction.py:78(open_rounds)
+    26286    0.313    0.000    0.575    0.000 /content/repo/bot/training/interface.py:287(bid_amounts)
+   824160    0.294    0.000    0.408    0.000 /content/repo/bot/training/interface.py:407(<lambda>)
+  1702923    0.274    0.000    0.274    0.000 {built-in method math.floor}
+  1438334    0.252    0.000    0.252    0.000 {built-in method builtins.len}
+    96000    0.224    0.000    4.460    0.000 /content/repo/bot/training/interface.py:523(decide_auction)
