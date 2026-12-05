@@ -54,9 +54,10 @@ class ExpertBot:
 
 
 def run_episode(game_map, game_cfg: dict, seed: int, rival_configs: list,
-                learner) -> tuple[float, int, bool]:
+                learner, strong_rivals: int = 0) -> tuple[float, int, bool]:
     rng = random.Random(seed)
-    opponents = [HeuristicBot(i + 1, cfg) for i, cfg in enumerate(rival_configs)]
+    opponents = [StrongBot(i + 1) if i < strong_rivals else HeuristicBot(i + 1, cfg)
+                 for i, cfg in enumerate(rival_configs)]
     engine = Engine(game_map, list(range(len(opponents) + 1)),
                     starting_balance=game_cfg["starting_balance"],
                     playing_ticks=game_cfg["playing_ticks"], rng=rng,
@@ -93,6 +94,8 @@ def main() -> None:
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--episodes", type=int, default=20)
     parser.add_argument("--seed", type=int, default=20261206)
+    parser.add_argument("--policy-only", action="store_true")
+    parser.add_argument("--strong-rivals", type=int, default=0, choices=range(4))
     args = parser.parse_args()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     state = torch.load(args.checkpoint, map_location=device)
@@ -104,15 +107,17 @@ def main() -> None:
     policy = SpiceRushPolicy(sizes).to(device)
     policy.load_state_dict(state["policy"])
     policy.eval()
-    for label, factory in (("RL", lambda: PolicyBot(0, policy, device)),
-                           ("discrete_expert", lambda: ExpertBot(0)),
-                           ("strong_direct", lambda: StrongBot(0))):
+    candidates = (("RL", lambda: PolicyBot(0, policy, device)),
+                  ("discrete_expert", lambda: ExpertBot(0)),
+                  ("strong_direct", lambda: StrongBot(0)))
+    for label, factory in candidates[:1] if args.policy_only else candidates:
         results = []
         for ep in range(args.episodes):
             opponent_rng = random.Random(args.seed + ep)
             configs = [opponent_rng.choice(VARIED_CONFIGS) for _ in range(3)]
             torch.manual_seed(args.seed + ep)
-            results.append(run_episode(game_map, game_cfg, args.seed + ep, configs, factory()))
+            results.append(run_episode(game_map, game_cfg, args.seed + ep, configs, factory(),
+                                       args.strong_rivals))
         mean_worth = sum(r[0] for r in results) / len(results)
         mean_rank = sum(r[1] for r in results) / len(results)
         qualified = sum(r[2] for r in results)
