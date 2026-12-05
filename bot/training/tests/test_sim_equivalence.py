@@ -25,7 +25,7 @@ class SimEquivalence(unittest.TestCase):
     def test_games_match_golden(self):
         res = run(range(100, 100 + len(GOLD)))
         for seed, rows in GOLD.items():
-            self.assertEqual([list(r) for r in res[seed]], rows, f"seed {seed}")
+            self.assertEqual([list(r) for r in res[int(seed)]], rows, f"seed {seed}")
 
     def test_best_price_matches_reference(self):
         from bot.training.simulator.map_loader import load_map
