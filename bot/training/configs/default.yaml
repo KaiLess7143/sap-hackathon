@@ -1,0 +1,34 @@
+# Hyperparameters for train.py. Copy this file and tweak rather than
+# editing in place if you want to keep a record of what a run used.
+
+game:
+  num_opponents: 3       # learner + N opponents per episode (<= 7, local map default roster)
+  starting_balance: 100000
+  playing_ticks: 200
+
+league:
+  heuristic_weight: 0.5   # fraction of opponent seats filled by varied heuristic bots
+  self_play_weight: 0.4   # fraction filled by frozen past-policy snapshots
+  random_weight: 0.1      # fraction filled by the weak random baseline
+  max_snapshots: 20
+  snapshot_every_n_updates: 10
+
+ppo:
+  num_envs: 32            # parallel games per rollout/update — raise if GPU/RAM allow
+  learning_rate: 0.0003
+  gamma: 0.999
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  epochs_per_update: 4
+  minibatch_size: 256
+  max_grad_norm: 0.5
+
+train:
+  total_updates: 2000      # stop condition; with num_envs=32 this is ~2000 full games per opponent slot
+  checkpoint_every_n_updates: 20
+  checkpoint_dir: bot/training/checkpoints
+  log_every_n_updates: 1
+  device: cuda              # "cuda" on the GPU server, "cpu" for the local smoke test
+  seed: 0

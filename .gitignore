@@ -1,2 +1,6 @@
 .claude/settings.local.json
 scripts/.run/
+bot/training/checkpoints/
+bot/training/.venv/
+bot/training/__pycache__/
+**/__pycache__/
