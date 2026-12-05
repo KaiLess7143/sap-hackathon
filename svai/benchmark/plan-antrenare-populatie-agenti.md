@@ -1,0 +1,72 @@
+# Plan: antrenarea unei populații de agenți competitivi
+
+**Stare: propunere pentru aprobare.** Nu pornesc antrenare și nu schimb strategii până la aprobarea planului.
+
+## Obiectiv
+
+Construim mai multe strategii care pot câștiga într-un lobby de 20 de echipe. Nu optimizăm doar averea medie a unui singur PPO și nu declarăm succesul după victoria lui contra unor euristici slabe. Obiectivul principal este rata de victorii contra unei populații de adversari de nivel comparabil; calificarea cu magazin este condiție obligatorie, iar averea, rangul și păstrarea capitalului explică felul în care s-a obținut victoria.
+
+## Fapte verificate despre informația dinaintea licitației
+
+Observația curentă transmite public către agent, înaintea licitației:
+
+- capacitatea raftului fiecărui magazin;
+- zonele deservite de fiecare magazin;
+- populația fiecărei zone;
+- magazinele încă deschise, oferta maximă curentă și timpul rămas;
+- soldul propriu, magazinele deja deținute și informații publice despre adversari.
+
+Prin urmare, agentul poate compara un magazin cu o zonă mare cu unul care deservește mai multe zone, estima cererea acoperită și ține cont de banii rămași pentru contracte. Datele hărții nu trebuie ghicite din rezultatele licitației. Informația privată a rivalilor, precum stocul și contractele lor, rămâne ascunsă unde regulile serverului o ascund.
+
+Pe harta default sunt 8 zone, 24 magazine și 7 furnizori; 5 magazine deservesc câte două zone. Cu 20 de echipe și cel mult două magazine per echipă, există suficientă ofertă totală pentru prima calificare, însă licitațiile pentru magazine secundare pot lăsa participanți fără oportunitate dacă strategia nu ține cont de magazinele rămase.
+
+## De ce benchmarkul curent nu e suficient
+
+Raportul existent a pus cei 19 candidați împreună în 50 de jocuri. PPO40 a avut net worth mediu 130.792 și rang 1,78; PPO_storefirst100 123.659 și rang 2,02. Majoritatea stilurilor fixe au fost mult în urma lor. Asta măsoară performanța în acel roster dezechilibrat. Nu demonstrează că PPO poate câștiga contra unor adversari antrenați la același nivel și nici că celelalte stiluri au fost optimizate.
+
+## Plan de lucru propus
+
+### 1. Instrumentăm contabilitatea și stabilim linia de bază
+
+Extindem exportul fiecărui meci astfel încât pentru fiecare bot să avem: sold la start/final, cheltuieli și preț câștigător la licitație, magazine deținute, costuri de aprovizionare, venituri din vânzări, profit, calificare, rang și victorii. Salvăm seedul, locul, rosterul, configurația jocului și fingerprintul hărții. Verificăm reconcilierea banilor cu regulile motorului înainte să interpretăm scorurile.
+
+### 2. Construim un evaluator echilibrat
+
+- Fiecare candidat joacă pe aceleași seeduri și pe locuri rotite.
+- Fiecare meci are 20 echipe; adversarii includ celelalte politici candidate, snapshoturi din generații anterioare și controale tari, nu umplere predominantă cu boturi slabe.
+- Evaluăm fiecare candidat atât într-un amestec de ligă, cât și într-un lobby cu copii ale celor mai bune politici, ca să vedem dacă poate exploata un singur rival sau rămâne competitiv contra unor comportamente similare.
+- Raportăm rata de victorii, rata de calificare, rangul, averea, profitul, costul magazinului, rata de utilizare a magazinului, rezultatele pe loc/seed și intervale de încredere pereche. Păstrăm un set de seeduri pentru selecție și alt set neatins pentru confirmarea finală.
+
+### 3. Învățăm strategii variate care își pot schimba decizia
+
+Pornim o populație de politici, nu un singur agent. Toți învață să optimizeze victoria, dar fiecare membru primește adversari și situații diferite: economisirea capitalului, licitarea pe magazine cu acoperire multi-zonă, cumpărarea eficientă a unui magazin cu o zonă, investiție într-un al doilea magazin doar când există bani și oportunitate, prețuri agresive, marjă mai mare și aprovizionare de la unul sau mai mulți furnizori.
+
+Acestea sunt stiluri inițiale de explorare, nu roluri rigide. Politica vede starea licitației și poate schimba comportamentul în funcție de sold, magazine rămase, ofertă curentă, concurenți și oportunități de vânzare. Recompensa principală încurajează câștigarea jocului; calificarea fără magazin primește penalizare puternică; averea/profitul și eficiența capitalului rămân semnale secundare, ca să nu învețe să păstreze bani cu prețul pierderii meciului.
+
+Păstrăm generațiile care obțin rezultate bune contra generațiilor precedente și contra altor membri ai populației. În plus, căutăm diversitate între candidați, ca finala să nu fie șapte cópii ale aceleiași politici. Dacă un stil nu reușește să câștige, îl ajustăm sau îl eliminăm pe baza benchmarkului, nu îi declarăm automat personalitatea bună.
+
+### 4. Tuning economic al licitației
+
+Pentru fiecare magazin estimăm valoarea incrementală: populație acoperită și suprapunere cu magazinele proprii/adverse, capacitate de raft, rating/cerere estimată, costul furnizorilor, bani rezervați pentru contracte și probabilitatea de a câștiga licitația. Oferta maximă va depinde de valoarea estimată și de costul de oportunitate al banilor. Un magazin multi-zonă poate merita mai mult dacă vinde efectiv în ambele zone; nu îi atribuim automat un bonus necondiționat. Un magazin cu o zonă poate fi alegerea câștigătoare dacă prețul, capacitatea sau concurența fac investiția totală mai profitabilă.
+
+Testăm separat strategii de primul magazin și de magazin secundar. Niciun agent nu licitează pentru al doilea magazin doar fiindcă are bani: compară beneficiul marginal cu riscul să rămână alte echipe necalificate și cu rezerva necesară pentru operare.
+
+### 5. Selecția finaliștilor și condiția de oprire
+
+Un candidat ajunge finalist doar dacă se califică în toate jocurile de confirmare și are rezultate competitive contra populației tari pe seeduri nefolosite. Publicăm distribuția completă, nu doar media. Alegem mai mulți finaliști cu stiluri distincte dacă au rate de victorie apropiate; altfel păstrăm numai candidații care demonstrează avantaj măsurabil.
+
+## Etape și livrabile
+
+1. **Evaluare/reconciliere contabilă**: CSV per echipă/per joc și baseline cu seat rotation.
+2. **Benchmark corectat**: dueluri pereche și lobby-uri egale între cei mai buni candidați existenți.
+3. **Populație RL**: politici cu inițializări și presiuni de explorare diferite, adversari snapshot și selecție pe win rate.
+4. **Tuning de magazine/licitare**: evaluare pe hartă cu ablații pentru valoare multi-zonă, buget de operare și al doilea magazin.
+5. **Confirmare**: seeduri held-out și meciuri oficiale de 20 de echipe; grafice și jurnal datat în `svai`.
+
+După fiecare etapă publicăm commit și update cu configurația, seedurile, câți jucători au fost în fiecare meci, rezultate și următorul pas. Antrenarea CUDA începe numai după aprobarea acestui plan.
+
+## Clarificări necesare înainte de pornire
+
+1. Confirmi că obiectivul de selecție este **victoria/rata de victorii**, cu calificarea obligatorie și averea/profitul drept metrici secundare?
+2. Pentru populația de stiluri, preferi să păstrăm cel mult **7 finaliști diferiți** sau să lăsăm selecția să păstreze orice număr de politici care trec pragul de performanță?
+
