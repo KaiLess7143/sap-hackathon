@@ -1,1 +1,19 @@
+requirements unchanged: skip pip install
+test_checkpoints_decide_legal_actions (bot.training.tests.test_live_v6.AgentTests.test_checkpoints_decide_legal_actions) ... ok
+test_wrong_kind_and_bad_spec (bot.training.tests.test_live_v6.AgentTests.test_wrong_kind_and_bad_spec) ... ok
+test_bad_checkpoint_plays_the_fallback (bot.training.tests.test_live_v6.FallbackTests.test_bad_checkpoint_plays_the_fallback) ... ok
+test_capacity_error_falls_back (bot.training.tests.test_live_v6.FallbackTests.test_capacity_error_falls_back) ... ok
+test_exception_falls_back_on_the_same_decision (bot.training.tests.test_live_v6.FallbackTests.test_exception_falls_back_on_the_same_decision) ... ok
+test_two_late_decisions_fall_back (bot.training.tests.test_live_v6.FallbackTests.test_two_late_decisions_fall_back) ... ok
+test_moe_plays_a_whole_simulated_game (bot.training.tests.test_live_v6.GameTests.test_moe_plays_a_whole_simulated_game) ... ok
+test_delta_from_rtt (bot.training.tests.test_live_v6.TimingTests.test_delta_from_rtt) ... ok
+test_measure_rtt_makes_n_gets (bot.training.tests.test_live_v6.TimingTests.test_measure_rtt_makes_n_gets) ... ok
+test_snipe_window (bot.training.tests.test_live_v6.TimingTests.test_snipe_window) ... ok
+test_ids_and_auction_mirror (bot.training.tests.test_live.LiveEngineTests.test_ids_and_auction_mirror) ... ok
+test_playing_sync_and_actions_use_server_ids (bot.training.tests.test_live.LiveEngineTests.test_playing_sync_and_actions_use_server_ids) ... ok
+test_v6_observation_matches_simulator (bot.training.tests.test_live.LiveEngineTests.test_v6_observation_matches_simulator) ... ok
 
+----------------------------------------------------------------------
+Ran 13 tests in 0.674s
+
+OK

@@ -123,3 +123,5 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 21:08 EET | 20261205-2110-patrick-experts-bot | [spicerush-runner-0] cmd 0 FAILED rc=1 after 57.4s
 21:08 EET | 20261205-2110-patrick-experts-bot | [spicerush-runner-0] run end failed in 64s, CU 0.0
 21:08 EET | 20261205-2125-patrick-live-v6 | [spicerush-runner-0] run start commit=b50aed6 runtime=t4 timeout=1800s
+21:08 EET | 20261205-2125-patrick-live-v6 | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_live_v6 bot.training.tests.test_live -v
+21:08 EET | 20261205-2125-patrick-live-v6 | [spicerush-runner-0] run end passed in 9s, CU 0.0
