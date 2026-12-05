@@ -11,13 +11,15 @@
 ## 2. Full tensor environment
 
 - [ ] 2.1 Implement per-environment team/store state and deterministic seeded reset.
-- [ ] 2.2 Implement fixed-slot contract lifecycle, supplier capacity reservation, queued priority,
-  delivery, expiry, cancellation, refunds, and overflow checks.
-- [ ] 2.3 Implement timed sequential and zone-parallel auctions, bid cooldown/history, close order,
+- [x] 2.2 Implement fixed-slot contract tensors and tick lifecycle: delivery, queued expiry,
+  offered-price/ID activation priority, active expiry, and supplier-capacity release.
+- [ ] 2.3 Implement contract creation/cancellation actions, refunds, team limits, and explicit slot
+  overflow handling.
+- [ ] 2.4 Implement timed sequential and zone-parallel auctions, bid cooldown/history, close order,
   affordability fallback, and store qualification.
-- [ ] 2.4 Implement vectorized observation encoding, action masks, rewards, net worth, and
+- [ ] 2.5 Implement vectorized observation encoding, action masks, rewards, net worth, and
   classification; preserve public/private visibility rules.
-- [ ] 2.5 Differentially compare every transition and full seeded games with the Python `Engine`;
+- [ ] 2.6 Differentially compare every transition and full seeded games with the Python `Engine`;
   require no ownership/money/stock/contract/qualification mismatches and rating error <= 1e-6.
 
 ## 3. GPU training integration
