@@ -728,3 +728,5 @@ rule:dynamic_economist is last (mean 4,236, mean rank 17.4); 4 bots had seats th
 23:06 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] cmd 1: python -m bot.training.experts.r5 bc --experts two_store --workers 2 --no-playcheck
 23:06 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] cmd 2: python -m bot.training.experts.diagnose --expert two_store --ckpt r5_work/bc/two_store/bc.pt --games
 23:09 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] still running (4 min)
+23:13 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] cmd 3: python -m bot.training.experts.r5 datagen --experts two_store --games 200 --workers 2 --ticks 200 --
+23:15 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] still running (9 min)
