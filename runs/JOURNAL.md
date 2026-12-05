@@ -102,3 +102,5 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 20:51 EET | - | session stop (runtime change), 2.5 min, CU spent 0.0
 20:51 EET | - | session start a100 NVIDIA A100-SXM4-40GB 40960MB vram, 12 vCPU, 85477MB RAM
 20:51 EET | 20261205-2105-patrick-r2b-bench-a100 | run start commit=main runtime=a100 timeout=1200s
+20:52 EET | 20261205-2105-patrick-r2b-bench-a100 | cmd 0: python -m bot.training.bench_compute --out runs/results/r2b-bench-a100.json
+20:55 EET | 20261205-2105-patrick-r2b-bench-a100 | run end passed in 211s, CU 0.0

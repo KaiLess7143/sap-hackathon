@@ -1,0 +1,126 @@
+{
+ "hw": {
+  "gpu": "NVIDIA A100-SXM4-40GB, 40960 MiB",
+  "vcpus": 12,
+  "ram_mb": 85477,
+  "ram_avail_mb": 83621
+ },
+ "tournament_games": [
+  {
+   "workers": 1,
+   "games": 2,
+   "wall_s": 0.5,
+   "games_per_s": 4.08,
+   "peak_rss_mb_per_worker": 20
+  },
+  {
+   "workers": 2,
+   "games": 162,
+   "wall_s": 16.0,
+   "games_per_s": 10.116,
+   "peak_rss_mb_per_worker": 18
+  },
+  {
+   "workers": 4,
+   "games": 324,
+   "wall_s": 16.1,
+   "games_per_s": 20.07,
+   "peak_rss_mb_per_worker": 18
+  },
+  {
+   "workers": 8,
+   "games": 648,
+   "wall_s": 21.5,
+   "games_per_s": 30.141,
+   "peak_rss_mb_per_worker": 18
+  },
+  {
+   "workers": 12,
+   "games": 972,
+   "wall_s": 31.0,
+   "games_per_s": 31.386,
+   "peak_rss_mb_per_worker": 18
+  }
+ ],
+ "datagen": [
+  {
+   "workers": 1,
+   "games": 2,
+   "wall_s": 1.4,
+   "games_per_s": 1.395,
+   "decisions_per_s": 1009.7,
+   "peak_rss_mb_per_worker": 35
+  },
+  {
+   "workers": 2,
+   "games": 54,
+   "wall_s": 19.0,
+   "games_per_s": 2.843,
+   "decisions_per_s": 2058.6,
+   "peak_rss_mb_per_worker": 103
+  },
+  {
+   "workers": 4,
+   "games": 108,
+   "wall_s": 18.9,
+   "games_per_s": 5.719,
+   "decisions_per_s": 4145.6,
+   "peak_rss_mb_per_worker": 104
+  },
+  {
+   "workers": 8,
+   "games": 216,
+   "wall_s": 24.9,
+   "games_per_s": 8.688,
+   "decisions_per_s": 6300.2,
+   "peak_rss_mb_per_worker": 120
+  },
+  {
+   "workers": 12,
+   "games": 324,
+   "wall_s": 34.5,
+   "games_per_s": 9.381,
+   "decisions_per_s": 6799.3,
+   "peak_rss_mb_per_worker": 103
+  }
+ ],
+ "models": {
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "bc": [
+   {
+    "batch": 256,
+    "samples_per_s": 59041,
+    "step_ms": 4.34,
+    "gpu_peak_mb": 36
+   },
+   {
+    "batch": 1024,
+    "samples_per_s": 233158,
+    "step_ms": 4.39,
+    "gpu_peak_mb": 61
+   }
+  ],
+  "moe_k8": [
+   {
+    "batch": 256,
+    "samples_per_s": 7253,
+    "step_ms": 35.3,
+    "gpu_peak_mb": 535
+   },
+   {
+    "batch": 1024,
+    "samples_per_s": 25716,
+    "step_ms": 39.82,
+    "gpu_peak_mb": 1733
+   }
+  ],
+  "ppo_update": {
+   "samples": 16384,
+   "epochs": 4,
+   "minibatch": 1024,
+   "seconds": 0.63
+  }
+ },
+ "total_s": 199
+}
