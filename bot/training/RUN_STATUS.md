@@ -10,7 +10,7 @@ Branch: `feat/rl-calibration` (based on local `main` at `a094a17`). The official
 /home/jerry/sao/.venv/bin/python -m bot.training.eval --checkpoint bot/training/checkpoints/cpu_probe/latest.pt --episodes 50 --playing-ticks 50
 ```
 
-The initial 3-update smoke policy scored 39,528 mean net worth and rank 3.8/4 against 3 varied heuristic bots over 10 episodes. This is far below the 100,000 starting cash. The 60-update probe is still running as this note is written; add its final evaluation below.
+The initial 3-update smoke policy scored 39,528 mean net worth and rank 3.8/4 against 3 varied heuristic bots over 10 episodes. The CPU probe was interrupted after update 47 to hand off for CUDA access; its last durable checkpoint is update 40. On 20 evaluation episodes against three varied heuristic bots, update 20 scored 85,044 mean net worth and rank 1.60/4; update 40 scored 90,899 and rank 1.15/4. It beat these weak opponents on rank, but remained below the 100,000 starting cash and far below the strategy sweep. The checkpoint can be resumed with `--resume bot/training/checkpoints/cpu_probe/update_000040.pt`.
 
 ## Separate strategy sweep (simulator only)
 
@@ -25,5 +25,6 @@ An external `/tmp/spicerush_sweep.py` compared 144 parameter combinations over 2
 
 1. Fetch and inspect Andrei's `fix/real-game-simulator` branch before further simulator edits. Compare its tick accounting and action interface; do not overwrite his work.
 2. Resolve remaining PPO issues: mask irrelevant action heads; add contract status and store-zone adjacency to observations; vectorize action/log-prob work before GPU training. Current code synchronizes CUDA for each sampled `.item()`.
+   Also use Java's half-up rounding for demand; current Python `round()` differs at `.5`. Andrei's simulator branch may already address this.
 3. Use Andrei's calibrated simulator and a stronger two-store holdout bot for training/evaluation. Compare fixed-seed mean net worth and rank with the sweep baseline, then validate the selected policy against the real server.
 4. Push this branch, open a PR into `main`, and keep `main` untouched until review.
