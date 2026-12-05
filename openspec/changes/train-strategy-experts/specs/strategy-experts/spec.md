@@ -32,12 +32,12 @@ in the checkpoint; `ExpertPolicy` SHALL apply them before the first layer.
 - **THEN** the output equals the output of the normalised vector with the stored statistics
 
 ### Requirement: Tournament adapter
-`experts/bot.py` SHALL provide `ExpertBot`, wrapping an expert checkpoint into an object with `team_id`,
+`experts/bot.py` SHALL provide `V6ExpertBot`, wrapping an expert checkpoint into an object with `team_id`,
 `decide_auction` and `act_playing` that plays legal v1 actions, so the tournament can run
 `expert:<checkpoint>` participants.
 
 #### Scenario: Expert plays a game
-- **WHEN** `ExpertBot` takes a seat in a 20-team simulated game
+- **WHEN** `V6ExpertBot` takes a seat in a 20-team simulated game
 - **THEN** the game ends with no exception and no rejected action
 
 ### Requirement: PPO fine-tune that keeps the style

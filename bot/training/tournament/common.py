@@ -2,7 +2,7 @@
 
 An "expert" is any object with `team_id`, `decide_auction(engine) -> (store_id, amount | None)`
 and `act_playing(engine)`. Specs: `rule:<style>` (a rule bot from rival_styles.STYLES, played
-through InterfaceBot so it only uses v1 actions) and `expert:<checkpoint>` (extension point).
+through InterfaceBot so it only uses v1 actions) and `expert:<checkpoint>` (a v6 expert checkpoint, see experts/bot.py).
 """
 from __future__ import annotations
 
@@ -27,9 +27,9 @@ class UnknownExpert(ValueError):
 
 
 def load_expert(checkpoint: str, team_id: int):
-    """EXTENSION POINT for `expert:<checkpoint>`: return an object with team_id, decide_auction, act_playing
-    (e.g. a trained MLP expert wrapped to emit v1 actions). Other code replaces this body."""
-    raise NotImplementedError(f"trained experts are not wired in yet: expert:{checkpoint}")
+    """`expert:<checkpoint>`: a v6 expert checkpoint played greedily as a V6ExpertBot."""
+    from bot.training.experts.bot import V6ExpertBot
+    return V6ExpertBot(checkpoint, team_id)
 
 
 def make_expert(spec: str, team_id: int):
@@ -44,7 +44,7 @@ def make_expert(spec: str, team_id: int):
 
 
 def filter_specs(specs: list[str]) -> list[str]:
-    """Drops unknown specs with a warning (NotImplementedError from expert: propagates)."""
+    """Drops unknown specs with a warning (a bad expert: checkpoint propagates its error)."""
     out = []
     for s in dict.fromkeys(specs):
         try:

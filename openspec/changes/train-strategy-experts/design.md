@@ -24,14 +24,14 @@ scales (cash in tens of thousands, fractions near 0 to 1), and a smoke-test BC r
 0.0, so the expert memorises instead of generalising. The BC step computes `flat_mean` and
 `flat_std` (std floored to a small epsilon, constant features get std 1) on the training shards. Both
 are stored in the checkpoint (`extra`) and applied inside `ExpertPolicy` before the first layer, so
-every consumer (tournament, MoE, live) sees raw observations. Status: not yet on `main` (task 2.4).
+every consumer (tournament, MoE, live) sees raw observations. Status: done (task 2.4): buffers on `ExpertPolicy` (not in the state_dict), stored in `extra`, identity when absent.
 
-**D7. `ExpertBot` (tournament adapter).** `experts/bot.py` defines `ExpertBot(checkpoint, team_id)`: it
+**D7. `V6ExpertBot` (tournament adapter).** `experts/bot.py` defines `V6ExpertBot(checkpoint, team_id)`: it
 loads and validates a v6 expert, encodes the observation with `interface.encode`, applies D6,
 samples (or takes the argmax of) the masked heads, and emits v1 actions through `interface.apply_*`.
 It exposes `team_id`, `decide_auction` and `act_playing`, which is what `tournament/common.py`
-`load_expert` must return for `expert:<checkpoint>` participants. Status: not yet on `main` (task
-2.5); `load_expert` still raises `NotImplementedError`. Name clash to watch: `compare.ExpertBot`
+`load_expert` must return for `expert:<checkpoint>` participants. Constructor `V6ExpertBot(checkpoint, team_id, greedy=True, seed=0)`; greedy is the default, sampling uses a
+torch generator seeded from `seed` and `team_id`. `load_expert` returns it. Status: done (task 2.5). Name clash to watch: `compare.ExpertBot`
 (v5 discrete teacher, `expert_action`) is a different class.
 
 ## Risks

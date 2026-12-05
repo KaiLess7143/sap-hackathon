@@ -19,9 +19,22 @@ class ExpertPolicy(nn.Module):
                                    nn.Linear(hidden, hidden), nn.ReLU())
         self.heads = nn.ModuleDict({k: nn.Linear(hidden, n) for k, n in interface.HEADS.items()})
         self.value_head = nn.Linear(hidden, 1)
+        # D6: raw flat in, normalised inside; identity until BC sets them. Not in state_dict (stored in extra).
+        self.register_buffer("flat_mean", torch.zeros(interface.FLAT_DIM), persistent=False)
+        self.register_buffer("flat_std", torch.ones(interface.FLAT_DIM), persistent=False)
+
+    def set_normalisation(self, mean: torch.Tensor, std: torch.Tensor) -> None:
+        self.flat_mean.copy_(mean)
+        self.flat_std.copy_(std)
+
+    @staticmethod
+    def compute_normalisation(flat: torch.Tensor, eps: float = 1e-6) -> tuple[torch.Tensor, torch.Tensor]:
+        """Per-feature mean/std of the BC training flats; (near-)constant features get std 1."""
+        mean, std = flat.mean(0), flat.std(0, unbiased=False)
+        return mean, torch.where(std < eps, torch.ones_like(std), std)
 
     def forward(self, flat: torch.Tensor, slot: torch.Tensor) -> dict[str, torch.Tensor]:
-        h = self.trunk(torch.cat([flat, slot], -1))
+        h = self.trunk(torch.cat([(flat - self.flat_mean) / self.flat_std, slot], -1))
         out = {k: head(h) for k, head in self.heads.items()}
         out["value"] = self.value_head(h).squeeze(-1)
         return out
@@ -36,7 +49,8 @@ class ExpertPolicy(nn.Module):
 
     def to_payload(self, optimizer_state=None, update=0, config=None, strategy="", extra=None) -> dict:
         return v6_payload(self.state_dict(), optimizer_state, update, config or {}, kind="expert",
-                          extra={"strategy": strategy, "hidden": self.hidden, **(extra or {})})
+                          extra={"strategy": strategy, "hidden": self.hidden, "flat_mean": self.flat_mean.tolist(),
+                                 "flat_std": self.flat_std.tolist(), **(extra or {})})
 
     @classmethod
     def from_checkpoint(cls, path_or_state) -> "ExpertPolicy":
@@ -46,6 +60,8 @@ class ExpertPolicy(nn.Module):
             raise ValueError(f"checkpoint kind {state.get('kind')!r} is not 'expert'")
         policy = cls(state["extra"].get("hidden", 256))
         policy.load_state_dict(state["model"])
+        if "flat_mean" in state["extra"]:
+            policy.set_normalisation(torch.tensor(state["extra"]["flat_mean"]), torch.tensor(state["extra"]["flat_std"]))
         return policy
 
 

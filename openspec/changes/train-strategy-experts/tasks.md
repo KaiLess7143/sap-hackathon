@@ -12,7 +12,7 @@ Owner: Patrick's agent (code by Sonnet subagents). Files: `bot/training/env_v6.p
 - [ ] 2.4 Input normalisation: `flat_mean` / `flat_std` computed on the training shards, stored in the checkpoint (`extra`) and applied in `ExpertPolicy` before the first layer (see design D6)
 
 ## 2b. Tournament adapter
-- [ ] 2.5 `experts/bot.py`: `ExpertBot` wraps an expert checkpoint (`validate_v6`, normalisation from 2.4, greedy or sampled heads, `InterfaceBot`-style v1 actions) so `tournament/common.py` `load_expert` can run `expert:<checkpoint>` participants (see design D7)
+- [ ] 2.5 `experts/bot.py`: `V6ExpertBot` wraps an expert checkpoint (`validate_v6`, normalisation from 2.4, greedy or sampled heads, `InterfaceBot`-style v1 actions) so `tournament/common.py` `load_expert` can run `expert:<checkpoint>` participants (see design D7)
 
 ## 3. PPO with KL
 - [ ] 3.1 `experts/ppo_kl.py`: PPO on `env_v6`, KL to frozen BC expert, per-phase advantage normalization
