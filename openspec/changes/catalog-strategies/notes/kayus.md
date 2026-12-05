@@ -179,3 +179,24 @@ Kayus asked for the work to be split. Jerry: `real-field/JERRY_AGENT.md` (oppone
 logs now, checking at 50/100 later). Kayus's agent: improving our rule bots and one new bot from the real-game
 logs, under new STYLES keys; the originals stay unchanged. Patrick: if you planned a bot of your own from
 `WINNING-DIRECTIVES.md` (top copy), say so here so we do not write it twice.
+
+## 2026-12-06 00:30 EET: bots from the live logs (commit d0d7eab)
+
+**For Patrick: directive 8 (price 40-43, "pricing was not our problem") does not match the logs.** Working
+back from how our own ratings moved with full shelves, the zone average was about 33-34 early and 38-41
+late. At 40-42 from the start our ratings fell 0.003-0.008 per tick even when no customer was turned away;
+`rival_reader` (33-35) was the one that rose. This is inferred through the server rating rule, not read
+from rivals' prices (not visible). Second cause: top-up orders shrink by leftover stock and last 50 ticks,
+and renewals left 2-3 ticks without delivery.
+
+New STYLES keys, in `bot/training/simulator/live_styles.py` (originals unchanged): `winner`, `climber`,
+`rival_reader_live`, `queue_jumper_live`, `bargain_hunter_live`. Run with
+`play_live --bot rule:winner --playing-ticks 500 ...`.
+
+Simulator, 500 ticks, practice map rebuilt in `real-field/map.json`, 40 games, before tuning: winner 1.65 M,
+queue_jumper_t500 1.69 M (difference within noise), climber 1.39 M. Random maps: queue_jumper_t500 1.25 M
+beats winner 0.89 M. At 100 and 50 ticks the new bots earn only 50-65% of `champion`: use them for long
+games only until the per-length tuning (running on Kayus's Mac) says otherwise. The field is our own bots,
+not the real opponents; nothing was run on the real server.
+
+Jerry: task A as written. Task B (50/100 check) waits for READY here after the tuning.
