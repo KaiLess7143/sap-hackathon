@@ -31,7 +31,7 @@ from typing import Optional, Protocol
 from .simulator.engine import AUCTION, FINISHED, LOBBY, PLAYING, Engine
 from .simulator.map_loader import GameMap
 
-BID_BUCKETS = [0.10, 0.25, 0.40, 0.55, 0.70, 0.85, 1.00]
+BID_BUCKETS = [0.01, 0.03, 0.05, 0.10, 0.15, 0.25, 0.40]
 PRICE_BUCKETS = [0.20, 0.35, 0.50, 0.65, 0.80, 0.95]
 QTY_BUCKETS = [0.25, 0.50, 0.75, 1.00]
 MARKUP_BUCKETS = [0.0, 0.10, 0.25, 0.50]
@@ -63,8 +63,14 @@ def bid_from_auction_action(engine: Engine, team_id: int, participate: int, bid_
     team = engine.teams[team_id]
     if team.balance < 1:
         return None
-    amount = int(team.balance * BID_BUCKETS[bid_bucket])
-    return max(1, min(amount, team.balance))
+    # A store has no resale value. Keep cash to purchase the first supply
+    # contracts even if the policy samples its highest auction bucket.
+    reserve = int(engine.starting_balance * 0.20)
+    available = team.balance - reserve
+    if available < 1:
+        return None
+    amount = int(engine.starting_balance * BID_BUCKETS[bid_bucket])
+    return max(1, min(amount, available))
 
 
 def apply_playing_action(engine: Engine, team_id: int, store_id: int, action: dict) -> None:
@@ -75,12 +81,24 @@ def apply_playing_action(engine: Engine, team_id: int, store_id: int, action: di
 
     contract_action = action["contract_action"]
     if contract_action == CONTRACT_SIGN:
+        team = engine.teams[team_id]
+        live = [c for c in team.contracts.values() if c.status in ("QUEUED", "ACTIVE") and c.store_id == store_id]
+        # A second prepaid pipeline while a contract has several deliveries
+        # left usually overfills the shelf and destroys the remaining cash.
+        if any(c.end_tick > engine.tick + 1 for c in live):
+            return
         supplier = engine.map.suppliers[action["supplier"] % len(engine.map.suppliers)]
         store = engine.map.stores[store_id]
         max_qty = max(1, min(store.shelf_capacity, supplier.capacity_per_tick))
         qty = max(1, round(QTY_BUCKETS[action["qty_bucket"]] * max_qty))
         offered_price = max(supplier.price_per_unit, round(supplier.price_per_unit * (1 + MARKUP_BUCKETS[action["markup_bucket"]])))
         duration = max(1, round(DURATION_BUCKETS[action["duration_bucket"]] * engine.max_duration_ticks()))
+        if duration < 2:
+            return  # one-tick contracts always expire before first delivery
+        budget = min(int(engine.starting_balance * 0.20), int(team.balance * 0.50))
+        qty = min(qty, budget // (offered_price * duration))
+        if qty < 1:
+            return
         engine.sign_contract(team_id, store_id, supplier.id, qty, offered_price, duration)
     elif contract_action == CONTRACT_CANCEL:
         team = engine.teams[team_id]

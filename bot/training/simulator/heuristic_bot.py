@@ -63,7 +63,8 @@ class HeuristicBot:
                     continue
                 contract_id = engine.sign_contract(
                     self.team_id, store_id, supplier.id,
-                    self.cfg.contract_qty, supplier.price_per_unit, self.cfg.contract_dur,
+                    self.cfg.contract_qty, supplier.price_per_unit,
+                    min(self.cfg.contract_dur, engine.max_duration_ticks()),
                 )
                 if contract_id is not None:
                     covered_suppliers.add(supplier.id)
