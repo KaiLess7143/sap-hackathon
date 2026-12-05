@@ -370,6 +370,8 @@ def run(cfg: dict, final: bool = False, resume: bool = True, log=print) -> dict:
         ck = torch.load(last, map_location="cpu")
         model.load_state_dict(ck["model"])
         state, saved_opt = {**state, **ck["extra"]["train"]}, ck["optimizer"]
+        if state["phase"] == "done":  # a larger full_updates reopens the full phase from the saved count
+            state["phase"] = "full"
         for s in state["snapshots"]:
             sampler.add_snapshot(s)
         log(f"resumed {last} at update {state['update']} (phase {state['phase']})")
@@ -395,7 +397,7 @@ def run(cfg: dict, final: bool = False, resume: bool = True, log=print) -> dict:
             phase = state["phase"]
             total = cfg["router_updates"] if phase == "router" else cfg["full_updates"]
             if state["phase_update"] >= total:
-                state["phase"], state["phase_update"] = ("full", 0) if phase == "router" else ("done", 0)
+                state["phase"], state["phase_update"] = ("full", 0) if phase == "router" else ("done", state["phase_update"])
                 continue
             if opt_phase != phase:
                 (model.unfreeze_experts() if phase == "full" else model.freeze_experts())
