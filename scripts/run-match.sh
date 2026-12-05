@@ -5,6 +5,9 @@
 #
 # Usage: scripts/run-match.sh [num_rivals]   (default 3, max 7)
 set -euo pipefail
+set -m # job control: each background job gets its own process group, so
+       # cleanup can kill the group (mvn/go run fork a child JVM/binary that
+       # ignores a signal sent to just the wrapper's PID)
 
 NUM_RIVALS="${1:-3}"
 if (( NUM_RIVALS < 0 || NUM_RIVALS > 7 )); then
@@ -20,7 +23,8 @@ mkdir -p "$RUN_DIR"
 SERVER="http://localhost:8080"
 ADMIN_SECRET="changeme-local"
 
-declare -a RIVAL_NAMES=(Beta Gamma Delta Epsilon Zeta Eta Theta)
+declare -a RIVAL_NAMES=("Team Beta" "Team Gamma" "Team Delta" "Team Epsilon" "Team Zeta" "Team Eta" "Team Theta")
+declare -a RIVAL_SLUGS=(beta gamma delta epsilon zeta eta theta)
 declare -a RIVAL_KEYS=(
   "beta-key-00000000200000000000000"
   "gamma-key-0000000300000000000000"
@@ -34,15 +38,23 @@ ALPHA_KEY="alpha-key-0000000100000000000000"
 
 PIDS=()
 cleanup() {
-  echo "Stopping $((${#PIDS[@]})) processes..."
+  echo "Stopping $((${#PIDS[@]})) process group(s)..."
   for pid in "${PIDS[@]}"; do
-    kill "$pid" 2>/dev/null || true
+    kill -TERM -- "-$pid" 2>/dev/null || kill "$pid" 2>/dev/null || true
   done
+  # `set -m` can fail to give background jobs their own process group in some
+  # shells/environments (observed: "child setpgid: Operation not permitted"),
+  # in which case the kill above only stops the wrapper, not the forked mvn
+  # JVM or the binary `go run` compiles. Fall back to matching by command
+  # line, scoped tightly to what this script itself started.
+  sleep 1
+  pkill -f "game-server.*-Dspring-boot.run.profiles=local" 2>/dev/null || true
+  pkill -f "cmd/bot --server $SERVER --api-key" 2>/dev/null || true
 }
 trap cleanup EXIT INT TERM
 
 echo "[1/5] Starting game server..."
-( cd "$SPICERUSH_DIR" && mvn -q spring-boot:run "-Dspring-boot.run.profiles=local" ) \
+( cd "$SPICERUSH_DIR/game-server" && mvn -q spring-boot:run "-Dspring-boot.run.profiles=local" ) \
   > "$RUN_DIR/server.log" 2>&1 &
 PIDS+=("$!")
 
@@ -56,7 +68,7 @@ done
 
 echo "[2/5] Looking up seeded team IDs..."
 TEAMS_JSON="$(curl -sf "$SERVER/admin/teams" -H "X-Admin-Secret: $ADMIN_SECRET")"
-alpha_id="$(echo "$TEAMS_JSON" | jq -r '.[] | select(.name=="Alpha") | .id')"
+alpha_id="$(echo "$TEAMS_JSON" | jq -r '.[] | select(.name=="Team Alpha") | .id')"
 participating=("$alpha_id")
 for ((i = 0; i < NUM_RIVALS; i++)); do
   name="${RIVAL_NAMES[$i]}"
@@ -73,9 +85,9 @@ PIDS+=("$!")
 
 for ((i = 0; i < NUM_RIVALS; i++)); do
   key="${RIVAL_KEYS[$i]}"
-  name="${RIVAL_NAMES[$i]}"
+  slug="${RIVAL_SLUGS[$i]}"
   ( cd "$SPICERUSH_DIR/playbot" && go run ./cmd/bot --server "$SERVER" --api-key "$key" ) \
-    > "$RUN_DIR/bot-${name,,}.log" 2>&1 &
+    > "$RUN_DIR/bot-${slug}.log" 2>&1 &
   PIDS+=("$!")
 done
 
