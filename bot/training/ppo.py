@@ -43,6 +43,7 @@ class Rollout:
     rewards: torch.Tensor  # [T, M]
     phase_is_auction: list[bool]  # [T]
     net_worths: list[float] = field(default_factory=list)  # final net worth per env, for logging
+    qualified: list[bool] = field(default_factory=list)
 
 
 @torch.no_grad()
@@ -80,11 +81,12 @@ def collect_rollout(envs: list[SpiceRushEnv], policy: SpiceRushPolicy, device: s
         obs_list = next_obs
 
     net_worths = [env.engine.net_worth(env.learner_id) for env in envs]
+    qualified = [env.engine.classification(env.learner_id) is None for env in envs]
     return Rollout(
         obs=torch.stack(obs_steps), actions=action_steps,
         log_probs=torch.stack(log_prob_steps), values=torch.stack(value_steps),
         rewards=torch.stack(reward_steps), phase_is_auction=phase_is_auction,
-        net_worths=net_worths,
+        net_worths=net_worths, qualified=qualified,
     )
 
 

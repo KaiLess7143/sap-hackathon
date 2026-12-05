@@ -7,6 +7,7 @@ policy+optimizer state instead of starting fresh.
 from __future__ import annotations
 
 import argparse
+import csv
 import random
 import time
 from pathlib import Path
@@ -116,6 +117,15 @@ def main() -> None:
 
     checkpoint_dir = Path(cfg["train"]["checkpoint_dir"])
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    progress_path = Path(cfg["train"].get("progress_csv", "svai/official-auction-training.csv"))
+    progress_path.parent.mkdir(parents=True, exist_ok=True)
+    if not progress_path.exists():
+        with progress_path.open("w", newline="", encoding="utf-8") as progress_file:
+            writer = csv.DictWriter(progress_file, fieldnames=[
+                "update", "elapsed_seconds", "mean_net_worth", "std_net_worth",
+                "qualification_rate", "policy_loss", "value_loss", "entropy",
+                "rollout_steps", "num_envs", "auction_round_ms", "decision_interval_ms"])
+            writer.writeheader()
 
     for update in range(start_update, cfg["train"]["total_updates"]):
         t0 = time.time()
@@ -126,11 +136,32 @@ def main() -> None:
 
         if update % cfg["train"]["log_every_n_updates"] == 0:
             mean_net_worth = sum(rollout.net_worths) / len(rollout.net_worths)
+            std_net_worth = (sum((x - mean_net_worth) ** 2 for x in rollout.net_worths) /
+                             max(1, len(rollout.net_worths))) ** 0.5
+            qualification_rate = sum(rollout.qualified) / max(1, len(rollout.qualified))
             print(
                 f"update {update:5d} | {elapsed:6.1f}s | mean_final_net_worth {mean_net_worth:10.1f} "
                 f"| policy_loss {stats['policy_loss']:.4f} | value_loss {stats['value_loss']:.4f} "
                 f"| entropy {stats['entropy']:.4f}"
             )
+            with progress_path.open("a", newline="", encoding="utf-8") as progress_file:
+                writer = csv.DictWriter(progress_file, fieldnames=[
+                    "update", "elapsed_seconds", "mean_net_worth", "std_net_worth",
+                    "qualification_rate", "policy_loss", "value_loss", "entropy",
+                    "rollout_steps", "num_envs", "auction_round_ms", "decision_interval_ms"])
+                writer.writerow({
+                    "update": update, "elapsed_seconds": round(elapsed, 2),
+                    "mean_net_worth": round(mean_net_worth, 2),
+                    "std_net_worth": round(std_net_worth, 2),
+                    "qualification_rate": round(qualification_rate, 4),
+                    "policy_loss": round(stats["policy_loss"], 6),
+                    "value_loss": round(stats["value_loss"], 6),
+                    "entropy": round(stats["entropy"], 6),
+                    "rollout_steps": int(rollout.rewards.shape[0]),
+                    "num_envs": len(rollout.net_worths),
+                    "auction_round_ms": cfg["game"]["rules"]["auction_round_duration_ms"],
+                    "decision_interval_ms": cfg["game"].get("auction_decision_ms", 500),
+                })
 
         if update % cfg["league"]["snapshot_every_n_updates"] == 0:
             league.add_snapshot(policy)

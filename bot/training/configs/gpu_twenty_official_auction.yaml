@@ -29,11 +29,11 @@ game:
   rules:
     auction_round_duration_ms: 10000
 league:
-  heuristic_weight: 0.15
+  heuristic_weight: 0.0
   strong_weight: 0.10
-  adaptive_weight: 0.25
-  multi_supplier_weight: 0.25
-  self_play_weight: 0.25
+  adaptive_weight: 0.10
+  multi_supplier_weight: 0.10
+  self_play_weight: 0.70
   random_weight: 0.0
   max_snapshots: 10
   snapshot_every_n_updates: 10
@@ -54,6 +54,7 @@ train:
   total_updates: 101
   checkpoint_every_n_updates: 20
   checkpoint_dir: bot/training/checkpoints/gpu_twenty_official_auction
+  progress_csv: svai/official-auction-training.csv
   log_every_n_updates: 1
   device: cuda
   seed: 20261216
