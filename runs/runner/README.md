@@ -6,7 +6,8 @@ Implements `openspec/RUNS.md`. Stdlib only, runs on Patrick's laptop; needs `col
     python3 runs/runner/runner.py                   # daemon: poll every 30 s, stop session after 5 min idle
     python3 runs/runner/runner.py --once --only r0  # only requests whose id contains "r0"
 
-Order: `-r0-` request, then `-r1-`, then critical, then normal; oldest first. One GPU session (`spicerush-runner`) is reused across runs and replaced only when the requested runtime differs. SIGTERM/SIGINT interrupts the current run (state back to `queued`) and stops the session.
+Order: `-r0-`, `-r1-`, `bench` requests, then critical, then normal; oldest first. `runtime: auto` requests are held until `openspec/COMPUTE.md` exists, then resolved from the table row matching the optional `stage:` field or the request id (e.g. r3), else t4.
+One GPU session (`spicerush-runner`) is reused across runs and replaced when the requested runtime differs. SIGTERM/SIGINT interrupts the current run (state back to `queued`) and stops the session.
 
 Per run: clone/fetch the repo on the VM at the commit (`main` is resolved to a sha, recorded in `status.md`), `pip install -r bot/training/requirements.txt` (skipped if the file hash was installed before), run each command with `bash -lc` (so `$(nproc)` expands) from the repo root, stop at the first failing command. `runtime: auto` looks for a COMPUTE.md table row mentioning the request id's stage (for example `r3`), else t4. Runtimes below 8 GB GPU memory or 8 GB RAM are refused; H100 is never used.
 

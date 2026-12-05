@@ -151,8 +151,10 @@ def pending():
             say(p.stem, f"unparsable request: {e}")
     def rank(r):  # R0 smoke, then R1, then critical, then normal; oldest first (ids start with a timestamp)
         i = r["id"]
-        return ("-r0-" not in i, "-r1-" not in i, r["priority"] != "critical", i)
+        return ("-r0-" not in i, "-r1-" not in i, "bench" not in i, r["priority"] != "critical", i)
     reqs.sort(key=rank)
+    if not (ROOT / "openspec" / "COMPUTE.md").exists():  # hold runtime:auto until COMPUTE.md exists
+        reqs = [r for r in reqs if r["runtime"] != "auto"]
     if ONLY:
         reqs = [r for r in reqs if ONLY in r["id"]]
     return reqs
@@ -166,6 +168,8 @@ def pick_runtime(req):
         raise ValueError(f"runtime {rt!r} not allowed (GPU t4/l4/a100 only)")
     cf = ROOT / "openspec" / "COMPUTE.md"
     keys = set(re.findall(r"\br\d+\b", req["id"].lower())) | set(req["id"].lower().split("-"))
+    if req.get("stage"):  # explicit stage field wins
+        keys = {req["stage"].lower()}
     if cf.exists():
         for line in cf.read_text().splitlines():
             low = line.lower()
