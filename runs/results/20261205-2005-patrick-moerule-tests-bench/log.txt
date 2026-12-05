@@ -1,1 +1,47 @@
+requirements unchanged: skip pip install
+test_numpy_router_ignores_padding (bot.training.tests.test_moe_rule.Bot.test_numpy_router_ignores_padding) ... ok
+test_open_bidding_reaches_experts (bot.training.tests.test_moe_rule.Bot.test_open_bidding_reaches_experts) ... ok
+test_safe_bot_falls_back_to_champion_on_router_error (bot.training.tests.test_moe_rule.Bot.test_safe_bot_falls_back_to_champion_on_router_error) ... ok
+test_segments_and_expert_switch (bot.training.tests.test_moe_rule.Bot.test_segments_and_expert_switch) ... ok
+test_paired_fields (bot.training.tests.test_moe_rule.Lobbies.test_paired_fields) ... ok
+test_train_has_no_held_out_and_eval_does (bot.training.tests.test_moe_rule.Lobbies.test_train_has_no_held_out_and_eval_does) ... ok
+test_numpy_matches_torch (bot.training.tests.test_moe_rule.TorchEquivalence.test_numpy_matches_torch) ... numpy-vs-torch max |logit diff| = 5.12e-07
+ok
+test_full_game_logs (bot.training.tests.test_play_live.PlayLiveTests.test_full_game_logs) ... LIVE 21:26:59 start bot=rule:champion team=Team Beta server=http://fake game=g1 dir=/tmp/tmpz1idpbnq
+LIVE 21:26:59 rtt ms: median=0.1 p99=0.3 -> snipe delta=40 ms
+LIVE 21:26:59 model load 0 ms; agent=Champion
+LIVE 21:26:59 team=Team Beta phase=LOBBY teams={'Team Beta': 0, 'Team Alpha': 1}
+LIVE 21:26:59 auction tick=0 action={'store': 0, 'amount': None, 'round': 9, 'sent': False} sent=0 0 ms
+LIVE 21:26:59 done outcome=finished decisions=1 errors=0 summary=/tmp/tmpz1idpbnq/summary.md
+FAIL
+test_checkpoints_decide_legal_actions (bot.training.tests.test_live_v6.AgentTests.test_checkpoints_decide_legal_actions) ... ok
+test_wrong_kind_and_bad_spec (bot.training.tests.test_live_v6.AgentTests.test_wrong_kind_and_bad_spec) ... ok
+test_bad_checkpoint_plays_the_fallback (bot.training.tests.test_live_v6.FallbackTests.test_bad_checkpoint_plays_the_fallback) ... ok
+test_capacity_error_falls_back (bot.training.tests.test_live_v6.FallbackTests.test_capacity_error_falls_back) ... ok
+test_exception_falls_back_on_the_same_decision (bot.training.tests.test_live_v6.FallbackTests.test_exception_falls_back_on_the_same_decision) ... ok
+test_two_late_decisions_fall_back (bot.training.tests.test_live_v6.FallbackTests.test_two_late_decisions_fall_back) ... ok
+test_moe_plays_a_whole_simulated_game (bot.training.tests.test_live_v6.GameTests.test_moe_plays_a_whole_simulated_game) ... ok
+test_delta_from_rtt (bot.training.tests.test_live_v6.TimingTests.test_delta_from_rtt) ... ok
+test_measure_rtt_makes_n_gets (bot.training.tests.test_live_v6.TimingTests.test_measure_rtt_makes_n_gets) ... ok
+test_snipe_window (bot.training.tests.test_live_v6.TimingTests.test_snipe_window) ... ok
+test_copy_replays_identically (bot.training.tests.test_tournament.PlayoutTests.test_copy_replays_identically) ... ok
+test_different_experts_differ (bot.training.tests.test_tournament.PlayoutTests.test_different_experts_differ) ... ok
+test_phase_coverage (bot.training.tests.test_tournament.PlayoutTests.test_phase_coverage) ... ok
+test_same_bot_same_networth_from_any_state (bot.training.tests.test_tournament.PlayoutTests.test_same_bot_same_networth_from_any_state) ... ok
+test_reconciliation_and_summary (bot.training.tests.test_tournament.TournamentTests.test_reconciliation_and_summary) ... ok
+test_rotation_covers_every_group (bot.training.tests.test_tournament.TournamentTests.test_rotation_covers_every_group) ... ok
+test_unknown_specs (bot.training.tests.test_tournament.TournamentTests.test_unknown_specs) ... ok
 
+======================================================================
+FAIL: test_full_game_logs (bot.training.tests.test_play_live.PlayLiveTests.test_full_game_logs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/content/repo/bot/training/tests/test_play_live.py", line 102, in test_full_game_logs
+    self.assertEqual(sum(r["kind"] == "playing" for r in dec), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 25 tests in 49.714s
+
+FAILED (failures=1)
