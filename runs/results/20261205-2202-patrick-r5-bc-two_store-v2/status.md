@@ -4,9 +4,9 @@ state: running
 runner: colab
 commit: 49b8f31
 runtime: t4
-gpu: ? (? MB)
-vcpus: ?
-ram_mb: ?
+gpu: Tesla T4 (15360 MB)
+vcpus: 2
+ram_mb: 12975
 wall_time_s: 0
 cu_spent: ?
 author: patrick
