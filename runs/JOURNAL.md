@@ -549,3 +549,4 @@ rule:two_store leads with mean net worth 380,976 and 16 wins in 110 seats, 0% ab
 rule:high_bidder is last (mean 2,170, mean rank 19.7); 0 bots had seats that ended with no store.
 
 22:58 EET | 20261205-2203-patrick-r5-bc-two_store-v3 | [spicerush-runner-0] journal batch 005 (games 1-20)
+22:59 EET | 20261205-2203-patrick-r5-bc-two_store-v3 | [spicerush-runner-0] run end passed in 178s, CU 0.11

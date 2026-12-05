@@ -1,1 +1,81 @@
+requirements unchanged: skip pip install
+test_cli_args (bot.training.tests.test_experts.BcPipelineTests.test_cli_args) ... {"best_epoch": 0, "epochs_run": 0, "train_loss": 0, "val_loss": 0, "heldout_accuracy": 0, "heldout_top3_accuracy": 0, "teacher_conversion_error_mean": 0}
+{"best_epoch": 0, "epochs_run": 0, "train_loss": 0, "val_loss": 0, "heldout_accuracy": 0, "heldout_top3_accuracy": 0, "teacher_conversion_error_mean": 0}
+ok
+test_datagen_bc_checkpoint (bot.training.tests.test_experts.BcPipelineTests.test_datagen_bc_checkpoint) ... epoch 1/1 train_loss 7.4713 val_loss 7.9028 best_epoch 1
+ok
+test_early_stopping_and_metrics (bot.training.tests.test_experts.BcPipelineTests.test_early_stopping_and_metrics) ... epoch 1/40 train_loss 4.2326 val_loss 5.5661 best_epoch 1
+epoch 2/40 train_loss 3.1777 val_loss 2.4964 best_epoch 2
+epoch 3/40 train_loss 2.0811 val_loss 0.6316 best_epoch 3
+epoch 4/40 train_loss 1.5437 val_loss 0.4978 best_epoch 4
+epoch 5/40 train_loss 1.0858 val_loss 0.4929 best_epoch 5
+epoch 6/40 train_loss 0.9494 val_loss 0.3930 best_epoch 6
+epoch 7/40 train_loss 0.8655 val_loss 0.4419 best_epoch 6
+early stop: no val improvement for 1 epochs
+ok
+test_soft_targets (bot.training.tests.test_experts.BcPipelineTests.test_soft_targets) ... ok
+test_excluded_seeds_raise (bot.training.tests.test_experts.GuardTests.test_excluded_seeds_raise) ... ok
+test_rival_pool_excludes_held_out_and_teacher (bot.training.tests.test_experts.GuardTests.test_rival_pool_excludes_held_out_and_teacher) ... ok
+test_defaults_and_flags (bot.training.tests.test_experts_r5.ArgTests.test_defaults_and_flags) ... ok
+test_rejects_unknown (bot.training.tests.test_experts_r5.ArgTests.test_rejects_unknown) ... usage: python -m unittest [-h] [--experts EXPERTS] [--games GAMES]
+                          [--seed-base SEED_BASE] [--workers WORKERS]
+                          [--max-minutes MAX_MINUTES] [--updates UPDATES]
+                          [--eval-games EVAL_GAMES] [--no-playcheck]
+                          [--playcheck-games PLAYCHECK_GAMES]
+                          [--bc-args BC_ARGS] [--force]
+                          {datagen,bc,ppo,eval,publish,summary}
+python -m unittest: error: argument stage: invalid choice: 'nostage' (choose from 'datagen', 'bc', 'ppo', 'eval', 'publish', 'summary')
+ok
+test_choose_final (bot.training.tests.test_experts_r5.CardTests.test_choose_final) ... ok
+test_model_card (bot.training.tests.test_experts_r5.CardTests.test_model_card) ... ok
+test_parse_summary_csv (bot.training.tests.test_experts_r5.CardTests.test_parse_summary_csv) ... ok
+test_bad_seed_args_rejected (bot.training.tests.test_experts_r5.ConstantsTests.test_bad_seed_args_rejected) ... ok
+test_seed_ranges_safe_and_disjoint (bot.training.tests.test_experts_r5.ConstantsTests.test_seed_ranges_safe_and_disjoint) ... ok
+test_thirteen_unique_and_styles_exist (bot.training.tests.test_experts_r5.ConstantsTests.test_thirteen_unique_and_styles_exist) ... ok
+test_args (bot.training.tests.test_experts_r5.PlaycheckTests.test_args) ... ok
+test_stage_runs_playcheck (bot.training.tests.test_experts_r5.PlaycheckTests.test_stage_runs_playcheck) ... [playcheck] sniper ratio=0.900 teacher=1000 bc=900 qualified bc/teacher=5/10
+[bc] sniper: -
+ok
+test_stage_survives_playcheck_error_and_can_skip (bot.training.tests.test_experts_r5.PlaycheckTests.test_stage_survives_playcheck_error_and_can_skip) ... [playcheck] sniper: ERROR RuntimeError: boom
+[bc] sniper: -
+[bc] sniper: -
+ok
+test_summary (bot.training.tests.test_experts_r5.PlaycheckTests.test_summary) ... ok
+test_datagen_runs_then_skips (bot.training.tests.test_experts_r5.StageTests.test_datagen_runs_then_skips) ... [datagen] sniper: uploaded -> r5/data/sniper
+[datagen] sniper: local shards exist
+ok
+test_datagen_skips_when_only_on_hf (bot.training.tests.test_experts_r5.StageTests.test_datagen_skips_when_only_on_hf) ... [datagen] sniper: shards already on HF, skip
+ok
+test_datagen_upload_failure_is_loud_and_keeps_local (bot.training.tests.test_experts_r5.StageTests.test_datagen_upload_failure_is_loud_and_keeps_local) ... ok
+test_ppo_skips_finished_and_uploads_after_run (bot.training.tests.test_experts_r5.StageTests.test_ppo_skips_finished_and_uploads_after_run) ... [ppo] sniper: finished state={"finished": true}
+[ppo] sniper: already finished, skip
+[ppo] sniper: finished state={"finished": true}
+ok
 
+----------------------------------------------------------------------
+Ran 22 tests in 14.431s
+
+OK
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:00,  2.83it/s]
+Fetching 3 files:  67%|██████▋   | 2/3 [00:17<00:10, 10.30s/it]
+Fetching 3 files: 100%|██████████| 3/3 [00:17<00:00,  5.89s/it]
++ /content/bin/python -m bot.training.experts.bc --teacher two_store --data r5_work/data/two_store --out r5_work/bc/two_store/bc.pt --metrics r5_work/bc/two_store/metrics.json
+epoch 1/30 train_loss 5.9895 val_loss 5.5969 best_epoch 1
+epoch 2/30 train_loss 4.9477 val_loss 5.3122 best_epoch 2
+epoch 3/30 train_loss 4.5049 val_loss 5.0609 best_epoch 3
+epoch 4/30 train_loss 4.1599 val_loss 4.9470 best_epoch 4
+epoch 5/30 train_loss 3.8777 val_loss 4.8943 best_epoch 5
+epoch 6/30 train_loss 3.6613 val_loss 4.9505 best_epoch 5
+epoch 7/30 train_loss 3.4513 val_loss 4.7762 best_epoch 7
+epoch 8/30 train_loss 3.2702 val_loss 5.1729 best_epoch 7
+epoch 9/30 train_loss 3.1097 val_loss 4.8828 best_epoch 7
+epoch 10/30 train_loss 2.9817 val_loss 4.9895 best_epoch 7
+epoch 11/30 train_loss 2.8245 val_loss 5.2513 best_epoch 7
+early stop: no val improvement for 4 epochs
+{"best_epoch": 7, "epochs_run": 11, "train_loss": 3.167935898322518, "val_loss": 4.776211499287652, "heldout_accuracy": {"store": 1.0, "bid": 0.9903846153846154, "price": 0.5004651162790698, "contract": 0.7172093023255814, "supplier": 0.6291298278268962, "markup": 0.7906976744186046, "quantity": 0.7660465116279069, "duration": 0.7395348837209302}, "heldout_top3_accuracy": {"price": 0.9186046511627907, "markup": 1.0, "quantity": 0.9730232558139534, "duration": 0.9651162790697675}, "teacher_conversion_error_mean": 0.046282362192869186}
++ /content/bin/python -m bot.training.tournament.run --participants rule:two_store,expert:r5_work/bc/two_store/bc.pt --lobby mixed --seeds 40000:40020 --out r5_work/playcheck/two_store --workers 2 --reference rule:two_store --records games/20261205-2203-patrick-r5-bc-two_store-v3
+20 games in 61.5s (0.33 games/s) -> r5_work/playcheck/two_store
+[playcheck] two_store ratio=0.227 teacher=487637 bc=110539 qualified bc/teacher=20/20
+[bc] two_store: teacher=two_store epochs=30 epochs_run=11 best_epoch=7 device=cuda train_loss=3.168

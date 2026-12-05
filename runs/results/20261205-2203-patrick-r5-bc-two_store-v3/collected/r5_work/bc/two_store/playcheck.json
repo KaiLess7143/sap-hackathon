@@ -1,0 +1,12 @@
+{
+ "mean_net_worth_teacher": 487637.0,
+ "mean_net_worth_bc": 110539.0,
+ "ratio": 0.22668296294169638,
+ "qualified_teacher": 20,
+ "qualified_bc": 20,
+ "games": 20,
+ "seeds": [
+  40000,
+  40020
+ ]
+}
