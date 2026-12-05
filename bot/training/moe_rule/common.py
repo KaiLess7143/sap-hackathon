@@ -1,10 +1,24 @@
 """Experts, lobbies and game helpers for the rule-bot MoE (numpy/stdlib only: the live bot imports this)."""
 from __future__ import annotations
 
+import math
 import random
 
 TEAMS = 20
 TICKS = 500
+HORIZONS = (100, 200, 300, 500, 800, 1000)  # playing_ticks sampled in training
+HZ_DIM = 3
+
+
+def seg_len(ticks: int) -> int:
+    return max(10, ticks // 20)
+
+
+def with_horizon(tokens, ticks: int, tick: int):
+    """Appends [log(T)/log(1000), tick/T, remaining/T] to every token (router input)."""
+    import numpy as np
+    hz = np.asarray([math.log(ticks) / math.log(1000), tick / ticks, max(0, ticks - tick) / ticks], np.float32)
+    return np.concatenate([tokens, np.tile(hz, (len(tokens), 1))], 1)
 # 13 kept catalog strategies (R3) + the champion. Order is the router's output order.
 EXPERTS = ("champion", "two_store", "bargain_hunter", "queue_jumper", "sniper", "value", "bigzone_fighter",
            "rival_reader", "monopoly_hunter", "adaptive_snipe", "margin_shield", "secure_first", "cash_fortress",

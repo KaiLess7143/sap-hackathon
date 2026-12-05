@@ -6,7 +6,7 @@ python -m bot.training.moe_rule.train warm   --labels DIR/labels.npz --out DIR
 python -m bot.training.moe_rule.train rl     --init DIR/warm.pt --out DIR --minutes 25
 python -m bot.training.moe_rule.train eval   --agents raw:champion,raw:two_store,moe:A.npz --out DIR --seeds 50
 
-Games: 20 teams, 500 playing ticks, every seat a `raw:` rule bot (what runs live), 10 s auction rounds.
+Games: 20 teams, playing_ticks T (training mix {100..1000}, eval 500/200/1000), segment k = max(10, T//20), every seat a `raw:` rule bot (what runs live), 10 s auction rounds.
 Labels: at a segment start of a game whose agent seat switches experts at random, the whole game is deep-copied and each
 expert plays the seat for the next H ticks (auction state: the auction + H ticks); label = net worth gain.
 """
@@ -26,20 +26,23 @@ import numpy as np
 
 from bot.training import interface
 from bot.training.moe_rule.bot import NumpyRouter, RandomRouter, RuleMoEBot
-from bot.training.moe_rule.common import (EVAL_LOBBIES, EXPERTS, HELD_OUT_SEEDS, K, TEAMS, TICKS, TRAIN_SEED0,
-                                          lobby_specs, train_lobby)
+from bot.training.moe_rule.common import (EVAL_LOBBIES, EXPERTS, HELD_OUT_SEEDS, HORIZONS, HZ_DIM, K, TEAMS, TRAIN_SEED0,
+                                          lobby_specs, seg_len, train_lobby, with_horizon)
 from bot.training.simulator.engine import AUCTION
 from bot.training.simulator.rival_styles import STYLES
 from bot.training.tournament.common import Game, breakdown
 
-SEG = 25  # ticks per segment
 
 
 # ------------------------------------------------------------------ games
 
-def new_game(kind: str, seed: int, bot_factory) -> tuple[Game, object, int]:
+def horizon_for(seed: int) -> int:
+    return HORIZONS[random.Random(f"T{seed}").randrange(len(HORIZONS))]
+
+
+def new_game(kind: str, seed: int, bot_factory, ticks: int) -> tuple[Game, object, int]:
     seat = seed % TEAMS
-    game = Game(seed, lobby_specs(kind, seed, "raw:champion"), playing_ticks=TICKS)
+    game = Game(seed, lobby_specs(kind, seed, "raw:champion"), playing_ticks=ticks)
     bot = bot_factory(seat)
     game.bots[seat] = bot
     return game, bot, seat
@@ -59,24 +62,25 @@ def make_agent_bot(label: str, seat: int):
     if kind == "raw":
         return STYLES[name](seat)
     if kind == "moe":
-        return RuleMoEBot(seat, NumpyRouter.load(name), k=SEG)
+        return RuleMoEBot(seat, NumpyRouter.load(name))
     raise ValueError(label)
 
 
 # ----------------------------------------------------------------- labels
 
 def label_game(task) -> dict:
-    seed, kind, horizon, n_play = task
-    rng = random.Random(seed)
-    game, bot, seat = new_game(kind, seed, lambda s: RuleMoEBot(s, RandomRouter(), k=SEG, sample=True,
-                                                                  rng=random.Random(seed), record=False))
-    play_ticks = set(rng.sample(range(0, TICKS, SEG), n_play))
+    seed, kind, n_play = task
+    rng, T = random.Random(seed), horizon_for(seed)
+    SEG, horizon = seg_len(T), max(40, T // 5)  # horizon = 100 ticks at T=500
+    game, bot, seat = new_game(kind, seed, lambda s: RuleMoEBot(s, RandomRouter(), sample=True,
+                                                                  rng=random.Random(seed), record=False), T)
+    play_ticks = set(rng.sample(range(0, T, SEG), min(n_play, len(range(0, T, SEG)))))
     toks, masks, gains, phases, ticks = [], [], [], [], []
     while not game.done:
         e = game.engine
         if bot.due(e) and (e.phase == AUCTION or e.tick in play_ticks):
             obs = interface.encode(e, seat)
-            base, target = e.net_worth(seat), (horizon if e.phase == AUCTION else min(TICKS, e.tick + horizon))
+            base, target = e.net_worth(seat), (horizon if e.phase == AUCTION else min(T, e.tick + horizon))
             g_row = []
             for name in EXPERTS:
                 g = game.copy()
@@ -84,13 +88,13 @@ def label_game(task) -> dict:
                 while not g.done and (g.engine.phase == AUCTION or g.engine.tick < target):
                     g.step()
                 g_row.append(g.engine.net_worth(seat) - base)
-            toks.append(np.asarray(obs.tokens, np.float32))
+            toks.append(with_horizon(np.asarray(obs.tokens, np.float32), T, e.tick))
             masks.append(np.asarray(obs.token_mask, bool))
             gains.append(g_row)
             phases.append(e.phase == AUCTION)
             ticks.append(e.tick)
         game.step()
-    return {"tokens": toks, "masks": masks, "gains": gains, "auction": phases, "tick": ticks, "kind": kind, "seed": seed}
+    return {"tokens": toks, "masks": masks, "gains": gains, "auction": phases, "tick": ticks, "kind": kind, "seed": seed, "T": T}
 
 
 def cmd_labels(a) -> None:
@@ -103,7 +107,7 @@ def cmd_labels(a) -> None:
             tasks = []
             for _ in range(a.workers * 2):
                 assert seed not in HELD_OUT_SEEDS
-                tasks.append((seed, train_lobby(rng), a.horizon, a.states))
+                tasks.append((seed, train_lobby(rng), a.states))
                 seed += 1
             res += pool.map(label_game, tasks, chunksize=1)
             print(f"labels: {len(res)} games {sum(len(r['gains']) for r in res)} states {time.time() - t0:.0f}s", flush=True)
@@ -113,10 +117,11 @@ def cmd_labels(a) -> None:
                         gains=np.asarray([g for r in res for g in r["gains"]], np.float32),
                         auction=np.asarray([p for r in res for p in r["auction"]]),
                         tick=np.asarray([t for r in res for t in r["tick"]]),
-                        kind=np.asarray([r["kind"] for r in res for _ in r["gains"]]))
+                        kind=np.asarray([r["kind"] for r in res for _ in r["gains"]]),
+                        T=np.asarray([r["T"] for r in res for _ in r["gains"]]))
     s = time.time() - t0
     print(f"labels: {n} states from {len(res)} games in {s:.0f}s ({len(res) / s:.3f} labeled games/s, "
-          f"{n / s:.2f} states/s, each state = {K} playouts of up to {a.horizon} ticks)")
+          f"{n / s:.2f} states/s, each state = {K} playouts of up to T/5 ticks)")
     g = np.asarray([x for r in res for x in r["gains"]])
     cnt = Counter(g.argmax(1).tolist())
     print("best-expert histogram:", {EXPERTS[i]: cnt[i] for i in sorted(cnt)})
@@ -133,6 +138,7 @@ def build_model():
         def __init__(self):
             super().__init__()
             self.encoder, self.head, self.value = ContextEncoder(), nn.Linear(D, K), nn.Linear(D, 1)
+            self.encoder.proj = nn.Linear(interface.TOKEN_DIM + HZ_DIM, D)  # + horizon features
 
         def forward(self, tokens, mask):
             ctx, _ = self.encoder(tokens, mask)
@@ -152,12 +158,12 @@ def check_equiv(model, npz: str, n: int = 24) -> float:
     import torch
     m = copy.deepcopy(model).cpu().eval()
     router = NumpyRouter.load(npz)
-    game, bot, seat = new_game("mixed", 123, lambda s: RuleMoEBot(s, RandomRouter(), record=False))
+    game, bot, seat = new_game("mixed", 123, lambda s: RuleMoEBot(s, RandomRouter(), record=False), 200)
     worst = 0.0
     while not game.done and n > 0:
         if game.engine.tick % 10 == 0:
             obs = interface.encode(game.engine, seat)
-            tok, mask = np.asarray(obs.tokens, np.float32), np.asarray(obs.token_mask, bool)
+            tok, mask = with_horizon(np.asarray(obs.tokens, np.float32), 200, game.engine.tick), np.asarray(obs.token_mask, bool)
             with torch.no_grad():
                 ref = m(torch.from_numpy(tok)[None], torch.from_numpy(mask)[None])[0][0].numpy()
             worst = max(worst, float(np.abs(ref - router.logits(tok, mask)).max()))
@@ -221,8 +227,8 @@ def cmd_warm(a) -> None:
 def rl_game(task) -> dict:
     weights, seed, kind, temperature = task
     router = NumpyRouter(weights)
-    game, bot, seat = new_game(kind, seed, lambda s: RuleMoEBot(s, router, k=SEG, sample=True,
-                                                                  rng=random.Random(seed), temperature=temperature))
+    game, bot, seat = new_game(kind, seed, lambda s: RuleMoEBot(s, router, sample=True, rng=random.Random(seed),
+                                                                  temperature=temperature), horizon_for(seed))
     game.run()
     r = result_row(game, seat)
     z = (r["net_worth"] - r["others_mean"]) / (r["others_sd"] + 1.0)
@@ -292,49 +298,55 @@ def cmd_rl(a) -> None:
 # ------------------------------------------------------------------- eval
 
 def eval_game(task) -> dict:
-    label, kind, seed = task
-    game, bot, seat = new_game(kind, seed, lambda s: make_agent_bot(label, s))
+    label, kind, seed, T = task
+    game, bot, seat = new_game(kind, seed, lambda s: make_agent_bot(label, s), T)
     game.run()
     r = result_row(game, seat)
-    r.update(agent=label, lobby=kind, seed=seed, picks=[(t["phase"] == AUCTION, t["idx"]) for t in getattr(bot, "trace", [])])
+    r.update(agent=label, lobby=kind, seed=seed, T=T, picks=[(t["phase"] == AUCTION, t["idx"]) for t in getattr(bot, "trace", [])])
     return r
 
 
 def cmd_eval(a) -> None:
     agents = a.agents.split(",")
-    seeds = list(range(5000, 5000 + a.seeds)) + list(range(10000, 10000 + a.seeds))
-    pick = {"mixed": seeds[: a.seeds], "crowd:champion": seeds[a.seeds:], "crowd:sniper": seeds[: a.seeds],
-            "heldout": seeds[a.seeds:]}
-    tasks = [(ag, kind, s) for kind in EVAL_LOBBIES for s in pick[kind] for ag in agents]
+    Ts = [int(t) for t in a.ticks.split(",")]
+    pools = (list(range(5000, 5000 + a.seeds)), list(range(10000, 10000 + a.seeds)))  # held-out seeds
+    pick = {"mixed": 0, "crowd:champion": 1, "crowd:sniper": 0, "heldout": 1}
+    tasks = []
+    for T in Ts:
+        n = a.seeds if T == 500 else a.other_seeds
+        tasks += [(ag, kind, s, T) for kind in EVAL_LOBBIES for s in pools[pick[kind]][:n] for ag in agents]
     t0 = time.time()
     with Pool(a.workers) as pool:
         rows = pool.map(eval_game, tasks, chunksize=2)
     sec = time.time() - t0
     by = defaultdict(dict)
     for r in rows:
-        by[(r["lobby"], r["agent"])][r["seed"]] = r
+        by[(r["T"], r["lobby"], r["agent"])][r["seed"]] = r
     ref = agents[0]
-    lines = [f"# Rule-MoE eval: {len(tasks)} games in {sec:.0f}s ({len(tasks) / sec:.2f} games/s), "
-             f"{a.seeds} held-out seeds per lobby, paired vs `{ref}`", "",
-             "| lobby | agent | mean net worth | diff vs ref | mean rank | qualified | stores |", "|---|---|---|---|---|---|---|"]
-    for kind in EVAL_LOBBIES:
-        for ag in agents:
-            rs, rr = by[(kind, ag)], by[(kind, ref)]
-            d = statistics.fmean([rs[s]["net_worth"] - rr[s]["net_worth"] for s in rs])
-            v = list(rs.values())
-            lines.append(f"| {kind} | {ag} | {statistics.fmean(x['net_worth'] for x in v):.0f} | {d:+.0f} | "
-                         f"{statistics.fmean(x['rank'] for x in v):.2f} | {statistics.fmean(x['qualified'] for x in v):.2f} | "
-                         f"{statistics.fmean(x['stores'] for x in v):.2f} |")
+    lines = [f"# Rule-MoE eval: {len(tasks)} games in {sec:.0f}s ({len(tasks) / sec:.2f} games/s), held-out seeds, "
+             f"paired vs `{ref}`", "",
+             "| T | lobby | agent | games | mean net worth | diff vs ref | mean rank | qualified | stores |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for T in Ts:
+        for kind in EVAL_LOBBIES:
+            for ag in agents:
+                rs, rr = by[(T, kind, ag)], by[(T, kind, ref)]
+                d = statistics.fmean([rs[s]["net_worth"] - rr[s]["net_worth"] for s in rs])
+                v = list(rs.values())
+                lines.append(f"| {T} | {kind} | {ag} | {len(v)} | {statistics.fmean(x['net_worth'] for x in v):.0f} | {d:+.0f} | "
+                             f"{statistics.fmean(x['rank'] for x in v):.2f} | {statistics.fmean(x['qualified'] for x in v):.2f} | "
+                             f"{statistics.fmean(x['stores'] for x in v):.2f} |")
     for ag in agents:
         if not ag.startswith("moe:"):
             continue
-        lines += ["", f"## Expert usage of `{ag}` (share of segments; auction = 1 segment per game, playing = 20)", "",
-                  "| lobby | phase | " + " | ".join(EXPERTS) + " |", "|---|---|" + "---|" * K]
-        for kind in EVAL_LOBBIES:
-            for ph, name in ((True, "auction"), (False, "playing")):
-                c = Counter(i for r in by[(kind, ag)].values() for p, i in r["picks"] if p == ph)
-                tot = max(1, sum(c.values()))
-                lines.append(f"| {kind} | {name} | " + " | ".join(f"{100 * c[i] / tot:.0f}%" for i in range(K)) + " |")
+        lines += ["", f"## Expert usage of `{ag}` (share of segments; auction = 1 segment per game)", "",
+                  "| T | lobby | phase | " + " | ".join(EXPERTS) + " |", "|---|---|---|" + "---|" * K]
+        for T in Ts:
+            for kind in EVAL_LOBBIES:
+                for ph, name in ((True, "auction"), (False, "playing")):
+                    c = Counter(i for r in by[(T, kind, ag)].values() for p, i in r["picks"] if p == ph)
+                    tot = max(1, sum(c.values()))
+                    lines.append(f"| {T} | {kind} | {name} | " + " | ".join(f"{100 * c[i] / tot:.0f}%" for i in range(K)) + " |")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text("\n".join(lines) + "\n")
@@ -343,14 +355,15 @@ def cmd_eval(a) -> None:
 
 
 def cmd_bench(a) -> None:
-    for label, make in (("champion", lambda s: STYLES["champion"](s)),
-                        ("moe-random", lambda s: RuleMoEBot(s, RandomRouter(), k=SEG, sample=True, record=False))):
-        t0 = time.time()
-        for seed in range(a.games):
-            game, _, _ = new_game("mixed", seed, make)
-            game.run()
-        s = time.time() - t0
-        print(f"bench {label}: {a.games / s:.3f} games/s single process ({s / a.games:.2f} s/game, {TICKS} ticks, 20 teams)")
+    for T in (200, 500, 1000):
+        for label, make in (("champion", lambda s: STYLES["champion"](s)),
+                            ("moe-random", lambda s: RuleMoEBot(s, RandomRouter(), sample=True, record=False))):
+            t0 = time.time()
+            for seed in range(a.games):
+                game, _, _ = new_game("mixed", seed, make, T)
+                game.run()
+            s = time.time() - t0
+            print(f"bench {label} T={T}: {a.games / s:.3f} games/s single process ({s / a.games:.2f} s/game, 20 teams)")
 
 
 def main(argv=None) -> None:
@@ -367,11 +380,12 @@ def main(argv=None) -> None:
         return p
 
     add("bench", cmd_bench, games=3)
-    add("labels", cmd_labels, out="/content/moerule", minutes=18.0, horizon=100, states=4)
+    add("labels", cmd_labels, out="/content/moerule", minutes=18.0, states=4)
     add("warm", cmd_warm, labels="/content/moerule/labels.npz", out="/content/moerule", epochs=60, batch=64, lr=3e-4, tau=0.5)
     add("rl", cmd_rl, init="/content/moerule/warm.pt", out="/content/moerule", minutes=25.0, games=16, epochs=4, lr=3e-5,
         temperature=1.0, entropy=0.01)
-    add("eval", cmd_eval, agents="raw:champion,raw:two_store", out="/content/moerule/eval", seeds=50)
+    add("eval", cmd_eval, agents="raw:champion,raw:two_store", out="/content/moerule/eval", seeds=50, other_seeds=20,
+        ticks="500,200,1000")
     a = ap.parse_args(argv)
     a.fn(a)
 

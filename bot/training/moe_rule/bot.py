@@ -1,4 +1,4 @@
-"""RuleMoEBot: a router picks which rule bot acts, every `k` playing ticks (the auction is one segment).
+"""RuleMoEBot: a router picks which rule bot acts, every `k` playing ticks (default max(10, T//20); the auction is one segment).
 
 numpy only (no torch): `NumpyRouter` is the forward pass of moe_rule.train.RuleRouter (ContextEncoder + linear head),
 loaded from an .npz. All experts are built once and keep their state; only the selected one emits actions.
@@ -13,7 +13,7 @@ import numpy as np
 from bot.training import interface
 from bot.training.simulator.engine import AUCTION, PLAYING
 from bot.training.simulator.rival_styles import STYLES
-from bot.training.moe_rule.common import EXPERTS, K
+from bot.training.moe_rule.common import EXPERTS, K, seg_len, with_horizon
 
 
 def _ln(x, w, b):
@@ -74,7 +74,7 @@ class RandomRouter:
 class RuleMoEBot:
     """Bot protocol: team_id, decide_auction(engine) -> (store_id, amount | None), act_playing(engine)."""
 
-    def __init__(self, team_id: int, router, k: int = 25, sample: bool = False, rng: random.Random | None = None,
+    def __init__(self, team_id: int, router, k: int | None = None, sample: bool = False, rng: random.Random | None = None,
                  temperature: float = 1.0, record: bool = True, safe: bool = False):
         self.team_id, self.router, self.k, self.sample = team_id, router, k, sample
         self.rng, self.temperature, self.record, self.safe = rng or random.Random(0), temperature, record, safe
@@ -96,12 +96,13 @@ class RuleMoEBot:
         """True when the next decision starts a new segment."""
         if engine.phase == AUCTION:
             return self._phase != AUCTION
-        return self._phase != PLAYING or engine.tick - self._seg >= self.k
+        return self._phase != PLAYING or engine.tick - self._seg >= (self.k or seg_len(engine.playing_ticks))
 
     def _choose(self, engine, phase) -> int:
         try:
             obs = interface.encode(engine, self.team_id, self.rival_memory, self.rival_names)
-            tok, mask = np.asarray(obs.tokens, np.float32), np.asarray(obs.token_mask, bool)
+            tok = with_horizon(np.asarray(obs.tokens, np.float32), engine.playing_ticks, engine.tick)
+            mask = np.asarray(obs.token_mask, bool)
             logits = np.asarray(self.router.logits(tok, mask), np.float64)
             if self.sample:
                 p = _softmax(logits / self.temperature)
@@ -131,5 +132,5 @@ class RuleMoEBot:
         self.experts[self.cur].act_playing(engine)
 
 
-def load_bot(path: str, team_id: int, k: int = 25) -> RuleMoEBot:
+def load_bot(path: str, team_id: int, k: int | None = None) -> RuleMoEBot:
     return RuleMoEBot(team_id, NumpyRouter.load(path), k=k, record=False, safe=True)
