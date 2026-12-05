@@ -111,6 +111,7 @@ def run_episode(game_map, game_cfg: dict, seed: int, rival_configs: list,
 
 
 def main() -> None:
+    torch.set_num_threads(1)
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--episodes", type=int, default=20)

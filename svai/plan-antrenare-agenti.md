@@ -3,6 +3,22 @@
 Actualizat: 2026-12-05, ora Europe/Bucharest. Responsabil pentru antrenare,
 simulare și raportare: agentul Codex de pe serverul cu GTX 1050 Ti.
 
+## Ținta curentă după 15:44
+
+Utilizatorul a ridicat ținta de la 10 la **20 de jucători**. Toate turneele
+strategice noi au candidatul și 19 adversari. Observația V5 reprezintă
+19 rivali; checkpointurile vechi V4 sunt migrate explicit, nu încărcate
+direct. În primele 100 de seeduri noi de 20 de jucători, RL PPO update 40
+a avut 178.340 mean net worth și 100/100 calificări; update 20 a avut
+177.448 și 100/100. Un singur meci local pe serverul oficial a confirmat
+calificarea RL, dar scorul lui a fost 92.862, sub AdaptiveBot 106.910.
+Detaliile și limitele sunt în `svai/2026-12-05_16-02_update.md`.
+
+Fără magazin, agentul este DNQ/DNS și nu poate vinde. Pentru 20 de jucători
+pe harta cu 24 de magazine, calificarea este prima condiție de selecție;
+scorul și rangul sunt comparate numai cu numărul de calificări alături.
+Secțiunile mai jos descriu și etapele istorice cu 10 și 4 jucători.
+
 ## Obiectivul final
 
 La sfârșitul sesiunii vrem **mai mulți candidați cu stiluri de joc diferite**,

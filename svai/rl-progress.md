@@ -2,6 +2,14 @@
 
 Actualizat: 2026-12-05, ora locală Europe/Bucharest. Ramura de lucru și jurnal: `sv_commits`.
 
+## Actualizare 16:02 — PPO și meci oficial cu 20 de echipe
+
+Rezultatele celor 60 de updateuri PPO, turneul cu 100 de seeduri noi,
+primul meci local oficial cu 20 de echipe și statusul lui Patrick sunt în
+`svai/2026-12-05_16-02_update.md`. RL update 40 are 178.340 mean net worth
+și 100/100 calificări în simulator, dar numai 92.862 într-un meci live
+foarte competitiv; acesta este un singur meci și nu un verdict final.
+
 ## Actualizare 15:54 — primul model de 20 de jucători
 
 Detaliile schimbării de format V5, migrarea checkpointului V4, testele și

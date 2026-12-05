@@ -406,11 +406,11 @@ def match(args) -> int:
     procs = []
     for bot, key in zip(bots, keys):
         cmd = [sys.executable, "-m", "bot.training.live", "play", "--base-url", args.base_url,
-               "--api-key", key, "--bot", bot, "--playing-ticks", str(args.playing_ticks),
+               "--bot", bot, "--playing-ticks", str(args.playing_ticks),
                "--max-contract-fraction", str(args.max_contract_fraction)]
         if args.checkpoint:
             cmd += ["--checkpoint", args.checkpoint]
-        procs.append(subprocess.Popen(cmd))
+        procs.append(subprocess.Popen(cmd, env={**os.environ, "SPICERUSH_API_KEY": key}))
     time.sleep(3)  # let every bot identify and open its stream before round 1
     status, body = admin.request("POST", f"/admin/game/{game_id}/start-auction")
     if status != 200:

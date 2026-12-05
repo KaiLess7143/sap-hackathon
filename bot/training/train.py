@@ -39,6 +39,9 @@ def build_envs(game_map, league: League, cfg: dict, policy: SpiceRushPolicy, rng
 
 
 def main() -> None:
+    # League snapshots make thousands of tiny CPU forward passes per update;
+    # four intra-op threads cost more scheduling than the work itself.
+    torch.set_num_threads(1)
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default=str(Path(__file__).parent / "configs" / "default.yaml"))
     parser.add_argument("--resume", default=None)
