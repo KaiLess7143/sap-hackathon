@@ -189,7 +189,7 @@ class PlaycheckTests(unittest.TestCase):
             self.assertAlmostEqual(s["ratio"], 0.9)
             self.assertEqual((s["qualified_teacher"], s["qualified_bc"], s["games"], s["seeds"]), (10, 5, 20, [40400, 40420]))
 
-    def run_stage(self, fake_run, **extra):
+    def run_stage(self, fake_run, *extra):
         with tempfile.TemporaryDirectory() as t:
             fake = Fake()
             enter(self, fake.patch(t))
