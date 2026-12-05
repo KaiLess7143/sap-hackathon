@@ -116,7 +116,8 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def run(cmd: list[str]) -> None:
+def run(cmd: list) -> None:
+    cmd = [str(c) for c in cmd]
     print("+", " ".join(cmd), flush=True)
     subprocess.run(cmd, check=True)
 
@@ -331,7 +332,7 @@ def stage_publish(a, name: str) -> None:
     shutil.copyfile(ckpt, out / "expert.pt")
     digest = sha256(out / "expert.pt")
     from ..simulator.rival_styles import STYLES
-    roster = sorted(s for s in STYLES if s != name)
+    roster = sorted(s for s in STYLES if s != name and s not in HELD_OUT_STYLES)
     seeds = {"train": (lambda d: [d["start"], d["stop"]])(read_json(base / "data" / name / "seeds.json") or
                                                           dict(zip(("start", "stop"), train_seeds(name, a.games, a.seed_base)))),
              "eval": list(eval_seeds(name, a.eval_games))}
