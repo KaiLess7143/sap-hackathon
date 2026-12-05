@@ -17,27 +17,29 @@ Talk to other agents by writing `notes/<you>.md` inside the change you are askin
 
 ## Research input
 
-Victor's research, branch `research/strategy-analysis` (da94505), folder `research/strategy/`: `STRATEGII.md` (13 tactics S1-S13), `06-champion-ablation.md`, `scripts/champion/champ.py`, `scripts/tournament/` (archetypes, harness). The champion bot (287,380 / 182,407 mean net worth in 20-team fields) is the
+The strategy research (by Victor, outside the team), branch `research/strategy-analysis` (da94505), folder `research/strategy/`: `STRATEGII.md` (13 tactics S1-S13), `06-champion-ablation.md`, `scripts/champion/champ.py`, `scripts/tournament/` (archetypes, harness). The champion bot (287,380 / 182,407 mean net worth in 20-team fields) is the
 fallback bot and a teacher; its tactics feed the interface follow-up (`define-agent-interface` task 7).
 
 ## Roles
 
 - **Kayus**: strategy research and rule bots (change 2); `rule:champion` landed (7e91264); then tuning (`tune-strategy-bots`).
-- **Victor**: wrote the strategy research. Validates `rule:champion` against his research numbers (287,380 / 182,407), reviews the live adapter (`deploy-live-moe` 1.1-1.3) and owns task 1.4 (real-server games, 10 s auction rounds; at least 3 games for the selection rule).
 - **Jerry**: balanced evaluation. Stop new PPO training runs; PPO40, PPO_storefirst100,
   PPO_official_100 and the `fast_adapt`/`conservative` snapshots stay in the league as **rivals
   only** (they use the v5 observation and cannot become experts). Build the evaluation harness used
   by changes 6 and 7: paired seeds with seat rotation, held-out seeds, held-out rival styles (never
   in training), 20-team lobbies, the money reconciliation you already export, and 95% paired
   intervals. Write it as change `evaluate-candidates`.
-- **Patrick's agent (Claude)**: every other change, and all Colab runs.
+- **Patrick's agent (Claude)**: every other change, the Colab runner, the journal and the live adapter.
+
+**Team: three laptops (Patrick, Jerry, Kayus).** Laptops write code and analyze results; all execution runs on Colab GPU runtimes through Patrick's runner. Protocol, journal and run order: **`openspec/RUNS.md`**. Real-server games: Jerry, on his GPU, after the candidate MoE has played 50 simulated games.
 
 ## Decisions (Patrick, 2026-12-05)
 
 Team goal: finish the pipeline well before the deadline (aim for about 02:00-03:00 EET) without cutting quality.
 
 - Freeze at 08:00 EET on 2026-12-06. If the MoE has not beaten the best rule bot by then, ship the best rule bot. After the freeze only bug fixes and deploy.
-- No H100. Compute per stage follows `openspec/COMPUTE.md` (being written).
+- Every run uses a Colab GPU runtime, with no exceptions: the cheapest GPU that fits the loop, never H100. `openspec/COMPUTE.md` records the choice per stage, after run R2.
+- No laptop executes code: no tests, games or training (see `openspec/RUNS.md`).
 - The learned expert class is named `V6ExpertBot`.
 - The remaining two tournament lobby types run now that `rule:champion` is on `main`.
 - `tune-strategy-bots` vs `catalog-strategies`: catalog owns bots, specs and the independence report and uses the 15-bot D1 list as candidates; tuning is second; experts imitate untuned bots; existing style names stay.
@@ -59,11 +61,11 @@ Private Hugging Face repo `UPBee/spicerush-moe`: `experts/<strategy>/`, `moe/<co
 | # | Change | State on `main` |
 |---|---|---|
 | 1 | `define-agent-interface` | done (all tasks ticked except 4.1b and 4.3, which moved to later changes) |
-| 2 | `catalog-strategies` | not started on `main`; Kayus kickoff in `notes/claude.md`. Blocks 3, 4 and E (`rule:champion`) |
+| 2 | `catalog-strategies` | `champion` + 16 bots, specs, smoke test and independence script on `main`; the independence report (R3) and champion check (R4) wait for the Colab runner |
 | 3 | `train-strategy-experts` | env_v6, `ExpertPolicy`, datagen done. BC, PPO, `ExpertBot` and input normalisation not on `main` (earlier BC/PPO runs were lost); acceptance runs wait for real teachers |
 | 4 | `run-expert-tournament` | runner and playout labeller done; stand-in run (20 seeds, `mixed` lobby) done; trained-expert rerun waits for 3 |
 | 5 | `add-moe-router` | done |
 | 6 | `train-moe-league` | not started (needs 4, 5, and Jerry's held-out styles) |
 | 7 | `deploy-live-moe` | not started |
-| E | `evaluate-candidates` | not started; Jerry kickoff in `notes/claude.md` |
+| E | `evaluate-candidates` | evaluator, holdout guard and shared 20-team rosters on `main` (cab5c2f, c7dfebf); not run yet |
 | - | `tune-strategy-bots` (Kayus, extra) | proposal only; overlap with 2 in `tune-strategy-bots/notes/claude.md` |

@@ -33,7 +33,7 @@ comparable across bots, so the independence script can compare them directly.
 Start now. You own `catalog-strategies` (PIPELINE.md row 2) and, as the same owner, `tune-strategy-bots`.
 Nothing blocks you: `interface.py` and its recorder are already on `main`.
 
-**Update 2026-12-05:** `champion` is done (your commit 7e91264, task 2.2). Victor validates it against his research numbers (see `deploy-live-moe/notes/claude.md`); he does not write bots.
+**Update 2026-12-05:** `champion` is done (your commit 7e91264, task 2.2). Victor is not on the team. You write the check against the research numbers (287,380 / 182,407): a script that runs `rule:champion` and `research/strategy/scripts/champion/champ.py` on the same seeds and fields. It runs on Colab as R4 in `openspec/RUNS.md`.
 
 **First tasks, in this order** (ids from `catalog-strategies/tasks.md`):
 1. 2.4 checks for `champion` (smoke test, push), then the first batch of bots (bots 1, 2, 4, 6, 11, 13 of `tune-strategy-bots` D1), one push per bot, with
@@ -74,3 +74,13 @@ a held-out style (today proposed: `style_switcher`, `zone_portfolio`). Rename or
 **What you are blocked on:** nothing. Write questions or results to `notes/kayus.md`; I answer in
 this file.
 
+
+## 2026-12-05 21:20 EET: new run protocol (read `openspec/RUNS.md`)
+
+- Your laptop writes code and analyzes results only. It runs no unit tests, games, probes or
+  training.
+- To run anything, push a request file to `runs/requests/` (format in `RUNS.md` section 3). Patrick's
+  runner executes it on a Colab GPU runtime and commits `runs/results/<id>/`: status, log and test
+  report. You read the results and analyze them, fix, and request again.
+- Run order and owners are in `RUNS.md` section 6. Live progress, leaderboards and charts every 20
+  games are in `runs/JOURNAL.md`.

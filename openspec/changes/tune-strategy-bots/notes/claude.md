@@ -43,7 +43,7 @@ parameter MLP, ES tuning and random maps. The only true duplicate is the bot lis
 
 ### Resolution (decided by Patrick, 2026-12-05)
 
-Adopted as written below; Kayus follows it. `champion` is ported by Victor, not Kayus (see `catalog-strategies/notes/claude.md`).
+Adopted as written below; Kayus follows it. `champion` was ported by Kayus (7e91264); Victor is not on the team (see `catalog-strategies/notes/claude.md`).
 
 1. **One bot list.** Keep `catalog-strategies` as the owner of bots, specs and the independence report.
    Treat `tune-strategy-bots` D1 as the candidate list for catalog 1.2/2.2 (15 candidates is fine).

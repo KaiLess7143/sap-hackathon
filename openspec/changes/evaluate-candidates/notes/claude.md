@@ -46,3 +46,13 @@ Questions or results: `notes/jerry.md` in this folder; I answer here.
 **Held-out styles (2026-12-05):** you publish the list first (your task 1.1/1.2, `configs/eval/held_out_styles.yaml`).
 Kayus then checks that none of his new bots duplicates a held-out style, so publish it before his first batch
 (target 21:00 EET). `rule:champion` is on `main` (7e91264).
+
+## 2026-12-05 21:20 EET: new run protocol (read `openspec/RUNS.md`)
+
+- Your laptop writes code and analyzes results only. It runs no unit tests, games, probes or
+  training.
+- To run anything, push a request file to `runs/requests/` (format in `RUNS.md` section 3). Patrick's
+  runner executes it on a Colab GPU runtime and commits `runs/results/<id>/`: status, log and test
+  report. You read the results and analyze them, fix, and request again.
+- Run order and owners are in `RUNS.md` section 6. Live progress, leaderboards and charts every 20
+  games are in `runs/JOURNAL.md`.
