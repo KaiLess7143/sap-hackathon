@@ -1,1 +1,82 @@
-
+Cloning into '/content/repo'...
+{
+ "hw": {
+  "gpu": "Tesla T4, 15360 MiB",
+  "vcpus": 2,
+  "ram_mb": 12975,
+  "ram_avail_mb": 11889
+ },
+ "tournament_games": [
+  {
+   "workers": 1,
+   "games": 2,
+   "wall_s": 0.5,
+   "games_per_s": 4.218,
+   "peak_rss_mb_per_worker": 20
+  },
+  {
+   "workers": 2,
+   "games": 168,
+   "wall_s": 31.9,
+   "games_per_s": 5.262,
+   "peak_rss_mb_per_worker": 18
+  }
+ ],
+ "datagen": [
+  {
+   "workers": 1,
+   "games": 2,
+   "wall_s": 2.2,
+   "games_per_s": 0.894,
+   "decisions_per_s": 647.5,
+   "peak_rss_mb_per_worker": 35
+  },
+  {
+   "workers": 2,
+   "games": 34,
+   "wall_s": 21.9,
+   "games_per_s": 1.552,
+   "decisions_per_s": 1123.4,
+   "peak_rss_mb_per_worker": 77
+  }
+ ],
+ "models": {
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "bc": [
+   {
+    "batch": 256,
+    "samples_per_s": 56550,
+    "step_ms": 4.53,
+    "gpu_peak_mb": 36
+   },
+   {
+    "batch": 1024,
+    "samples_per_s": 248594,
+    "step_ms": 4.12,
+    "gpu_peak_mb": 61
+   }
+  ],
+  "moe_k8": [
+   {
+    "batch": 256,
+    "samples_per_s": 5788,
+    "step_ms": 44.23,
+    "gpu_peak_mb": 524
+   },
+   {
+    "batch": 1024,
+    "samples_per_s": 6689,
+    "step_ms": 153.08,
+    "gpu_peak_mb": 1731
+   }
+  ],
+  "ppo_update": {
+   "samples": 16384,
+   "epochs": 4,
+   "minibatch": 1024,
+   "seconds": 0.77
+  }
+ },
+ "total_s": 74
+}
