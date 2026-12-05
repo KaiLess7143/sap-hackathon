@@ -44,7 +44,8 @@ def now_ms() -> int:
 class Client:
     def __init__(self, base_url: str, api_key: str | None = None, admin_secret: str | None = None):
         self.base = base_url.rstrip("/")
-        self.headers = {}
+        # Cloudflare in front of the hackathon server rejects the default Python-urllib agent (403, error 1010).
+        self.headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) spicerush-bot/1.0", "Accept": "*/*"}
         if api_key:
             self.headers["X-Api-Key"] = api_key
         if admin_secret:
