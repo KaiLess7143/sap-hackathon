@@ -913,3 +913,5 @@ rule:high_bidder is last (mean 18,468, mean rank 18.7); 4 bots had seats that en
 23:30 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] still running (2 min)
 23:35 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] still running (7 min)
 23:40 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] still running (12 min)
+23:45 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] cmd 3: python -m bot.training.moe_rule.train warm --labels /content/moerule/labels.npz --out /content/moeru
+23:45 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] run end queued in 1001s, CU 0.33

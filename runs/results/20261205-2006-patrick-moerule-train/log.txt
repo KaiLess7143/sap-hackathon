@@ -1,1 +1,39 @@
+requirements unchanged: skip pip install
+test_numpy_router_ignores_padding (bot.training.tests.test_moe_rule.Bot.test_numpy_router_ignores_padding) ... ok
+test_open_bidding_reaches_experts (bot.training.tests.test_moe_rule.Bot.test_open_bidding_reaches_experts) ... ok
+test_safe_bot_falls_back_to_champion_on_router_error (bot.training.tests.test_moe_rule.Bot.test_safe_bot_falls_back_to_champion_on_router_error) ... ok
+test_segments_and_expert_switch (bot.training.tests.test_moe_rule.Bot.test_segments_and_expert_switch) ... ok
+test_paired_fields (bot.training.tests.test_moe_rule.Lobbies.test_paired_fields) ... ok
+test_train_has_no_held_out_and_eval_does (bot.training.tests.test_moe_rule.Lobbies.test_train_has_no_held_out_and_eval_does) ... ok
+test_numpy_matches_torch (bot.training.tests.test_moe_rule.TorchEquivalence.test_numpy_matches_torch) ... numpy-vs-torch max |logit diff| = 5.12e-07
+ok
 
+----------------------------------------------------------------------
+Ran 7 tests in 2.270s
+
+OK
+bench champion T=200: 2.393 games/s single process (0.42 s/game, 20 teams)
+bench moe-random T=200: 2.588 games/s single process (0.39 s/game, 20 teams)
+bench champion T=500: 0.802 games/s single process (1.25 s/game, 20 teams)
+bench moe-random T=500: 0.803 games/s single process (1.24 s/game, 20 teams)
+bench champion T=1000: 0.218 games/s single process (4.59 s/game, 20 teams)
+bench moe-random T=1000: 0.210 games/s single process (4.77 s/game, 20 teams)
+labels: 4 games 20 states 135s
+labels: 8 games 40 states 217s
+labels: 12 games 60 states 385s
+labels: 16 games 80 states 462s
+labels: 20 games 100 states 584s
+labels: 24 games 120 states 665s
+labels: 28 games 140 states 801s
+labels: 32 games 160 states 960s
+labels: 160 states from 32 games in 960s (0.033 labeled games/s, 0.17 states/s, each state = 14 playouts of up to T/5 ticks)
+best-expert histogram: {'champion': 13, 'two_store': 7, 'bargain_hunter': 5, 'queue_jumper': 112, 'sniper': 5, 'value': 4, 'bigzone_fighter': 9, 'rival_reader': 3, 'cash_fortress': 2}
+epoch 5 train {'ce': 2.277, 'top1': 0.739, 'gain_pick': 208902, 'gain_best': 226311, 'gain_uniform': 172473} val {'ce': 2.324, 'top1': 0.769, 'gain_pick': 174881, 'gain_best': 190653, 'gain_uniform': 156760}
+epoch 10 train {'ce': 2.264, 'top1': 0.739, 'gain_pick': 210627, 'gain_best': 226311, 'gain_uniform': 172473} val {'ce': 2.308, 'top1': 0.769, 'gain_pick': 178652, 'gain_best': 190653, 'gain_uniform': 156760}
+epoch 15 train {'ce': 2.251, 'top1': 0.746, 'gain_pick': 210122, 'gain_best': 226311, 'gain_uniform': 172473} val {'ce': 2.302, 'top1': 0.769, 'gain_pick': 181597, 'gain_best': 190653, 'gain_uniform': 156760}
+epoch 20 train {'ce': 2.244, 'top1': 0.739, 'gain_pick': 208902, 'gain_best': 226311, 'gain_uniform': 172473} val {'ce': 2.315, 'top1': 0.769, 'gain_pick': 174881, 'gain_best': 190653, 'gain_uniform': 156760}
+epoch 25 train {'ce': 2.235, 'top1': 0.739, 'gain_pick': 208902, 'gain_best': 226311, 'gain_uniform': 172473} val {'ce': 2.315, 'top1': 0.769, 'gain_pick': 174881, 'gain_best': 190653, 'gain_uniform': 156760}
+epoch 30 train {'ce': 2.227, 'top1': 0.761, 'gain_pick': 212458, 'gain_best': 226311, 'gain_uniform': 172473} val {'ce': 2.291, 'top1': 0.769, 'gain_pick': 181597, 'gain_best': 190653, 'gain_uniform': 156760}
+epoch 35 train {'ce': 2.222, 'top1': 0.769, 'gain_pick': 212055, 'gain_best': 226311, 'gain_uniform': 172473} val {'ce': 2.296, 'top1': 0.808, 'gain_pick': 179814, 'gain_best': 190653, 'gain_uniform': 156760}
+epoch 40 train {'ce': 2.221, 'top1': 0.769, 'gain_pick': 212491, 'gain_best': 226311, 'gain_uniform': 172473} val {'ce': 2.288, 'top1': 0.808, 'gain_pick': 182759, 'gain_best': 190653, 'gain_uniform': 156760}
+epoch 45 train {'ce': 2.221, 'top1': 0.746, 'gain_pick': 211735, 'gain_best': 226311, 'gain_uniform': 172473} val {'ce': 2.247, 'top1': 0.846, 'gain_pick': 183856, 'gain_best': 190653, 'gain_uniform': 156760}
