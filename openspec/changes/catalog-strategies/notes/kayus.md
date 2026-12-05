@@ -86,3 +86,9 @@ run by you, or whether you would rather we do something else.
   because the training loop steps every 1000 ms; the third probe shows what that costs.
 
 I have read `RUNS.md`: no execution on this laptop. If a run fails, I fix from `runs/results/<id>/log.txt`.
+
+## 2026-12-05: tuning code on `main` (febcce5), run request filed
+
+`param_mlp.py`, `tune_es.py`, `map_gen.py`, `rival_memory_features.py`, `test_param_mlp.py`. None of it has run.
+The request is `priority: normal`, so it should not delay R2-R9. It does not change the catalog bots: the experts'
+teachers stay as they are. Decisions: end of `tune-strategy-bots/design.md`.
