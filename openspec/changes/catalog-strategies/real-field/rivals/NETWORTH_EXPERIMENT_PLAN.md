@@ -8,7 +8,7 @@ Find a strategy whose final net worth reaches a **3.5M median at 500 ticks** on 
 
 - Practice game 1 leader Andrei finished at 3,272,438 net worth, 7,780,071 revenue, with stores 26 and 35. Their map value sums to 493.75; observed auction spend was 87,045. The second store arrived at round 34.
 - Practice game 2 leader Nutmeg House finished at 2,530,504 net worth and 5,853,362 revenue, with stores 7 and 22. Their map value sums to 443.25; observed spend was 75,128 (the first five auction prices are absent). Their second store arrived at round 38.
-- Kayus's existing 500 tick simulator notes report `winner` at 1.65M and `queue_jumper_t500` at 1.69M on the practice map. Those figures are far below 3.5M, so simulator calibration and revenue/supply differences must be investigated if the search remains far below the target.
+- Kayus's earlier 500 tick simulator notes reported `winner` at 1.65M and `queue_jumper_t500` at 1.69M on the practice map. His newer commit `206dea0` reports a 3.33M **mean** for `winner` over 200 simulator games after changing auction timing, bid steps, second-store spend and supply. Its median is not reported yet. The held-out 3.5M median target is therefore plausible but not demonstrated; this search uses the updated `winner` as its baseline.
 - `Winner._cap` currently rejects a second store whenever it shares a zone with the first. This rules out zone control before evaluation.
 
 ## Map structure and candidate portfolios
