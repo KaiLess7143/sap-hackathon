@@ -16,8 +16,10 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from ..interface import HEADS
+from ..interface import CONTRACT_SIGN, HEADS
 from .policy import ExpertPolicy
+
+CONTRACT_PARAMS = ("supplier", "markup", "quantity", "duration")  # only meaningful when contract == SIGN
 
 CONV_ERROR_WARN = 0.05
 ORDINAL = {"price": 32, "markup": 6, "quantity": 16, "duration": 5}  # head -> number of ordered levels (price excludes the shield)
@@ -34,10 +36,19 @@ def load_shards(data) -> dict:
     if len(teachers) != 1:
         raise ValueError(f"shards mix teachers: {sorted(teachers)}")
     cat = lambda key: torch.cat([s[key] for s in shards])  # noqa: E731
+    actions = {h: torch.cat([s["actions"][h] for s in shards]) for h in HEADS}
     return {"teacher": teachers.pop(), "flat": cat("flat"), "slot": cat("slot"), "error": cat("error"),
             "seed": cat("seed"), "game": cat("game"),
             "masks": {h: torch.cat([s["masks"][h] for s in shards]) for h in HEADS},
-            "actions": {h: torch.cat([s["actions"][h] for s in shards]) for h in HEADS}}
+            "actions": ignore_unused_contract_labels(actions)}
+
+
+def ignore_unused_contract_labels(actions: dict) -> dict:
+    """capture_playing fills supplier/markup/quantity/duration with 0 when the teacher did not sign; those are
+    placeholders, not choices. Without this the heads learn 'quantity 1/16, supplier 0' from the non-sign majority."""
+    sign = actions["contract"] == CONTRACT_SIGN
+    return {h: (torch.where(sign, a, torch.full_like(a, -1)) if h in CONTRACT_PARAMS else a)
+            for h, a in actions.items()}
 
 
 def split_games(seed: torch.Tensor, game: torch.Tensor, holdout: float, rng_seed: int):

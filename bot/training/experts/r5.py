@@ -151,18 +151,20 @@ def stage_datagen(a, name: str) -> None:
     d = work_dir() / "data" / name
     remote = f"{HF_INTERMEDIATE}data/{name}"
     lo, _ = train_seeds(name, a.games, a.seed_base)
+    if a.force:  # regenerate (e.g. a different --ticks); the upload below overwrites HF
+        shutil.rmtree(d, ignore_errors=True)
     if has_files(d, "shard_*"):
         print(f"[datagen] {name}: local shards exist")
-    elif hf_list(remote + "/"):
+    elif not a.force and hf_list(remote + "/"):
         print(f"[datagen] {name}: shards already on HF, skip")
         return
     else:
-        cmd = py_mod("datagen", "--teacher", name, "--games", a.games, "--out", d, "--workers", a.workers, "--seed", lo)
+        cmd = py_mod("datagen", "--teacher", name, "--games", a.games, "--out", d, "--workers", a.workers, "--seed", lo, "--ticks", a.ticks)
         if records_dir() and datagen_supports_records():
             cmd += ["--records", records_dir(), "--records-games", 20]
         run(cmd)
         (d / "seeds.json").write_text(json.dumps({"start": lo, "stop": lo + a.games, "games": a.games}))
-    if not hf_list(remote + "/"):
+    if a.force or not hf_list(remote + "/"):
         hf_upload_dir(d, remote)  # raises on failure; local copy stays
         print(f"[datagen] {name}: uploaded -> {remote}")
 
@@ -192,10 +194,11 @@ def stage_bc(a, name: str) -> None:
     print(f"[bc] {name}: {summary_bc(read_json(out / 'metrics.json'))}")
 
 
-def tournament_cmd(parts: list[str], lo: int, hi: int, out: Path, workers: int) -> list:
+def tournament_cmd(parts: list[str], lo: int, hi: int, out: Path, workers: int, ticks: int = 200) -> list:
     """Mixed-lobby tournament over eval-style seeds; the first participant is the reference."""
     cmd = [sys.executable, "-m", "bot.training.tournament.run", "--participants", ",".join(parts), "--lobby", "mixed",
-           "--seeds", f"{lo}:{hi}", "--out", str(out), "--workers", str(workers), "--reference", parts[0]]
+           "--seeds", f"{lo}:{hi}", "--out", str(out), "--workers", str(workers), "--reference", parts[0],
+           "--ticks", str(ticks)]
     if records_dir():
         cmd += ["--records", records_dir()]
     return cmd
@@ -217,7 +220,7 @@ def run_playcheck(a, name: str, out: Path) -> None:
         lo, hi = eval_seeds(name, a.playcheck_games)
         bc = out / "bc.pt"
         tdir = work_dir() / "playcheck" / name
-        run(tournament_cmd([f"rule:{name}", f"expert:{bc}"], lo, hi, tdir, a.workers))
+        run(tournament_cmd([f"rule:{name}", f"expert:{bc}"], lo, hi, tdir, a.workers, a.ticks))
         res = playcheck_summary(tdir / "summary.csv", name, str(bc), [lo, hi])
     except (Exception, SystemExit) as e:
         print(f"[playcheck] {name}: ERROR {type(e).__name__}: {e}")
@@ -294,7 +297,7 @@ def stage_eval(a, name: str) -> None:
     ppo = pick_ppo_ckpt(pdir)
     lo, hi = eval_seeds(name, a.eval_games)
     parts = [f"rule:{name}", f"expert:{bc}"] + ([f"expert:{ppo}"] if ppo else [])
-    run(tournament_cmd(parts, lo, hi, out, a.workers))
+    run(tournament_cmd(parts, lo, hi, out, a.workers, a.ticks))
     result = {"expert": name, "seeds": [lo, hi], "lobby": "mixed", "ppo_ckpt": ppo.name if ppo else None,
               "results": parse_summary_csv(out / "summary.csv", name, str(bc), str(ppo) if ppo else None)}
     res.write_text(json.dumps(result, indent=1))
@@ -449,6 +452,7 @@ def parse_args(argv=None):
     ap.add_argument("--no-playcheck", dest="playcheck", action="store_false", help="bc: skip the teacher-vs-BC play check")
     ap.add_argument("--playcheck-games", type=int, default=20, help="bc: play-check games (eval seeds, max 100)")
     ap.add_argument("--bc-args", default="", help="bc: extra flags for bc.py, e.g. '--ordinal-smooth 0.1'")
+    ap.add_argument("--ticks", type=int, default=200, help="playing ticks for datagen and play-check/eval games (real game: 200)")
     ap.add_argument("--force", action="store_true", help="redo ppo/eval/publish even when finished")
     a = ap.parse_args(argv)
     a.experts = [e for e in a.experts.split(",") if e]
