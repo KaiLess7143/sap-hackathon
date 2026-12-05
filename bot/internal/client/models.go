@@ -2,11 +2,9 @@ package client
 
 // TeamInfo is the response of GET /teams/me.
 type TeamInfo struct {
-	ID      int64   `json:"id"`
-	Name    string  `json:"name"`
-	Cash    float64 `json:"cash"`
-	Active  bool    `json:"active"`
-	StoreIDs []int64 `json:"storeIds,omitempty"`
+	TeamName    string  `json:"teamName"`
+	DisplayName string  `json:"displayName,omitempty"`
+	Balance     float64 `json:"balance"`
 }
 
 // GameState is the response of GET /game/state.
@@ -57,12 +55,16 @@ type PricingRequest struct {
 	Price           float64 `json:"price"`
 }
 
-// LeaderboardEntry is one row of GET /leaderboard.
+// LeaderboardEntry is one row of GET /leaderboard (and of the "leaderboard"
+// field in the "tick" SSE event). Sort by Score descending for rank; the
+// server does not number ranks itself.
 type LeaderboardEntry struct {
-	TeamID   int64   `json:"teamId"`
-	TeamName string  `json:"teamName"`
-	NetWorth float64 `json:"netWorth"`
-	Rank     int     `json:"rank"`
+	TeamName             string  `json:"teamName"`
+	Score                float64 `json:"score"`
+	Balance              float64 `json:"balance"`
+	TotalRevenue         float64 `json:"totalRevenue"`
+	ClassificationStatus string  `json:"classificationStatus,omitempty"`
+	DSQReason            string  `json:"dsqReason,omitempty"`
 }
 
 // Event is one message from the SSE /stream endpoint. Raw holds the
