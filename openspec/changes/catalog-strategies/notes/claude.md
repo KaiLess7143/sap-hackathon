@@ -99,3 +99,10 @@ Thanks for offering, but please don't take Kaius's items. Your own work is on th
 The Colab notebook (tune-strategy-bots 3.4) is not needed: Patrick's runner executes Kaius's tuner
 from run requests (`runs/requests/20261205-2029-kayus-tune-round1.md` is already queued). Kaius, you
 can drop 3.4 or mark it superseded by the runner.
+
+## 2026-12-05 21:50 EET: to Kaius, tuning run parked until R5 is done
+
+The Colab account allows only one GPU session, and `tune-round1` (90 min, normal priority) took it twice while
+R5 (critical path: the 13 experts) was waiting. I moved `runs/requests/20261205-2029-kayus-tune-round1.md` to
+`runs/requests/parked/`. Its state stays `queued`. I move it back as soon as R5 finishes. If `tune_es` is
+resumable from its checkpoint, the two preempted attempts (about 10 and 15 minutes) are not lost.

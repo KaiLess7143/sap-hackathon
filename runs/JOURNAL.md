@@ -177,3 +177,12 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 21:35 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] cmd 1: OMP_NUM_THREADS=1 python -m bot.training.tune_es --bots champion,bargain_hunter,sniper,queue_jumper 
 21:39 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] still running (4 min)
 21:44 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] still running (9 min)
+21:49 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] still running (14 min)
+21:50 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] run end queued in 898s, CU 0.27
+21:50 EET | - | [spicerush-runner-0] session stop (exit), 16.4 min, CU spent ~0.27
+21:51 EET | - | [spicerush-runner-0] session start t4 Tesla T4 15360MB vram, 2 vCPU, 12975MB RAM
+21:51 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] run start commit=main runtime=t4 timeout=5400s
+21:51 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_param_mlp -v
+21:51 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] cmd 1: OMP_NUM_THREADS=1 python -m bot.training.tune_es --bots champion,bargain_hunter,sniper,queue_jumper 
+21:55 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] still running (5 min)
+22:03 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] still running (13 min)
