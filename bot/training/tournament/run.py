@@ -54,7 +54,8 @@ def layout(participants: list[str], lobby: str, seed: int) -> list[tuple[str, st
 
 
 def play_one(args) -> list[dict]:
-    participants, lobby, seed, ticks, records = args
+    participants, lobby, seed, ticks, *rest = args
+    records = rest[0] if rest else None
     seats = layout(participants, lobby, seed)
     game = Game(seed, [s for s, _ in seats], playing_ticks=ticks)
     game.recorder = game_records.make(records, f"{seed}-{lobby}", game.specs, seed, lobby)
