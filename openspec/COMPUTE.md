@@ -10,10 +10,10 @@ this file free of stage keys. Edit only the runtime column.
 |---|---|---|---|
 | r3 | t4 | 6 min | 0.1 |
 | r4 | t4 | 10-20 min | 0.3 |
-| r5 | a100 | ~45 min (A100, 12 vCPU); falls back to t4: 4-5 h | ~7 |
+| r5 | t4 | ~45 min (A100, 12 vCPU); falls back to t4: 4-5 h | ~7 |
 | r6 | t4 | 30-40 min | 0.7 |
 | r7 | t4 | 10 min | 0.2 |
-| r8 | a100 | ~30 min (A100, 12 vCPU); falls back to t4: 2-3 h | ~5 |
+| r8 | t4 | ~30 min (A100, 12 vCPU); falls back to t4: 2-3 h | ~5 |
 | r9 | t4 | 10-20 min | 0.3 |
 
 Whole pipeline: about 8-10 CU. Balance seen at 21:00: 275 CU, so CU is not the constraint; wall time is.
@@ -57,6 +57,7 @@ L4 and A100 columns: not measured (unavailable). Published Colab rates for plann
 
 ## Update 2026-12-05 21:15 EET (Patrick): A100 and session limit
 
+- **A100 will not be allocated again (Patrick, 21:25): R5 and R8 are back on t4, 2 sessions in parallel.**
 - A100 allocated at 21:05: NVIDIA A100-SXM4-40GB, **12 vCPUs**, 85 GB RAM, **9.59 CU/h**; T4: 2 vCPUs, 1.32 CU/h.
   The sim is the bottleneck and scales with vCPUs, so the A100 is about 6x faster on sim-heavy stages at a similar
   cost per vCPU-hour. R5 and R8 are the two long sim-heavy stages and use `a100`. The runner falls back to t4
