@@ -57,7 +57,7 @@ Pornim o populație de politici, nu un singur agent. Toți învață să optimiz
 
 Acestea sunt stiluri inițiale de explorare, nu roluri rigide. Politica vede starea licitației și poate schimba comportamentul în funcție de sold, magazine rămase, ofertă curentă, concurenți și oportunități de vânzare. Recompensa principală încurajează câștigarea jocului; calificarea fără magazin primește penalizare puternică; averea/profitul și eficiența capitalului rămân semnale secundare, ca să nu învețe să păstreze bani cu prețul pierderii meciului.
 
-Păstrăm generațiile care obțin rezultate bune contra generațiilor precedente și contra altor membri ai populației. În plus, căutăm diversitate între candidați, ca finala să nu fie șapte cópii ale aceleiași politici. Dacă un stil nu reușește să câștige, îl ajustăm sau îl eliminăm pe baza benchmarkului, nu îi declarăm automat personalitatea bună.
+Păstrăm generațiile care obțin rezultate bune contra generațiilor precedente și contra altor membri ai populației. Populația și arhiva de strategii nu au o limită fixă de candidați: din rezultate pot apărea ramuri și variante noi, iar fiecare păstrează o identitate/linie de origine pentru benchmark. Creăm atât variante rapide, cu explorare și actualizare mai puternică atunci când adversarii schimbă stilul, cât și variante conservatoare care protejează bugetul și schimbă planul numai când valoarea estimată justifică riscul. Politicile văd starea publică la fiecare pas și pot totuși să-și schimbe acțiunea dinamic; aceste profile definesc presiunea de explorare, nu o regulă rigidă în joc. Nu declarăm câștigător niciun descendent fără comparație pe seeduri și locuri identice contra modelelor tari.
 
 ### 4. Tuning economic al licitației
 
@@ -86,7 +86,7 @@ Un candidat ajunge finalist doar dacă se califică în toate jocurile de confir
 
 1. **Evaluare/reconciliere contabilă**: CSV per echipă/per joc și baseline cu seat rotation.
 2. **Benchmark corectat**: dueluri pereche și lobby-uri egale între cei mai buni candidați existenți.
-3. **Populație RL**: politici cu inițializări și presiuni de explorare diferite, adversari snapshot și selecție pe win rate.
+3. **Populație RL**: politici cu inițializări și presiuni de explorare diferite, adversari snapshot, arhivă fără plafon fix și selecție pe net worth contra modele puternice.
 4. **Personalități complexe**: implementează profile dinamice ROI, portfolio, opportunist, pricing și supplier, toate cu memorie și observație publică comună.
 5. **Tuning de magazine/licitare**: evaluare pe hartă cu ablații pentru valoare multi-zonă, buget de operare și al doilea magazin.
 6. **Confirmare**: seeduri held-out și meciuri oficiale de 20 de echipe; grafice și jurnal datat în `svai`.
