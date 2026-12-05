@@ -36,3 +36,4 @@ Written by runs/runner/runner.py. One line per event.
 20:48 EET | 20261205-2150-patrick-r2-bench-t4 | run start commit=main runtime=t4 timeout=1200s
 20:48 EET | 20261205-2150-patrick-r2-bench-t4 | cmd 0: python -m bot.training.bench_compute --out runs/results/r2-bench-t4.json
 20:49 EET | 20261205-2150-patrick-r2-bench-t4 | run end passed in 42s, CU 0.0
+20:49 EET | 20261205-2027-patrick-journal-smoke | run start commit=920f25340cc88c12d1bbc5472538bcec0892ded5 runtime=t4 timeout=1800s
