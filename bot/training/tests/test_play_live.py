@@ -55,7 +55,7 @@ class FakeServer(play_live.LoggingClient):
                    "endsAtEpochMs": 2 ** 50, "status": "OPEN"}
         yield b": heartbeat\n"
         yield from sse("auction", auction)
-        yield b"event: tick\ndata: {not json\n\n"
+        yield from (b"event: tick\n", b"data: {not json\n", b"\n")  # one raw line per item, like a socket
         self.phase = "PLAYING"
         yield from sse("auction", {**auction, "currentHighBid": 500, "currentLeader": ME, "status": "CLOSED"})
         market = {"stores": [{"storeId": 11, "rating": 3.0, "inventory": []}]}
