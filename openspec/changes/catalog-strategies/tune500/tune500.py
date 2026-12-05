@@ -94,16 +94,45 @@ def changed(space: list[Param], settings: dict) -> str:
     return ", ".join(parts) or "none"
 
 
-def evaluate(pool, jobs: list, size: int, label: str) -> list[tuple]:
-    """Plays the jobs in order and prints one line for every `size` finished games."""
+def evaluate(pool, jobs: list, size: int, label: str, space: list[Param] | None = None) -> list[tuple]:
+    """Plays the jobs in order and prints one line for every `size` finished games.
+    With `space`, also the settings that line was played with."""
     rows = []
     for row in pool.imap(play, jobs, chunksize=2):
         rows.append(row)
         if len(rows) % size == 0:
             block = summary(rows[-size:])
-            print(f"    {label} {len(rows) // size}/{len(jobs) // size}: score {block['score']:+.3f} "
+            print(f"    {label} {len(rows) // size:>2}/{len(jobs) // size}: score {block['score']:+.3f} "
                   f"net worth {block['net_worth']:>11,} with store {block['with_store']:.0%}", flush=True)
+            if space:
+                print(f"        changes: {changed(space, jobs[len(rows) - 1][1])}", flush=True)
     return rows
+
+
+def leaderboard(space: list[Param], jobs: list, rows: list, size: int) -> None:
+    """The five best candidates of a generation; number 1 is the settings the search is at."""
+    blocks = [(summary(rows[i:i + size]), i // size + 1, jobs[i][1]) for i in range(0, len(rows), size)]
+    print("  --- candidate leaderboard ---", flush=True)
+    print("  place  candidate   score    net worth  store", flush=True)
+    for place, (block, number, settings) in enumerate(sorted(blocks, key=lambda b: -b[0]["score"])[:5], 1):
+        print(f"  {place:>5}  {number:>9}  {block['score']:+.3f}  {block['net_worth']:>11,}  {block['with_store']:>4.0%}\n"
+              f"         {changed(space, settings)}", flush=True)
+
+
+def parameter_table(space: list[Param], previous: dict, current: dict) -> None:
+    print("  --- parameters (untuned -> previous generation -> now) ---", flush=True)
+    for p in space:
+        mark = "" if previous[p.name] == current[p.name] else ("  up" if current[p.name] > previous[p.name] else "  down")
+        print(f"  {p.name:<14} {p.default:>8g} -> {previous[p.name]:>8g} -> {current[p.name]:>8g}{mark}", flush=True)
+
+
+def bot_leaderboard() -> None:
+    reports = [json.loads(path.read_text()) for path in sorted(OUT.glob("*.json"))]
+    print("\n=== LEADERBOARD of finished bots (validation score, 1.0 = beats everyone) ===", flush=True)
+    for place, r in enumerate(sorted(reports, key=lambda r: -max(r["tuned"]["score"], r["untuned"]["score"])), 1):
+        print(f"  {place}. {r['bot']:<15} untuned {r['untuned']['score']:+.3f} ({r['untuned']['net_worth']:,}) "
+              f"tuned {r['tuned']['score']:+.3f} ({r['tuned']['net_worth']:,}) "
+              f"{'BETTER' if r['better'] else 'not proven better'}", flush=True)
 
 
 def tune(pool, name: str, args) -> None:
@@ -123,16 +152,18 @@ def tune(pool, name: str, args) -> None:
         jobs = [(name, decode(space, x), s) for x in candidates for s in seeds]
         began = time.time()
         print(f"  generation {g + 1}/{args.generations} (candidate 1 = current settings)", flush=True)
-        rows = evaluate(pool, jobs, args.games, "candidate")
+        previous = decode(space, mean)
+        rows = evaluate(pool, jobs, args.games, "candidate", space)
         fitness = [st.mean(r[0] for r in rows[i * args.games:(i + 1) * args.games]) for i in range(len(candidates))]
         elite = np.array([candidates[i] for i in np.argsort(fitness)[::-1][:max(2, args.population // 4)]])
         mean = elite.mean(axis=0)
         std = np.maximum(0.04, 0.4 * std + 0.6 * elite.std(axis=0))
         history.append({"generation": g + 1, "best": round(max(fitness), 4), "current": round(fitness[0], 4)})
         left = (args.generations - g - 1) * (time.time() - began) / 60
+        leaderboard(space, jobs, rows, args.games)
+        parameter_table(space, previous, decode(space, mean))
         print(f"{name} {g + 1}/{args.generations} best={max(fitness):.3f} current={fitness[0]:.3f} "
-              f"took {time.time() - began:.0f}s, about {left:.0f} min of search left for this bot\n"
-              f"  new settings: {changed(space, decode(space, mean))}", flush=True)
+              f"took {time.time() - began:.0f}s, about {left:.0f} min of search left for this bot", flush=True)
 
     # validation on unused games, untuned against tuned, paired by seed
     seeds = range(100_000, 100_000 + args.validation)
@@ -176,6 +207,7 @@ def main() -> None:
     with Pool(args.workers) as pool:
         for name in args.bots.split(","):
             tune(pool, name, args)
+            bot_leaderboard()
 
 
 if __name__ == "__main__":
