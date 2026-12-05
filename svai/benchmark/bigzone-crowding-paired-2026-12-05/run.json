@@ -1,0 +1,21 @@
+{
+  "games_per_scenario": 20,
+  "scenario_bigzone_copies": [
+    1,
+    5,
+    10,
+    15
+  ],
+  "opponents": [
+    "rival_reader",
+    "bargain_hunter",
+    "queue_jumper",
+    "sniper",
+    "monopoly_hunter"
+  ],
+  "common_seeds_across_scenarios": true,
+  "ticks": 200,
+  "workers": 4,
+  "elapsed_seconds": 14.735472874999687,
+  "start_seed": 20261300
+}
