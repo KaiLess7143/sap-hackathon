@@ -1,0 +1,105 @@
+{
+ "bot": "bargain_hunter",
+ "minutes": 8.7,
+ "untuned_settings": {
+  "shade": 0.4,
+  "patience": 1.0,
+  "secure_frac": 0.6,
+  "margin_rounds": 2,
+  "reserve_frac": 0.15,
+  "max_bid_frac": 1.0,
+  "step_frac": 0.08,
+  "cheap_frac": 0.03,
+  "price_offset": 0,
+  "premium": 1,
+  "buffer": 1.03,
+  "headroom": 0.25,
+  "qty_frac": 1.0
+ },
+ "tuned_settings": {
+  "shade": 0.3631,
+  "patience": 1.0212,
+  "secure_frac": 0.5937,
+  "margin_rounds": 2,
+  "reserve_frac": 0.1261,
+  "max_bid_frac": 0.6119,
+  "step_frac": 0.1061,
+  "cheap_frac": 0.0291,
+  "price_offset": -6,
+  "premium": 2,
+  "buffer": 1.2097,
+  "headroom": 0.1708,
+  "qty_frac": 0.9523
+ },
+ "untuned": {
+  "games": 400,
+  "score": 0.6536,
+  "net_worth": 1046587,
+  "with_store": 0.97
+ },
+ "tuned": {
+  "games": 400,
+  "score": 0.8493,
+  "net_worth": 1385100,
+  "with_store": 1
+ },
+ "score_diff_ci95": [
+  0.1958,
+  0.0369
+ ],
+ "net_worth_diff_ci95": [
+  338513.565,
+  69400.0347
+ ],
+ "score_diff_default_map": [
+  0.2276,
+  0.0411
+ ],
+ "score_diff_random_maps": [
+  0.1639,
+  0.0611
+ ],
+ "history": [
+  {
+   "generation": 1,
+   "best": 0.7474,
+   "current": 0.6912
+  },
+  {
+   "generation": 2,
+   "best": 0.6825,
+   "current": 0.6526
+  },
+  {
+   "generation": 3,
+   "best": 0.6895,
+   "current": 0.6474
+  },
+  {
+   "generation": 4,
+   "best": 0.8105,
+   "current": 0.6404
+  },
+  {
+   "generation": 5,
+   "best": 0.8544,
+   "current": 0.7088
+  },
+  {
+   "generation": 6,
+   "best": 0.8702,
+   "current": 0.8211
+  },
+  {
+   "generation": 7,
+   "best": 0.8877,
+   "current": 0.8807
+  },
+  {
+   "generation": 8,
+   "best": 0.9018,
+   "current": 0.8596
+  }
+ ],
+ "better": true
+}

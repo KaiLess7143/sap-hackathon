@@ -1,0 +1,105 @@
+{
+ "bot": "adaptive_snipe",
+ "minutes": 9.1,
+ "untuned_settings": {
+  "shade": 0.6,
+  "patience": 1.0,
+  "secure_frac": 0.85,
+  "margin_rounds": 2,
+  "reserve_frac": 0.15,
+  "max_bid_frac": 1.0,
+  "step_frac": 0.08,
+  "cheap_frac": 0.025,
+  "price_offset": 0,
+  "premium": 1,
+  "buffer": 1.03,
+  "headroom": 0.25,
+  "qty_frac": 1.0
+ },
+ "tuned_settings": {
+  "shade": 0.6422,
+  "patience": 1.3543,
+  "secure_frac": 0.8447,
+  "margin_rounds": 3,
+  "reserve_frac": 0.138,
+  "max_bid_frac": 0.7799,
+  "step_frac": 0.1058,
+  "cheap_frac": 0.0109,
+  "price_offset": -6,
+  "premium": 1,
+  "buffer": 1.0858,
+  "headroom": 0.1406,
+  "qty_frac": 0.9878
+ },
+ "untuned": {
+  "games": 400,
+  "score": 0.6513,
+  "net_worth": 1038169,
+  "with_store": 0.965
+ },
+ "tuned": {
+  "games": 400,
+  "score": 0.7083,
+  "net_worth": 1039293,
+  "with_store": 1
+ },
+ "score_diff_ci95": [
+  0.057,
+  0.0439
+ ],
+ "net_worth_diff_ci95": [
+  1123.97,
+  69245.1045
+ ],
+ "score_diff_default_map": [
+  -0.0324,
+  0.0448
+ ],
+ "score_diff_random_maps": [
+  0.1463,
+  0.0735
+ ],
+ "history": [
+  {
+   "generation": 1,
+   "best": 0.6877,
+   "current": 0.6632
+  },
+  {
+   "generation": 2,
+   "best": 0.6404,
+   "current": 0.6368
+  },
+  {
+   "generation": 3,
+   "best": 0.7123,
+   "current": 0.686
+  },
+  {
+   "generation": 4,
+   "best": 0.7807,
+   "current": 0.6965
+  },
+  {
+   "generation": 5,
+   "best": 0.8298,
+   "current": 0.6614
+  },
+  {
+   "generation": 6,
+   "best": 0.7088,
+   "current": 0.7035
+  },
+  {
+   "generation": 7,
+   "best": 0.7368,
+   "current": 0.6825
+  },
+  {
+   "generation": 8,
+   "best": 0.6404,
+   "current": 0.586
+  }
+ ],
+ "better": true
+}
