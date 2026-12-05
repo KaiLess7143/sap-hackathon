@@ -27,6 +27,8 @@ CLAIMED = set()  # request ids being run
 MAX = {"n": 3, "logged": False}  # max concurrent sessions; lowered when the account refuses one
 TL = threading.local()  # TL.tag = session name for journal lines
 ONLY = ""  # --only substring filter on request ids
+NAME = "colab"  # this runner's name: `runner:` field value and status.md runner line
+LOCAL = {}  # session name -> workdir, for the local backend
 
 
 def redact(s):
@@ -186,6 +188,20 @@ def parse_dur(s):
     return n or 1800
 
 
+def status_fields(txt):
+    st = re.search(r"^state:\s*(\w+)", txt, re.M)
+    rn = re.search(r"^runner:\s*(\S+)", txt, re.M)
+    return (st.group(1) if st else None), (rn.group(1) if rn else "colab")  # old statuses came from colab
+
+
+def claimed_by_other(rid):
+    p = RUNS / "results" / rid / "status.md"
+    if not p.exists():
+        return False
+    st, rn = status_fields(p.read_text())
+    return st == "running" and rn != NAME
+
+
 def status_state(rid):
     p = RUNS / "results" / rid / "status.md"
     if p.exists():
@@ -214,6 +230,8 @@ def pending():
         reqs = [r for r in reqs if r["runtime"] != "auto"]
     if ONLY:
         reqs = [r for r in reqs if ONLY in r["id"]]
+    reqs = [r for r in reqs if r.get("runner", "any").lower() in ("any", NAME.lower())]
+    reqs = [r for r in reqs if not claimed_by_other(r["id"])]
     return reqs
 
 
@@ -319,6 +337,38 @@ class Session:
         J.push("session stop")
 
 
+class LocalSession(Session):
+    """Runs requests on this machine (remote.py as a subprocess) instead of a Colab VM."""
+    local = True
+
+    def __init__(self, name, workdir):
+        super().__init__(0)
+        self.name = name
+        LOCAL[name] = str(Path(workdir).resolve())
+        Path(LOCAL[name]).mkdir(parents=True, exist_ok=True)
+
+    def start(self, runtime, others_live=0):
+        res = remote(self.name, {"mode": "probe"}, {}, 120)
+        if "hw" not in res:
+            raise ProbeFailed("local probe failed: " + " | ".join(res["lines"][-5:])[-300:])
+        self.hw, self.runtime, self.since = res["hw"], "local", time.time()
+        hw = self.hw
+        J.line("-", f"runner start {hw['gpu']} {hw['gpu_mb']}MB vram, {hw['vcpus']} vCPU, {hw['ram_mb']}MB RAM", self.name)
+        say("-", f"runner {self.name} start local {hw['gpu']}")
+        if hw["gpu_mb"] < MIN_GPU_MB or hw["ram_mb"] < MIN_RAM_MB:
+            self.runtime = None
+            raise RuntimeError(f"machine below minimum (GPU {hw['gpu_mb']} MB, RAM {hw['ram_mb']} MB)")
+
+    def stop(self, why="done"):
+        if self.alive:
+            J.line("-", f"runner stop ({why})", self.name)
+            self.runtime = None
+            J.push("runner stop")
+
+
+Session.local = False
+
+
 def stop_orphans():
     """Startup cleanup: stop every `spicerush-runner*` session and orphan ('[?]') assignments."""
     for l in colab("sessions").stdout.splitlines():
@@ -329,6 +379,8 @@ def stop_orphans():
 
 
 def balance():
+    if LOCAL:
+        return None
     m = re.search(r"balance:\s*([\d.]+)", colab("usage").stdout)
     return float(m.group(1)) if m else None
 
@@ -346,10 +398,15 @@ def remote(sname, spec, env, timeout, on_line=None):
     """Run remote.py on the VM; return parsed events. on_line(raw) sees each non-event line."""
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
         f.write(REMOTE.read_text())
-    args = ["colab", "exec", "-s", sname, "-f", f.name, "--timeout", "0", "--env", "RUN_SPEC=" + json.dumps(spec)]
-    for k, v in env.items():
-        args += ["--env", f"{k}={v}"]
-    p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, start_new_session=True)
+    if sname in LOCAL:
+        penv = dict(os.environ, RUN_SPEC=json.dumps(spec), RUN_WORKDIR=LOCAL[sname], **env)
+        p = subprocess.Popen([sys.executable, "-u", f.name], env=penv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             text=True, bufsize=1, start_new_session=True)
+    else:
+        args = ["colab", "exec", "-s", sname, "-f", f.name, "--timeout", "0", "--env", "RUN_SPEC=" + json.dumps(spec)]
+        for k, v in env.items():
+            args += ["--env", f"{k}={v}"]
+        p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, start_new_session=True)
     CHILDREN.add(p)
     q = queue.Queue()
     threading.Thread(target=lambda: ([q.put(l) for l in p.stdout], q.put(None)), daemon=True).start()
@@ -361,8 +418,9 @@ def remote(sname, spec, env, timeout, on_line=None):
         except queue.Empty:
             l = ""
             if stop_flag.is_set() or time.time() > t_end:
-                p.kill()
-                colab("restart-kernel", "-s", sname, timeout=120)
+                kill_group(p)
+                if sname not in LOCAL:
+                    colab("restart-kernel", "-s", sname, timeout=120)
                 res["aborted"] = "interrupted" if stop_flag.is_set() else "watchdog"
                 break
             if on_line:
@@ -431,7 +489,7 @@ def _write_results(req, state, info, lines, secs, cu, extra=""):
     d = RUNS / "results" / req["id"]
     d.mkdir(parents=True, exist_ok=True)
     hw = info.get("hw") or {}
-    fm = (f"state: {state}\ncommit: {info.get('sha', req['commit'])}\nruntime: {info.get('runtime', req['runtime'])}\n"
+    fm = (f"state: {state}\nrunner: {NAME if state != 'queued' else '-'}\ncommit: {info.get('sha', req['commit'])}\nruntime: {info.get('runtime', req['runtime'])}\n"
           f"gpu: {hw.get('gpu', '?')} ({hw.get('gpu_mb', '?')} MB)\nvcpus: {hw.get('vcpus', '?')}\nram_mb: {hw.get('ram_mb', '?')}\n"
           f"wall_time_s: {secs}\ncu_spent: {cu}\nauthor: {req.get('author', '?')}\nwhy: {req.get('why', '')}\n")
     body = "\n## Commands\n" + "\n".join(f"- `{c}`" for c in req["commands"]) + "\n"
@@ -453,6 +511,9 @@ def _write_results(req, state, info, lines, secs, cu, extra=""):
 
 def download(sname, remote_path, local_path):
     Path(local_path).parent.mkdir(parents=True, exist_ok=True)
+    if sname in LOCAL:
+        shutil.copy2(remote_path, local_path)
+        return True
     r = colab("download", "-s", sname, remote_path, str(local_path), timeout=600)
     return r.returncode == 0
 
@@ -473,6 +534,60 @@ def untar(tgz, dest):
             t.extractall(dest, filter="data")  # Python >= 3.12 (also 3.11.4+)
         except TypeError:
             t.extractall(dest)  # members already validated above
+
+
+# ---------- claiming ----------
+def origin_status(rid):
+    r = git("show", f"origin/main:runs/results/{rid}/status.md")
+    return r.stdout if r.returncode == 0 else None
+
+
+def _drop_local_claim(rid):
+    path = f"runs/results/{rid}"
+    git("reset", "-q", "--mixed", "HEAD~1")
+    git("checkout", "-q", "--", path)
+    if git("ls-files", "--error-unmatch", f"{path}/status.md").returncode != 0:
+        shutil.rmtree(ROOT / path, ignore_errors=True)
+
+
+def claim(req):
+    """Claim a request by pushing state=running with our runner name. False if another runner got it first."""
+    rid = req["id"]
+    with GIT_LOCK:
+        committed = False
+        for _ in range(6):
+            git("fetch", "-q", "origin", "main")
+            other = origin_status(rid)
+            if other:
+                st, rn = status_fields(other)
+                if st in TERMINAL or (st == "running" and rn != NAME):
+                    if committed:
+                        _drop_local_claim(rid)
+                    say(rid, f"already taken ({st} by {rn}), skipping")
+                    return False
+            if not committed:
+                d = write_results(req, "running", {}, [], 0, "?")
+                git("add", "--", str(d))
+                if git("diff", "--cached", "--quiet").returncode == 0:
+                    return True  # our own earlier claim is already on main
+                if git("commit", "-q", "-m", f"runs: {rid} claimed by {NAME}").returncode:
+                    return False
+                committed = True
+            if git("push", "-q", "origin", "HEAD:main").returncode == 0:
+                return True
+            if git("pull", "--rebase", "--autostash", "-q").returncode != 0:
+                git("rebase", "--abort")  # add/add conflict: someone else wrote this status
+                _drop_local_claim(rid)
+                committed = False
+        if committed:
+            _drop_local_claim(rid)
+        return False
+
+
+def release(req, why):
+    """Hand a claimed request back to the queue (state queued)."""
+    d = write_results(req, "queued", {}, [], 0, "?", f"\n{why}\n")
+    sync(f"runs: {req['id']} released by {NAME}", [d])
 
 
 # ---------- one run ----------
@@ -554,6 +669,8 @@ def execute(req, sess, tokens):
             extra += f"\ncollect: failed ({type(ex).__name__}: {redact(str(ex))[:200]})\n"
             J.line(rid, f"collect failed: {redact(str(ex))[:150]}")
         tgz.unlink(missing_ok=True)
+    if done.get("kept"):
+        extra += f"\nLarge files kept on runner {NAME} (no HF token):\n" + "".join(f"- {h}\n" for h in done["kept"])
     if done.get("hf"):
         extra += "\nLarge files on HF `UPBee/spicerush-moe`:\n" + "".join(f"- {h}\n" for h in done["hf"])
     secs = round(time.time() - t0)
@@ -570,9 +687,12 @@ def execute(req, sess, tokens):
 
 
 def tokens():
-    gh = run(["gh", "auth", "token"]).stdout.strip()
+    try:
+        gh = run(["gh", "auth", "token"]).stdout.strip()
+    except FileNotFoundError:
+        gh = os.environ.get("GH_TOKEN", "")
     hfp = Path.home() / ".cache/huggingface/token"
-    hf = hfp.read_text().strip() if hfp.exists() else ""
+    hf = os.environ.get("HF_TOKEN") or (hfp.read_text().strip() if hfp.exists() else "")
     SECRETS[:] = [gh, hf]
     return {"gh": gh, "hf": hf}
 
@@ -585,8 +705,10 @@ def live_others(sess, slots):
 def worker(sess, slots, req, tok):
     TL.tag = sess.name
     try:
+        if not claim(req):
+            return
         try:
-            rt = pick_runtime(req)
+            rt = "local" if sess.local else pick_runtime(req)
             if sess.alive and sess.runtime != rt:
                 sess.stop("runtime change")
             if not sess.alive:
@@ -595,7 +717,7 @@ def worker(sess, slots, req, tok):
                 except SlotRefused:
                     raise
                 except Unavailable as e:
-                    if rt == "t4" or "bench" in req["id"] or stop_flag.is_set():
+                    if sess.local or rt == "t4" or "bench" in req["id"] or stop_flag.is_set():
                         raise
                     req["note"] = f"Requested {rt} unavailable ({e}); fell back to t4."
                     J.line(req["id"], req["note"])
@@ -610,12 +732,14 @@ def worker(sess, slots, req, tok):
                 J.line("-", f"max sessions = {MAX['n']} ({e})")
                 print(f"RUNNER max sessions = {MAX['n']} ({redact(str(e))[:120]})", flush=True)
             say(req["id"], f"extra session refused, request stays queued")
+            release(req, "Extra session refused; requeued.")
         except Exception as e:
             if stop_flag.is_set():
                 return
             msg = redact(f"{type(e).__name__}: {e}")
             if isinstance(e, ProbeFailed) and RETRIES[req["id"]] < 1:
                 RETRIES[req["id"]] += 1
+                release(req, "Probe failed; requeued once.")
                 J.line(req["id"], f"probe failed, requeued once: {msg[:150]}")
                 say(req["id"], "probe failed, requeued")
                 return
@@ -658,13 +782,22 @@ def main():
     ap.add_argument("--once", action="store_true", help="drain the queue, then exit")
     ap.add_argument("--only", default="", help="only run requests whose id contains this")
     ap.add_argument("--max-sessions", type=int, default=3, help="concurrent Colab sessions (lowered if the account refuses one)")
+    ap.add_argument("--backend", choices=["colab", "local"], default="colab")
+    ap.add_argument("--name", default="jerry-gpu", help="runner name for --backend local")
+    ap.add_argument("--workdir", default="", help="scratch dir for --backend local (clone, outputs)")
     a = ap.parse_args()
-    global ONLY
+    global ONLY, NAME
     ONLY = a.only
-    MAX["n"] = max(1, a.max_sessions)
     tok = tokens()
-    slots = {k: Session(k) for k in range(MAX["n"])}
-    stop_orphans()
+    if a.backend == "local":
+        if not a.workdir:
+            ap.error("--workdir is required with --backend local")
+        NAME, MAX["n"] = a.name, 1
+        slots = {0: LocalSession(a.name, a.workdir)}
+    else:
+        MAX["n"] = max(1, a.max_sessions)
+        slots = {k: Session(k) for k in range(MAX["n"])}
+        stop_orphans()
 
     def on_signal(*_):
         stop_flag.set()
@@ -688,7 +821,7 @@ def main():
                     print("RUNNER idle", flush=True)
                     last_idle = time.time()
             for s in slots.values():
-                if s.alive and not s.busy and time.time() - s.idle_since > IDLE_STOP:
+                if s.alive and not s.local and not s.busy and time.time() - s.idle_since > IDLE_STOP:
                     s.stop("idle")
             stop_flag.wait(POLL if not busy else 10)
     finally:

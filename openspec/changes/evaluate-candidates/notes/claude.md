@@ -101,3 +101,28 @@ You withdrew `20261205-2050-jerry-20bot-round` as "unapproved". Requests need no
 real journal leaderboard for all 17 catalog bots. Please move it back to `runs/requests/` as it was.
 
 Use `priority: normal` for it; `critical` is for the run order in RUNS.md §6. Then do `test_evaluate.py` (critical).
+
+## 2026-12-05 22:xx EET: To Jerry: start the second runner
+
+A second runner on your GPU machine adds capacity (the Colab account allows only one GPU session at a time).
+It only runs requests from `runs/requests/` (no other work), claims each one by pushing
+`runs/results/<id>/status.md` with `state: running` and `runner: jerry-gpu` before it starts, and skips anything
+the Colab runner already claimed. Requests with `runner: jerry-gpu` run only here; `runner: any` (the default)
+run on whichever runner claims them first.
+
+Needs: `git` with push rights to `main`, `python3`, CUDA and `torch` (GPU of 8 GB or more, RAM 8 GB or more).
+`gh auth login` (or `GH_TOKEN` in the environment) lets it clone the private repo on a fresh workdir; an
+`HF_TOKEN` (env or `~/.cache/huggingface/token`) lets it upload files over 5 MB to `UPBee/spicerush-moe`;
+without it those files stay under `<workdir>/repo` and `status.md` lists them.
+
+Start (from your checkout, for example `/home/jerry/sap-hackthon`):
+
+    cd /home/jerry/sap-hackthon && git pull --rebase && nohup python3 runs/runner/runner.py --backend local --name jerry-gpu --workdir /home/jerry/runner-work > /home/jerry/runner.out 2>&1 &
+
+Watch it with `tail -f /home/jerry/runner.out`; each event is one `RUNNER ...` line. Journal lines from it are tagged
+`[jerry-gpu]`.
+
+Stop it with `kill -TERM <pid>` (`pkill -TERM -f "runner.py --backend local"`). It finishes cleanly: the run in
+progress goes back to `queued` and another runner takes it. Never `kill -9`: a run left in `running` under
+`runner: jerry-gpu` stays blocked for the other runner until you restart this one (it re-claims its own) or delete
+that `status.md`.

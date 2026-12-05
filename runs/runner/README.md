@@ -20,3 +20,9 @@ Secrets: the GitHub token goes to the VM only as an env var (git `extraheader`, 
 ## Parallel sessions
 
 `--max-sessions N` (default 3) runs up to N requests at once, one worker thread and one Colab session (`spicerush-runner-<k>`) each; a free session with the right runtime is reused first. Git writes and journal appends are serialized by one lock (pull --rebase, retry, never force); journal lines are tagged `[session]`. If an extra session is refused (precondition failed, quota, timeout), the cap drops to the number of live sessions, `RUNNER max sessions = <n>` is logged once (stdout and journal), and the request stays queued; that is how the account limit is learned. At startup the runner stops every `spicerush-runner*` session and orphan `[?]` assignments. CU per run and per session is approximate while several sessions are live (the balance delta includes the others).
+
+## Local backend and claiming
+
+`--backend local --name jerry-gpu --workdir DIR` runs requests on this machine: it executes `remote.py` as a subprocess (clone under `DIR/repo`, pip install only when the requirements hash is new, `bash -lc` commands with timeout, collect, journal batches, HF upload if a token is set, else big files stay in place and `status.md` lists them). One request at a time; journal lines are tagged with `--name`. No Colab calls, no CU accounting.
+
+Every request is claimed before it runs (both backends): the runner commits `runs/results/<id>/status.md` with `state: running` and `runner: <name>`, then pushes. If the push is rejected it pulls; if another runner got there first (running under another name, or terminal) it drops its local commit and takes the next request. A status that says `running` under another runner is skipped; a status with no `runner:` line counts as `colab`. Request field `runner: colab|jerry-gpu|any` (default any) restricts who may run it. Released requests (extra session refused, probe retry) go back to `state: queued`.

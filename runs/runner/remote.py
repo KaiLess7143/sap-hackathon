@@ -1,14 +1,20 @@
 # Runs on the Colab VM (sent with `colab exec -f`). Spec arrives in env RUN_SPEC (JSON);
 # GH_TOKEN / HF_TOKEN arrive as env vars. Protocol: lines starting "##R " are JSON events
 # for the local runner; everything else is plain output.
-import base64, glob, hashlib, json, os, signal, subprocess, tarfile, threading, time
+import base64, glob, hashlib, json, os, signal, subprocess, sys, tarfile, threading, time
 
 spec = json.loads(os.environ["RUN_SPEC"])
 GH = os.environ.pop("GH_TOKEN", "")
 HF = os.environ.get("HF_TOKEN", "")
-REPO = "/content/repo"
-OUT = "/content/out"
+WORK = os.environ.get("RUN_WORKDIR", "/content")  # /content on Colab; the local backend sets it
+REPO = WORK + "/repo"
+OUT = WORK + "/out"
 os.makedirs(OUT, exist_ok=True)
+# make `python` resolve on machines that only have python3
+os.makedirs(WORK + "/bin", exist_ok=True)
+if not os.path.exists(WORK + "/bin/python"):
+    os.symlink(sys.executable, WORK + "/bin/python")
+os.environ["PATH"] = WORK + "/bin:" + os.environ["PATH"]
 
 
 def ev(**kw):
@@ -58,7 +64,7 @@ if spec["mode"] == "probe":
 rid = spec["id"]
 state = "passed"
 auth = base64.b64encode(f"x-access-token:{GH}".encode()).decode()
-git = f'git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic {auth}"'
+git = f'git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic {auth}"' if GH else "git"
 url = f"https://github.com/{spec['repo']}.git"
 ref = spec["commit"]
 rc = 0
@@ -77,11 +83,11 @@ ev(ev="commit", sha=out(f"cd {REPO} && git rev-parse HEAD"))
 req = f"{REPO}/bot/training/requirements.txt"
 if os.path.exists(req):
     h = hashlib.sha256(open(req, "rb").read()).hexdigest()[:16]
-    mark = f"/content/.req_{h}"
+    mark = f"{WORK}/.req_{h}"
     if os.path.exists(mark):
         print("requirements unchanged: skip pip install")
     else:
-        rc = sh(f"pip install -q -r {req}", timeout=left())
+        rc = sh(f"{sys.executable} -m pip install -q -r {req}", timeout=left())
         if rc == 0:
             open(mark, "w").close()
         else:
@@ -103,7 +109,7 @@ def render_batches(final=False):
         n = bstate["n"]
         od = f"{OUT}/journal/batch-{n:03d}"
         os.makedirs(od, exist_ok=True)
-        r = subprocess.run(["nice", "-n", "19", "python", "-m", "runs.journal.render", "--games", gdir, "--out", od, "--batch", str(n)],
+        r = subprocess.run(["nice", "-n", "19", sys.executable, "-m", "runs.journal.render", "--games", gdir, "--out", od, "--batch", str(n)],
                            cwd=REPO, capture_output=True, text=True)
         if r.returncode != 0:
             if "No module named" in r.stderr and "render" in r.stderr:
@@ -161,13 +167,15 @@ for p in spec.get("collect", []):
     files = [full] if os.path.isfile(full) else [os.path.join(d, f) for d, _, fs in os.walk(full) for f in fs]
     for f in files:
         (big if os.path.getsize(f) > 5_000_000 else small).append(f)
-hf_links = []
-if big:
+hf_links, kept = [], []
+if big and not HF:
+    kept = big  # no HF token: leave the files where they are
+elif big:
     try:
         try:
             from huggingface_hub import HfApi
         except ImportError:
-            sh("pip install -q huggingface_hub")
+            sh(f"{sys.executable} -m pip install -q huggingface_hub")
             from huggingface_hub import HfApi
         api = HfApi(token=HF)
         for f in big:
@@ -183,4 +191,4 @@ if small:
     with tarfile.open(tar, "w:gz") as tf:
         for f in small:
             tf.add(f, arcname=os.path.relpath(f, REPO))
-ev(ev="done", state=state, rc=rc, tar=tar, hf=hf_links, games=len(glob.glob(gdir + "/*.json")))
+ev(ev="done", state=state, rc=rc, tar=tar, hf=hf_links, kept=kept, games=len(glob.glob(gdir + "/*.json")))

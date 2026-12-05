@@ -10,8 +10,10 @@ training on a laptop.
   three laptops: Patrick's, Jerry's and Kayus's.
 - **All execution runs on Colab**, through one central runner on Patrick's laptop (the `colab` CLI,
   Patrick's compute units). Agents request runs; they never open Colab sessions themselves.
-- **One exception: real-server games.** After the candidate MoE has played 50 simulated games
-  (step R9 below), Jerry runs the real-server games on his own GPU machine.
+- **Exceptions on Jerry's machine:** (1) real-server games: after the candidate MoE has played 50
+  simulated games (step R9 below), Jerry runs them on his own GPU machine; (2) the second runner
+  (`runner.py --backend local --name jerry-gpu`), which only executes queue requests (no other work).
+  The Colab account allows one GPU session at a time, so this second runner adds capacity.
 
 ## 2. Runtime choice
 
@@ -37,6 +39,7 @@ author:   kayus | jerry | patrick
 commit:   <sha>        # or main; the runner checks out exactly this
 runtime:  t4 | l4 | a100 | auto        # GPU only; auto = the COMPUTE.md choice for this stage
 stage:    rN                           # optional; with runtime auto, the COMPUTE.md row looked up (default: the run id)
+runner:   colab | jerry-gpu | any          # optional, default any; long PPO runs suit jerry-gpu
 timeout:  30m
 priority: critical | normal             # critical = on the pipeline path (section 6)
 commands:
