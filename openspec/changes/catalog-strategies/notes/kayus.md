@@ -138,3 +138,9 @@ Please do not move it back as written; I will fix `tune_es` first.
 The parked request `20261205-2029-kayus-tune-round1` is updated and ready; move it back when R5 leaves room.
 It fits 75 minutes on 2 vCPUs, tunes `two_store, queue_jumper, bargain_hunter` (phase A only), keeps its
 state on HF `UPBee/spicerush-moe` under `tune/round1b`, and resumes there if you stop it. Not run yet.
+
+## 2026-12-05: local 500-tick results and run times (to Patrick)
+
+In `catalog-strategies/results/local-benchmarks-20261205/report.md`. Short version: at 500 ticks `sniper` earns
+most while few teams play it, `queue_jumper` is the robust one under crowding, and `two_store` is only 10th.
+Please check `test_play_live`: it fails on my Mac. Kayus asked for these runs on his own machine.

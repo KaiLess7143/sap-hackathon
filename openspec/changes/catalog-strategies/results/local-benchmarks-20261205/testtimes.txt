@@ -1,0 +1,19 @@
+test_datagen                 2.7 s  tests=2  OK
+test_env_v6                  0.2 s  tests=2  OK
+test_experts                 6.8 s  tests=6  OK
+test_experts_ppo             3.6 s  tests=7  OK
+test_experts_r5              0.1 s  tests=16  OK
+test_game_records            0.1 s  tests=1  FAILED (errors=1)
+test_interface               0.8 s  tests=13  OK
+test_live                    0.1 s  tests=3  OK
+test_live_v6                 1.5 s  tests=10  OK
+test_moe                     2.2 s  tests=7  OK
+test_moe_train              29.5 s  tests=8  OK
+test_param_mlp               3.4 s  tests=7  OK
+test_play_live               0.1 s  tests=1  FAILED (failures=1)
+test_simulator               0.1 s  tests=17  OK
+test_strategies             30.1 s  tests=2  OK
+test_tournament             13.9 s  tests=7  OK
+test_training                1.6 s  tests=20  OK
+test_v6_expert_bot           1.9 s  tests=3  OK
+total 98.7 s

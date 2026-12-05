@@ -1,0 +1,24 @@
+1 core: 1.25 s total; per game mean 0.062 min 0.061 max 0.067
+10 processes: 0.45 s total (includes process start)
+same results in both runs: True
+| bot | mean net worth | median | mean rank | wins | with store |
+| champion | 136,364 | 133,388 | 6.4 | 2 | 20/20 |
+| two_store | 136,260 | 140,710 | 5.5 | 3 | 20/20 |
+| monopoly_hunter | 136,205 | 134,604 | 5.0 | 4 | 20/20 |
+| queue_jumper | 133,986 | 125,466 | 6.6 | 2 | 20/20 |
+| secure_first | 131,063 | 134,969 | 6.5 | 1 | 20/20 |
+| dnq_guard | 127,374 | 118,464 | 8.9 | 4 | 13/20 |
+| cash_fortress | 123,058 | 121,624 | 7.8 | 0 | 20/20 |
+| margin_shield | 122,900 | 121,100 | 8.2 | 0 | 20/20 |
+| adaptive_inc | 120,807 | 118,534 | 9.3 | 1 | 16/20 |
+| value | 118,333 | 116,464 | 9.5 | 1 | 13/20 |
+| bargain_hunter | 117,781 | 103,624 | 10.3 | 0 | 11/20 |
+| rival_reader | 115,766 | 100,572 | 10.9 | 1 | 11/20 |
+| adaptive_snipe | 115,274 | 108,706 | 10.8 | 0 | 12/20 |
+| lean_jit | 115,212 | 109,595 | 11.1 | 0 | 20/20 |
+| value_aggr | 114,326 | 114,379 | 10.7 | 0 | 20/20 |
+| sniper | 110,882 | 100,000 | 12.4 | 1 | 6/20 |
+| bigzone_fighter | 103,115 | 100,232 | 13.4 | 0 | 20/20 |
+| multi_supplier | 78,204 | 76,528 | 17.7 | 0 | 20/20 |
+| adaptive | 39,387 | 36,229 | 19.0 | 0 | 20/20 |
+| strong | 9,812 | 9,490 | 19.9 | 0 | 20/20 |
