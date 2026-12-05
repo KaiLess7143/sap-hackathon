@@ -55,9 +55,11 @@ OpenSpec change-ul pentru simulatorul vectorizat este creat în
 `openspec/changes/gpu-vectorized-simulator/`. Primul kernel market și tranziția de tick pentru
 contracte sunt implementate; testul folosește 32 de stări randomizate pe CPU și CUDA, plus un
 fixture exact pentru tie-break-ul între zone. Am adăugat și primul nucleu de contracte fixe:
-livrare, expirare a cozii, activare după preț/ID și eliberarea capacității la expirarea contractelor active. Testele
-diferențiale pentru șase tickuri din scenariul de capacitate/coadă trec pe CPU și CUDA. `test_torch_market`
-are 3 teste; împreună cu `test_evaluate` sunt 9 teste, toate trecute.
+livrare, expirare a cozii, activare după preț/ID și eliberarea capacității la expirarea contractelor
+active. Am adăugat semnare/anulare batch cu limite pe echipă, slot fix și rambursare cu penalizare
+integer-floor. Testele diferențiale pentru șase tickuri coadă/capacitate, refunds și acțiuni valide/
+respinse trec pe CPU și CUDA. `test_torch_market` are acum 5 teste; împreună cu `test_evaluate` sunt
+11 teste, toate trecute.
 Codul kernelurilor este în `bot/training/simulator/torch_market.py` și
 `bot/training/simulator/torch_contracts.py`; benchmarkul reproductibil este
 `python -m bot.training.simulator.bench_torch_market`.
@@ -74,7 +76,6 @@ Microbenchmarkul kernelului (50 tickuri măsurate după 10 warmup, i5-7400 / GTX
 | 256 | n/a | 152,680 | CUDA batch throughput |
 
 Aceste cifre măsoară doar o tranziție de piață și nu reprezintă jocuri/secundă sau throughput de
-antrenare. Nucleul de tick pentru contracte este verificat pe CPU și CUDA, însă semnarea/anularea,
-rambursările, licitațiile, observațiile, oponenții și collectorul PPO nu sunt încă integrate într-un
-`TorchBatchEnv`. Nu reluăm antrenamentul până când acele părți sunt conectate și trec testele de
-paritate.
+antrenare. Tick lifecycle-ul și semnarea/anularea contractelor sunt verificate pe CPU și CUDA.
+Licitațiile, observațiile, oponenții și collectorul PPO nu sunt încă integrate într-un `TorchBatchEnv`.
+Nu reluăm antrenamentul până când acele părți sunt conectate și trec testele de paritate.

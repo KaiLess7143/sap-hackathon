@@ -13,7 +13,7 @@
 - [ ] 2.1 Implement per-environment team/store state and deterministic seeded reset.
 - [x] 2.2 Implement fixed-slot contract tensors and tick lifecycle: delivery, queued expiry,
   offered-price/ID activation priority, active expiry, and supplier-capacity release.
-- [ ] 2.3 Implement contract creation/cancellation actions, refunds, team limits, and explicit slot
+- [x] 2.3 Implement contract creation/cancellation actions, refunds, team limits, and explicit slot
   overflow handling.
 - [ ] 2.4 Implement timed sequential and zone-parallel auctions, bid cooldown/history, close order,
   affordability fallback, and store qualification.
