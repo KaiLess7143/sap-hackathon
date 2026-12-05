@@ -1,0 +1,529 @@
+LIVE 23:10:06 start bot=rule:champion team=UPBee server=https://sap-hackathon-2026.durlea.com game=practice fixed dir=/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/runs/live/20261205T211006Z-champion-UPBee-resume500
+LIVE 23:10:10 fallback: champion (capacity: stores: 40 exceeds cap 32)
+LIVE 23:10:12 rtt ms: median=90.0 p99=239.4 -> snipe delta=259 ms
+LIVE 23:10:12 model load 0 ms; agent=Champion (fallback active)
+LIVE 23:10:12 team=UPBee phase=PLAYING teams={'UPBee': 0, 'Andrei': 1, 'Anise House': 2, 'Cardamom House': 3, 'Clove House': 4, 'Cumin House': 5, 'Fennel House': 6, 'Mace House': 7, 'Moto1': 8, 'Nutmeg House': 9, 'Octabot': 10, 'Razvan 1': 11, 'Razvan2': 12, 'Stefan 1': 13, 'Stefan 2': 14, 'Sumac House': 15, 'UPBee2': 16, 'Wildcard1': 17, 'Wildcard2': 18, 'moto2': 19}
+LIVE 23:10:12 tick=271 price store=Outpost 21 62 -> 200 
+LIVE 23:10:12 tick=271 contract {'supplierId': 6, 'storeId': 21, 'quantityPerTick': 13, 'offeredPrice': 22, 'durationTicks': 50} -> 200 
+LIVE 23:10:12 tick=271 price store=Outpost 38 62 -> 200 
+LIVE 23:10:12 tick=271 contract {'supplierId': 6, 'storeId': 38, 'quantityPerTick': 13, 'offeredPrice': 22, 'durationTicks': 50} -> 200 
+LIVE 23:10:12 tick=271 decision 365.7 ms (fallback)
+LIVE 23:10:12 playing tick=271 action=None sent=4 471 ms
+LIVE 23:10:14 tick=272 price store=Outpost 21 43 -> 200 
+LIVE 23:10:14 tick=272 price store=Outpost 38 43 -> 200 
+LIVE 23:10:14 tick=272 decision 266.6 ms (fallback)
+LIVE 23:10:14 playing tick=272 action=None sent=2 356 ms
+LIVE 23:10:16 tick=273 decision 0.5 ms (fallback)
+LIVE 23:10:16 playing tick=273 action=None sent=0 87 ms
+LIVE 23:10:18 tick=274 price store=Outpost 38 42 -> 200 
+LIVE 23:10:18 tick=274 decision 125.3 ms (fallback)
+LIVE 23:10:18 playing tick=274 action=None sent=1 211 ms
+LIVE 23:10:20 tick=275 decision 0.2 ms (fallback)
+LIVE 23:10:20 playing tick=275 action=None sent=0 93 ms
+LIVE 23:10:22 tick=276 price store=Outpost 21 42 -> 200 
+LIVE 23:10:22 tick=276 decision 89.0 ms (fallback)
+LIVE 23:10:22 playing tick=276 action=None sent=1 163 ms
+LIVE 23:10:24 tick=277 decision 0.2 ms (fallback)
+LIVE 23:10:24 playing tick=277 action=None sent=0 92 ms
+LIVE 23:10:26 tick=278 price store=Outpost 38 43 -> 200 
+LIVE 23:10:26 tick=278 decision 70.9 ms (fallback)
+LIVE 23:10:26 playing tick=278 action=None sent=1 161 ms
+LIVE 23:10:28 tick=279 decision 0.2 ms (fallback)
+LIVE 23:10:28 playing tick=279 action=None sent=0 141 ms
+LIVE 23:10:30 tick=280 decision 0.2 ms (fallback)
+LIVE 23:10:30 playing tick=280 action=None sent=0 119 ms
+LIVE 23:10:33 tick=281 price store=Outpost 21 43 -> 200 
+LIVE 23:10:33 tick=281 price store=Outpost 38 42 -> 200 
+LIVE 23:10:33 tick=281 decision 775.8 ms (fallback)
+LIVE 23:10:33 playing tick=281 action=None sent=2 959 ms
+LIVE 23:10:34 tick=282 decision 0.1 ms (fallback)
+LIVE 23:10:34 playing tick=282 action=None sent=0 78 ms
+LIVE 23:10:36 tick=283 decision 0.1 ms (fallback)
+LIVE 23:10:36 playing tick=283 action=None sent=0 106 ms
+LIVE 23:10:38 tick=284 decision 0.2 ms (fallback)
+LIVE 23:10:38 playing tick=284 action=None sent=0 77 ms
+LIVE 23:10:40 tick=285 price store=Outpost 21 42 -> 200 
+LIVE 23:10:40 tick=285 price store=Outpost 38 41 -> 200 
+LIVE 23:10:40 tick=285 decision 158.9 ms (fallback)
+LIVE 23:10:40 playing tick=285 action=None sent=2 229 ms
+LIVE 23:10:42 tick=286 decision 0.2 ms (fallback)
+LIVE 23:10:42 playing tick=286 action=None sent=0 71 ms
+LIVE 23:10:44 tick=287 decision 0.2 ms (fallback)
+LIVE 23:10:44 playing tick=287 action=None sent=0 90 ms
+LIVE 23:10:46 tick=288 decision 0.2 ms (fallback)
+LIVE 23:10:46 playing tick=288 action=None sent=0 153 ms
+LIVE 23:10:48 tick=289 price store=Outpost 38 40 -> 200 
+LIVE 23:10:48 tick=289 decision 86.2 ms (fallback)
+LIVE 23:10:48 playing tick=289 action=None sent=1 168 ms
+LIVE 23:10:50 tick=290 decision 0.1 ms (fallback)
+LIVE 23:10:50 playing tick=290 action=None sent=0 64 ms
+LIVE 23:10:52 tick=291 price store=Outpost 21 41 -> 200 
+LIVE 23:10:52 tick=291 decision 63.4 ms (fallback)
+LIVE 23:10:52 playing tick=291 action=None sent=1 158 ms
+LIVE 23:10:54 tick=292 decision 0.1 ms (fallback)
+LIVE 23:10:54 playing tick=292 action=None sent=0 103 ms
+LIVE 23:10:56 tick=293 decision 0.1 ms (fallback)
+LIVE 23:10:56 playing tick=293 action=None sent=0 88 ms
+LIVE 23:10:58 tick=294 price store=Outpost 38 41 -> 200 
+LIVE 23:10:58 tick=294 decision 65.6 ms (fallback)
+LIVE 23:10:58 playing tick=294 action=None sent=1 172 ms
+LIVE 23:11:01 tick=295 decision 0.4 ms (fallback)
+LIVE 23:11:01 playing tick=295 action=None sent=0 586 ms
+LIVE 23:11:02 tick=296 decision 0.2 ms (fallback)
+LIVE 23:11:02 playing tick=296 action=None sent=0 84 ms
+LIVE 23:11:04 tick=297 decision 0.1 ms (fallback)
+LIVE 23:11:04 playing tick=297 action=None sent=0 81 ms
+LIVE 23:11:06 tick=298 decision 0.2 ms (fallback)
+LIVE 23:11:06 playing tick=298 action=None sent=0 81 ms
+LIVE 23:11:08 tick=299 price store=Outpost 38 40 -> 200 
+LIVE 23:11:08 tick=299 decision 81.7 ms (fallback)
+LIVE 23:11:08 playing tick=299 action=None sent=1 180 ms
+LIVE 23:11:10 tick=300 decision 0.2 ms (fallback)
+LIVE 23:11:10 playing tick=300 action=None sent=0 83 ms
+LIVE 23:11:12 tick=301 decision 0.2 ms (fallback)
+LIVE 23:11:12 playing tick=301 action=None sent=0 92 ms
+LIVE 23:11:14 tick=302 decision 0.2 ms (fallback)
+LIVE 23:11:14 playing tick=302 action=None sent=0 126 ms
+LIVE 23:11:16 tick=303 decision 0.1 ms (fallback)
+LIVE 23:11:16 playing tick=303 action=None sent=0 80 ms
+LIVE 23:11:18 tick=304 decision 0.1 ms (fallback)
+LIVE 23:11:18 playing tick=304 action=None sent=0 77 ms
+LIVE 23:11:20 tick=305 decision 0.2 ms (fallback)
+LIVE 23:11:20 playing tick=305 action=None sent=0 84 ms
+LIVE 23:11:22 tick=306 decision 0.2 ms (fallback)
+LIVE 23:11:22 playing tick=306 action=None sent=0 115 ms
+LIVE 23:11:24 tick=307 decision 0.2 ms (fallback)
+LIVE 23:11:24 playing tick=307 action=None sent=0 91 ms
+LIVE 23:11:26 tick=308 decision 0.2 ms (fallback)
+LIVE 23:11:26 playing tick=308 action=None sent=0 97 ms
+LIVE 23:11:28 tick=309 decision 0.2 ms (fallback)
+LIVE 23:11:28 playing tick=309 action=None sent=0 160 ms
+LIVE 23:11:30 tick=310 decision 0.1 ms (fallback)
+LIVE 23:11:30 playing tick=310 action=None sent=0 92 ms
+LIVE 23:11:32 tick=311 decision 0.1 ms (fallback)
+LIVE 23:11:32 playing tick=311 action=None sent=0 68 ms
+LIVE 23:11:34 tick=312 decision 0.4 ms (fallback)
+LIVE 23:11:34 playing tick=312 action=None sent=0 150 ms
+LIVE 23:11:36 tick=313 decision 0.2 ms (fallback)
+LIVE 23:11:36 playing tick=313 action=None sent=0 93 ms
+LIVE 23:11:38 tick=314 decision 0.2 ms (fallback)
+LIVE 23:11:38 playing tick=314 action=None sent=0 85 ms
+LIVE 23:11:40 tick=315 decision 0.2 ms (fallback)
+LIVE 23:11:40 playing tick=315 action=None sent=0 88 ms
+LIVE 23:11:42 tick=316 decision 0.1 ms (fallback)
+LIVE 23:11:42 playing tick=316 action=None sent=0 176 ms
+LIVE 23:11:44 tick=317 decision 0.1 ms (fallback)
+LIVE 23:11:44 playing tick=317 action=None sent=0 86 ms
+LIVE 23:11:46 tick=318 decision 0.1 ms (fallback)
+LIVE 23:11:46 playing tick=318 action=None sent=0 96 ms
+LIVE 23:11:48 tick=319 decision 0.1 ms (fallback)
+LIVE 23:11:48 playing tick=319 action=None sent=0 71 ms
+LIVE 23:11:50 tick=320 cancel 3360 -> 200 
+LIVE 23:11:50 tick=320 cancel 3362 -> 200 
+LIVE 23:11:50 tick=320 decision 163.1 ms (fallback)
+LIVE 23:11:50 playing tick=320 action=None sent=2 254 ms
+LIVE 23:11:52 tick=321 decision 0.2 ms (fallback)
+LIVE 23:11:52 playing tick=321 action=None sent=0 104 ms
+LIVE 23:11:54 tick=322 decision 0.1 ms (fallback)
+LIVE 23:11:54 playing tick=322 action=None sent=0 68 ms
+LIVE 23:11:56 tick=323 decision 0.1 ms (fallback)
+LIVE 23:11:56 playing tick=323 action=None sent=0 165 ms
+LIVE 23:11:58 tick=324 decision 0.1 ms (fallback)
+LIVE 23:11:58 playing tick=324 action=None sent=0 97 ms
+LIVE 23:12:00 tick=325 decision 0.1 ms (fallback)
+LIVE 23:12:00 playing tick=325 action=None sent=0 69 ms
+LIVE 23:12:02 tick=326 decision 0.1 ms (fallback)
+LIVE 23:12:02 playing tick=326 action=None sent=0 70 ms
+LIVE 23:12:04 tick=327 decision 0.1 ms (fallback)
+LIVE 23:12:04 playing tick=327 action=None sent=0 69 ms
+LIVE 23:12:06 tick=328 contract {'supplierId': 7, 'storeId': 21, 'quantityPerTick': 11, 'offeredPrice': 22, 'durationTicks': 50} -> 200 
+LIVE 23:12:06 tick=328 decision 73.3 ms (fallback)
+LIVE 23:12:06 playing tick=328 action=None sent=1 162 ms
+LIVE 23:12:08 tick=329 decision 0.2 ms (fallback)
+LIVE 23:12:08 playing tick=329 action=None sent=0 97 ms
+LIVE 23:12:10 tick=330 decision 0.3 ms (fallback)
+LIVE 23:12:10 playing tick=330 action=None sent=0 200 ms
+LIVE 23:12:12 tick=331 decision 0.4 ms (fallback)
+LIVE 23:12:12 playing tick=331 action=None sent=0 133 ms
+LIVE 23:12:14 tick=332 decision 0.1 ms (fallback)
+LIVE 23:12:14 playing tick=332 action=None sent=0 97 ms
+LIVE 23:12:16 tick=333 decision 0.1 ms (fallback)
+LIVE 23:12:16 playing tick=333 action=None sent=0 92 ms
+LIVE 23:12:18 tick=334 contract {'supplierId': 7, 'storeId': 38, 'quantityPerTick': 8, 'offeredPrice': 22, 'durationTicks': 50} -> 200 
+LIVE 23:12:18 tick=334 decision 69.2 ms (fallback)
+LIVE 23:12:18 playing tick=334 action=None sent=1 146 ms
+LIVE 23:12:20 tick=335 decision 0.2 ms (fallback)
+LIVE 23:12:20 playing tick=335 action=None sent=0 87 ms
+LIVE 23:12:22 tick=336 decision 0.2 ms (fallback)
+LIVE 23:12:22 playing tick=336 action=None sent=0 82 ms
+LIVE 23:12:24 tick=337 decision 0.2 ms (fallback)
+LIVE 23:12:24 playing tick=337 action=None sent=0 219 ms
+LIVE 23:12:26 tick=338 price store=Outpost 38 41 -> 200 
+LIVE 23:12:26 tick=338 decision 74.1 ms (fallback)
+LIVE 23:12:26 playing tick=338 action=None sent=1 237 ms
+LIVE 23:12:28 tick=339 price store=Outpost 38 43 -> 200 
+LIVE 23:12:28 tick=339 decision 72.0 ms (fallback)
+LIVE 23:12:28 playing tick=339 action=None sent=1 169 ms
+LIVE 23:12:30 tick=340 decision 0.2 ms (fallback)
+LIVE 23:12:30 playing tick=340 action=None sent=0 101 ms
+LIVE 23:12:32 tick=341 decision 0.2 ms (fallback)
+LIVE 23:12:32 playing tick=341 action=None sent=0 69 ms
+LIVE 23:12:34 tick=342 decision 0.3 ms (fallback)
+LIVE 23:12:34 playing tick=342 action=None sent=0 80 ms
+LIVE 23:12:36 tick=343 decision 0.1 ms (fallback)
+LIVE 23:12:36 playing tick=343 action=None sent=0 97 ms
+LIVE 23:12:38 tick=344 decision 0.2 ms (fallback)
+LIVE 23:12:38 playing tick=344 action=None sent=0 84 ms
+LIVE 23:12:40 tick=345 decision 0.3 ms (fallback)
+LIVE 23:12:40 playing tick=345 action=None sent=0 141 ms
+LIVE 23:12:42 tick=346 decision 0.3 ms (fallback)
+LIVE 23:12:42 playing tick=346 action=None sent=0 98 ms
+LIVE 23:12:44 tick=347 decision 0.2 ms (fallback)
+LIVE 23:12:44 playing tick=347 action=None sent=0 88 ms
+LIVE 23:12:46 tick=348 decision 0.2 ms (fallback)
+LIVE 23:12:46 playing tick=348 action=None sent=0 91 ms
+LIVE 23:12:48 tick=349 decision 0.3 ms (fallback)
+LIVE 23:12:48 playing tick=349 action=None sent=0 95 ms
+LIVE 23:12:50 tick=350 decision 0.2 ms (fallback)
+LIVE 23:12:50 playing tick=350 action=None sent=0 105 ms
+LIVE 23:12:52 tick=351 decision 0.2 ms (fallback)
+LIVE 23:12:52 playing tick=351 action=None sent=0 69 ms
+LIVE 23:12:54 tick=352 decision 0.3 ms (fallback)
+LIVE 23:12:54 playing tick=352 action=None sent=0 163 ms
+LIVE 23:12:56 tick=353 decision 0.2 ms (fallback)
+LIVE 23:12:56 playing tick=353 action=None sent=0 98 ms
+LIVE 23:12:58 tick=354 decision 0.1 ms (fallback)
+LIVE 23:12:58 playing tick=354 action=None sent=0 77 ms
+LIVE 23:13:00 tick=355 decision 0.2 ms (fallback)
+LIVE 23:13:00 playing tick=355 action=None sent=0 103 ms
+LIVE 23:13:02 tick=356 decision 0.2 ms (fallback)
+LIVE 23:13:02 playing tick=356 action=None sent=0 88 ms
+LIVE 23:13:04 tick=357 decision 0.2 ms (fallback)
+LIVE 23:13:04 playing tick=357 action=None sent=0 98 ms
+LIVE 23:13:06 tick=358 decision 0.1 ms (fallback)
+LIVE 23:13:06 playing tick=358 action=None sent=0 91 ms
+LIVE 23:13:08 tick=359 decision 0.3 ms (fallback)
+LIVE 23:13:08 playing tick=359 action=None sent=0 162 ms
+LIVE 23:13:10 tick=360 decision 0.2 ms (fallback)
+LIVE 23:13:10 playing tick=360 action=None sent=0 110 ms
+LIVE 23:13:12 tick=361 decision 0.2 ms (fallback)
+LIVE 23:13:12 playing tick=361 action=None sent=0 97 ms
+LIVE 23:13:14 tick=362 decision 0.2 ms (fallback)
+LIVE 23:13:14 playing tick=362 action=None sent=0 137 ms
+LIVE 23:13:16 tick=363 decision 0.2 ms (fallback)
+LIVE 23:13:16 playing tick=363 action=None sent=0 89 ms
+LIVE 23:13:18 tick=364 decision 0.3 ms (fallback)
+LIVE 23:13:18 playing tick=364 action=None sent=0 96 ms
+LIVE 23:13:20 tick=365 decision 0.2 ms (fallback)
+LIVE 23:13:20 playing tick=365 action=None sent=0 133 ms
+LIVE 23:13:22 tick=366 decision 0.4 ms (fallback)
+LIVE 23:13:22 playing tick=366 action=None sent=0 549 ms
+LIVE 23:13:24 tick=367 decision 0.2 ms (fallback)
+LIVE 23:13:24 playing tick=367 action=None sent=0 141 ms
+LIVE 23:13:26 tick=368 decision 0.1 ms (fallback)
+LIVE 23:13:26 playing tick=368 action=None sent=0 105 ms
+LIVE 23:13:28 tick=369 price store=Outpost 38 41 -> 200 
+LIVE 23:13:28 tick=369 decision 61.5 ms (fallback)
+LIVE 23:13:28 playing tick=369 action=None sent=1 174 ms
+LIVE 23:13:30 tick=370 decision 0.2 ms (fallback)
+LIVE 23:13:30 playing tick=370 action=None sent=0 98 ms
+LIVE 23:13:32 tick=371 decision 0.2 ms (fallback)
+LIVE 23:13:32 playing tick=371 action=None sent=0 105 ms
+LIVE 23:13:34 tick=372 decision 0.2 ms (fallback)
+LIVE 23:13:34 playing tick=372 action=None sent=0 109 ms
+LIVE 23:13:36 tick=373 decision 0.4 ms (fallback)
+LIVE 23:13:36 playing tick=373 action=None sent=0 276 ms
+LIVE 23:13:38 tick=374 decision 0.2 ms (fallback)
+LIVE 23:13:38 playing tick=374 action=None sent=0 76 ms
+LIVE 23:13:40 tick=375 decision 0.2 ms (fallback)
+LIVE 23:13:40 playing tick=375 action=None sent=0 116 ms
+LIVE 23:13:42 tick=376 decision 0.3 ms (fallback)
+LIVE 23:13:42 playing tick=376 action=None sent=0 91 ms
+LIVE 23:13:44 tick=377 cancel 3821 -> 200 
+LIVE 23:13:44 tick=377 decision 98.2 ms (fallback)
+LIVE 23:13:44 playing tick=377 action=None sent=1 198 ms
+LIVE 23:13:46 tick=378 decision 0.1 ms (fallback)
+LIVE 23:13:46 playing tick=378 action=None sent=0 68 ms
+LIVE 23:13:48 tick=379 decision 0.2 ms (fallback)
+LIVE 23:13:48 playing tick=379 action=None sent=0 80 ms
+LIVE 23:13:50 tick=380 decision 0.3 ms (fallback)
+LIVE 23:13:50 playing tick=380 action=None sent=0 152 ms
+LIVE 23:13:52 tick=381 price store=Outpost 21 42 -> 200 
+LIVE 23:13:52 tick=381 contract {'supplierId': 6, 'storeId': 21, 'quantityPerTick': 12, 'offeredPrice': 22, 'durationTicks': 50} -> 200 
+LIVE 23:13:52 tick=381 decision 138.5 ms (fallback)
+LIVE 23:13:52 playing tick=381 action=None sent=2 229 ms
+LIVE 23:13:54 tick=382 price store=Outpost 21 41 -> 200 
+LIVE 23:13:54 tick=382 contract {'supplierId': 6, 'storeId': 38, 'quantityPerTick': 11, 'offeredPrice': 22, 'durationTicks': 50} -> 200 
+LIVE 23:13:54 tick=382 decision 129.7 ms (fallback)
+LIVE 23:13:54 playing tick=382 action=None sent=2 219 ms
+LIVE 23:13:56 tick=383 cancel 3857 -> 200 
+LIVE 23:13:56 tick=383 price store=Outpost 38 40 -> 200 
+LIVE 23:13:56 tick=383 decision 142.2 ms (fallback)
+LIVE 23:13:56 playing tick=383 action=None sent=2 274 ms
+LIVE 23:13:58 tick=384 decision 0.1 ms (fallback)
+LIVE 23:13:58 playing tick=384 action=None sent=0 81 ms
+LIVE 23:14:00 tick=385 decision 0.1 ms (fallback)
+LIVE 23:14:00 playing tick=385 action=None sent=0 104 ms
+LIVE 23:14:02 tick=386 decision 0.2 ms (fallback)
+LIVE 23:14:02 playing tick=386 action=None sent=0 109 ms
+LIVE 23:14:04 tick=387 decision 0.2 ms (fallback)
+LIVE 23:14:04 playing tick=387 action=None sent=0 105 ms
+LIVE 23:14:06 tick=388 decision 0.2 ms (fallback)
+LIVE 23:14:06 playing tick=388 action=None sent=0 93 ms
+LIVE 23:14:08 tick=389 decision 0.2 ms (fallback)
+LIVE 23:14:08 playing tick=389 action=None sent=0 89 ms
+LIVE 23:14:10 tick=390 decision 0.2 ms (fallback)
+LIVE 23:14:10 playing tick=390 action=None sent=0 87 ms
+LIVE 23:14:12 tick=391 decision 0.2 ms (fallback)
+LIVE 23:14:12 playing tick=391 action=None sent=0 85 ms
+LIVE 23:14:14 tick=392 decision 0.2 ms (fallback)
+LIVE 23:14:14 playing tick=392 action=None sent=0 93 ms
+LIVE 23:14:16 tick=393 decision 0.2 ms (fallback)
+LIVE 23:14:16 playing tick=393 action=None sent=0 97 ms
+LIVE 23:14:18 tick=394 decision 0.2 ms (fallback)
+LIVE 23:14:18 playing tick=394 action=None sent=0 84 ms
+LIVE 23:14:20 tick=395 decision 0.2 ms (fallback)
+LIVE 23:14:20 playing tick=395 action=None sent=0 141 ms
+LIVE 23:14:22 tick=396 decision 0.1 ms (fallback)
+LIVE 23:14:22 playing tick=396 action=None sent=0 61 ms
+LIVE 23:14:24 tick=397 decision 0.2 ms (fallback)
+LIVE 23:14:24 playing tick=397 action=None sent=0 80 ms
+LIVE 23:14:26 tick=398 decision 0.2 ms (fallback)
+LIVE 23:14:26 playing tick=398 action=None sent=0 92 ms
+LIVE 23:14:28 tick=399 decision 0.2 ms (fallback)
+LIVE 23:14:28 playing tick=399 action=None sent=0 140 ms
+LIVE 23:14:30 tick=400 decision 0.2 ms (fallback)
+LIVE 23:14:30 playing tick=400 action=None sent=0 92 ms
+LIVE 23:14:32 tick=401 decision 0.2 ms (fallback)
+LIVE 23:14:32 playing tick=401 action=None sent=0 418 ms
+LIVE 23:14:34 tick=402 decision 0.2 ms (fallback)
+LIVE 23:14:34 playing tick=402 action=None sent=0 167 ms
+LIVE 23:14:36 tick=403 decision 0.2 ms (fallback)
+LIVE 23:14:36 playing tick=403 action=None sent=0 89 ms
+LIVE 23:14:38 tick=404 decision 0.2 ms (fallback)
+LIVE 23:14:38 playing tick=404 action=None sent=0 90 ms
+LIVE 23:14:40 tick=405 decision 0.2 ms (fallback)
+LIVE 23:14:40 playing tick=405 action=None sent=0 104 ms
+LIVE 23:14:42 tick=406 decision 0.2 ms (fallback)
+LIVE 23:14:42 playing tick=406 action=None sent=0 98 ms
+LIVE 23:14:44 tick=407 decision 0.1 ms (fallback)
+LIVE 23:14:44 playing tick=407 action=None sent=0 81 ms
+LIVE 23:14:46 tick=408 decision 0.2 ms (fallback)
+LIVE 23:14:46 playing tick=408 action=None sent=0 89 ms
+LIVE 23:14:48 tick=409 decision 0.4 ms (fallback)
+LIVE 23:14:48 playing tick=409 action=None sent=0 417 ms
+LIVE 23:14:50 tick=410 decision 0.2 ms (fallback)
+LIVE 23:14:50 playing tick=410 action=None sent=0 102 ms
+LIVE 23:14:52 tick=411 decision 0.2 ms (fallback)
+LIVE 23:14:52 playing tick=411 action=None sent=0 94 ms
+LIVE 23:14:54 tick=412 decision 0.2 ms (fallback)
+LIVE 23:14:54 playing tick=412 action=None sent=0 82 ms
+LIVE 23:14:56 tick=413 decision 0.1 ms (fallback)
+LIVE 23:14:56 playing tick=413 action=None sent=0 83 ms
+LIVE 23:14:58 tick=414 decision 0.2 ms (fallback)
+LIVE 23:14:58 playing tick=414 action=None sent=0 68 ms
+LIVE 23:15:00 tick=415 price store=Outpost 21 42 -> 200 
+LIVE 23:15:00 tick=415 decision 138.5 ms (fallback)
+LIVE 23:15:00 playing tick=415 action=None sent=1 247 ms
+LIVE 23:15:02 tick=416 price store=Outpost 21 41 -> 200 
+LIVE 23:15:02 tick=416 decision 146.3 ms (fallback)
+LIVE 23:15:02 playing tick=416 action=None sent=1 313 ms
+LIVE 23:15:04 tick=417 decision 0.2 ms (fallback)
+LIVE 23:15:04 playing tick=417 action=None sent=0 194 ms
+LIVE 23:15:06 tick=418 decision 0.3 ms (fallback)
+LIVE 23:15:06 playing tick=418 action=None sent=0 583 ms
+LIVE 23:15:08 tick=419 decision 0.2 ms (fallback)
+LIVE 23:15:08 playing tick=419 action=None sent=0 95 ms
+LIVE 23:15:10 tick=420 decision 0.2 ms (fallback)
+LIVE 23:15:10 playing tick=420 action=None sent=0 379 ms
+LIVE 23:15:12 tick=421 price store=Outpost 21 42 -> 200 
+LIVE 23:15:12 tick=421 decision 404.8 ms (fallback)
+LIVE 23:15:12 playing tick=421 action=None sent=1 479 ms
+LIVE 23:15:14 tick=422 decision 0.1 ms (fallback)
+LIVE 23:15:14 playing tick=422 action=None sent=0 166 ms
+LIVE 23:15:16 tick=423 decision 0.1 ms (fallback)
+LIVE 23:15:16 playing tick=423 action=None sent=0 649 ms
+LIVE 23:15:18 tick=424 price store=Outpost 38 41 -> 200 
+LIVE 23:15:18 tick=424 decision 69.6 ms (fallback)
+LIVE 23:15:18 playing tick=424 action=None sent=1 164 ms
+LIVE 23:15:20 tick=425 decision 0.3 ms (fallback)
+LIVE 23:15:20 playing tick=425 action=None sent=0 107 ms
+LIVE 23:15:22 tick=426 decision 0.2 ms (fallback)
+LIVE 23:15:22 playing tick=426 action=None sent=0 91 ms
+LIVE 23:15:24 tick=427 decision 0.5 ms (fallback)
+LIVE 23:15:24 playing tick=427 action=None sent=0 76 ms
+LIVE 23:15:26 tick=428 decision 0.1 ms (fallback)
+LIVE 23:15:26 playing tick=428 action=None sent=0 86 ms
+LIVE 23:15:28 tick=429 decision 0.2 ms (fallback)
+LIVE 23:15:28 playing tick=429 action=None sent=0 84 ms
+LIVE 23:15:30 tick=430 cancel 4219 -> 200 
+LIVE 23:15:30 tick=430 decision 164.0 ms (fallback)
+LIVE 23:15:30 playing tick=430 action=None sent=1 334 ms
+LIVE 23:15:32 tick=431 cancel 4229 -> 200 
+LIVE 23:15:32 tick=431 decision 70.6 ms (fallback)
+LIVE 23:15:32 playing tick=431 action=None sent=1 154 ms
+LIVE 23:15:34 tick=432 decision 0.4 ms (fallback)
+LIVE 23:15:34 playing tick=432 action=None sent=0 95 ms
+LIVE 23:15:36 tick=433 decision 0.2 ms (fallback)
+LIVE 23:15:36 playing tick=433 action=None sent=0 118 ms
+LIVE 23:15:38 tick=434 decision 0.2 ms (fallback)
+LIVE 23:15:38 playing tick=434 action=None sent=0 79 ms
+LIVE 23:15:40 tick=435 decision 0.3 ms (fallback)
+LIVE 23:15:40 playing tick=435 action=None sent=0 114 ms
+LIVE 23:15:42 tick=436 decision 0.2 ms (fallback)
+LIVE 23:15:42 playing tick=436 action=None sent=0 76 ms
+LIVE 23:15:44 tick=437 decision 0.2 ms (fallback)
+LIVE 23:15:44 playing tick=437 action=None sent=0 97 ms
+LIVE 23:15:46 tick=438 decision 0.4 ms (fallback)
+LIVE 23:15:46 playing tick=438 action=None sent=0 156 ms
+LIVE 23:15:47 tick=439 decision 0.1 ms (fallback)
+LIVE 23:15:47 playing tick=439 action=None sent=0 68 ms
+LIVE 23:15:50 tick=440 contract {'supplierId': 6, 'storeId': 21, 'quantityPerTick': 7, 'offeredPrice': 22, 'durationTicks': 50} -> 200 
+LIVE 23:15:50 tick=440 decision 69.2 ms (fallback)
+LIVE 23:15:50 playing tick=440 action=None sent=1 154 ms
+LIVE 23:15:52 tick=441 decision 0.2 ms (fallback)
+LIVE 23:15:52 playing tick=441 action=None sent=0 103 ms
+LIVE 23:15:54 tick=442 contract {'supplierId': 6, 'storeId': 21, 'quantityPerTick': 4, 'offeredPrice': 22, 'durationTicks': 50} -> 200 
+LIVE 23:15:54 tick=442 decision 58.9 ms (fallback)
+LIVE 23:15:54 playing tick=442 action=None sent=1 122 ms
+LIVE 23:15:56 tick=443 decision 0.2 ms (fallback)
+LIVE 23:15:56 playing tick=443 action=None sent=0 86 ms
+LIVE 23:15:58 tick=444 decision 0.4 ms (fallback)
+LIVE 23:15:58 playing tick=444 action=None sent=0 192 ms
+LIVE 23:16:00 tick=445 price store=Outpost 38 40 -> 200 
+LIVE 23:16:00 tick=445 contract {'supplierId': 6, 'storeId': 38, 'quantityPerTick': 11, 'offeredPrice': 22, 'durationTicks': 50} -> 200 
+LIVE 23:16:00 tick=445 decision 173.6 ms (fallback)
+LIVE 23:16:00 playing tick=445 action=None sent=2 439 ms
+LIVE 23:16:02 tick=446 decision 0.2 ms (fallback)
+LIVE 23:16:02 playing tick=446 action=None sent=0 93 ms
+LIVE 23:16:04 tick=447 decision 0.3 ms (fallback)
+LIVE 23:16:04 playing tick=447 action=None sent=0 97 ms
+LIVE 23:16:06 tick=448 price store=Outpost 21 43 -> 200 
+LIVE 23:16:06 tick=448 decision 73.0 ms (fallback)
+LIVE 23:16:06 playing tick=448 action=None sent=1 159 ms
+LIVE 23:16:08 tick=449 decision 0.2 ms (fallback)
+LIVE 23:16:08 playing tick=449 action=None sent=0 88 ms
+LIVE 23:16:10 tick=450 decision 0.1 ms (fallback)
+LIVE 23:16:10 playing tick=450 action=None sent=0 67 ms
+LIVE 23:16:12 tick=451 price store=Outpost 21 42 -> 200 
+LIVE 23:16:12 tick=451 decision 270.2 ms (fallback)
+LIVE 23:16:12 playing tick=451 action=None sent=1 584 ms
+LIVE 23:16:14 tick=452 price store=Outpost 21 43 -> 200 
+LIVE 23:16:14 tick=452 decision 152.7 ms (fallback)
+LIVE 23:16:14 playing tick=452 action=None sent=1 308 ms
+LIVE 23:16:16 tick=453 decision 0.2 ms (fallback)
+LIVE 23:16:16 playing tick=453 action=None sent=0 94 ms
+LIVE 23:16:18 tick=454 price store=Outpost 38 41 -> 200 
+LIVE 23:16:18 tick=454 decision 73.2 ms (fallback)
+LIVE 23:16:18 playing tick=454 action=None sent=1 168 ms
+LIVE 23:16:20 tick=455 decision 0.2 ms (fallback)
+LIVE 23:16:20 playing tick=455 action=None sent=0 100 ms
+LIVE 23:16:22 tick=456 price store=Outpost 21 42 -> 200 
+LIVE 23:16:22 tick=456 decision 65.2 ms (fallback)
+LIVE 23:16:22 playing tick=456 action=None sent=1 146 ms
+LIVE 23:16:24 tick=457 price store=Outpost 21 43 -> 200 
+LIVE 23:16:24 tick=457 decision 75.4 ms (fallback)
+LIVE 23:16:24 playing tick=457 action=None sent=1 154 ms
+LIVE 23:16:26 tick=458 decision 0.2 ms (fallback)
+LIVE 23:16:26 playing tick=458 action=None sent=0 101 ms
+LIVE 23:16:28 tick=459 decision 0.3 ms (fallback)
+LIVE 23:16:28 playing tick=459 action=None sent=0 169 ms
+LIVE 23:16:30 tick=460 decision 0.2 ms (fallback)
+LIVE 23:16:30 playing tick=460 action=None sent=0 94 ms
+LIVE 23:16:32 tick=461 price store=Outpost 21 42 -> 200 
+LIVE 23:16:32 tick=461 decision 70.8 ms (fallback)
+LIVE 23:16:32 playing tick=461 action=None sent=1 164 ms
+LIVE 23:16:34 tick=462 price store=Outpost 21 43 -> 200 
+LIVE 23:16:34 tick=462 decision 65.6 ms (fallback)
+LIVE 23:16:34 playing tick=462 action=None sent=1 151 ms
+LIVE 23:16:36 tick=463 decision 0.2 ms (fallback)
+LIVE 23:16:36 playing tick=463 action=None sent=0 94 ms
+LIVE 23:16:38 tick=464 decision 0.2 ms (fallback)
+LIVE 23:16:38 playing tick=464 action=None sent=0 89 ms
+LIVE 23:16:40 tick=465 decision 0.2 ms (fallback)
+LIVE 23:16:40 playing tick=465 action=None sent=0 93 ms
+LIVE 23:16:42 tick=466 price store=Outpost 21 42 -> 200 
+LIVE 23:16:42 tick=466 decision 142.5 ms (fallback)
+LIVE 23:16:42 playing tick=466 action=None sent=1 230 ms
+LIVE 23:16:44 tick=467 price store=Outpost 21 43 -> 200 
+LIVE 23:16:44 tick=467 decision 70.4 ms (fallback)
+LIVE 23:16:44 playing tick=467 action=None sent=1 226 ms
+LIVE 23:16:46 tick=468 decision 0.2 ms (fallback)
+LIVE 23:16:46 playing tick=468 action=None sent=0 96 ms
+LIVE 23:16:48 tick=469 decision 0.2 ms (fallback)
+LIVE 23:16:48 playing tick=469 action=None sent=0 96 ms
+LIVE 23:16:50 tick=470 decision 0.2 ms (fallback)
+LIVE 23:16:50 playing tick=470 action=None sent=0 97 ms
+LIVE 23:16:52 tick=471 price store=Outpost 21 42 -> 200 
+LIVE 23:16:52 tick=471 price store=Outpost 38 42 -> 200 
+LIVE 23:16:52 tick=471 decision 138.9 ms (fallback)
+LIVE 23:16:52 playing tick=471 action=None sent=2 227 ms
+LIVE 23:16:54 tick=472 price store=Outpost 21 43 -> 200 
+LIVE 23:16:54 tick=472 decision 88.8 ms (fallback)
+LIVE 23:16:54 playing tick=472 action=None sent=1 188 ms
+LIVE 23:16:56 tick=473 decision 0.3 ms (fallback)
+LIVE 23:16:56 playing tick=473 action=None sent=0 142 ms
+LIVE 23:16:58 tick=474 decision 0.2 ms (fallback)
+LIVE 23:16:58 playing tick=474 action=None sent=0 101 ms
+LIVE 23:17:00 tick=475 decision 0.2 ms (fallback)
+LIVE 23:17:00 playing tick=475 action=None sent=0 91 ms
+LIVE 23:17:02 tick=476 price store=Outpost 21 42 -> 200 
+LIVE 23:17:02 tick=476 decision 68.8 ms (fallback)
+LIVE 23:17:02 playing tick=476 action=None sent=1 165 ms
+LIVE 23:17:04 tick=477 price store=Outpost 21 43 -> 200 
+LIVE 23:17:04 tick=477 decision 61.1 ms (fallback)
+LIVE 23:17:04 playing tick=477 action=None sent=1 152 ms
+LIVE 23:17:06 tick=478 decision 0.1 ms (fallback)
+LIVE 23:17:06 playing tick=478 action=None sent=0 72 ms
+LIVE 23:17:08 tick=479 decision 0.3 ms (fallback)
+LIVE 23:17:08 playing tick=479 action=None sent=0 85 ms
+LIVE 23:17:10 tick=480 decision 0.2 ms (fallback)
+LIVE 23:17:10 playing tick=480 action=None sent=0 84 ms
+LIVE 23:17:12 tick=481 decision 0.3 ms (fallback)
+LIVE 23:17:12 playing tick=481 action=None sent=0 293 ms
+LIVE 23:17:15 tick=482 decision 0.2 ms (fallback)
+LIVE 23:17:15 playing tick=482 action=None sent=0 1137 ms
+LIVE 23:17:16 tick=483 decision 0.1 ms (fallback)
+LIVE 23:17:16 playing tick=483 action=None sent=0 77 ms
+LIVE 23:17:18 tick=484 decision 0.1 ms (fallback)
+LIVE 23:17:18 playing tick=484 action=None sent=0 99 ms
+LIVE 23:17:20 tick=485 price store=Outpost 21 42 -> 200 
+LIVE 23:17:20 tick=485 decision 69.5 ms (fallback)
+LIVE 23:17:20 playing tick=485 action=None sent=1 156 ms
+LIVE 23:17:22 tick=486 price store=Outpost 21 43 -> 200 
+LIVE 23:17:22 tick=486 decision 66.8 ms (fallback)
+LIVE 23:17:22 playing tick=486 action=None sent=1 158 ms
+LIVE 23:17:24 tick=487 decision 0.2 ms (fallback)
+LIVE 23:17:24 playing tick=487 action=None sent=0 164 ms
+LIVE 23:17:26 tick=488 decision 0.2 ms (fallback)
+LIVE 23:17:26 playing tick=488 action=None sent=0 159 ms
+LIVE 23:17:28 tick=489 cancel 4641 -> 200 
+LIVE 23:17:28 tick=489 decision 80.9 ms (fallback)
+LIVE 23:17:28 playing tick=489 action=None sent=1 169 ms
+LIVE 23:17:30 tick=490 decision 0.1 ms (fallback)
+LIVE 23:17:30 playing tick=490 action=None sent=0 98 ms
+LIVE 23:17:32 tick=491 cancel 4657 -> 200 
+LIVE 23:17:32 tick=491 decision 88.7 ms (fallback)
+LIVE 23:17:32 playing tick=491 action=None sent=1 172 ms
+LIVE 23:17:34 tick=492 decision 0.1 ms (fallback)
+LIVE 23:17:34 playing tick=492 action=None sent=0 150 ms
+LIVE 23:17:36 tick=493 decision 0.1 ms (fallback)
+LIVE 23:17:36 playing tick=493 action=None sent=0 102 ms
+LIVE 23:17:38 tick=494 cancel 4677 -> 200 
+LIVE 23:17:38 tick=494 price store=Outpost 38 43 -> 200 
+LIVE 23:17:38 tick=494 decision 307.7 ms (fallback)
+LIVE 23:17:38 playing tick=494 action=None sent=2 445 ms
+LIVE 23:17:40 tick=495 decision 0.2 ms (fallback)
+LIVE 23:17:40 playing tick=495 action=None sent=0 114 ms
+LIVE 23:17:42 tick=496 decision 0.1 ms (fallback)
+LIVE 23:17:42 playing tick=496 action=None sent=0 96 ms
+LIVE 23:17:44 tick=497 decision 0.1 ms (fallback)
+LIVE 23:17:44 playing tick=497 action=None sent=0 71 ms
+LIVE 23:17:46 tick=498 contract {'supplierId': 6, 'storeId': 21, 'quantityPerTick': 13, 'offeredPrice': 22, 'durationTicks': 3} -> 200 
+LIVE 23:17:46 tick=498 decision 66.4 ms (fallback)
+LIVE 23:17:46 playing tick=498 action=None sent=1 159 ms
+LIVE 23:17:48 tick=499 price store=Outpost 21 42 -> 200 
+LIVE 23:17:48 tick=499 price store=Outpost 38 40 -> 200 
+LIVE 23:17:48 tick=499 decision 139.3 ms (fallback)
+LIVE 23:17:48 playing tick=499 action=None sent=2 217 ms
+LIVE 23:17:50 done outcome=finished decisions=229 errors=0 summary=/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/runs/live/20261205T211006Z-champion-UPBee-resume500/summary.md

@@ -1,0 +1,14 @@
+23:07:39 run
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 213, in run
+    bot = make_bot(args.bot, engine.team_id, None, engine.map, args.fallback, log=lambda m: logs.say(m))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 287, in make_bot
+    from . import live_v6  # v6 interface agents: checkpoint in the spec, rule-bot fallback
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live_v6.py", line 23, in <module>
+    from .simulator.rival_styles import STYLES
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/simulator/rival_styles.py", line 11, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
