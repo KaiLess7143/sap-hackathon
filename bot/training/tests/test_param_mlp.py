@@ -1,8 +1,11 @@
 """Tests for the parameter MLP, the random maps and the tuner (tune-strategy-bots)."""
+import argparse
 import random
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -11,7 +14,8 @@ from bot.training.rival_memory_features import FEATURE_COUNT
 from bot.training.simulator.engine import Engine
 from bot.training.simulator.map_gen import random_map
 from bot.training.simulator.rival_styles import CATALOG, STYLES
-from bot.training.tune_es import _bias_slice, _play, play_series
+from bot.training import tune_es
+from bot.training.tune_es import Mirror, _bias_slice, _play, play_series, tune
 
 
 class ParamMLPTests(unittest.TestCase):
@@ -76,6 +80,26 @@ class MapAndSeriesTests(unittest.TestCase):
         self.assertEqual(first, play_series(("champion", weights, 123, {})))
         self.assertEqual(len(first["percentiles"]), 3)
         self.assertTrue(-1.5 <= first["score"] <= 1.5)
+
+    def test_one_generation_validates_and_a_rerun_skips(self):
+        class SerialPool:
+            jobs = 0
+
+            def map(self, function, jobs, chunksize=1):
+                self.jobs += len(jobs)
+                return [function(job) for job in jobs]
+
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(tune_es, "TUNED_DIR", Path(folder) / "tuned"):
+            (Path(folder) / "tuned").mkdir()
+            args = argparse.Namespace(out=folder, gen_a=1, gen_b=0, population=2, series=1, pairs=1, validation=2)
+            pool = SerialPool()
+            tune(pool, "two_store", args, {}, time.time(), Mirror(None))  # no time left: still one generation
+            self.assertEqual(pool.jobs, 2 + 2 * 2)
+            report = (Path(folder) / "two_store.md").read_text()
+            self.assertIn("1 generations of A, 0 of B", report)
+            self.assertNotIn("| phase_b", report)
+            tune(pool, "two_store", args, {}, time.time() + 60, Mirror(None))
+            self.assertEqual(pool.jobs, 6)
 
 
 if __name__ == "__main__":

@@ -291,3 +291,18 @@ Deciziile de mai jos înlocuiesc punctele corespondente din D1, D2, D4, D6–D8 
   `.ckpt.npz` sunt în folderul `results/`, iar aceeași comandă reia de unde a rămas.
 - **D11:** capacitatea totală a furnizorilor este 0,8–2,8 din cererea estimată (Default e ≈2,6, în afara intervalului
   0,6–1,5 propus). Latența nu se simulează; ordinea cererilor se amestecă la fiecare pas.
+
+### Corecție după prima rulare (2026-12-05 22:15 EET)
+
+Rularea `20261205-2029-kayus-tune-round1` a arătat cam 0,55 s pe joc cu 2 vCPU. La acest ritm o
+generație din faza B (576 de jocuri) durează ~5 minute, iar validarea pe 200 de serii ~16 minute, mai
+mult decât partea unui bot. Starea se pierdea la oprirea sesiunii Colab. Decizii:
+
+- Faza B e oprită implicit (`--gen-b 0`): câteva generații pe câteva mii de ponderi nu învață nimic.
+  Rămâne faza A (11–15 setări constante), deci boții tunați din runda asta **nu** se adaptează în joc.
+- Validare pe 100 de serii. Timpul ei se estimează din viteza măsurată și se păstrează deoparte.
+- `--hf-prefix`: checkpointul, raportul și JSON-ul exportat se salvează în `UPBee/spicerush-moe`;
+  un bot cu raport e sărit la reluare.
+- Boți: `two_store` (cel mai bun în R3), `queue_jumper` (ia mereu magazin), `bargain_hunter` (medie
+  mare, dar fără magazin în 60% din jocurile cu adversari puternici). `champion` nu mai e tunat: R3 îl
+  comasează în `two_store`.

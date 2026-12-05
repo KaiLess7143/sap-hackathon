@@ -1,19 +1,25 @@
 """Tune a catalog bot's parameter MLP by evolution strategies (openspec/changes/tune-strategy-bots).
 
-    python -m bot.training.tune_es --bots champion,bargain_hunter --minutes 40 --workers 8
+    python -m bot.training.tune_es --bots two_store,queue_jumper --minutes 50 --workers 2 --hf-prefix tune/x
 
 Phase A searches only the output biases (constant settings) with a diagonal
-cross-entropy method; phase B runs antithetic ES with Adam on all weights.
+cross-entropy method; phase B (opt-in with --gen-b, it needs far more cores) runs
+antithetic ES with Adam on all weights.
 Fitness is measured on series of 3 different games against the same team names.
 After tuning, the untuned bot, phase A and phase B are compared on unused seeds
 and only a version that beats the untuned bot is written to bot/training/tuned/.
-State is saved after every generation; rerunning the same command resumes.
+Each bot gets an equal share of --minutes. The time of the final validation is
+estimated from the measured speed and kept aside, so a run ends with a result.
+State is saved after every generation; rerunning the same command resumes. With
+--hf-prefix the state is also kept on Hugging Face (needs HF_TOKEN).
 """
 from __future__ import annotations
 
 import argparse
 import math
+import os
 import random
+import shutil
 import statistics
 import time
 from multiprocessing import Pool
@@ -38,6 +44,7 @@ LOBBY_SIZES, LOBBY_WEIGHTS = (8, 12, 16, 20, 24), (1, 1, 2, 4, 2)
 CATALOG_SHARE = 0.6
 PERTURBED = ("shade", "patience", "secure_frac", "reserve_frac", "price_offset", "buffer", "step_frac")
 TUNED_DIR = Path(__file__).parent / "tuned"
+HF_REPO = "UPBee/spicerush-moe"
 # Seeds stay below 5000: evaluate-candidates owns 5000+ and 10000+.
 TRAIN_SEEDS = range(100, 4000)
 VALIDATION_SEEDS = range(4100, 4999)
@@ -167,13 +174,52 @@ def _bias_slice(space) -> slice:
     return slice(size - len(space) - STATE, size - STATE)
 
 
-def tune(pool, bot: str, args, tuned: dict, deadline: float) -> None:
+class Mirror:
+    """Copy of the outputs on Hugging Face, because a stopped Colab session loses its disk."""
+
+    def __init__(self, prefix: str | None):
+        self.prefix = prefix
+        self.token = os.environ.get("HF_TOKEN")
+        if prefix and not self.token:
+            raise SystemExit("--hf-prefix needs HF_TOKEN in the environment")
+
+    def pull(self, path: Path) -> None:
+        if not self.prefix or path.exists():
+            return
+        from huggingface_hub import hf_hub_download
+        from huggingface_hub.utils import EntryNotFoundError
+        try:  # any other error stops the run, so a saved state is never overwritten by a fresh one
+            got = hf_hub_download(HF_REPO, f"{self.prefix}/{path.name}", token=self.token)
+        except EntryNotFoundError:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(got, path)
+
+    def push(self, path: Path) -> None:
+        if not self.prefix:
+            return
+        from huggingface_hub import HfApi
+        try:
+            HfApi(token=self.token).upload_file(path_or_fileobj=str(path), repo_id=HF_REPO,
+                                                path_in_repo=f"{self.prefix}/{path.name}")
+        except Exception as error:  # a failed upload must not kill the tuning
+            print(f"warning: upload of {path.name} failed: {type(error).__name__}", flush=True)
+
+
+def tune(pool, bot: str, args, tuned: dict, deadline: float, mirror: Mirror) -> None:
     space = param_space(bot)
     base = ParamMLP(space).get()
     biases = _bias_slice(space)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     checkpoint = out / f"{bot}.ckpt.npz"
+    report = out / f"{bot}.md"
+    mirror.pull(report)
+    if report.exists():  # finished in an earlier session
+        mirror.pull(TUNED_DIR / f"{bot}.json")
+        print(f"{bot}: already validated, skipped", flush=True)
+        return
+    mirror.pull(checkpoint)
     state = dict(gen_a=0, gen_b=0, mean=np.zeros(len(space)), std=np.full(len(space), 0.25),
                  theta=base.copy(), m=np.zeros(base.size), v=np.zeros(base.size))
     if checkpoint.exists():
@@ -181,33 +227,49 @@ def tune(pool, bot: str, args, tuned: dict, deadline: float) -> None:
             state.update({k: saved[k] for k in saved.files})
         state["gen_a"], state["gen_b"] = int(state["gen_a"]), int(state["gen_b"])
     rng = np.random.default_rng([len(bot), state["gen_a"], state["gen_b"]])  # no repeats after a resume
-    half = time.time() + (deadline - time.time()) * 0.35  # phase A gets about a third of the time
+    start = time.time()
+    a_end = start + (deadline - start) * 0.35 if args.gen_b else deadline
+    versions = 3 if args.gen_b else 2
+    pace = None  # measured seconds per series
+
+    def fits(series: int, end: float) -> bool:
+        """Is there time for `series` more series and still for the validation?"""
+        if pace is None:  # nothing measured yet: always do one generation
+            return True
+        return time.time() + pace * series < end - 1.15 * pace * versions * args.validation
+
+    def save() -> None:
+        np.savez(checkpoint, **state)
+        mirror.push(checkpoint)
 
     def with_biases(values):
         weights = base.copy()
         weights[biases] = values
         return weights
 
-    while state["gen_b"] == 0 and state["gen_a"] < args.gen_a and time.time() < half:
+    while state["gen_b"] == 0 and state["gen_a"] < args.gen_a and fits(args.population * args.series, a_end):
         g = state["gen_a"]
         population = [state["mean"]] + [state["mean"] + state["std"] * rng.standard_normal(len(space))
                                         for _ in range(args.population - 1)]
+        before = time.time()
         fitness = _fitness(pool, bot, [with_biases(p) for p in population], _seeds(g, args.series), tuned)
+        pace = (time.time() - before) / (len(population) * args.series)
         elite = np.array([population[i] for i in np.argsort(fitness)[::-1][:max(2, args.population // 3)]])
         state["mean"] = elite.mean(axis=0)
         state["std"] = np.maximum(0.05, 0.5 * state["std"] + 0.5 * elite.std(axis=0))
         state["gen_a"] = g + 1
         state["theta"] = with_biases(state["mean"])
-        np.savez(checkpoint, **state)
+        save()
         print(f"{bot} A {g + 1}/{args.gen_a} best={fitness.max():.3f} current={fitness[0]:.3f}", flush=True)
 
     sigma, lr, beta1, beta2 = 0.03, 0.01, 0.9, 0.999
-    validation_time = time.time() + (deadline - time.time()) * 0.85
-    while state["gen_b"] < args.gen_b and time.time() < validation_time:
+    while state["gen_b"] < args.gen_b and fits(2 * args.pairs * args.series, deadline):
         g = state["gen_b"]
         noise = rng.standard_normal((args.pairs, base.size))
         candidates = [state["theta"] + sign * sigma * n for n in noise for sign in (1, -1)]
+        before = time.time()
         fitness = _fitness(pool, bot, candidates, _seeds(args.gen_a + g, args.series), tuned)
+        pace = (time.time() - before) / (len(candidates) * args.series)
         ranks = np.empty(len(fitness))
         ranks[np.argsort(fitness)] = np.linspace(-0.5, 0.5, len(fitness))
         gradient = (ranks[0::2] - ranks[1::2]) @ noise / (args.pairs * sigma)
@@ -216,16 +278,21 @@ def tune(pool, bot: str, args, tuned: dict, deadline: float) -> None:
         step = (state["m"] / (1 - beta1 ** (g + 1))) / (np.sqrt(state["v"] / (1 - beta2 ** (g + 1))) + 1e-8)
         state["theta"] = state["theta"] + lr * step
         state["gen_b"] = g + 1
-        np.savez(checkpoint, **state)
+        save()
         print(f"{bot} B {g + 1}/{args.gen_b} mean={fitness.mean():.3f} best={fitness.max():.3f}", flush=True)
 
-    validate(pool, bot, args, tuned, with_biases(state["mean"]), state)
+    exported = validate(pool, bot, args, tuned, with_biases(state["mean"]), state)
+    if exported:
+        mirror.push(exported)
+    mirror.push(report)  # last: its presence marks the bot as done
 
 
-def validate(pool, bot: str, args, tuned: dict, phase_a, state: dict) -> None:
+def validate(pool, bot: str, args, tuned: dict, phase_a, state: dict) -> Path | None:
     """Untuned vs phase A vs phase B on unused series; export only a real improvement."""
     seeds = list(VALIDATION_SEEDS)[:args.validation]
-    versions = {"untuned": None, "phase_a": phase_a, "phase_b": state["theta"]}
+    versions = {"untuned": None, "phase_a": phase_a}
+    if state["gen_b"]:
+        versions["phase_b"] = state["theta"]
     results = {name: pool.map(play_series, [(bot, w, s, tuned) for s in seeds], chunksize=1)
                for name, w in versions.items()}
 
@@ -257,6 +324,8 @@ def validate(pool, bot: str, args, tuned: dict, phase_a, state: dict) -> None:
         net = ParamMLP(param_space(bot))
         net.set(versions[best])
         net.save(TUNED_DIR / f"{bot}.json", bot, {"phase": best})
+        return TUNED_DIR / f"{bot}.json"
+    return None
 
 
 def load_tuned(directory) -> dict[str, np.ndarray]:
@@ -269,28 +338,31 @@ def load_tuned(directory) -> dict[str, np.ndarray]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--bots", default="champion")
+    parser.add_argument("--bots", default="two_store")
     parser.add_argument("--gen-a", type=int, default=30)
-    parser.add_argument("--gen-b", type=int, default=100)
+    parser.add_argument("--gen-b", type=int, default=0, help="0 turns phase B off")
     parser.add_argument("--population", type=int, default=12, help="phase A candidates")
     parser.add_argument("--pairs", type=int, default=24, help="phase B antithetic pairs")
     parser.add_argument("--series", type=int, default=4, help="series of 3 games per candidate")
-    parser.add_argument("--validation", type=int, default=200, help="series")
-    parser.add_argument("--minutes", type=float, default=40, help="total wall time, split between the bots")
+    parser.add_argument("--validation", type=int, default=100, help="series")
+    parser.add_argument("--minutes", type=float, default=50, help="total wall time, split between the bots")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--opponents", help="directory of tuned rivals (round 2); default: all untuned")
     parser.add_argument("--out", default="openspec/changes/tune-strategy-bots/results/round1")
+    parser.add_argument("--hf-prefix", help="keep checkpoints and results under this path on Hugging Face")
     args = parser.parse_args()
     bots = args.bots.split(",")
     unknown = set(bots) - set(CATALOG)
     if unknown:
         parser.error(f"not catalog bots: {sorted(unknown)}")
     tuned = load_tuned(args.opponents) if args.opponents else {}
+    mirror = Mirror(args.hf_prefix)
+    TUNED_DIR.mkdir(exist_ok=True)  # collected by the run request even if nothing is exported
     end = time.time() + args.minutes * 60
     with Pool(args.workers) as pool:
         for index, bot in enumerate(bots):
             deadline = time.time() + max(0.0, end - time.time()) / (len(bots) - index)
-            tune(pool, bot, args, {k: v for k, v in tuned.items() if k != bot}, deadline)
+            tune(pool, bot, args, {k: v for k, v in tuned.items() if k != bot}, deadline, mirror)
 
 
 if __name__ == "__main__":

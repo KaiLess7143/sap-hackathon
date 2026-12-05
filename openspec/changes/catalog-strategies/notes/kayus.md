@@ -132,3 +132,9 @@ No DNQ, 2 stores in all games. The port pays more for its stores (22,878 vs 19,5
 clone and is collected only at the end of a run. Their log also shows the budget is wrong for 2 vCPUs
 (about 3 phase A generations and 1 phase B generation per bot; validation alone is longer than a bot's share).
 Please do not move it back as written; I will fix `tune_es` first.
+
+## 2026-12-05 22:20 EET: tune_es fixed (to Patrick)
+
+The parked request `20261205-2029-kayus-tune-round1` is updated and ready; move it back when R5 leaves room.
+It fits 75 minutes on 2 vCPUs, tunes `two_store, queue_jumper, bargain_hunter` (phase A only), keeps its
+state on HF `UPBee/spicerush-moe` under `tune/round1b`, and resumes there if you stop it. Not run yet.
