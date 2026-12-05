@@ -58,11 +58,13 @@ din ligă și recompensă; pentru boții de reguli vine din parametri expliciți
 | Candidat | Stil | Cum este creat | Stare |
 | --- | --- | --- | --- |
 | Expert direct (`StrongBot`) | două magazine, ofertă mică, preț 45, aprovizionare mare | reguli explicite | baseline, nemodificat |
+| AdaptiveBot | fallback la un magazin cu o zonă, preț 44, 100 unități/tick | sweep cu 48 combinații | 214.061, 50/50 în lobby de 10 |
 | Expert discret | aceleași idei, limitat la acțiunile modelului | reguli `expert.py` | baseline pentru limita spațiului de acțiuni |
 | RL v2 | imită expertul, fără memorie de rivali | 500 demonstrații, 50 epoci | checkpoint păstrat |
 | RL cu ligă StrongBot | învață și contra unui adversar mai tare | PPO din v2, 33% StrongBot | checkpointuri de evaluat |
 | RL cu self-play | întâlnește politici mai vechi ale sale | PPO din v2, ligă 40/30/30 | checkpointuri de evaluat |
-| RL v3 cu memorie | vede tipare publice ale rivalilor | demonstrații noi, apoi PPO | în implementare |
+| RL v3 cu memorie | vede tipare publice ale rivalilor | 500 demonstrații, 50 epoci în lobby de 4 | sub v2 pe holdoutul vechi; checkpoint păstrat |
+| RL v5 cu 10 jucători | imită expertul discret nou într-un lobby aglomerat | 700 demonstrații, 60 epoci | 168.951, 50/50 pe holdout de 10 jucători |
 | Boți de stres | licitație all-in, preț mic, hoarding, multi-supplier, sloppy | reguli separate | de construit pentru holdout |
 
 Nu voi antrena exclusiv contra tuturor boților de stres: o parte rămân

@@ -87,6 +87,39 @@ Acesta este un rezultat de căutare pe 12 seeduri, deci există risc de
 supraadaptare. Urmează confirmarea pe 50 de seeduri noi și imitarea variantei
 discrete a acestui expert.
 
+Confirmarea pe alte 50 seeduri (`20261350`–`20261399`), zece jucători și
+rotația locului candidatului: AdaptiveBot **214.061**, rang **1,52/10**,
+50/50 calificări; RL v4 **95.510**, rang 5,46/10, 13/50; StrongBot direct
+**100.265**, rang 5,34/10, 13/50. Am schimbat apoi expertul discret să
+comande aproximativ 100 unități/tick și să plafoneze magazinul cu o zonă la
+2.000. Evaluat separat pe aceiași 50 seeduri, expertul discret nou a obținut
+**214.306**, rang **1,46/10**, 50/50. Aceasta confirmă că regulile noi pot fi
+reprezentate în acțiunile discrete ale rețelei. Preantrenarea v5 pornește din
+700 demonstrații ale acestei reguli și 60 de epoci, cu checkpoint separat.
+Generatorul poate distribui cei trei StrongBot și cele șase euristici aleator
+pe locurile adversarilor cu `game.shuffle_demonstration_rivals: true`. Astfel
+modelul nu poate memora că un anumit team ID are mereu același stil. Runul v5
+folosește implicit `false` ca să fie reproductibil; efectul randomizării va fi
+verificat separat în v6.
+
+Runul v5 a terminat 700 de jocuri de demonstrație cu mean net worth 189.929
+și 60 de epoci de imitare (loss final 0,1591). Checkpointul este
+`bot/training/checkpoints/expert_pretrain_v5_ten.pt`. Pe holdoutul de 50
+seeduri `20261350`–`20261399`, lobby de zece și locul candidatului rotit:
+
+| Candidat | Mean net worth | Rang mediu | Calificat |
+| --- | ---: | ---: | ---: |
+| RL v5, doar imitare | **168.951** | **1,62/10** | **50/50** |
+| AdaptiveBot direct | 214.061 | 1,52/10 | 50/50 |
+| Expert discret nou | 214.306 | 1,46/10 | 50/50 |
+
+V5 este un progres substanțial față de v4 (95.510 și 13/50 pe același
+holdout), dar încă sub regulile pe care le imită. Urmează PPO din v5 în liga
+de zece jucători și selectarea checkpointului după un set nou de seeduri.
+
+Verificare Patrick la 15:21: ramura este tot la `eb5b2e2`; nu a apărut un
+comentariu după răspunsul nostru `213550041`.
+
 ## Obiectiv
 
 Construim o strategie cu scor și clasament cât mai bune în jocul real.

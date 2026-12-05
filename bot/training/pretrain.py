@@ -29,7 +29,13 @@ def collect_examples(config: dict, episodes: int, seed: int):
         demonstration_rivals = game.get("demonstration_rivals")
         if demonstration_rivals and len(demonstration_rivals) != game["num_opponents"]:
             raise ValueError("demonstration_rivals must have one entry per opponent")
-        opponents = [StrongBot(i + 1) if demonstration_rivals and demonstration_rivals[i] == "strong"
+        if demonstration_rivals and any(style not in ("strong", "heuristic")
+                                      for style in demonstration_rivals):
+            raise ValueError("demonstration_rivals supports strong and heuristic styles")
+        seat_styles = list(demonstration_rivals) if demonstration_rivals else []
+        if game.get("shuffle_demonstration_rivals", False):
+            rng.shuffle(seat_styles)
+        opponents = [StrongBot(i + 1) if seat_styles and seat_styles[i] == "strong"
                      else HeuristicBot(i + 1, rng.choice(VARIED_CONFIGS))
                      for i in range(game["num_opponents"])]
         env = SpiceRushEnv(game_map, opponents, game["starting_balance"],
