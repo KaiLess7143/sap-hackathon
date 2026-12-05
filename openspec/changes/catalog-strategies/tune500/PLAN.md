@@ -5,46 +5,18 @@ The playing tick count can change during the competition, so we keep one tuned m
 
 ## Who runs what
 
-| length | who | where | state |
-|---|---|---|---|
-| 500 | Kayus | his Mac | the seven bots are training now; the winner is picked afterwards |
-| 250 | Kayus | his Mac | after 500 |
-| 50 and 100 | **Jerry** | his server | to do |
+Changed 2026-12-05 evening: Kayus's Mac does **all** lengths; Jerry has nothing to run.
 
-## For Jerry: what to do
-
-Needs only Python 3.10+ and numpy. It is CPU simulation: the GPU does not help, more CPU cores do.
-Not run on Linux yet, only tried briefly on a Mac.
+| length | state |
+|---|---|
+| 500 | the seven bots are training |
+| 50, 100, 250, then the 500 winner | queued, starts by itself when the 500 training ends |
 
 ```bash
-git pull --rebase origin main
-```
-
-```bash
-OMP_NUM_THREADS=1 PYTHONPATH=. python -u openspec/changes/catalog-strategies/tune500/tune_ticks.py --ticks 50,100 --workers $(nproc) 2>&1 | tee tune_ticks_50_100.log
+OMP_NUM_THREADS=1 PYTHONPATH=. python -u openspec/changes/catalog-strategies/tune500/tune_ticks.py --ticks 50,100,250,500 --workers 10
 ```
 
 If it stops, run the same command again: finished bots are skipped.
-
-When it ends, commit and push only these (not the log):
-
-```bash
-git add openspec/changes/catalog-strategies/tune500/results/t050 openspec/changes/catalog-strategies/tune500/results/t100 openspec/changes/catalog-strategies/tune500/best/ticks_050.json openspec/changes/catalog-strategies/tune500/best/ticks_100.json
-```
-
-```bash
-git commit -m "tune500: best models for 50 and 100 ticks"
-```
-
-```bash
-git pull --rebase origin main
-```
-
-```bash
-git push origin main
-```
-
-Rough time on a 10-core Mac: 50 ticks about 10 minutes, 100 ticks about 15 (estimates, not measured).
 
 ## What the script does for each length
 

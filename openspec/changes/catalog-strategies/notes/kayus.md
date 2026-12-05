@@ -149,3 +149,7 @@ Please check `test_play_live`: it fails on my Mac. Kayus asked for these runs on
 
 Plan and exact commands: `catalog-strategies/tune500/PLAN.md`. One model per game length; you do 50 and 100
 on your server, I do 250 and 500. FYI Patrick: bots in `rival_styles.py` are not changed.
+
+## 2026-12-05 23:35 EET: to Jerry, cancel the 50/100 request
+
+Do not run it: my Mac does every length. See `catalog-strategies/tune500/PLAN.md`.
