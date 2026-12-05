@@ -38,6 +38,10 @@ def make_expert(spec: str, team_id: int):
         if name not in STYLES:
             raise UnknownExpert(spec)
         return InterfaceBot(STYLES[name](team_id))
+    if kind == "raw":  # the rule bot itself, not converted to v1 actions (what runs live)
+        if name not in STYLES:
+            raise UnknownExpert(spec)
+        return STYLES[name](team_id)
     if kind == "expert":
         return load_expert(name, team_id)
     raise UnknownExpert(spec)

@@ -112,6 +112,9 @@ class V6Agent:
 def make_agent(spec: str, team_id: int):
     """`moe:<path>`, `expert:<path>`, `rule:<style>` or a bare style name."""
     kind, sep, rest = spec.partition(":")
+    if sep and kind == "moe-rule":  # numpy router over the rule bots, no torch
+        from .moe_rule.bot import load_bot
+        return load_bot(rest, team_id)
     if sep and kind in ("moe", "expert"):
         return V6Agent.load(rest, team_id)
     name = rest if sep and kind == "rule" else spec
@@ -176,9 +179,11 @@ class LiveV6Bot:
         """no_snipe: bid as soon as a round opens and answer every outbid, never above the bot's own cap."""
         self.no_snipe = no_snipe
         for a in (self.primary, self.fallback):
-            if hasattr(a, "avoid_teams"):
+            if hasattr(a, "configure_open_bidding"):
+                a.configure_open_bidding(no_snipe, avoid_teams)
+            elif hasattr(a, "avoid_teams"):
                 a.avoid_teams = set(avoid_teams)
-            if no_snipe and hasattr(a, "cfg"):
+            if no_snipe and hasattr(a, "cfg") and not hasattr(a, "configure_open_bidding"):
                 a.cfg.update(timing="open", open_boost=False, jump_when_securing=False)
 
     # --------------------------------------------------------------- start-up

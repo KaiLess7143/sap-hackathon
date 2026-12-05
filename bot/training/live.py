@@ -283,7 +283,7 @@ def same_map_shape(game_map) -> dict:
 
 
 def make_bot(name: str, team_id: int, checkpoint: str | None, game_map, fallback: str | None = None, log=print):
-    if name.partition(":")[0] in ("moe", "expert", "rule") and ":" in name:
+    if name.partition(":")[0] in ("moe", "moe-rule", "expert", "rule") and ":" in name:
         from . import live_v6  # v6 interface agents: checkpoint in the spec, rule-bot fallback
         return live_v6.build_bot(name, team_id, fallback or live_v6.DEFAULT_FALLBACK, log=log)
     if name == "policy":
