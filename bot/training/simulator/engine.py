@@ -14,6 +14,7 @@ from typing import Optional
 from .map_loader import GameMap
 from .auction import AuctionMixin
 from .rules import GameRules, java_round
+from .public_memory import PublicMemory
 
 LOBBY, AUCTION, PLAYING, FINISHED = "LOBBY", "AUCTION", "PLAYING", "FINISHED"
 
@@ -87,6 +88,7 @@ class Engine(AuctionMixin):
         self.starting_balance = starting_balance
 
         self.teams: dict[int, TeamState] = {t: TeamState(id=t, balance=starting_balance) for t in team_ids}
+        self.public_memory = PublicMemory(team_ids, starting_balance, len(game_map.suppliers))
 
         num_stores = len(game_map.stores)
         num_suppliers = len(game_map.suppliers)
@@ -284,6 +286,8 @@ class Engine(AuctionMixin):
             self.store_rating[sid] = max(self.rules.min_rating, min(self.rules.max_rating, new_rating))
 
         # 7. score + finish.
+        self.public_memory.observe_tick(self.teams, self.map.suppliers,
+                                        self.supplier_used_capacity)
         if self.tick >= self.playing_ticks:
             self.phase = FINISHED
 

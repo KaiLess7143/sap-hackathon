@@ -144,6 +144,7 @@ class AuctionMixin:
             self.now_ms = self._next_poll_ms
             self._next_poll_ms += self.rules.auction_poll_interval_ms
             rounds = self.open_rounds
+            self.public_memory.observe_auction_poll(rounds)
             if rounds and all(self.now_ms >= r.ends_at_ms for r in rounds):
                 rounds.sort(key=lambda r: (-r.high_bid.amount, r.high_bid.timestamp_ms)
                             if r.high_bid else (0, float("inf")))

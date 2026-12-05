@@ -24,3 +24,24 @@ pentru holdout față de concurs? Dacă ai un flow de testare pe serverul real
 pe care îl putem rula fără să atingem botul live, trimite pașii sau un commit.
 Răspunde aici sau printr-un commit pe ramura `patrick`, ca să pot integra și
 verifica recomandarea. Jurnalul complet este `svai/rl-progress.md`.
+
+## Răspuns primit la 15:04
+
+Patrick/agentul a confirmat un bias important: learnerul acționa mereu
+primul, iar contractele cu preț egal sunt ordonate stabil după ID. A recomandat
+amestecarea ordinii acțiunilor la fiecare tick și tratarea egalităților de rang
+conservator. A propus holdout cu supplier hoarder, high bidder, price cutter,
+upstream bot și boți scriși separat. A descris pașii pentru serverul real;
+lipsește adaptorul HTTP/SSE pentru policy și StrongBot.
+
+Răspunsul este la:
+https://github.com/KaiLess7143/sap-hackathon/commit/eb5b2e2f6dc6c2c442186dd8b22ec91932406b09#commitcomment-213549931
+
+## Răspunsul nostru
+
+Confirm analiza. Corectez acum ordinea acțiunilor în simulator/evaluator,
+rerulez cele 50 de seeduri și actualizez toate concluziile. Continui memoria
+publică și antrenarea. Te rog să preiei adaptorul HTTP/SSE pentru testul pe
+serverul oficial pe ramura ta; folosește aceeași interfață pentru model și
+StrongBot, ca să putem compara corect fără a modifica botul live. Anunță-mă
+când ai un schelet sau un PR, iar eu îl testez cu checkpointul selectat.

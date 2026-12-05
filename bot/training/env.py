@@ -34,7 +34,8 @@ from .simulator.map_loader import GameMap
 from .simulator.rules import GameRules, java_round
 
 MAX_STORES, MAX_ZONES, MAX_SUPPLIERS = 24, 8, 7
-OBSERVATION_VERSION = 2
+OBSERVATION_VERSION = 3
+MAX_RIVALS, RIVAL_FEATURES = 7, 6
 
 BID_BUCKETS = [0.0, 0.01, 0.03, 0.05, 0.10, 0.20, 0.40]
 PRICE_BUCKETS = [0.20, 0.35, 0.50, 0.65, 0.80, 0.95]
@@ -181,11 +182,15 @@ def encode_observation(engine: Engine, team_id: int) -> list[float]:
             max(0, engine.rules.auction_bid_cooldown_ms - (engine.now_ms - last)) / engine.rules.auction_bid_cooldown_ms,
             len(live) / engine.rules.max_live_contracts_per_team,
             len(team.contracts) / engine.rules.max_contracts_per_team]
+    obs += engine.public_memory.rival_features(engine.teams, team_id, scale, MAX_RIVALS)
+    obs += engine.public_memory.supplier_features(MAX_SUPPLIERS)
     return obs
 
 
 STORE_FEATURES = 7 + MAX_ZONES + 3
-OBS_DIM = 6 + MAX_STORES * STORE_FEATURES + MAX_SUPPLIERS * 4 + MAX_ZONES + MAX_STORES * MAX_SUPPLIERS * 5 + 5
+OBS_DIM = (6 + MAX_STORES * STORE_FEATURES + MAX_SUPPLIERS * 4 + MAX_ZONES
+           + MAX_STORES * MAX_SUPPLIERS * 5 + 5
+           + MAX_RIVALS * RIVAL_FEATURES + MAX_SUPPLIERS)
 
 
 class SpiceRushEnv:
@@ -255,12 +260,17 @@ class SpiceRushEnv:
                     engine.submit_bid(team_id, round_id, amount)
             engine.advance_auction(self.auction_decision_ms)
         elif engine.phase == PLAYING:
-            slots = sorted(engine.teams[self.learner_id].owned_stores)
-            for i, sub_action in enumerate(action["playing"]):
-                if i < len(slots):
-                    apply_playing_action(engine, self.learner_id, slots[i], sub_action)
-            for opp in self.opponents:
-                opp.act_playing(engine)
+            def learner_playing():
+                slots = sorted(engine.teams[self.learner_id].owned_stores)
+                for i, sub_action in enumerate(action["playing"]):
+                    if i < len(slots):
+                        apply_playing_action(engine, self.learner_id, slots[i], sub_action)
+
+            turns = [learner_playing]
+            turns.extend(lambda opp=opp: opp.act_playing(engine) for opp in self.opponents)
+            engine.rng.shuffle(turns)
+            for turn in turns:
+                turn()
             engine.step_tick()
         else:
             raise RuntimeError(f"step() called in terminal phase {engine.phase}")

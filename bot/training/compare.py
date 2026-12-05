@@ -81,11 +81,13 @@ def run_episode(game_map, game_cfg: dict, seed: int, rival_configs: list,
                 engine.submit_bid(team_id, auction_id, amount)
         engine.advance_auction(game_cfg.get("auction_decision_ms", 500))
     while engine.phase == PLAYING:
-        for controller in controllers:
+        order = controllers[:]
+        rng.shuffle(order)
+        for controller in order:
             controller.act_playing(engine)
         engine.step_tick()
     worth = engine.net_worth(0)
-    rank = 1 + sum(engine.net_worth(t) > worth for t in engine.teams if t != 0)
+    rank = 1 + sum(engine.net_worth(t) >= worth for t in engine.teams if t != 0)
     return worth, rank, engine.classification(0) is None
 
 

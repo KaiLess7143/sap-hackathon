@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import torch
 from bot.training.env import SpiceRushEnv, OBS_DIM, encode_observation, validate_training_map, bid_from_auction_action
 from bot.training.policy import SpiceRushPolicy, ActionSpaceSizes, sample_action_batch, log_prob_of
@@ -15,10 +16,55 @@ class TrainingTests(unittest.TestCase):
         e = playing()
         original = encode_observation(e, 0)
         self.assertEqual(len(original), OBS_DIM)
+        prior_public_balance = e.teams[1].balance
         e.sign_contract(1, 1, 0, 10, 20, 5)
+        # A queued rival contract is private; hold the public leaderboard
+        # balance constant to isolate the private contract state.
+        e.teams[1].balance = prior_public_balance
         self.assertEqual(encode_observation(e, 0), original)
         e.sign_contract(0, 0, 0, 10, 20, 5)
         self.assertNotEqual(encode_observation(e, 0), original)
+
+    def test_public_rival_memory_features(self):
+        e = playing()
+        obs = encode_observation(e, 0)
+        rival = obs[-49:-43]
+        self.assertAlmostEqual(rival[0], 1 / 20)  # one public winning bid
+        self.assertAlmostEqual(rival[1], 1 / 100000)
+        self.assertAlmostEqual(rival[2], 1 / 100000)
+        self.assertAlmostEqual(rival[3], 99999 / 100000)
+        self.assertEqual(rival[4:], [0.0, 0.0])
+        e.sign_contract(0, 0, 0, 10, 20, 5)
+        e.step_tick()
+        obs = encode_observation(e, 0)
+        self.assertAlmostEqual(obs[-7], 0.1)  # public used capacity, 10 / 100
+        self.assertAlmostEqual(obs[-49 + 3], 99999 / 100000)
+
+    def test_playing_turn_order_is_not_fixed_to_learner_first(self):
+        order = []
+
+        class Rival:
+            def act_playing(self, engine):
+                order.append('rival')
+
+        env = SpiceRushEnv(small_map(), [Rival()], playing_ticks=12, seed=7)
+        env.reset()
+        env.engine.step_auction_round({0: 1})
+        env.engine.step_auction_round({1: 1})
+        from bot.training.env import apply_playing_action
+
+        def learner_action(*args):
+            order.append('learner')
+            return apply_playing_action(*args)
+
+        pairs = []
+        with patch('bot.training.env.apply_playing_action', side_effect=learner_action):
+            for _ in range(12):
+                order.clear()
+                env.step({'playing': [{'price_bucket': 3, 'contract_action': 0}] * 2})
+                pairs.append(tuple(order))
+        self.assertIn(('learner', 'rival'), pairs)
+        self.assertIn(('rival', 'learner'), pairs)
 
     def test_minimum_bid_and_public_auction(self):
         env = SpiceRushEnv(small_map(), [HeuristicBot(1)])

@@ -1,6 +1,48 @@
 # SpiceRush RL — jurnal de lucru
 
-Actualizat: 2026-12-05, ora locală Europe/Bucharest. Ramura curentă: `sv_commits`.
+Actualizat: 2026-12-05, ora locală Europe/Bucharest. Ramura de lucru și jurnal: `sv_commits`.
+
+## Actualizare 15:09 — memorie și corecția evaluării
+
+Am dezvoltat observația v3 pe `feat/rl-rival-memory` și am integrat-o în
+`sv_commits`, unde utilizatorul a cerut jurnalul. Am implementat: ofertă maximă văzută la fiecare
+poll de licitație, statistici pentru rivali în ordine fixă după team ID,
+sold, schimbarea soldului, venit total și media capacității folosite de fiecare
+furnizor în ultimele cinci tickuri. Datele private ale contractelor rivale nu
+intră în observație. Checkpointurile v2 sunt incompatibile cu v3 și rămân
+separate. Cele 27 de teste Python trec.
+
+Patrick a răspuns în
+[comentariul lui](https://github.com/KaiLess7143/sap-hackathon/commit/eb5b2e2f6dc6c2c442186dd8b22ec91932406b09#commitcomment-213549931):
+learnerul acționa primul la contracte, ceea ce îi dădea prioritate la
+ofertele egale. Am amestecat ordinea la fiecare tick atât în antrenare, cât
+și în comparație, și am tratat rangul la egalitate conservator. Pe aceleași
+50 seeduri contra a trei StrongBot, v2 a scăzut de la 230.093 la **159.618**
+mean net worth, rang **1,74/4**, 49/50 calificări. Baseline-ul StrongBot a
+obținut 111.349, rang 2,54/4, 43/50. Am trimis
+[răspunsul nostru](https://github.com/KaiLess7143/sap-hackathon/commit/eb5b2e2f6dc6c2c442186dd8b22ec91932406b09#commitcomment-213550041)
+și i-am cerut lui Patrick adaptorul pentru serverul oficial.
+
+Preantrenarea v3 (500 demonstrații, 50 epoci, seed 20261210) s-a terminat;
+checkpoint: `bot/training/checkpoints/expert_pretrain_v3_memory.pt`.
+Comparația corectată pe seedurile `20261230`–`20261279` s-a terminat:
+
+| Candidat | Mean net worth | Rang mediu | Calificat |
+| --- | ---: | ---: | ---: |
+| RL v2 fără memorie | **159.618** | **1,74/4** | **49/50** |
+| RL v2 după self-play, update 99 | 155.912 | 1,80/4 | 47/50 |
+| RL v3 cu memorie, doar imitare | 112.813 | 2,60/4 | 48/50 |
+| Expert discret | 129.437 | 2,34/4 | 43/50 |
+| StrongBot direct | 111.349 | 2,54/4 | 43/50 |
+
+Concluzie: v2 rămâne cel mai bun dintre acești candidați. Memoria publică
+este implementată și verificată, dar **nu a îmbunătățit** încă politica după
+imitare; modelul v3 are nevoie de antrenare suplimentară și evaluare contra
+adversarilor variați înainte de orice selecție. Self-play din v2 nu a depășit
+v2 pe acest holdout. Rezultatul cu trei StrongBot identici nu înlocuiește
+testul cu adversari eterogeni.
+
+Planul detaliat pentru mai mulți agenți este în `svai/plan-antrenare-agenti.md`.
 
 ## Obiectiv
 
