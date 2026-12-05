@@ -63,10 +63,15 @@ class AdaptiveBot(StrongBot):
             minimum = max(engine.rules.auction_min_bid,
                           auction.high_bid.amount + 1 if auction.high_bid else 1)
             cap = self.max_bid if len(store.zone_ids) >= 2 else self.single_bid_cap
+            urgent = not team.owned_stores and remaining_multi <= 4
+            if urgent:
+                # Qualification is worth more than a cheap auction win. On
+                # the final fallback shops, bid competitively or miss PLAYING.
+                cap = max(cap, 35_000)
             available = min(cap, engine.rules.auction_max_bid,
                             team.balance - int(engine.starting_balance * 0.20))
             if minimum <= available:
-                return auction.store_id, max(1_000, minimum)
+                return auction.store_id, min(available, max(31_000 if urgent else 1_000, minimum))
         return candidates[0].store_id, None
 
 
@@ -93,7 +98,7 @@ class SupplierHoarder(StrongBot):
                                      offered, duration)
 
 
-class MultiSupplier(StrongBot):
+class MultiSupplier(AdaptiveBot):
     """Spreads smaller deliveries over three suppliers per owned store."""
 
     def act_playing(self, engine: Engine) -> None:
@@ -110,7 +115,7 @@ class MultiSupplier(StrongBot):
                         and c.status in ("QUEUED", "ACTIVE")]
                 if any(c.status == "QUEUED" or c.end_tick > engine.tick + 1 for c in live):
                     continue
-                qty = min(75, supplier.capacity_per_tick,
+                qty = min(35, supplier.capacity_per_tick,
                           team.balance // (supplier.price_per_unit * duration))
                 if qty > 0:
                     engine.sign_contract(self.team_id, sid, supplier.id, qty,

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import random
+import statistics
 
 import torch
 
@@ -17,9 +18,9 @@ from .simulator.rules import GameRules
 from .simulator.strong_bot import StrongBot
 from .simulator.rival_styles import STYLES
 
-DEFAULT_TEN_PLAYER_RIVALS = ["strong", "strong", "high_bidder", "price_cutter",
-                             "supplier_hoarder", "multi_supplier", "style_switcher",
-                             "sloppy", "heuristic"]
+DEFAULT_RIVAL_STYLES = ["strong", "strong", "high_bidder", "price_cutter",
+                        "supplier_hoarder", "multi_supplier", "style_switcher",
+                        "sloppy", "heuristic"]
 
 
 class PolicyBot:
@@ -62,8 +63,8 @@ def run_episode(game_map, game_cfg: dict, seed: int, rival_configs: list,
                 learner, strong_rivals: int = 0,
                 rival_styles: list[str] | None = None,
                 learner_seat: int = 0) -> tuple[float, int, bool]:
-    if len(rival_configs) < 9:
-        raise ValueError("strategic simulations require at least ten player teams")
+    if len(rival_configs) < 19:
+        raise ValueError("strategic simulations require at least twenty player teams")
     rng = random.Random(seed)
     team_ids = list(range(len(rival_configs) + 1))
     if learner_seat not in team_ids:
@@ -103,17 +104,20 @@ def run_episode(game_map, game_cfg: dict, seed: int, rival_configs: list,
             controller.act_playing(engine)
         engine.step_tick()
     worth = engine.net_worth(learner_seat)
-    rank = 1 + sum(engine.net_worth(t) >= worth for t in engine.teams if t != learner_seat)
-    return worth, rank, engine.classification(learner_seat) is None
+    qualified = engine.classification(learner_seat) is None
+    rank = 1 + sum((engine.classification(t) is None, engine.net_worth(t)) >=
+                   (qualified, worth) for t in engine.teams if t != learner_seat)
+    return worth, rank, qualified
 
 
 def main() -> None:
+    torch.set_num_threads(1)
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--episodes", type=int, default=20)
     parser.add_argument("--seed", type=int, default=20261206)
     parser.add_argument("--policy-only", action="store_true")
-    parser.add_argument("--num-opponents", type=int, default=9)
+    parser.add_argument("--num-opponents", type=int, default=19)
     parser.add_argument("--strong-rivals", type=int, default=None)
     parser.add_argument("--rivals", help="Comma-separated named rival styles, e.g. high_bidder,price_cutter,supplier_hoarder")
     parser.add_argument("--candidates", default="RL,discrete_expert,strong_direct",
@@ -129,8 +133,8 @@ def main() -> None:
     policy = SpiceRushPolicy(sizes).to(device)
     policy.load_state_dict(state["policy"])
     policy.eval()
-    if args.num_opponents < 9:
-        parser.error("evaluations require at least 9 opponents (10 players total)")
+    if args.num_opponents < 19:
+        parser.error("evaluations require at least 19 opponents (20 players total)")
     if args.num_opponents > MAX_RIVALS:
         parser.error(f"observation supports at most {MAX_RIVALS} opponents")
     if args.strong_rivals is not None and not 0 <= args.strong_rivals <= args.num_opponents:
@@ -139,7 +143,7 @@ def main() -> None:
         parser.error("use --rivals or --strong-rivals, not both")
     rival_styles = (args.rivals.split(",") if args.rivals else
                     None if args.strong_rivals is not None else
-                    [DEFAULT_TEN_PLAYER_RIVALS[i % len(DEFAULT_TEN_PLAYER_RIVALS)]
+                    [DEFAULT_RIVAL_STYLES[i % len(DEFAULT_RIVAL_STYLES)]
                      for i in range(args.num_opponents)])
     if rival_styles and (len(rival_styles) != args.num_opponents or
                          any(name not in STYLES and name != "heuristic" for name in rival_styles)):
@@ -162,9 +166,11 @@ def main() -> None:
                                        factory(), args.strong_rivals or 0, rival_styles,
                                        learner_seat=ep % (args.num_opponents + 1)))
         mean_worth = sum(r[0] for r in results) / len(results)
+        std_worth = statistics.pstdev(r[0] for r in results)
         mean_rank = sum(r[1] for r in results) / len(results)
         qualified = sum(r[2] for r in results)
-        print(f"{label}: mean net worth {mean_worth:.1f}, mean rank {mean_rank:.2f}/{args.num_opponents + 1}, "
+        print(f"{label}: mean net worth {mean_worth:.1f}, std {std_worth:.1f}, "
+              f"mean rank {mean_rank:.2f}/{args.num_opponents + 1}, "
               f"qualified {qualified}/{len(results)}")
 
 

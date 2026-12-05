@@ -2,6 +2,76 @@
 
 Actualizat: 2026-12-05, ora locală Europe/Bucharest. Ramura de lucru și jurnal: `sv_commits`.
 
+## Actualizare 16:07 — două meciuri live și stres
+
+Preantrenarea v6, al doilea meci oficial cu 20 de echipe, turneul cu un
+roster apropiat de cel live și noul finetuning PPO pentru acest roster sunt
+descrise în `svai/2026-12-05_16-07_update.md`. În rosterul competitiv,
+`MultiSupplier` a depășit RL (95.097 față de 84.733 pe 50 seeduri); ambele
+s-au calificat 50/50. Strategia directă rămâne finalist important.
+
+## Actualizare 16:02 — PPO și meci oficial cu 20 de echipe
+
+Rezultatele celor 60 de updateuri PPO, turneul cu 100 de seeduri noi,
+primul meci local oficial cu 20 de echipe și statusul lui Patrick sunt în
+`svai/2026-12-05_16-02_update.md`. RL update 40 are 178.340 mean net worth
+și 100/100 calificări în simulator, dar numai 92.862 într-un meci live
+foarte competitiv; acesta este un singur meci și nu un verdict final.
+
+## Actualizare 15:54 — primul model de 20 de jucători
+
+Detaliile schimbării de format V5, migrarea checkpointului V4, testele și
+primele rezultate de 20 de jucători sunt în fișierul datat
+`svai/2026-12-05_15-54_update.md`. Holdoutul de 50 de seeduri este complet:
+RL transferat 174.202 și 50/50 calificări, `MultiSupplier` 166.934 și
+50/50. Finetuningul PPO rulează; această comparație încă nu include
+checkpointurile sale.
+
+## Actualizare 15:44 — corecție numerică și 20 de jucători
+
+Am documentat eroarea de scară a penalizării, rezultatele checkpointurilor
+PPO 20/40/60 și planul pentru 20 de jucători în fișierul datat
+`svai/2026-12-05_15-44_update.md`. Corecția este și în fișierele datate
+anterioare, pentru ca valorile greșite să nu rămână ambigue.
+
+## Actualizare 15:37 — fișiere datate și calificarea 50/50
+
+La cererea utilizatorului, fiecare update nou primește un fișier separat cu
+data și ora în nume. Indexul este `svai/INDEX.md`; detaliile, diagnosticul
+seedului fără magazin, turneul 50/50 și noul run PPO sunt în
+`svai/2026-12-05_15-37_update.md`. Fișierele sunt comise și publicate pe
+branchul `sv_commits`, cu link direct transmis după push.
+
+## Actualizare 15:29 — magazin obligatoriu și răspunsul lui Patrick
+
+Utilizatorul a precizat regula de selecție: **fără magazin, agentul nu poate
+juca runda**. Simulatorul marca deja lipsa magazinului `DNQ`/`DNS`, însă
+recompensa PPO era doar variația valorii contului; un agent pasiv putea păstra
+100.000 și părea acceptabil. Am adăugat inițial o penalizare de `3,0` unități de
+recompensă la ieșirea din licitație fără magazin. La 15:44 am corectat-o la
+`300,0`: deoarece recompensa este împărțită la 1.000, aceasta este
+echivalentul a 300.000 în scara scorului. Clasamentul din evaluator ordonează întâi calificarea,
+apoi net worth. Scorul brut și numărul calificărilor se raportează în continuare
+separat. Testul nou verifică penalizarea; toate cele 30 de teste Python trec.
+Runul PPO deja pornit înainte de modificare folosește vechea recompensă;
+checkpointurile lui vor fi comparate separat, iar următorul run folosește
+recompensa nouă.
+
+Am modificat `MultiSupplier`: la licitație folosește fallbackul lui
+`AdaptiveBot` și la joc comandă câte maximum 35 unități de la trei furnizori
+per magazin. În turneul preliminar de 20 seeduri (`20261500`–`20261519`),
+zece jucători și rotația locului, `AdaptiveBot` a obținut **212.421**,
+rang **1,55/10**, 20/20 calificări, iar `MultiSupplier` **212.056**,
+rang **1,55/10**, 20/20. Acesta e un candidat cu stil distinct; urmează
+50 de seeduri noi și verificarea pe serverul real.
+
+Patrick a publicat commitul
+[`33149fd`](https://github.com/KaiLess7143/sap-hackathon/commit/33149fd752ac09b83e46cfd443c10d760b212b80)
+cu adaptor HTTP/SSE și teste pentru boții de simulare pe serverul oficial.
+Am integrat adaptorul și cele două teste ale lui Patrick în `sv_commits`;
+toate cele **32** de teste Python trec. Testele folosesc un client fals și
+verifică maparea ID-urilor și cererile HTTP; nu sunt încă un meci real.
+
 ## Actualizare 15:09 — memorie și corecția evaluării
 
 Am dezvoltat observația v3 pe `feat/rl-rival-memory` și am integrat-o în

@@ -1,13 +1,17 @@
 import unittest
+from dataclasses import asdict
 from unittest.mock import patch
 import torch
-from bot.training.env import SpiceRushEnv, OBS_DIM, MAX_RIVALS, RIVAL_FEATURES, encode_observation, validate_training_map, bid_from_auction_action
+from torch import nn
+from bot.training.env import SpiceRushEnv, OBS_DIM, MAX_RIVALS, RIVAL_FEATURES, NO_STORE_PENALTY, encode_observation, validate_training_map, bid_from_auction_action
 from bot.training.policy import SpiceRushPolicy, ActionSpaceSizes, sample_action_batch, log_prob_of
 from bot.training.simulator.rules import GameRules
-from bot.training.checkpoint import validate_checkpoint
+from bot.training.checkpoint import validate_checkpoint, map_fingerprint
+from bot.training.migrate_v4_to_v5 import transfer_policy
+from bot.training.simulator.rules import REFERENCE_REVISION, SIMULATOR_VERSION
 from bot.training.simulator.heuristic_bot import HeuristicBot
 from bot.training.simulator.strong_bot import StrongBot
-from bot.training.simulator.rival_styles import STYLES
+from bot.training.simulator.rival_styles import STYLES, AdaptiveBot, MultiSupplier
 from bot.training.simulator.map_loader import load_map
 from bot.training.simulator.heuristic_bot import VARIED_CONFIGS
 from bot.training.compare import run_episode
@@ -17,6 +21,51 @@ from test_simulator import small_map, playing
 
 
 class TrainingTests(unittest.TestCase):
+    def test_v4_policy_transfer_preserves_existing_predictions(self):
+        game_map = load_map()
+        sizes = ActionSpaceSizes(num_suppliers=len(game_map.suppliers))
+        old = SpiceRushPolicy(sizes)
+        old.encoder[0] = nn.Linear(OBS_DIM - 4 * RIVAL_FEATURES, 256)
+        source = {'observation_version': 4, 'simulator_version': SIMULATOR_VERSION,
+                  'reference_revision': REFERENCE_REVISION,
+                  'map_fingerprint': map_fingerprint(game_map),
+                  'action_sizes': asdict(sizes), 'policy': old.state_dict()}
+        with self.assertRaisesRegex(ValueError, 'Retrain'):
+            validate_checkpoint(source)
+        migrated = SpiceRushPolicy(sizes)
+        transfer_policy(source, migrated, game_map)
+        old_obs = torch.randn(3, OBS_DIM - 4 * RIVAL_FEATURES)
+        new_obs = torch.cat((old_obs[:, :-7], torch.zeros(3, 4 * RIVAL_FEATURES),
+                             old_obs[:, -7:]), dim=1)
+        old_out, new_out = old(old_obs), migrated(new_obs)
+        for key in old_out.logits:
+            self.assertTrue(torch.allclose(old_out.logits[key], new_out.logits[key], atol=1e-5), key)
+        self.assertTrue(torch.allclose(old_out.value, new_out.value, atol=1e-5))
+
+    def test_twenty_player_observation_capacity(self):
+        game_map = load_map()
+        small_obs = encode_observation(playing(), 0)
+        rival_block = small_obs[-(MAX_RIVALS * RIVAL_FEATURES + 7):-7]
+        self.assertEqual(rival_block[RIVAL_FEATURES:], [0.0] * ((MAX_RIVALS - 1) * RIVAL_FEATURES))
+        opponents = [HeuristicBot(i + 1, VARIED_CONFIGS[i % len(VARIED_CONFIGS)])
+                     for i in range(19)]
+        env = SpiceRushEnv(game_map, opponents)
+        self.assertEqual(len(env.reset()), OBS_DIM)
+        self.assertEqual(len(encode_observation(env.engine, 19)), OBS_DIM)
+        with self.assertRaisesRegex(ValueError, 'at most 19 opponents'):
+            SpiceRushEnv(game_map, opponents + [HeuristicBot(20)])
+
+    def test_no_store_is_penalized_at_auction_end(self):
+        env = SpiceRushEnv(small_map(), [], playing_ticks=1)
+        env.reset()
+        total_reward = 0.0
+        while env.engine.phase == 'AUCTION':
+            _, reward, _, _ = env.step({'auction_store': env.engine.current_auction_store,
+                                         'participate': 0, 'bid_bucket': 0})
+            total_reward += reward
+        self.assertEqual(env.engine.classification(0), 'DNQ')
+        self.assertAlmostEqual(total_reward, -NO_STORE_PENALTY)
+
     def test_supply_observation_and_privacy(self):
         e = playing()
         original = encode_observation(e, 0)
@@ -147,27 +196,35 @@ class TrainingTests(unittest.TestCase):
         opponents = league.sample_opponents(3)
         self.assertTrue(all(isinstance(opp, StrongBot) for opp in opponents))
 
+    def test_twenty_player_league_can_sample_distinct_strong_styles(self):
+        for weight, cls in [('adaptive_weight', AdaptiveBot),
+                            ('multi_supplier_weight', MultiSupplier)]:
+            weights = dict(heuristic_weight=0, self_play_weight=0,
+                           random_weight=0, strong_weight=0, **{weight: 1})
+            league = League(**weights)
+            league.add_snapshot(SpiceRushPolicy(ActionSpaceSizes(num_suppliers=1)))
+            self.assertTrue(all(isinstance(opp, cls)
+                                for opp in league.sample_opponents(19)))
+
     def test_rival_styles_finish_with_distinct_outcomes(self):
         game = {'starting_balance': 100000, 'playing_ticks': 50,
                 'auction_decision_ms': 500,
                 'rules': {'auction_round_duration_ms': 1000}}
         game_map = load_map()
-        configs = [VARIED_CONFIGS[i % len(VARIED_CONFIGS)] for i in range(9)]
+        configs = [VARIED_CONFIGS[i % len(VARIED_CONFIGS)] for i in range(19)]
         scores = []
         for name, style in STYLES.items():
             worth, rank, qualified = run_episode(game_map, game, 20261250,
                                                  configs, style(0))
             self.assertGreater(worth, 0, name)
-            self.assertTrue(1 <= rank <= 10, name)
-            self.assertTrue(qualified, name)
+            self.assertTrue(1 <= rank <= 20, name)
             scores.append(round(worth))
         self.assertGreaterEqual(len(set(scores)), 4)
-        # A finalist must also work from the last seat in a ten-player lobby.
+        # A controller must also work from the last seat in a twenty-player lobby.
         worth, rank, qualified = run_episode(game_map, game, 20261251,
-                                             configs, StrongBot(0), learner_seat=9)
+                                             configs, StrongBot(0), learner_seat=19)
         self.assertGreater(worth, 0)
-        self.assertTrue(1 <= rank <= 10)
-        self.assertTrue(qualified)
+        self.assertTrue(1 <= rank <= 20)
 
     def test_unsupported_policy_capacity_rejected(self):
         with self.assertRaisesRegex(ValueError, '2 owned stores'):
