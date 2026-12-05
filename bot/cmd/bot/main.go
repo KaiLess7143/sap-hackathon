@@ -31,7 +31,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("teams/me: %v", err)
 	}
-	log.Printf("connected as team %q (id=%d, cash=%.2f)", team.Name, team.ID, team.Cash)
+	log.Printf("connected as team %q (balance=%.2f)", team.TeamName, team.Balance)
 
 	events, err := c.Stream(ctx)
 	if err != nil {
