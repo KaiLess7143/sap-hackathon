@@ -1,7 +1,7 @@
 import random
 import unittest
 
-from bot.training.interface import (BID_MIN, BID_PASS, CONTRACT_SIGN, FLAT_DIM, TOKEN_COUNT, TOKEN_DIM,
+from bot.training.interface import (BID_MIN, BID_PASS, CONTRACT_CANCEL, CONTRACT_SIGN, FLAT_DIM, N_PRICE, SHIELD, TOKEN_COUNT, TOKEN_DIM,
                                     InterfaceBot, InterfaceCapacityError, RivalMemory, apply_auction,
                                     apply_playing, bid_amounts, bid_mask, encode, price_for)
 from bot.training.simulator.engine import AUCTION, PLAYING, Engine
@@ -121,6 +121,46 @@ class ActionTests(unittest.TestCase):
         contract = next(iter(e.teams[0].contracts.values()))
         self.assertEqual(contract.offered_price, list_price + 3)
         self.assertEqual(e.store_price[0], price_for(e, 5))
+
+
+class ShieldAndCancelTests(unittest.TestCase):
+    def test_shield_price(self):
+        import math
+        e = new_engine()
+        to_playing(e)
+        self.assertEqual((N_PRICE, SHIELD), (33, 32))
+        shield = math.ceil(e._reservation_price)
+        self.assertEqual(price_for(e, SHIELD), shield)
+        self.assertGreater(price_for(e, SHIELD), price_for(e, 0))
+        apply_playing(e, 0, 0, {"price": SHIELD, "contract": 0, "supplier": 0, "markup": 0,
+                                "quantity": 0, "duration": 0})
+        self.assertEqual(e.store_price[0], shield)
+
+    def test_recorder_maps_high_price_to_shield(self):
+        from bot.training.interface import capture_playing
+
+        class Bot:
+            team_id = 0
+            def act_playing(self, engine):
+                engine.set_price(0, 0, 10 ** 4)
+
+        e = new_engine()
+        to_playing(e)
+        actions, err = capture_playing(e, 0, Bot())
+        self.assertEqual(actions[0]["price"], SHIELD)
+        self.assertEqual(err, 0.0)
+
+    def test_cancel_targets_contract_closest_to_end(self):
+        e = new_engine()
+        to_playing(e)
+        p = e.map.suppliers[0].price_per_unit
+        late = e.sign_contract(0, 0, 0, 5, p, 5)   # submitted first, ends last
+        early = e.sign_contract(0, 0, 1, 5, e.map.suppliers[1].price_per_unit, 3)
+        self.assertTrue(late and early)
+        apply_playing(e, 0, 0, {"price": 0, "contract": CONTRACT_CANCEL, "supplier": 0, "markup": 0,
+                                "quantity": 0, "duration": 0})
+        self.assertEqual(e.teams[0].contracts[early].status, "CANCELLED")
+        self.assertNotEqual(e.teams[0].contracts[late].status, "CANCELLED")
 
 
 class RecorderTests(unittest.TestCase):

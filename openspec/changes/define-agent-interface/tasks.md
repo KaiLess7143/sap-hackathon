@@ -40,6 +40,6 @@ files while this change is open; write to `notes/<you>.md` in this folder instea
 
 ## 7. Research follow-up (see notes/claude-research.md)
 
-- [ ] 7.1 Price choice 32 = shield (ceil(R)); N_PRICE 33; recorder maps prices at or above R to it
-- [ ] 7.2 Cancel targets the live contract of the store closest to its end
-- [ ] 7.3 Tests for both; update spec and design
+- [x] 7.1 Price choice 32 = shield (ceil(R)); N_PRICE 33; recorder maps prices at or above R to it
+- [x] 7.2 Cancel targets the live contract of the store closest to its end
+- [x] 7.3 Tests for both; update spec and design
