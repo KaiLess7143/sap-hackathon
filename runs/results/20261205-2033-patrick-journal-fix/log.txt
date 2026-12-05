@@ -1,1 +1,17 @@
+requirements unchanged: skip pip install
+test_copy_replays_identically (bot.training.tests.test_tournament.PlayoutTests.test_copy_replays_identically) ... ok
+test_different_experts_differ (bot.training.tests.test_tournament.PlayoutTests.test_different_experts_differ) ... ok
+test_phase_coverage (bot.training.tests.test_tournament.PlayoutTests.test_phase_coverage) ... ok
+test_same_bot_same_networth_from_any_state (bot.training.tests.test_tournament.PlayoutTests.test_same_bot_same_networth_from_any_state) ... ok
+test_reconciliation_and_summary (bot.training.tests.test_tournament.TournamentTests.test_reconciliation_and_summary) ... ok
+test_rotation_covers_every_group (bot.training.tests.test_tournament.TournamentTests.test_rotation_covers_every_group) ... ok
+test_unknown_specs (bot.training.tests.test_tournament.TournamentTests.test_unknown_specs) ... ok
+test_off_by_default_and_records_do_not_change_play (bot.training.tests.test_game_records.GameRecordTests.test_off_by_default_and_records_do_not_change_play) ... ok
+test_runner_flag_and_render (bot.training.tests.test_game_records.GameRecordTests.test_runner_flag_and_render) ... 3 games in 0.5s (6.01 games/s) -> /tmp/tmpjrydwpil/res
+batch 1: 3 games -> /tmp/tmpjrydwpil/out/batch-001
+ok
 
+----------------------------------------------------------------------
+Ran 9 tests in 59.151s
+
+OK
