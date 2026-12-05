@@ -1,0 +1,57 @@
+# V5 stress league: more adaptive and multi-supplier rivals in twenty-player games.
+game:
+  num_opponents: 19
+  starting_balance: 100000
+  playing_ticks: 50
+  auction_decision_ms: 500
+  shuffle_demonstration_rivals: true
+  demonstration_rivals:
+    - strong
+    - strong
+    - strong
+    - adaptive
+    - adaptive
+    - adaptive
+    - adaptive
+    - multi_supplier
+    - multi_supplier
+    - multi_supplier
+    - multi_supplier
+    - heuristic
+    - heuristic
+    - heuristic
+    - heuristic
+    - heuristic
+    - heuristic
+    - heuristic
+    - heuristic
+  rules:
+    auction_round_duration_ms: 1000
+league:
+  heuristic_weight: 0.15
+  strong_weight: 0.10
+  adaptive_weight: 0.25
+  multi_supplier_weight: 0.25
+  self_play_weight: 0.25
+  random_weight: 0.0
+  max_snapshots: 10
+  snapshot_every_n_updates: 10
+  device: cpu
+ppo:
+  num_envs: 4
+  learning_rate: 0.00001
+  gamma: 0.999
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  value_coef: 0.001
+  entropy_coef: 0.003
+  epochs_per_update: 2
+  minibatch_size: 256
+  max_grad_norm: 0.5
+train:
+  total_updates: 101
+  checkpoint_every_n_updates: 20
+  checkpoint_dir: bot/training/checkpoints/gpu_twenty_stress
+  log_every_n_updates: 1
+  device: cuda
+  seed: 20261215

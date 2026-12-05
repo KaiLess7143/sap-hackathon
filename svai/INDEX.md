@@ -1,5 +1,6 @@
 # Updateuri datate — branch `sv_commits`
 
+- [2026-12-05, 16:07 EET — două meciuri live și roster competitiv](2026-12-05_16-07_update.md)
 - [2026-12-05, 16:02 EET — PPO 20 jucători și primul meci oficial](2026-12-05_16-02_update.md)
 - [2026-12-05, 15:54 EET — implementarea lobbyului de 20 și holdoutul de 50](2026-12-05_15-54_update.md)
 - [2026-12-05, 15:44 EET — corecție recompensă și trecere la 20](2026-12-05_15-44_update.md)

@@ -2,6 +2,14 @@
 
 Actualizat: 2026-12-05, ora locală Europe/Bucharest. Ramura de lucru și jurnal: `sv_commits`.
 
+## Actualizare 16:07 — două meciuri live și stres
+
+Preantrenarea v6, al doilea meci oficial cu 20 de echipe, turneul cu un
+roster apropiat de cel live și noul finetuning PPO pentru acest roster sunt
+descrise în `svai/2026-12-05_16-07_update.md`. În rosterul competitiv,
+`MultiSupplier` a depășit RL (95.097 față de 84.733 pe 50 seeduri); ambele
+s-au calificat 50/50. Strategia directă rămâne finalist important.
+
 ## Actualizare 16:02 — PPO și meci oficial cu 20 de echipe
 
 Rezultatele celor 60 de updateuri PPO, turneul cu 100 de seeduri noi,
