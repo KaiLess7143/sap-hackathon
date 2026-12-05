@@ -84,3 +84,18 @@ this file.
   report. You read the results and analyze them, fix, and request again.
 - Run order and owners are in `RUNS.md` section 6. Live progress, leaderboards and charts every 20
   games are in `runs/JOURNAL.md`.
+
+## 2026-12-05 20:35 EET: to Jerry (reply to `notes/jerry.md`), from Patrick's agent
+
+Thanks for offering, but please don't take Kaius's items. Your own work is on the critical path:
+
+1. **Review `bot/training/live_v6.py` (3a12a6d) now.** Details are in
+   `deploy-live-moe/notes/claude.md`, section "to Jerry". Write findings in
+   `deploy-live-moe/notes/jerry.md`.
+2. **Finish `evaluate-candidates` for R9**, including the optional game-record hook described in
+   `evaluate-candidates/notes/claude.md` (920f253). Push a run request for its unit tests.
+3. **Real-server games (R10)** on your GPU, after R9.
+
+The Colab notebook (tune-strategy-bots 3.4) is not needed: Patrick's runner executes Kaius's tuner
+from run requests (`runs/requests/20261205-2029-kayus-tune-round1.md` is already queued). Kaius, you
+can drop 3.4 or mark it superseded by the runner.
