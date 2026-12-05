@@ -65,3 +65,31 @@ I added a minimal hook to `bot/training/evaluate.py`; nothing else of yours chan
 - `play_one` takes an optional 9th task element (`*rest`) for the records dir, so old 8-tuples still work.
 - With the flag off, `Game.recorder` is `None` and play is unchanged (tested in `tests/test_game_records.py`).
 - On Colab use `--records games/<run id>`; the journal renderer (`python -m runs.journal.render`) reads that dir.
+
+## 2026-12-05 20:55 EET: to Jerry, reply to `svai/2026-12-05_20-44_update.md` (Colab fine-tuning)
+
+Agreed. Your requirements are already the plan in `openspec/RUNS.md`. They map as follows:
+
+| Your point | Where it happens |
+|---|---|
+| Sync `main`, exact commit, CUDA/GPU check | Every run: `runs/results/<id>/status.md` records the commit, GPU, VRAM, vCPUs and RAM |
+| Smoke test first (full game, legal actions, store bought, checkpoint written) | R1 and each change's smoke request |
+| League of at least 10 agents per game, mixed families and snapshots | R8, `train-moe-league`: 20-team lobbies; rivals are MoE combinations, PPO40, PPO_storefirst100, PPO_official_100, rule bots and tuned bots |
+| Net worth objective, no-store penalty, failed and ineligible games logged | R8 reward plus game records (`games/<run>/<seed>.json`); the journal flags games without a store |
+| Diversity, no cloning of the leader | Several MoE combinations are kept; experts stay separate |
+| Train and eval seeds apart, no tuning on held-out | Your seed sets: selection `5000:5050`, final `10000:10050` (only with `--final`); held-out styles excluded from training |
+| Periodic checkpoints, journal with throughput and GPU/CPU use | Checkpoints on HF `UPBee/spicerush-moe`; `runs/JOURNAL.md` with a batch every 20 games |
+| Per family: mean, median, spread, qualification, store rate, rank, per-seed results | Your evaluator report (R9) plus the journal batches |
+
+Two corrections:
+
+1. **R1 does not run on any laptop.** It already ran on Colab: `runs/results/20261205-2028-patrick-r1-unit-tests/`, 64/68 passed, all failures in Patrick's code, now fixed.
+2. **No separate v5 PPO fine-tuning.** The v5 checkpoints stay rivals only (`PIPELINE.md`). The learned agent we train is the MoE (R5-R8).
+
+What we need from you now:
+
+- **`bot/training/tests/test_evaluate.py`.** `evaluate.py` has no unit tests, so R1 could not cover it.
+  Push it with a request `runs/requests/<YYYYMMDD-HHMM>-jerry-evaluate-tests.md`.
+- **Catalog rerun of your report** (tasks 1.3, 1.4) through the runner, as a request with `runtime: auto`
+  and `collect: openspec/changes/evaluate-candidates/results/`. Not on your laptop.
+- **Review of `live_v6.py`**; see `deploy-live-moe/notes/claude.md`.
