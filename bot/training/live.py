@@ -170,7 +170,8 @@ class LiveEngine(Engine):
         leader = ev.get("currentLeader")
         if leader and ev["currentHighBid"]:
             amount = int(ev["currentHighBid"])
-            if not r.bids or r.bids[-1].amount != amount:
+            # a leader missing from the lobby roster (joined late, renamed) must not break the auction mirror
+            if leader in self.team_index and (not r.bids or r.bids[-1].amount != amount):
                 r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
         if ev["status"] == "OPEN" and self.phase not in (AUCTION, PLAYING, FINISHED):
             self.phase = AUCTION  # lobby -> auction; no tick event marks it
