@@ -13,6 +13,7 @@ GPU = {"t4": "T4", "l4": "L4", "a100": "A100"}  # never H100
 MIN_GPU_MB, MIN_RAM_MB = 8000, 8000
 TERMINAL = {"passed", "failed", "timeout", "unavailable"}
 ALLOC_TIMEOUT = 180
+RETRIES = collections.Counter()
 CHILDREN = set()  # live child processes, killed on SIGTERM
 IDLE_STOP = 300
 POLL = 30
@@ -38,6 +39,10 @@ def say(rid, msg):
 
 
 class Unavailable(RuntimeError):
+    pass
+
+
+class ProbeFailed(RuntimeError):
     pass
 
 
@@ -226,19 +231,36 @@ class Session:
 
     def start(self, runtime):
         self.cu0 = balance()
-        print(f"RUNNER alloc {GPU[runtime]} (timeout {ALLOC_TIMEOUT}s)", flush=True)
-        try:
-            r = colab("new", "-s", SESSION, "--gpu", GPU[runtime], timeout=ALLOC_TIMEOUT)
-            err = f"colab new failed: {r.stderr[-300:]}" if r.returncode else ""
-        except subprocess.TimeoutExpired:
-            err = f"allocation of {GPU[runtime]} timed out after {ALLOC_TIMEOUT}s (503/no capacity?)"
-        if err:
+        for attempt in range(3):
+            print(f"RUNNER alloc {GPU[runtime]} (timeout {ALLOC_TIMEOUT}s, try {attempt + 1}/3)", flush=True)
+            try:
+                r = colab("new", "-s", SESSION, "--gpu", GPU[runtime], timeout=ALLOC_TIMEOUT)
+                err = clean_err(f"{r.stdout}\n{r.stderr}")[-300:] if r.returncode else ""
+                err = f"colab new failed: {err}" if r.returncode else ""
+            except subprocess.TimeoutExpired:
+                err = f"allocation of {GPU[runtime]} timed out after {ALLOC_TIMEOUT}s (503/no capacity?)"
+            if not err:
+                break
             colab("stop", "-s", SESSION, timeout=60)  # no half-created session
+            # "precondition failed" is transient: an orphan assignment may still count
+            if "precondition" in err.lower() and attempt < 2 and not stop_flag.is_set():
+                stop_orphans()
+                print(f"RUNNER alloc precondition failed, retry in 60s", flush=True)
+                stop_flag.wait(60)
+                continue
             raise Unavailable(err)
         self.runtime, self.since = runtime, time.time()
         self.hw = None
         try:
-            self.hw = remote({"mode": "probe"}, {}, 120)["hw"]
+            for attempt in range(2):
+                res = remote({"mode": "probe"}, {}, 120)
+                if "hw" in res:
+                    self.hw = res["hw"]
+                    break
+                tail = " | ".join(res["lines"][-5:])[-300:]
+                if attempt:
+                    raise ProbeFailed(f"probe gave no hardware info (exec rc={res['rc']}): {tail}")
+                time.sleep(10)
         except Exception:
             self.stop("probe failed")
             raise
@@ -260,6 +282,15 @@ class Session:
         say("-", f"session stop ({why}) CU {spent}")
         self.runtime = None
         J.push("session stop")
+
+
+def stop_orphans():
+    """Stop our own session and orphan ('[?]') assignments left by a killed daemon."""
+    for l in colab("sessions").stdout.splitlines():
+        m = re.match(r"\[([^\]]*)\]\s+(\S+)", l)
+        if m and m.group(1) in (SESSION, "?"):
+            colab("stop", "-s", SESSION if m.group(1) == SESSION else m.group(2), timeout=120)
+            print(f"RUNNER stopped leftover session {m.group(1)} {m.group(2)}", flush=True)
 
 
 def balance():
@@ -308,8 +339,14 @@ def remote(spec, env, timeout, on_line=None):
         l = l.rstrip("\n")
         if "keyring" in l.lower():
             continue
-        if l.startswith("##R "):
-            e = json.loads(l[4:])
+        i = l.find("##R {")
+        e = None
+        if i >= 0:
+            try:
+                e = json.loads(l[i + 4:])
+            except ValueError:
+                pass
+        if e:
             res["events"].append(e)
             res[e["ev"]] = e
             if on_line:
@@ -490,6 +527,7 @@ def main():
     global ONLY
     ONLY = a.only
     sess, tok = Session(), tokens()
+    stop_orphans()
     def on_signal(*_):
         stop_flag.set()
         kill_children()
@@ -532,6 +570,11 @@ def main():
                 if stop_flag.is_set():
                     break
                 msg = redact(f"{type(e).__name__}: {e}")
+                if isinstance(e, ProbeFailed) and RETRIES[req["id"]] < 1:
+                    RETRIES[req["id"]] += 1
+                    J.line(req["id"], f"probe failed, requeued once: {redact(str(e))[:150]}")
+                    say(req["id"], "probe failed, requeued")
+                    continue
                 state = "unavailable" if isinstance(e, Unavailable) else "failed"
                 say(req["id"], f"{state}: {msg}")
                 J.line(req["id"], f"{state} before run: {msg}")
