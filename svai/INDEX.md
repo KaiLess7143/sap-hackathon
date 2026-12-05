@@ -1,0 +1,8 @@
+# Updateuri datate — branch `sv_commits`
+
+- [2026-12-05, 15:35 EET — magazin obligatoriu și primul meci live](2026-12-05_15-35_update.md)
+- [Jurnalul complet de antrenare](rl-progress.md)
+- [Planul detaliat](plan-antrenare-agenti.md)
+
+Fiecare update nou primește un fișier separat `AAAA-LL-ZZ_OO-MM_update.md`
+în acest director și este publicat prin commit pe `sv_commits`.

@@ -377,6 +377,14 @@ def match(args) -> int:
     admin = Client(args.base_url, admin_secret=args.admin_secret)
     bots = args.bots.split(",")
     keys = args.keys.split(",") if args.keys else DEFAULT_KEYS
+    if not args.keys and len(keys) < len(bots):
+        # The local profile seeds only four teams. Create extra houses so a
+        # practice match can use the same ten-player roster as training.
+        names = [f"Training {now_ms()} {i}" for i in range(len(bots) - len(keys))]
+        status, created = admin.request("POST", "/admin/teams/named-bulk", {"names": names})
+        if status != 201:
+            raise SystemExit(f"create practice teams -> {status}: {created}")
+        keys = keys + [row["apiKey"] for row in created]
     if len(keys) < len(bots):
         raise SystemExit(f"{len(bots)} bots need {len(bots)} team keys (--keys)")
     team_ids = []

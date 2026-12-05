@@ -27,6 +27,9 @@ def expert_action(engine: Engine, team_id: int = 0) -> dict:
                 continue
             minimum = auction.high_bid.amount + 1 if auction.high_bid else 1
             ceiling = 30_000 if len(store.zone_ids) >= 2 else (2_000 if crowded else 8_000)
+            urgent = not team.owned_stores and remaining_multi <= 2
+            if urgent:
+                ceiling = max(ceiling, 30_000)
             if minimum > min(team.balance - int(engine.starting_balance * .20),
                              engine.rules.auction_max_bid, ceiling):
                 continue
@@ -35,7 +38,7 @@ def expert_action(engine: Engine, team_id: int = 0) -> dict:
             legal_buckets = [i for i, fraction in enumerate(BID_BUCKETS)
                              if fraction * team.balance <= ceiling]
             bucket = min(legal_buckets, key=lambda i:
-                         abs(BID_BUCKETS[i] * team.balance - max(1_000, minimum)))
+                         abs(BID_BUCKETS[i] * team.balance - max(25_000 if urgent else 1_000, minimum)))
             return {"auction_store": auction.store_id, "participate": 1,
                     "bid_bucket": bucket}
         return {"auction_store": sid, "participate": 0, "bid_bucket": 0}
