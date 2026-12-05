@@ -1,1 +1,16 @@
+Cloning into '/content/repo'...
+test_normalised_per_phase (bot.training.tests.test_experts_ppo.AdvantageTests.test_normalised_per_phase) ... ok
+test_single_sample_phase_and_missing_phase (bot.training.tests.test_experts_ppo.AdvantageTests.test_single_sample_phase_and_missing_phase) ... ok
+test_collapse_guard_keeps_best (bot.training.tests.test_experts_ppo.PpoKlTests.test_collapse_guard_keeps_best) ... /content/repo/bot/training/experts/ppo_kl.py:221: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats[k].append(float(v))
+ok
+test_kl_zero_when_policy_equals_bc (bot.training.tests.test_experts_ppo.PpoKlTests.test_kl_zero_when_policy_equals_bc) ... ok
+test_max_minutes_stops_cleanly_and_resumes (bot.training.tests.test_experts_ppo.PpoKlTests.test_max_minutes_stops_cleanly_and_resumes) ... ok
+test_two_updates_checkpoint_and_resume (bot.training.tests.test_experts_ppo.PpoKlTests.test_two_updates_checkpoint_and_resume) ... ok
+test_default_roster (bot.training.tests.test_experts_ppo.RosterTests.test_default_roster) ... ok
 
+----------------------------------------------------------------------
+Ran 7 tests in 11.036s
+
+OK
