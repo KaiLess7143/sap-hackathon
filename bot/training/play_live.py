@@ -218,10 +218,11 @@ def run(args, client_cls=LoggingClient) -> int:
         memory = RivalMemory.load(os.path.join(args.log_dir, "rival_memory.json"))
         bot.rival_memory = memory
         bot.rival_names = {i: n for n, i in engine.team_index.items()}
-        if args.no_snipe or args.avoid_teams:
-            avoid = {engine.team_index[n] for n in args.avoid_teams.split(",") if n in engine.team_index} - {engine.team_id}
-            bot.set_open_bidding(args.no_snipe, avoid)
-            logs.say(f"open bidding no_snipe={args.no_snipe} avoid={sorted(avoid)}")
+        no_snipe, avoid_names = getattr(args, "no_snipe", False), getattr(args, "avoid_teams", "")
+        if no_snipe or avoid_names:
+            avoid = {engine.team_index[n] for n in avoid_names.split(",") if n in engine.team_index} - {engine.team_id}
+            bot.set_open_bidding(no_snipe, avoid)
+            logs.say(f"open bidding no_snipe={no_snipe} avoid={sorted(avoid)}")
         logs.say(f"team={engine.me} phase={engine.phase} teams={engine.team_index}")
 
         def decide(kind, fn):
