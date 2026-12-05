@@ -23,6 +23,23 @@ report per-head accuracy on held-out games.
 - **WHEN** the BC expert replaces its teacher in 50 paired seeds
 - **THEN** it qualifies in at least 48 and reaches at least 90% of the teacher's mean net worth
 
+### Requirement: Input normalisation
+The BC step SHALL compute per-feature `flat_mean` and `flat_std` on its training shards and store them
+in the checkpoint; `ExpertPolicy` SHALL apply them before the first layer.
+
+#### Scenario: Raw observations in, same output out
+- **WHEN** a checkpoint is loaded and given a raw flat vector
+- **THEN** the output equals the output of the normalised vector with the stored statistics
+
+### Requirement: Tournament adapter
+`experts/bot.py` SHALL provide `ExpertBot`, wrapping an expert checkpoint into an object with `team_id`,
+`decide_auction` and `act_playing` that plays legal v1 actions, so the tournament can run
+`expert:<checkpoint>` participants.
+
+#### Scenario: Expert plays a game
+- **WHEN** `ExpertBot` takes a seat in a 20-team simulated game
+- **THEN** the game ends with no exception and no rejected action
+
 ### Requirement: PPO fine-tune that keeps the style
 The PPO stage SHALL add `beta * KL(expert || BC expert)` to the loss, with beta a config value
 (default 0.1), reward = change in net worth / 1000 plus the no-store penalty, and advantage

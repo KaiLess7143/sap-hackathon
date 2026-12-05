@@ -19,7 +19,24 @@ in `evaluate-candidates` never appear here.
 **D5. Auction timing.** Decisions every 1000 ms, and every 250 ms in the last 1000 ms of a round
 (snipe tactics, Victor's S9).
 
+**D6. Input normalisation (added after the smoke test overfit to loss 0.0).** The flat vector mixes
+scales (cash in tens of thousands, fractions near 0 to 1), and a smoke-test BC run drove the loss to
+0.0, so the expert memorises instead of generalising. The BC step computes `flat_mean` and
+`flat_std` (std floored to a small epsilon, constant features get std 1) on the training shards. Both
+are stored in the checkpoint (`extra`) and applied inside `ExpertPolicy` before the first layer, so
+every consumer (tournament, MoE, live) sees raw observations. Status: not yet on `main` (task 2.4).
+
+**D7. `ExpertBot` (tournament adapter).** `experts/bot.py` defines `ExpertBot(checkpoint, team_id)`: it
+loads and validates a v6 expert, encodes the observation with `interface.encode`, applies D6,
+samples (or takes the argmax of) the masked heads, and emits v1 actions through `interface.apply_*`.
+It exposes `team_id`, `decide_auction` and `act_playing`, which is what `tournament/common.py`
+`load_expert` must return for `expert:<checkpoint>` participants. Status: not yet on `main` (task
+2.5); `load_expert` still raises `NotImplementedError`. Name clash to watch: `compare.ExpertBot`
+(v5 discrete teacher, `expert_action`) is a different class.
+
 ## Risks
 
 - A teacher with conversion error above 5% trains a worse expert; report it and keep going.
 - PPO collapse: KL anchor plus entropy bonus; stop at the last checkpoint that passes the scenario.
+- Acceptance runs (BC vs teacher, fine-tune vs BC) are deferred until real teachers exist; stand-in rule bots are not the final teachers.
+- Earlier BC and PPO runs were not pushed and are lost; they must be repeated from `datagen.py` shards.
