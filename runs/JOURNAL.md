@@ -12,3 +12,6 @@ Written by runs/runner/runner.py. One line per event.
 20:28 EET | - | session stop (queue empty), 0.4 min, CU spent 0.0
 20:29 EET | - | session start t4 Tesla T4 15360MB vram, 2 vCPU, 12975MB RAM
 20:29 EET | 20261205-2028-patrick-r1-unit-tests | run start commit=main runtime=t4 timeout=1800s
+20:29 EET | 20261205-2028-patrick-r1-unit-tests | cmd 0: python -m unittest -v bot.training.tests.test_datagen bot.training.tests.test_env_v6 bot.training.te
+20:32 EET | 20261205-2028-patrick-r1-unit-tests | cmd 0 FAILED rc=1 after 206.5s
+20:32 EET | 20261205-2028-patrick-r1-unit-tests | run end failed in 216s, CU 0.05

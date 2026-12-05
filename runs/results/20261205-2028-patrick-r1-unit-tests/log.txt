@@ -1,1 +1,127 @@
+Cloning into '/content/repo'...
+test_generate_writes_shards (bot.training.tests.test_datagen.DatagenTests.test_generate_writes_shards) ... ok
+test_two_games_counts_and_masks (bot.training.tests.test_datagen.DatagenTests.test_two_games_counts_and_masks) ... ok
+test_auction_cadence (bot.training.tests.test_env_v6.EnvV6Tests.test_auction_cadence) ... ok
+test_random_masked_learner_and_reward_sum (bot.training.tests.test_env_v6.EnvV6Tests.test_random_masked_learner_and_reward_sum) ... ok
+test_off_by_default_and_records_do_not_change_play (bot.training.tests.test_game_records.GameRecordTests.test_off_by_default_and_records_do_not_change_play) ... ok
+test_runner_flag_and_render (bot.training.tests.test_game_records.GameRecordTests.test_runner_flag_and_render) ... 3 games in 0.5s (6.03 games/s) -> /tmp/tmpjrh136dc/res
+batch 1: 3 games -> /tmp/tmpjrh136dc/out/batch-001
+ok
+test_masks_when_cash_below_minimum (bot.training.tests.test_interface.ActionTests.test_masks_when_cash_below_minimum) ... ok
+test_masks_when_store_cap_reached (bot.training.tests.test_interface.ActionTests.test_masks_when_store_cap_reached) ... ok
+test_minimum_raise (bot.training.tests.test_interface.ActionTests.test_minimum_raise) ... ok
+test_whole_unit_markup (bot.training.tests.test_interface.ActionTests.test_whole_unit_markup) ... ok
+test_rival_memory_round_trip (bot.training.tests.test_interface.ObservationTests.test_rival_memory_round_trip) ... ok
+test_rival_private_state_is_hidden (bot.training.tests.test_interface.ObservationTests.test_rival_private_state_is_hidden) ... ok
+test_shapes_and_padding (bot.training.tests.test_interface.ObservationTests.test_shapes_and_padding) ... ok
+test_too_many_teams (bot.training.tests.test_interface.ObservationTests.test_too_many_teams) ... ok
+test_wrapped_rule_bots_are_not_worse (bot.training.tests.test_interface.RecorderTests.test_wrapped_rule_bots_are_not_worse) ... ok
+test_cancel_targets_contract_closest_to_end (bot.training.tests.test_interface.ShieldAndCancelTests.test_cancel_targets_contract_closest_to_end) ... ok
+test_recorder_maps_high_price_to_shield (bot.training.tests.test_interface.ShieldAndCancelTests.test_recorder_maps_high_price_to_shield) ... ok
+test_shield_price (bot.training.tests.test_interface.ShieldAndCancelTests.test_shield_price) ... ok
+test_v5_checkpoint_rejected_with_both_versions (bot.training.tests.test_interface.VersionTests.test_v5_checkpoint_rejected_with_both_versions) ... ok
+test_ids_and_auction_mirror (bot.training.tests.test_live.LiveEngineTests.test_ids_and_auction_mirror) ... ok
+test_playing_sync_and_actions_use_server_ids (bot.training.tests.test_live.LiveEngineTests.test_playing_sync_and_actions_use_server_ids) ... ok
+test_v6_observation_matches_simulator (bot.training.tests.test_live.LiveEngineTests.test_v6_observation_matches_simulator) ... ok
+test_checkpoints_decide_legal_actions (bot.training.tests.test_live_v6.AgentTests.test_checkpoints_decide_legal_actions) ... ok
+test_wrong_kind_and_bad_spec (bot.training.tests.test_live_v6.AgentTests.test_wrong_kind_and_bad_spec) ... ok
+test_bad_checkpoint_plays_the_fallback (bot.training.tests.test_live_v6.FallbackTests.test_bad_checkpoint_plays_the_fallback) ... ok
+test_capacity_error_falls_back (bot.training.tests.test_live_v6.FallbackTests.test_capacity_error_falls_back) ... ok
+test_exception_falls_back_on_the_same_decision (bot.training.tests.test_live_v6.FallbackTests.test_exception_falls_back_on_the_same_decision) ... ok
+test_two_late_decisions_fall_back (bot.training.tests.test_live_v6.FallbackTests.test_two_late_decisions_fall_back) ... ok
+test_moe_plays_a_whole_simulated_game (bot.training.tests.test_live_v6.GameTests.test_moe_plays_a_whole_simulated_game) ... ok
+test_delta_from_rtt (bot.training.tests.test_live_v6.TimingTests.test_delta_from_rtt) ... ok
+test_measure_rtt_makes_n_gets (bot.training.tests.test_live_v6.TimingTests.test_measure_rtt_makes_n_gets) ... ok
+test_snipe_window (bot.training.tests.test_live_v6.TimingTests.test_snipe_window) ... ok
+test_expert_round_trip (bot.training.tests.test_moe.MoETests.test_expert_round_trip) ... ok
+test_frozen_experts_no_grad (bot.training.tests.test_moe.MoETests.test_frozen_experts_no_grad) ... ok
+test_losses (bot.training.tests.test_moe.MoETests.test_losses) ... ok
+test_masked_choices_have_zero_probability (bot.training.tests.test_moe.MoETests.test_masked_choices_have_zero_probability) ... ok
+test_one_hot_router_reproduces_expert (bot.training.tests.test_moe.MoETests.test_one_hot_router_reproduces_expert) ... ok
+test_padding_ignored (bot.training.tests.test_moe.MoETests.test_padding_ignored) ... ok
+test_save_load_round_trip (bot.training.tests.test_moe.MoETests.test_save_load_round_trip) ... ok
+test_batches_merge_singletons_and_deduplicate (bot.training.tests.test_simulator.AuctionTests.test_batches_merge_singletons_and_deduplicate) ... ok
+test_bids_are_incremental_and_cooldown_includes_rejections (bot.training.tests.test_simulator.AuctionTests.test_bids_are_incremental_and_cooldown_includes_rejections) ... ok
+test_classification (bot.training.tests.test_simulator.AuctionTests.test_classification) ... ok
+test_cooldown_survives_round_change (bot.training.tests.test_simulator.AuctionTests.test_cooldown_survives_round_change) ... ok
+test_deadline_before_next_poll (bot.training.tests.test_simulator.AuctionTests.test_deadline_before_next_poll) ... ok
+test_parallel_fallback_cash_and_no_reservations (bot.training.tests.test_simulator.AuctionTests.test_parallel_fallback_cash_and_no_reservations) ... ok
+test_parallel_tie_timestamp_and_store_cap (bot.training.tests.test_simulator.AuctionTests.test_parallel_tie_timestamp_and_store_cap) ... ok
+test_configurable_rules (bot.training.tests.test_simulator.EconomicTests.test_configurable_rules) ... ok
+test_duration_one_expires_without_delivery (bot.training.tests.test_simulator.EconomicTests.test_duration_one_expires_without_delivery) ... ok
+test_final_live_contract_value_and_no_more_actions (bot.training.tests.test_simulator.EconomicTests.test_final_live_contract_value_and_no_more_actions) ... ok
+test_java_half_rounding_affects_sales (bot.training.tests.test_simulator.EconomicTests.test_java_half_rounding_affects_sales) ... ok
+test_limits_and_invalid_requests_do_not_charge (bot.training.tests.test_simulator.EconomicTests.test_limits_and_invalid_requests_do_not_charge) ... ok
+test_manual_rating_example (bot.training.tests.test_simulator.EconomicTests.test_manual_rating_example) ... ok
+test_overflow_is_lost_and_cancellation_score_neutral (bot.training.tests.test_simulator.EconomicTests.test_overflow_is_lost_and_cancellation_score_neutral) ... ok
+test_queue_activation_delivery_expiry_order (bot.training.tests.test_simulator.EconomicTests.test_queue_activation_delivery_expiry_order) ... ok
+test_refund_uses_activation_and_integer_floor (bot.training.tests.test_simulator.EconomicTests.test_refund_uses_activation_and_integer_floor) ... ok
+test_runtime_map_non_contiguous_ids (bot.training.tests.test_simulator.EconomicTests.test_runtime_map_non_contiguous_ids) ... ok
+test_catalog_bots_qualify_through_the_shared_interface (bot.training.tests.test_strategies.StrategyTests.test_catalog_bots_qualify_through_the_shared_interface) ... ok
+test_catalog_bots_qualify_without_rejected_actions (bot.training.tests.test_strategies.StrategyTests.test_catalog_bots_qualify_without_rejected_actions) ... ok
+test_copy_replays_identically (bot.training.tests.test_tournament.PlayoutTests.test_copy_replays_identically) ... ok
+test_different_experts_differ (bot.training.tests.test_tournament.PlayoutTests.test_different_experts_differ) ... ok
+test_phase_coverage (bot.training.tests.test_tournament.PlayoutTests.test_phase_coverage) ... ok
+test_same_bot_same_networth_from_any_state (bot.training.tests.test_tournament.PlayoutTests.test_same_bot_same_networth_from_any_state) ... ok
+test_reconciliation_and_summary (bot.training.tests.test_tournament.TournamentTests.test_reconciliation_and_summary) ... ERROR
+test_rotation_covers_every_group (bot.training.tests.test_tournament.TournamentTests.test_rotation_covers_every_group) ... ok
+test_unknown_specs (bot.training.tests.test_tournament.TournamentTests.test_unknown_specs) ... ok
+test_training (unittest.loader._FailedTest.test_training) ... ERROR
+test_saved_checkpoint_reproduces_outputs (bot.training.tests.test_v6_expert_bot.NormalisationTests.test_saved_checkpoint_reproduces_outputs) ... ok
+test_full_game_deterministic_and_legal (bot.training.tests.test_v6_expert_bot.V6ExpertBotTests.test_full_game_deterministic_and_legal) ... FAIL
+test_sampled_deterministic_given_seed (bot.training.tests.test_v6_expert_bot.V6ExpertBotTests.test_sampled_deterministic_given_seed) ... FAIL
 
+======================================================================
+ERROR: test_reconciliation_and_summary (bot.training.tests.test_tournament.TournamentTests.test_reconciliation_and_summary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/content/repo/bot/training/tests/test_tournament.py", line 64, in test_reconciliation_and_summary
+    for r in run.play_one((PARTS, lobby, seed, 60))]  # breakdown() asserts the identity
+             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/repo/bot/training/tournament/run.py", line 57, in play_one
+    participants, lobby, seed, ticks, records = args
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 5, got 4)
+
+======================================================================
+ERROR: test_training (unittest.loader._FailedTest.test_training)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_training
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/content/repo/bot/training/tests/test_training.py", line 21, in <module>
+    from test_simulator import small_map, playing
+ModuleNotFoundError: No module named 'test_simulator'
+
+
+======================================================================
+FAIL: test_full_game_deterministic_and_legal (bot.training.tests.test_v6_expert_bot.V6ExpertBotTests.test_full_game_deterministic_and_legal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/content/repo/bot/training/tests/test_v6_expert_bot.py", line 70, in test_full_game_deterministic_and_legal
+    self.assertEqual(self.play(path), self.play(path))
+                     ~~~~~~~~~^^^^^^
+  File "/content/repo/bot/training/tests/test_v6_expert_bot.py", line 62, in play
+    self.assertEqual(set(errors) - {"BID_RATE_LIMITED", "ALREADY_LEADING", "ROUND_EXPIRED"}, set())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'BID_TOO_LOW'
+
+======================================================================
+FAIL: test_sampled_deterministic_given_seed (bot.training.tests.test_v6_expert_bot.V6ExpertBotTests.test_sampled_deterministic_given_seed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/content/repo/bot/training/tests/test_v6_expert_bot.py", line 76, in test_sampled_deterministic_given_seed
+    self.assertEqual(self.play(path, greedy=False), self.play(path, greedy=False))
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/content/repo/bot/training/tests/test_v6_expert_bot.py", line 62, in play
+    self.assertEqual(set(errors) - {"BID_RATE_LIMITED", "ALREADY_LEADING", "ROUND_EXPIRED"}, set())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'BID_TOO_LOW'
+
+----------------------------------------------------------------------
+Ran 69 tests in 200.769s
+
+FAILED (failures=2, errors=2)
