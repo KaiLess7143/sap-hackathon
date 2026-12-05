@@ -1,1 +1,4 @@
-
+requirements unchanged: skip pip install
++ /content/bin/python -m bot.training.experts.datagen --teacher value --games 200 --out r5_work/data/value --workers 2 --seed 24000 --records games/20261205-2203-patrick-r5-datagen-value --records-games 20
+200 games, 132250 records, 149.6s, 1.34 games/s, 661 records/game; shards: ['r5_work/data/value/shard_00.pt', 'r5_work/data/value/shard_01.pt']
+[datagen] value: uploaded -> r5/data/value
