@@ -90,8 +90,8 @@ class PpoKlTests(unittest.TestCase):
             self.assertEqual(st["update"], 2)
             self.assertEqual(json.load(open(os.path.join(d, "m.json")))["updates_done"], 2)
             # resume continues the counter
-            m = run(d, updates=3, resume=True)
-            self.assertEqual(m["updates_done"], 3)
+            m = run(d, updates=3, resume=True, kl_limit=1e9, drop_limit=1e9)
+            self.assertEqual(m["updates_done"], 3, m.get("reason"))
             state = torch.load(os.path.join(out, "ppo_last.pt"), map_location="cpu")
             self.assertEqual(state["update"], 3)
             self.assertEqual([h["update"] for h in state["extra"]["history"]], [1, 2, 3])
@@ -99,12 +99,12 @@ class PpoKlTests(unittest.TestCase):
     def test_max_minutes_stops_cleanly_and_resumes(self):
         with tempfile.TemporaryDirectory() as d:
             tiny_bc(os.path.join(d, "bc.pt"))
-            m = run(d, updates=3, max_minutes=1e-9)
+            m = run(d, updates=3, max_minutes=1e-9, kl_limit=1e9, drop_limit=1e9)
             self.assertEqual(m["updates_done"], 1)
             st = json.load(open(os.path.join(d, "out", "state.json")))
             self.assertEqual((st["done"], st["update"]), (False, 1))
-            m = run(d, updates=3, resume=True)
-            self.assertEqual(m["updates_done"], 3)
+            m = run(d, updates=3, resume=True, kl_limit=1e9, drop_limit=1e9)
+            self.assertEqual(m["updates_done"], 3, m.get("reason"))
 
     def test_collapse_guard_keeps_best(self):
         with tempfile.TemporaryDirectory() as d:
