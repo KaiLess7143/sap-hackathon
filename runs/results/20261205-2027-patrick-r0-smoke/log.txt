@@ -1,1 +1,8 @@
-
+Cloning into '/content/repo'...
+name, memory.total [MiB]
+Tesla T4, 15360 MiB
+True
+               total        used        free      shared  buff/cache   available
+Mem:              12           1           8           0           3          11
+Swap:              0           0           0
+2
