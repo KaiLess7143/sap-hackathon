@@ -37,6 +37,7 @@ QTY_BUCKETS = [0.25, 0.50, 0.75, 1.00]
 MARKUP_BUCKETS = [0.0, 0.10, 0.25, 0.50]
 DURATION_BUCKETS = [0.4, 0.7, 1.0]
 CONTRACT_NONE, CONTRACT_SIGN, CONTRACT_CANCEL = 0, 1, 2
+REWARD_SCALE = 1_000.0  # net-worth deltas are thousands; keep the critic's targets numerically stable
 
 
 class Opponent(Protocol):
@@ -192,7 +193,7 @@ class SpiceRushEnv:
             raise RuntimeError(f"step() called in terminal phase {engine.phase}")
 
         net_worth = engine.net_worth(self.learner_id)
-        reward = net_worth - self._prev_net_worth
+        reward = (net_worth - self._prev_net_worth) / REWARD_SCALE
         self._prev_net_worth = net_worth
         done = engine.phase == FINISHED
         obs = encode_observation(engine, self.learner_id) if not done else [0.0] * OBS_DIM

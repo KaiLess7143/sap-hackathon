@@ -3,7 +3,7 @@
 game:
   num_opponents: 2
   starting_balance: 100000
-  playing_ticks: 15
+  playing_ticks: 50  # >= 20 gives contracts time to activate and deliver
 
 league:
   heuristic_weight: 0.5
