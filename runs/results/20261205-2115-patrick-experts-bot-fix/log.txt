@@ -1,1 +1,38 @@
+requirements unchanged: skip pip install
+test_saved_checkpoint_reproduces_outputs (bot.training.tests.test_v6_expert_bot.NormalisationTests.test_saved_checkpoint_reproduces_outputs) ... ok
+test_full_game_deterministic_and_legal (bot.training.tests.test_v6_expert_bot.V6ExpertBotTests.test_full_game_deterministic_and_legal) ... ok
+test_sampled_deterministic_given_seed (bot.training.tests.test_v6_expert_bot.V6ExpertBotTests.test_sampled_deterministic_given_seed) ... ok
+test_copy_replays_identically (bot.training.tests.test_tournament.PlayoutTests.test_copy_replays_identically) ... ok
+test_different_experts_differ (bot.training.tests.test_tournament.PlayoutTests.test_different_experts_differ) ... ok
+test_phase_coverage (bot.training.tests.test_tournament.PlayoutTests.test_phase_coverage) ... ok
+test_same_bot_same_networth_from_any_state (bot.training.tests.test_tournament.PlayoutTests.test_same_bot_same_networth_from_any_state) ... ok
+test_reconciliation_and_summary (bot.training.tests.test_tournament.TournamentTests.test_reconciliation_and_summary) ... ok
+test_rotation_covers_every_group (bot.training.tests.test_tournament.TournamentTests.test_rotation_covers_every_group) ... ok
+test_unknown_specs (bot.training.tests.test_tournament.TournamentTests.test_unknown_specs) ... ok
+test_episode_repeated_decisions_and_reward_telescope (bot.training.tests.test_training.TrainingTests.test_episode_repeated_decisions_and_reward_telescope) ... ok
+test_expert_bids_for_single_zone_when_no_overlap_remains (bot.training.tests.test_training.TrainingTests.test_expert_bids_for_single_zone_when_no_overlap_remains) ... ok
+test_legacy_checkpoint_rejected (bot.training.tests.test_training.TrainingTests.test_legacy_checkpoint_rejected) ... ok
+test_minimum_bid_and_public_auction (bot.training.tests.test_training.TrainingTests.test_minimum_bid_and_public_auction) ... ok
+test_no_store_candidate_loses_to_qualified_candidate (bot.training.tests.test_training.TrainingTests.test_no_store_candidate_loses_to_qualified_candidate) ... ok
+test_no_store_is_penalized_at_auction_end (bot.training.tests.test_training.TrainingTests.test_no_store_is_penalized_at_auction_end) ... ok
+test_paired_score_difference_uses_matched_episodes (bot.training.tests.test_training.TrainingTests.test_paired_score_difference_uses_matched_episodes) ... ok
+test_phase_advantage_normalization_preserves_playing_signal (bot.training.tests.test_training.TrainingTests.test_phase_advantage_normalization_preserves_playing_signal) ... ok
+test_playing_probability_ignores_empty_slots_and_unused_supply_heads (bot.training.tests.test_training.TrainingTests.test_playing_probability_ignores_empty_slots_and_unused_supply_heads) ... ok
+test_playing_turn_order_is_not_fixed_to_learner_first (bot.training.tests.test_training.TrainingTests.test_playing_turn_order_is_not_fixed_to_learner_first) ... ok
+test_policy_selects_only_open_rounds_and_recomputes_probability (bot.training.tests.test_training.TrainingTests.test_policy_selects_only_open_rounds_and_recomputes_probability) ... ok
+test_public_rival_memory_features (bot.training.tests.test_training.TrainingTests.test_public_rival_memory_features) ... ok
+test_rival_dnq_count_is_reported_in_twenty_player_game (bot.training.tests.test_training.TrainingTests.test_rival_dnq_count_is_reported_in_twenty_player_game) ... ok
+test_rival_styles_finish_with_distinct_outcomes (bot.training.tests.test_training.TrainingTests.test_rival_styles_finish_with_distinct_outcomes) ... ok
+test_strong_opponent_pool (bot.training.tests.test_training.TrainingTests.test_strong_opponent_pool) ... ok
+test_supply_observation_and_privacy (bot.training.tests.test_training.TrainingTests.test_supply_observation_and_privacy) ... ok
+test_twenty_player_league_can_sample_distinct_strong_styles (bot.training.tests.test_training.TrainingTests.test_twenty_player_league_can_sample_distinct_strong_styles) ... ok
+test_twenty_player_observation_capacity (bot.training.tests.test_training.TrainingTests.test_twenty_player_observation_capacity) ... ok
+test_unsupported_policy_capacity_rejected (bot.training.tests.test_training.TrainingTests.test_unsupported_policy_capacity_rejected) ... ok
+test_v4_policy_transfer_preserves_existing_predictions (bot.training.tests.test_training.TrainingTests.test_v4_policy_transfer_preserves_existing_predictions) ... ok
+test_generate_writes_shards (bot.training.tests.test_datagen.DatagenTests.test_generate_writes_shards) ... ok
+test_two_games_counts_and_masks (bot.training.tests.test_datagen.DatagenTests.test_two_games_counts_and_masks) ... ok
 
+----------------------------------------------------------------------
+Ran 32 tests in 60.219s
+
+OK
