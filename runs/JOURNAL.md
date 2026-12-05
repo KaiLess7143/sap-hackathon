@@ -128,3 +128,5 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 21:09 EET | 20261205-2150-patrick-moe-league-smoke | [spicerush-runner-0] run start commit=0455ffe runtime=t4 timeout=2700s
 21:09 EET | 20261205-2150-patrick-moe-league-smoke | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_v6_expert_bot bot.training.tests.test_tournament bot.trai
 21:10 EET | 20261205-2150-patrick-moe-league-smoke | [spicerush-runner-0] still running (2 min)
+21:11 EET | 20261205-2150-patrick-moe-league-smoke | [spicerush-runner-0] cmd 0 FAILED rc=1 after 172.3s
+21:11 EET | 20261205-2150-patrick-moe-league-smoke | [spicerush-runner-0] run end failed in 179s, CU 0.11

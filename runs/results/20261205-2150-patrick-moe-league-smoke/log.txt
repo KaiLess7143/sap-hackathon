@@ -1,1 +1,95 @@
+requirements unchanged: skip pip install
+test_saved_checkpoint_reproduces_outputs (bot.training.tests.test_v6_expert_bot.NormalisationTests.test_saved_checkpoint_reproduces_outputs) ... FAIL
+test_full_game_deterministic_and_legal (bot.training.tests.test_v6_expert_bot.V6ExpertBotTests.test_full_game_deterministic_and_legal) ... ok
+test_sampled_deterministic_given_seed (bot.training.tests.test_v6_expert_bot.V6ExpertBotTests.test_sampled_deterministic_given_seed) ... ok
+test_copy_replays_identically (bot.training.tests.test_tournament.PlayoutTests.test_copy_replays_identically) ... ok
+test_different_experts_differ (bot.training.tests.test_tournament.PlayoutTests.test_different_experts_differ) ... ok
+test_phase_coverage (bot.training.tests.test_tournament.PlayoutTests.test_phase_coverage) ... ok
+test_same_bot_same_networth_from_any_state (bot.training.tests.test_tournament.PlayoutTests.test_same_bot_same_networth_from_any_state) ... ok
+test_reconciliation_and_summary (bot.training.tests.test_tournament.TournamentTests.test_reconciliation_and_summary) ... ok
+test_rotation_covers_every_group (bot.training.tests.test_tournament.TournamentTests.test_rotation_covers_every_group) ... ok
+test_unknown_specs (bot.training.tests.test_tournament.TournamentTests.test_unknown_specs) ... ok
+test_experts (unittest.loader._FailedTest.test_experts) ... ERROR
+test_checkpoints_decide_legal_actions (bot.training.tests.test_live_v6.AgentTests.test_checkpoints_decide_legal_actions) ... ok
+test_wrong_kind_and_bad_spec (bot.training.tests.test_live_v6.AgentTests.test_wrong_kind_and_bad_spec) ... ok
+test_bad_checkpoint_plays_the_fallback (bot.training.tests.test_live_v6.FallbackTests.test_bad_checkpoint_plays_the_fallback) ... ok
+test_capacity_error_falls_back (bot.training.tests.test_live_v6.FallbackTests.test_capacity_error_falls_back) ... ok
+test_exception_falls_back_on_the_same_decision (bot.training.tests.test_live_v6.FallbackTests.test_exception_falls_back_on_the_same_decision) ... ok
+test_two_late_decisions_fall_back (bot.training.tests.test_live_v6.FallbackTests.test_two_late_decisions_fall_back) ... ok
+test_moe_plays_a_whole_simulated_game (bot.training.tests.test_live_v6.GameTests.test_moe_plays_a_whole_simulated_game) ... ok
+test_delta_from_rtt (bot.training.tests.test_live_v6.TimingTests.test_delta_from_rtt) ... ok
+test_measure_rtt_makes_n_gets (bot.training.tests.test_live_v6.TimingTests.test_measure_rtt_makes_n_gets) ... ok
+test_snipe_window (bot.training.tests.test_live_v6.TimingTests.test_snipe_window) ... ok
+test_expert_round_trip (bot.training.tests.test_moe.MoETests.test_expert_round_trip) ... ok
+test_frozen_experts_no_grad (bot.training.tests.test_moe.MoETests.test_frozen_experts_no_grad) ... ok
+test_losses (bot.training.tests.test_moe.MoETests.test_losses) ... ok
+test_masked_choices_have_zero_probability (bot.training.tests.test_moe.MoETests.test_masked_choices_have_zero_probability) ... ok
+test_one_hot_router_reproduces_expert (bot.training.tests.test_moe.MoETests.test_one_hot_router_reproduces_expert) ... ok
+test_padding_ignored (bot.training.tests.test_moe.MoETests.test_padding_ignored) ... ok
+test_save_load_round_trip (bot.training.tests.test_moe.MoETests.test_save_load_round_trip) ... ok
+test_auction_cadence (bot.training.tests.test_env_v6.EnvV6Tests.test_auction_cadence) ... ok
+test_random_masked_learner_and_reward_sum (bot.training.tests.test_env_v6.EnvV6Tests.test_random_masked_learner_and_reward_sum) ... ok
+test_collapse_alarm (bot.training.tests.test_moe_train.GuardTests.test_collapse_alarm) ... ok
+test_final_needs_files_and_real_run (bot.training.tests.test_moe_train.GuardTests.test_final_needs_files_and_real_run) ... ok
+test_gae (bot.training.tests.test_moe_train.GuardTests.test_gae) ... ok
+test_held_out_style_refused (bot.training.tests.test_moe_train.GuardTests.test_held_out_style_refused) ... ok
+test_sampler_mix_and_snapshots (bot.training.tests.test_moe_train.GuardTests.test_sampler_mix_and_snapshots) ... ok
+test_seeds_skip_eval_ranges (bot.training.tests.test_moe_train.GuardTests.test_seeds_skip_eval_ranges) ... ok
+test_rollout_with_workers (bot.training.tests.test_moe_train.TrainingTests.test_rollout_with_workers) ... /content/repo/bot/training/moe/train.py:270: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats[k] += float(v)
+ok
+test_smoke_run_and_resume (bot.training.tests.test_moe_train.TrainingTests.test_smoke_run_and_resume) ... FAIL
+test_episode_repeated_decisions_and_reward_telescope (bot.training.tests.test_training.TrainingTests.test_episode_repeated_decisions_and_reward_telescope) ... ok
+test_expert_bids_for_single_zone_when_no_overlap_remains (bot.training.tests.test_training.TrainingTests.test_expert_bids_for_single_zone_when_no_overlap_remains) ... ok
+test_legacy_checkpoint_rejected (bot.training.tests.test_training.TrainingTests.test_legacy_checkpoint_rejected) ... ok
+test_minimum_bid_and_public_auction (bot.training.tests.test_training.TrainingTests.test_minimum_bid_and_public_auction) ... ok
+test_no_store_candidate_loses_to_qualified_candidate (bot.training.tests.test_training.TrainingTests.test_no_store_candidate_loses_to_qualified_candidate) ... ok
+test_no_store_is_penalized_at_auction_end (bot.training.tests.test_training.TrainingTests.test_no_store_is_penalized_at_auction_end) ... ok
+test_paired_score_difference_uses_matched_episodes (bot.training.tests.test_training.TrainingTests.test_paired_score_difference_uses_matched_episodes) ... ok
+test_phase_advantage_normalization_preserves_playing_signal (bot.training.tests.test_training.TrainingTests.test_phase_advantage_normalization_preserves_playing_signal) ... ok
+test_playing_probability_ignores_empty_slots_and_unused_supply_heads (bot.training.tests.test_training.TrainingTests.test_playing_probability_ignores_empty_slots_and_unused_supply_heads) ... ok
+test_playing_turn_order_is_not_fixed_to_learner_first (bot.training.tests.test_training.TrainingTests.test_playing_turn_order_is_not_fixed_to_learner_first) ... ok
+test_policy_selects_only_open_rounds_and_recomputes_probability (bot.training.tests.test_training.TrainingTests.test_policy_selects_only_open_rounds_and_recomputes_probability) ... ok
+test_public_rival_memory_features (bot.training.tests.test_training.TrainingTests.test_public_rival_memory_features) ... ok
+test_rival_dnq_count_is_reported_in_twenty_player_game (bot.training.tests.test_training.TrainingTests.test_rival_dnq_count_is_reported_in_twenty_player_game) ... ok
+test_rival_styles_finish_with_distinct_outcomes (bot.training.tests.test_training.TrainingTests.test_rival_styles_finish_with_distinct_outcomes) ... ok
+test_strong_opponent_pool (bot.training.tests.test_training.TrainingTests.test_strong_opponent_pool) ... ok
+test_supply_observation_and_privacy (bot.training.tests.test_training.TrainingTests.test_supply_observation_and_privacy) ... ok
+test_twenty_player_league_can_sample_distinct_strong_styles (bot.training.tests.test_training.TrainingTests.test_twenty_player_league_can_sample_distinct_strong_styles) ... ok
+test_twenty_player_observation_capacity (bot.training.tests.test_training.TrainingTests.test_twenty_player_observation_capacity) ... ok
+test_unsupported_policy_capacity_rejected (bot.training.tests.test_training.TrainingTests.test_unsupported_policy_capacity_rejected) ... ok
+test_v4_policy_transfer_preserves_existing_predictions (bot.training.tests.test_training.TrainingTests.test_v4_policy_transfer_preserves_existing_predictions) ... ok
 
+======================================================================
+ERROR: test_experts (unittest.loader._FailedTest.test_experts)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_experts
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'bot.training.tests.test_experts'
+
+
+======================================================================
+FAIL: test_saved_checkpoint_reproduces_outputs (bot.training.tests.test_v6_expert_bot.NormalisationTests.test_saved_checkpoint_reproduces_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/content/repo/bot/training/tests/test_v6_expert_bot.py", line 39, in test_saved_checkpoint_reproduces_outputs
+    self.assertTrue(all(torch.allclose(a[k], c[k], atol=1e-5) for k in a))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_smoke_run_and_resume (bot.training.tests.test_moe_train.TrainingTests.test_smoke_run_and_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/content/repo/bot/training/tests/test_moe_train.py", line 79, in test_smoke_run_and_resume
+    self.assertEqual(state["update"], 5)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4 != 5
+
+----------------------------------------------------------------------
+Ran 58 tests in 169.602s
+
+FAILED (failures=2, errors=1)
