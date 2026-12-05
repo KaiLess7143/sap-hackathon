@@ -907,3 +907,7 @@ rule:high_bidder is last (mean 18,468, mean rank 18.7); 4 bots had seats that en
 23:27 EET | 20261205-2005-patrick-moerule-tests-bench | [spicerush-runner-0] cmd 0 FAILED rc=1 after 52.2s
 23:27 EET | 20261205-2005-patrick-moerule-tests-bench | [spicerush-runner-0] run end failed in 58s, CU 0.11
 23:28 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] run start commit=main runtime=t4 timeout=3600s
+23:28 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_moe_rule -v
+23:28 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] cmd 1: python -m bot.training.moe_rule.train bench --games 2
+23:29 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] cmd 2: python -m bot.training.moe_rule.train labels --out /content/moerule --minutes 14 --states 4
+23:30 EET | 20261205-2006-patrick-moerule-train | [spicerush-runner-0] still running (2 min)
