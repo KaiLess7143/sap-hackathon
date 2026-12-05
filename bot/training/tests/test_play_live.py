@@ -65,6 +65,7 @@ class FakeServer(play_live.LoggingClient):
                    "endsAtEpochMs": 2 ** 50, "status": "OPEN"}
         yield b": heartbeat\n"
         yield from sse("auction", auction)
+        self._wait_decision(0)
         yield from (b"event: tick\n", b"data: {not json\n", b"\n")  # one raw line per item, like a socket
         self.phase = "PLAYING"
         yield from sse("auction", {**auction, "currentHighBid": 500, "currentLeader": ME, "status": "CLOSED"})
