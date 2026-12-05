@@ -1,1 +1,17 @@
-
+requirements unchanged: skip pip install
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/repo/bot/training/experts/r5.py", line 430, in <module>
+    main()
+    ~~~~^^
+  File "/content/repo/bot/training/experts/r5.py", line 426, in main
+    {"datagen": stage_datagen, "bc": stage_bc, "eval": stage_eval, "publish": stage_publish}[a.stage](a, n)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/content/repo/bot/training/experts/r5.py", line 162, in stage_datagen
+    run(cmd)
+    ~~~^^^^^
+  File "/content/repo/bot/training/experts/r5.py", line 120, in run
+    print("+", " ".join(cmd), flush=True)
+               ~~~~~~~~^^^^^
+TypeError: sequence item 16: expected str instance, int found
