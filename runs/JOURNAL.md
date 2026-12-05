@@ -724,3 +724,7 @@ rule:dynamic_economist is last (mean 4,236, mean rank 17.4); 4 bots had seats th
 23:04 EET | 20261205-2204-patrick-r5-datagen-bigzone_fighter | [spicerush-runner-0] journal batch 007 (games 1-20)
 23:06 EET | 20261205-2204-patrick-r5-datagen-bigzone_fighter | [spicerush-runner-0] run end passed in 198s, CU 0.0
 23:06 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] run start commit=ade3dd4 runtime=t4 timeout=2700s
+23:06 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_experts bot.training.tests.test_experts_r5 bot.training.t
+23:06 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] cmd 1: python -m bot.training.experts.r5 bc --experts two_store --workers 2 --no-playcheck
+23:06 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] cmd 2: python -m bot.training.experts.diagnose --expert two_store --ckpt r5_work/bc/two_store/bc.pt --games
+23:09 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] still running (4 min)
