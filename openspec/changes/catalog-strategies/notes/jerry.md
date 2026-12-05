@@ -54,3 +54,8 @@ The winning settings are in `tune500/best/ticks_100.json`; validation result: 40
 ## Limits and next step
 
 These are local simulator results against our own strategy catalog and three legacy styles. The selected settings are horizon-specific and the sample does not establish performance against the live field. The `best_model.py` helper can select the nearest trained horizon, but the result is not wired into the live adapter. Keep the existing bots and expert teachers unchanged until a separate held-out/live review approves any use of these settings.
+
+
+## 2026-12-06 00:35 EET: opponent log analysis (Task A)
+
+Produced `real-field/rivals/auctions.csv`, `teams.csv`, and `README.md` from the two practice-game captures. Game 1 has 40 rounds (38 wins); game 2 has captured rounds 6–40 (33 wins), with first five store costs missing and reported as a lower bound. Independently audited auction counts, round-ID handling, map-value calculation, and snapshot limits.
