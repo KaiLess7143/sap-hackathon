@@ -838,3 +838,7 @@ STYLES = {
     "sniper_t500": SniperT500,
     "lean_jit_t500": LeanJitT500,
 }
+
+
+# Bots built from the practice-server logs; they add themselves to STYLES.
+from bot.training.simulator import live_styles  # noqa: E402,F401
