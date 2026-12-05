@@ -3,7 +3,7 @@ commit:   484ce61
 runtime:  t4
 stage:    r5
 timeout:  40m
-priority: normal
+priority: critical
 commands:
   - python -m bot.training.experts.r5 datagen --experts lean_jit --games 200 --workers 2
 collect: []

@@ -21,7 +21,8 @@ Owner: Patrick's agent (code by Sonnet subagents). Files: `bot/training/env_v6.p
 ## 4. Publish
 - [ ] 4.1 Upload to `UPBee/spicerush-moe/experts/<strategy>/` with `MODEL_CARD.md`
 
-## Status notes (2026-12-05, Claude)
-- Ticked above: only what is on `main` with tests (1.1, 1.2, 2.1). `experts/` currently holds `datagen.py` and `policy.py` only.
-- An earlier session also ran imitation-learning (BC) training and RL fine-tuning, but that code and its runs were never pushed and are lost. Tasks 2.2, 3.1, 3.2 stay unticked and must be redone.
-- Acceptance runs (2.3, 3.2) and anything else that needs trained experts wait until real teachers exist (`catalog-strategies` 2.2).
+## Status notes (2026-12-05, Patrick's agent)
+- On main: `experts/` holds `bc.py`, `bot.py`, `datagen.py`, `policy.py`, `ppo_kl.py`, `r5.py` (R5 driver: datagen, bc, ppo, eval, publish, summary).
+- Ticked only with a passing run id: 2.4 and 2.5 (20261205-2115-patrick-experts-bot-fix), 3.1 (20261205-2140-patrick-r5-ppotests). 2.2 (bc.py) stays open until the first BC run passes; its unit tests passed inside run 20261205-2130-patrick-r5-code-tests (which failed only on two PPO resume tests, fixed).
+- R5 requests are `stage: r5`, `runtime: t4`, `priority: critical`, one per expert per stage, `--workers 2`. Intermediate data and checkpoints move between requests through HF `UPBee/spicerush-moe` `r5/`.
+- Acceptance runs (2.3, 3.2) follow the R5 eval stage; 4.1 is the publish stage.
