@@ -7,5 +7,5 @@ set -euo pipefail
 export SPICERUSH_API_KEY="$KEY"; unset KEY
 cd "$(git rev-parse --show-toplevel)"
 tag=$(printf '%s-%s' "${BOT##*:}" "$TEAM" | tr -c 'A-Za-z0-9_\n-' '_')
-exec python -m bot.training.play_live --bot "$BOT" --server "$SERVER" --team "$TEAM" \
+exec "${PYTHON:-python3}" -m bot.training.play_live --bot "$BOT" --server "$SERVER" --team "$TEAM" \
   --game "${GAME:-}" --playing-ticks "$TICKS" --log-dir "runs/live/$(date -u +%Y%m%dT%H%M%SZ)-$tag"
