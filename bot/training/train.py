@@ -66,6 +66,7 @@ def main() -> None:
     sizes = ActionSpaceSizes(num_suppliers=len(game_map.suppliers))
     policy = SpiceRushPolicy(sizes).to(device)
     optimizer = torch.optim.Adam(policy.parameters(), lr=cfg["ppo"]["learning_rate"])
+    saved_opponent_snapshots = []
 
     if args.resume and args.init_policy:
         parser.error("--resume and --init-policy are mutually exclusive")
@@ -81,6 +82,7 @@ def main() -> None:
         validate_checkpoint(state, cfg, sizes, game_map)
         policy.load_state_dict(state["policy"])
         optimizer.load_state_dict(state["optimizer"])
+        saved_opponent_snapshots = state.get("opponent_snapshots", [])
         for group in optimizer.param_groups:
             group["lr"] = cfg["ppo"]["learning_rate"]
         start_update = state["update"] + 1
@@ -97,6 +99,11 @@ def main() -> None:
         device=cfg["league"].get("device", device),
     )
     league.add_snapshot(policy)  # seed self-play with the untrained policy
+    for snapshot in saved_opponent_snapshots:
+        opponent = SpiceRushPolicy(sizes).to(league.device)
+        opponent.load_state_dict(snapshot)
+        opponent.eval()
+        league.add_snapshot(opponent)
     for path in args.opponent_checkpoint:
         state = torch.load(path, map_location=device)
         validate_checkpoint(state, sizes=sizes, game_map=game_map)
@@ -168,8 +175,10 @@ def main() -> None:
 
         if update % cfg["train"]["checkpoint_every_n_updates"] == 0 or update == cfg["train"]["total_updates"] - 1:
             path = checkpoint_dir / f"update_{update:06d}.pt"
-            torch.save(checkpoint_payload(policy, optimizer, update, cfg, game_map), path)
-            torch.save(checkpoint_payload(policy, optimizer, update, cfg, game_map),
+            torch.save(checkpoint_payload(policy, optimizer, update, cfg, game_map,
+                                          opponent_snapshots=league.snapshots), path)
+            torch.save(checkpoint_payload(policy, optimizer, update, cfg, game_map,
+                                          opponent_snapshots=league.snapshots),
                        checkpoint_dir / "latest.pt")
 
 

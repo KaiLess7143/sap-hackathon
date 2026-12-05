@@ -11,8 +11,9 @@ def map_fingerprint(game_map):
     return hashlib.sha256(json.dumps(asdict(game_map), sort_keys=True).encode()).hexdigest()
 
 
-def checkpoint_payload(policy, optimizer, update, config, game_map):
+def checkpoint_payload(policy, optimizer, update, config, game_map, opponent_snapshots=None):
     return {"policy": policy.state_dict(), "optimizer": optimizer.state_dict(), "update": update,
+            "opponent_snapshots": opponent_snapshots or [],
             "observation_version": OBSERVATION_VERSION, "simulator_version": SIMULATOR_VERSION,
             "reference_revision": REFERENCE_REVISION, "config": config,
             "action_sizes": asdict(policy.sizes), "map_fingerprint": map_fingerprint(game_map)}

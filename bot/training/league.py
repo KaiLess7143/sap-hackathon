@@ -106,7 +106,7 @@ class PolicySnapshotOpponent:
 
 class League:
     def __init__(self, heuristic_weight: float = 0.5, self_play_weight: float = 0.4,
-                 random_weight: float = 0.1, max_snapshots: int = 20, device: str = "cpu",
+                 random_weight: float = 0.1, max_snapshots: int | None = 20, device: str = "cpu",
                  strong_weight: float = 0.0, adaptive_weight: float = 0.0,
                  multi_supplier_weight: float = 0.0):
         total = (heuristic_weight + self_play_weight + random_weight + strong_weight
@@ -125,7 +125,7 @@ class League:
 
     def add_snapshot(self, policy: SpiceRushPolicy) -> None:
         self.snapshots.append(copy.deepcopy(policy.state_dict()))
-        if len(self.snapshots) > self.max_snapshots:
+        if self.max_snapshots is not None and len(self.snapshots) > self.max_snapshots:
             self.snapshots.pop(0)
 
     def sample_opponents(self, n: int, rng: Optional[random.Random] = None,

@@ -35,7 +35,7 @@ league:
   multi_supplier_weight: 0.10
   self_play_weight: 0.70
   random_weight: 0.0
-  max_snapshots: 10
+  max_snapshots: null
   snapshot_every_n_updates: 10
   device: cpu
 ppo:
