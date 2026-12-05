@@ -902,3 +902,4 @@ rule:high_bidder is last (mean 18,468, mean rank 18.7); 4 bots had seats that en
 23:20 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] journal batch 009 (games 21-40)
 23:25 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] still running (19 min)
 23:26 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] run end passed in 1229s, CU 0.44
+23:26 EET | 20261205-2005-patrick-moerule-tests-bench | [spicerush-runner-0] run start commit=main runtime=t4 timeout=1200s
