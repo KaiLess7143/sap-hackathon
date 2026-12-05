@@ -1,10 +1,10 @@
 # Plan: antrenarea unei populații de agenți competitivi
 
-**Stare: propunere pentru aprobare.** Nu pornesc antrenare și nu schimb strategii până la aprobarea planului.
+**Stare: plan confirmat de utilizator; urmează implementarea și antrenarea.**
 
 ## Obiectiv
 
-Construim mai multe strategii care pot câștiga într-un lobby de 20 de echipe. Nu optimizăm doar averea medie a unui singur PPO și nu declarăm succesul după victoria lui contra unor euristici slabe. Obiectivul principal este rata de victorii contra unei populații de adversari de nivel comparabil; calificarea cu magazin este condiție obligatorie, iar averea, rangul și păstrarea capitalului explică felul în care s-a obținut victoria.
+Construim mai multe strategii care pot câștiga într-un lobby de 20 de echipe. Nu optimizăm doar averea medie a unui singur PPO și nu declarăm succesul după victoria lui contra unor euristici slabe. Obiectivul principal este **maximizarea averii nete finale**. Botul trebuie să se califice cumpărând cel puțin un magazin; fără calificare, rezultatul nu contează ca reușită. Rangul este determinat de net worth între echipele calificate. Costurile și veniturile explică felul în care se obține scorul, nu înlocuiesc obiectivul de avere.
 
 ## Fapte verificate despre informația dinaintea licitației
 
@@ -17,6 +17,10 @@ Observația curentă transmite public către agent, înaintea licitației:
 - soldul propriu, magazinele deja deținute și informații publice despre adversari.
 
 Prin urmare, agentul poate compara un magazin cu o zonă mare cu unul care deservește mai multe zone, estima cererea acoperită și ține cont de banii rămași pentru contracte. Datele hărții nu trebuie ghicite din rezultatele licitației. Informația privată a rivalilor, precum stocul și contractele lor, rămâne ascunsă unde regulile serverului o ascund.
+
+API-ul serverului documentează `GET /game/state`, `GET /game/map`, `GET /stores/{id}` și `GET /suppliers`; harta curentă și informația publică se descoperă în runtime, fiindcă organizatorii pot încărca altă hartă. Nu hardcodăm `default` ca singura opțiune. Serverul local citit pentru această analiză este checkoutul `/tmp/spicerush-official-20261205` la commitul `1144c9b`. API-ul HTTP din sandbox nu expune acum `/game/state` (portul 8080 răspunde `Not Found`, iar serviciile 8081/8082 nu ascultă), deci analiza serverului live este bazată pe sursa și manualul checkoutului, nu pe o rundă activă.
+
+Manualul serverului definește scorul final ca sold + inventar evaluat la cel mai ieftin preț de furnizor + valoarea curentă rambursabilă a contractelor QUEUED/ACTIVE. Magazinele cumpărate nu au valoare de revânzare. Defaultul local descris este sold inițial 100.000, 50 tickuri de joc la 2 secunde, licitații de 10 secunde; serverul permite contraoferte după cooldown, iar ordinea și configurația licitației pot varia. Antrenarea trebuie să folosească durata de 10 secunde și scoringul exact, nu setarea istorică de 1 secundă.
 
 Pe harta default sunt 8 zone, 24 magazine și 7 furnizori; 5 magazine deservesc câte două zone. Cu 20 de echipe și cel mult două magazine per echipă, există suficientă ofertă totală pentru prima calificare, însă licitațiile pentru magazine secundare pot lăsa participanți fără oportunitate dacă strategia nu ține cont de magazinele rămase.
 
@@ -75,9 +79,5 @@ Un candidat ajunge finalist doar dacă se califică în toate jocurile de confir
 
 După fiecare etapă publicăm commit și update cu configurația, seedurile, câți jucători au fost în fiecare meci, rezultate și următorul pas. Antrenarea CUDA începe numai după aprobarea acestui plan.
 
-## Clarificări necesare înainte de pornire
-
-1. Confirmi că obiectivul de selecție este **victoria/rata de victorii**, cu calificarea obligatorie și averea/profitul drept metrici secundare?
-2. Pentru populația de stiluri, preferi să păstrăm cel mult **7 finaliști diferiți** sau să lăsăm selecția să păstreze orice număr de politici care trec pragul de performanță?
-3. Confirmi că „toate datele” înseamnă toate datele publice/legal accesibile fiecărui bot, cu memorie completă a lor în timpul meciului, fără informații private ale rivalilor pe care API-ul nu le expune?
+Decizii primite de la utilizator: maximizăm net worth final; minimum de calificare este un magazin; fiecare agent folosește toate datele publice obținute pentru a-și forma și schimba strategia. Datele private neexpuse de API nu sunt accesibile botului.
 
