@@ -29,7 +29,9 @@ features ×5 = 1,600). Beyond the caps, live play falls back to the rule bot.
 **D3. Prices count down from the reservation price.** Demand is zero at or above the reservation
 price (`willingDemand = round(maxDemand × (1 − price/reservation))`), so the grid starts at
 reservation − 1 and steps down by 2 for 32 choices. This works on any map without knowing supplier
-prices.
+prices. Choice 32 is the shield price ceil(reservation) (zero demand), for the refund cycle and empty
+shelves (S7); the recorder maps any bot price at or above the reservation price to it. Cancel targets
+the live contract of the store with the lowest end tick (then id), so a cancel at `endTick - 1` works (S4).
 
 **D4. Bids relative to the visible high bid, plus cash fractions.** The official 10-second rounds
 are won by small raises over the visible bid; the cash fractions give the jump bids rule bots use on

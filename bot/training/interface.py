@@ -29,7 +29,8 @@ BID_CASH = (0.02, 0.05, 0.10, 0.20, 0.35)
 BID_PASS, BID_MIN = 0, 1
 N_BID = 2 + len(BID_RAISES) + len(BID_CASH)
 # Playing heads.
-N_PRICE = 32  # reservation - 1 - 2k
+SHIELD = 32  # price choice 32 = ceil(reservation): zero demand while the shelf is empty
+N_PRICE = 33  # 0-31: reservation - 1 - 2k, then the shield
 N_MARKUP = 6  # +0..+5 money units over list price
 QTY_FRACTIONS = tuple((i + 1) / 16 for i in range(16))
 DURATION_FRACTIONS = (0.2, 0.4, 0.6, 0.8, 1.0)
@@ -331,6 +332,8 @@ def apply_auction(engine: Engine, team_id: int, store_id: int, bid_choice: int) 
 
 
 def price_for(engine: Engine, choice: int) -> int:
+    if choice == SHIELD:
+        return math.ceil(reservation_price(engine))
     top = math.ceil(reservation_price(engine)) - 1
     return max(1, top - 2 * choice)
 
@@ -383,7 +386,7 @@ def apply_playing(engine: Engine, team_id: int, store_id: int, action: dict) -> 
     elif action["contract"] == CONTRACT_CANCEL:
         live = [c for c in _live(team) if c.store_id == store_id]
         if live:
-            result["contract"] = engine.cancel_contract(team_id, min(live, key=lambda c: (c.submitted_tick, c.id)).id)
+            result["contract"] = engine.cancel_contract(team_id, min(live, key=lambda c: (c.end_tick, c.id)).id)
     return result
 
 
@@ -456,14 +459,16 @@ def capture_playing(engine: Engine, team_id: int, bot) -> tuple[dict[int, dict],
     with _Capture(engine, team_id) as cap:
         bot.act_playing(engine)
     team = engine.teams[team_id]
-    prices = [price_for(engine, i) for i in range(N_PRICE)]
+    prices = [price_for(engine, i) for i in range(SHIELD)]
+    reservation = reservation_price(engine)
     actions, errors, calls = {}, 0.0, 0
     for sid in sorted(team.owned_stores):
         target = cap.prices.get(sid, engine.store_price[sid] or prices[0])
-        p = _nearest(prices, target)
+        shield = target >= reservation  # any price at or above R has zero demand
+        p = SHIELD if shield else _nearest(prices, target)
         if sid in cap.prices:
             calls += 1
-            errors += abs(prices[p] - target) / max(1, target)
+            errors += 0.0 if shield else abs(prices[p] - target) / max(1, target)
         action = {"price": p, "contract": CONTRACT_NONE, "supplier": 0, "markup": 0, "quantity": 0, "duration": 0}
         signs = [s for s in cap.signs if s[0] == sid]
         cancels = [c for c in cap.cancels if c in team.contracts and team.contracts[c].store_id == sid]

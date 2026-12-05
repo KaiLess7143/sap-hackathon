@@ -42,8 +42,10 @@ Auction heads: `store` (pointer over open rounds) and `bid` with 12 choices: pas
 visible high bid ×1.05, ×1.10, ×1.25, ×1.50, ×2.00; cash ×0.02, ×0.05, ×0.10, ×0.20, ×0.35. A
 non-pass bid SHALL be at least the minimum legal bid and at most the team's cash and `maxBid`.
 
-Playing heads, per owned store: `price` with 32 choices (reservation price − 1 − 2k, k = 0..31,
-at least 1); `contract` (none, sign, cancel oldest live); `supplier` (pointer); `markup` (+0 to +5
+Playing heads, per owned store: `price` with 33 choices (reservation price − 1 − 2k, k = 0..31,
+at least 1; choice 32 is the shield price, ceil(reservation price), where demand is zero while the
+shelf is empty); `contract` (none, sign, cancel the live contract of the store closest to its end:
+lowest end tick, then lowest id); `supplier` (pointer); `markup` (+0 to +5
 money units over list price); `quantity` (1/16 to 16/16 of min(shelf, the supplier's free capacity
 from public `usedCapacity`), rounded down); `duration`
 (0.2, 0.4, 0.6, 0.8, 1.0 of the maximum duration, at least 2 ticks).
