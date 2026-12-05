@@ -30,3 +30,7 @@ git add runs/live/<dir> && git commit -m "live: <game> champion logs" && git pul
 ```
 
 Check `grep -c REDACTED` and `grep -r <key> runs/live/<dir>` (must print nothing) before pushing.
+
+## Several bots at once
+
+`BOT=rule:two_store SERVER=... TEAM=... KEY=... TICKS=... ./runs/live/start_bot.sh` (one process per team; `start_champion.sh` fixes BOT to rule:champion). Logs go to `runs/live/<UTC>-<bot>-<team>/`, nothing is shared.
