@@ -1,0 +1,30 @@
+{"t": 1796486520337.3452, "kind": "sse_tick", "game": 4, "tick": 0, "phase": "LOBBY"}
+{"t": 1796486549430.0798, "kind": "contract", "tag": "D_dur2_expect_400", "team": "alpha", "status": 400, "body": {"error": "Contract duration must not exceed the limit of 1 ticks"}, "tick": 0}
+{"t": 1796486549437.271, "kind": "contract", "tag": "D_dur1", "team": "alpha", "status": 200, "body": null, "tick": 0}
+{"t": 1796486549655.211, "kind": "sse_tick", "game": 4, "tick": 1, "phase": "PLAYING"}
+{"t": 1796486549947.5452, "kind": "D_inv", "tick": 1, "inv": 0}
+{"t": 1796486550151.7817, "kind": "sse_tick", "game": 4, "tick": 2, "phase": "PLAYING"}
+{"t": 1796486550456.862, "kind": "D_inv", "tick": 2, "inv": 0}
+{"t": 1796486550654.1309, "kind": "sse_tick", "game": 4, "tick": 3, "phase": "PLAYING"}
+{"t": 1796486550963.9292, "kind": "D_inv", "tick": 3, "inv": 0}
+{"t": 1796486551150.369, "kind": "sse_tick", "game": 4, "tick": 4, "phase": "PLAYING"}
+{"t": 1796486551473.5579, "kind": "D_inv", "tick": 4, "inv": 0}
+{"t": 1796486551651.4922, "kind": "sse_tick", "game": 4, "tick": 5, "phase": "PLAYING"}
+{"t": 1796486551984.576, "kind": "D_inv", "tick": 5, "inv": 0}
+{"t": 1796486552153.106, "kind": "sse_tick", "game": 4, "tick": 6, "phase": "PLAYING"}
+{"t": 1796486552496.037, "kind": "D_inv", "tick": 6, "inv": 0}
+{"t": 1796486552547.762, "kind": "D_contracts", "c": {"contracts": [], "expired": [31]}}
+{"t": 1796486552565.289, "kind": "sse_tick", "game": 4, "tick": 6, "phase": "FINISHED"}
+{"t": 1796486553596.73, "kind": "sse_tick", "game": 5, "tick": 0, "phase": "LOBBY"}
+{"t": 1796486583205.261, "kind": "contract", "tag": "E1_alpha_first", "team": "alpha", "status": 200, "body": null, "tick": 0}
+{"t": 1796486583210.071, "kind": "contract", "tag": "E1_beta_second", "team": "beta", "status": 200, "body": null, "tick": 0}
+{"t": 1796486583214.405, "kind": "contract", "tag": "E2_block", "team": "alpha", "status": 200, "body": null, "tick": 0}
+{"t": 1796486583218.406, "kind": "contract", "tag": "E2_beta_first", "team": "beta", "status": 200, "body": null, "tick": 0}
+{"t": 1796486583222.122, "kind": "contract", "tag": "E2_alpha_second", "team": "alpha", "status": 200, "body": null, "tick": 0}
+{"t": 1796486583428.974, "kind": "sse_tick", "game": 5, "tick": 1, "phase": "PLAYING"}
+{"t": 1796486584428.3362, "kind": "sse_tick", "game": 5, "tick": 2, "phase": "PLAYING"}
+{"t": 1796486585427.202, "kind": "sse_tick", "game": 5, "tick": 3, "phase": "PLAYING"}
+{"t": 1796486586426.35, "kind": "sse_tick", "game": 5, "tick": 4, "phase": "PLAYING"}
+{"t": 1796486586953.195, "kind": "E_after3", "tick": 4, "alpha": {"contracts": [{"contractId": 32, "supplierId": 6, "supplierName": "Dawnfire Caravan", "storeId": 10, "quantityPerTick": 400, "offeredPrice": 24, "durationTicks": 5, "startTick": 1, "endTick": 5, "status": "ACTIVE"}, {"contractId": 36, "supplierId": 7, "supplierName": "Frankincense Trade Combine", "storeId": 10, "quantityPerTick": 400, "offeredPrice": 24, "durationTicks": 5, "startTick": null, "endTick": 5, "status": "QUEUED"}], "expired": [34]}, "beta": {"contracts": [{"contractId": 33, "supplierId": 6, "supplierName": "Dawnfire Caravan", "storeId": 7, "quantityPerTick": 400, "offeredPrice": 24, "durationTicks": 5, "startTick": null, "endTick": 5, "status": "QUEUED"}, {"contractId": 35, "supplierId": 7, "supplierName": "Frankincense Trade Combine", "storeId": 7, "quantityPerTick": 400, "offeredPrice": 24, "durationTicks": 5, "startTick": 3, "endTick": 5, "status": "ACTIVE"}]}, "suppliers": [{"id": 1, "name": "Amber Supply Cooperative", "productCategory": "PRODUCE", "qualityTier": "STANDARD", "pricePerUnit": 23, "capacityPerTick": 746, "usedCapacity": 0, "activeTeams": null}, {"id": 2, "name": "Sandfire Spice Company", "productCategory": "PRODUCE", "qualityTier": "STANDARD", "pricePerUnit": 18, "capacityPerTick": 593, "usedCapacity": 0, "activeTeams": null}, {"id": 3, "name": "Lantern Carriers", "productCategory": "PRODUCE", "qualityTier": "STANDARD", "pricePerUnit": 22, "capacityPerTick": 724, "usedCapacity": 0, "activeTeams": null}, {"id": 4, "name": "Mirage Caravan", "productCategory": "PRODUCE", "qualityTier": "STANDARD", "pricePerUnit": 19, "capacityPerTick": 621, "usedCapacity": 0, "activeTeams": null}, {"id": 5, "name": "Saltglass Supply Cooperative", "productCategory": "PRODUCE", "qualityTier": "STANDARD", "pricePerUnit": 23, "capacityPerTick": 757, "usedCapacity": 0, "activeTeams": null}, {"id": 6, "name": "Dawnfire Caravan", "productCategory": "PRODUCE", "qualityTier": "STANDARD", "pricePerUnit": 24, "capacityPerTick": 793, "usedCapacity": 400, "activeTeams": null}, {"id": 7, "name": "Frankincense Trade Combine", "productCategory": "PRODUCE", "qualityTier": "STANDARD", "pricePerUnit": 24, "capacityPerTick": 793, "usedCapacity": 400, "activeTeams": null}]}
+{"t": 1796486586970.0771, "kind": "sse_tick", "game": 5, "tick": 4, "phase": "FINISHED"}
+{"t": 1796486586974.997, "kind": "done"}

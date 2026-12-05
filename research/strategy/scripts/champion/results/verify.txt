@@ -1,0 +1,9 @@
+PASS  activation lag (first delivery at tick 2)  [0, 7, 14, 21, 28, 28, 28]
+PASS  D-1 deliveries (D=5 -> 4)  [0, 7, 14, 21, 28, 28, 28]
+PASS  refund over-count (doc 04 H1a: 106)  refund=106, deliveries=3
+PASS  queue FIFO for equal offers (lower id first)  ('ACTIVE', 'QUEUED')
+PASS  queue priority: higher offer jumps the queue  ('QUEUED', 'ACTIVE')
+PASS  shelf overflow capped  stock=310 shelf=310
+PASS  renewal needs 2q capacity (same supplier)  QUEUED
+PASS  cancel frees capacity immediately  ACTIVE
+NOT MODELLED by sim: submit-order within a tick across teams (harness shuffles; ChampGame adds `fast` ordering), SSE auction latency is a model (30-150 ms), D=1 never delivers (implied by lag).

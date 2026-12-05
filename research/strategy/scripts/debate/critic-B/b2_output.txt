@@ -1,0 +1,9 @@
+schedule     cost/unit(x list)  units delivered  ticks w/o delivery            max Sandfire used
+HOLD            1.253            4900          []                                       100
+CANCEL-OVL      1.139            4900          []                                       200
+CANCEL-SEQ      1.141            3700          [5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 4 100
+
+queue farming (d=5, cancel at endTick-1): queue ticks, units delivered, net cost, cost/unit (x list)
+  w=0 -> (0, 300, 6120, 1.1333333333333333)
+  w=1 -> (0, 300, 6120, 1.1333333333333333)
+  w=2 -> (1, 200, 4680, 1.2999999999999998)
