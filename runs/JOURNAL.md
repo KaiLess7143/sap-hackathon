@@ -20,3 +20,4 @@ Written by runs/runner/runner.py. One line per event.
 
 20:43 EET | - | session stop (probe failed), 4.1 min, CU spent 0.1
 20:43 EET | 20261205-2150-patrick-r2-bench-l4 | failed before run: KeyError: 'hw'
+20:43 EET | 20261205-2150-patrick-r2-bench-t4 | unavailable before run: Unavailable: colab new failed: [colab] Allocation refused (precondition failed). This can mean too many active sessions, or a temporary usage or capacity limit for the requested runtime. Run `colab stop` to free up a session, wait and retry, or try a different accelerator.
