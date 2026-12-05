@@ -71,7 +71,7 @@ def sim_scaling(fn, unit: str, budget: float) -> list[dict]:
         wall = time.time() - t
         if t1 is None:  # first level (1 worker, 2 games) sets how many games per worker fit the budget
             t1 = wall / n
-            k = max(1, min(4, int(budget / t1)))
+            k = max(1, min(200, int(budget / t1)))
         row = {"workers": w, "games": n, "wall_s": round(wall, 1), "games_per_s": round(n / wall, 3)}
         if unit != "games":
             row[f"{unit}_per_s"] = round(sum(r[0] for r in res) / wall, 1)
