@@ -462,3 +462,4 @@ rule:dynamic_economist is last (mean 4,170, mean rank 18.2); 2 bots had seats th
 22:45 EET | 20261205-2001-patrick-play-live-real | [spicerush-runner-0] still running (4 min)
 22:45 EET | 20261205-2001-patrick-play-live-real | [spicerush-runner-0] cmd 0 FAILED rc=22 after 243.2s
 22:45 EET | 20261205-2001-patrick-play-live-real | [spicerush-runner-0] run end failed in 250s, CU 0.03
+22:45 EET | 20261205-2001-patrick-sim-speed | [spicerush-runner-0] run start commit=main runtime=t4 timeout=1200s
