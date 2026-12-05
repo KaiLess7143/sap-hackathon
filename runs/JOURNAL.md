@@ -95,3 +95,4 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 
 20:49 EET | 20261205-2027-patrick-journal-smoke | journal batch 001 (games 1-20)
 20:49 EET | 20261205-2027-patrick-journal-smoke | run end passed in 22s, CU 0.0
+20:49 EET | 20261205-2033-patrick-journal-fix | run start commit=56bced11f9be82cc76822a0b892ff8d57412ec02 runtime=t4 timeout=1800s
