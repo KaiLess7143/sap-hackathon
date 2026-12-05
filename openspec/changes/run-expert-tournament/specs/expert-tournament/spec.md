@@ -23,6 +23,9 @@ worth per expert together with the state's observation.
 - **WHEN** two experts make the same decisions from a state
 - **THEN** their playouts end with the same net worth
 
+Sampling SHALL be every 5th playing decision and every 20th auction decision by default (both
+configurable), because stride 5 in both phases would make auction states about 83% of the labels.
+
 #### Scenario: Labels cover both phases
 - **WHEN** labels are generated
 - **THEN** at least 20% of states are auction states and at least 50% are playing states
