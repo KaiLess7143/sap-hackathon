@@ -1,0 +1,363 @@
+[
+  {
+    "store_id": 0,
+    "store_name": "Goldsand Trading Post",
+    "zones": [
+      {
+        "zone_id": 6,
+        "zone_name": "Drywell Refuge",
+        "population": 290
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 290,
+    "shelf_capacity": 310
+  },
+  {
+    "store_id": 1,
+    "store_name": "Dustveil Trade Depot",
+    "zones": [
+      {
+        "zone_id": 1,
+        "zone_name": "Flint Ridge",
+        "population": 350
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 350,
+    "shelf_capacity": 350
+  },
+  {
+    "store_id": 2,
+    "store_name": "Addax Dry Goods",
+    "zones": [
+      {
+        "zone_id": 4,
+        "zone_name": "Hoopoe Ridge",
+        "population": 290
+      },
+      {
+        "zone_id": 5,
+        "zone_name": "Aloe Refuge",
+        "population": 220
+      }
+    ],
+    "zone_count": 2,
+    "covered_population": 510,
+    "shelf_capacity": 310
+  },
+  {
+    "store_id": 3,
+    "store_name": "Sandgrouse Caravan Market",
+    "zones": [
+      {
+        "zone_id": 6,
+        "zone_name": "Drywell Refuge",
+        "population": 290
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 290,
+    "shelf_capacity": 310
+  },
+  {
+    "store_id": 4,
+    "store_name": "Aloe Water Market",
+    "zones": [
+      {
+        "zone_id": 5,
+        "zone_name": "Aloe Refuge",
+        "population": 220
+      },
+      {
+        "zone_id": 6,
+        "zone_name": "Drywell Refuge",
+        "population": 290
+      }
+    ],
+    "zone_count": 2,
+    "covered_population": 510,
+    "shelf_capacity": 310
+  },
+  {
+    "store_id": 5,
+    "store_name": "Sunstone Trading Post",
+    "zones": [
+      {
+        "zone_id": 2,
+        "zone_name": "Sandgrouse Basin",
+        "population": 400
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 400,
+    "shelf_capacity": 400
+  },
+  {
+    "store_id": 6,
+    "store_name": "Juniper Water Market",
+    "zones": [
+      {
+        "zone_id": 4,
+        "zone_name": "Hoopoe Ridge",
+        "population": 290
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 290,
+    "shelf_capacity": 310
+  },
+  {
+    "store_id": 7,
+    "store_name": "Cinder Night Market",
+    "zones": [
+      {
+        "zone_id": 1,
+        "zone_name": "Flint Ridge",
+        "population": 350
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 350,
+    "shelf_capacity": 350
+  },
+  {
+    "store_id": 8,
+    "store_name": "White Cliff Caravan Market",
+    "zones": [
+      {
+        "zone_id": 2,
+        "zone_name": "Sandgrouse Basin",
+        "population": 400
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 400,
+    "shelf_capacity": 400
+  },
+  {
+    "store_id": 9,
+    "store_name": "Ginger Salt Shop",
+    "zones": [
+      {
+        "zone_id": 0,
+        "zone_name": "Sandsong Ridge",
+        "population": 450
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 450,
+    "shelf_capacity": 440
+  },
+  {
+    "store_id": 10,
+    "store_name": "Basalt Outfitter",
+    "zones": [
+      {
+        "zone_id": 3,
+        "zone_name": "Sunflare Refuge",
+        "population": 390
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 390,
+    "shelf_capacity": 390
+  },
+  {
+    "store_id": 11,
+    "store_name": "Duneshade Trade Depot",
+    "zones": [
+      {
+        "zone_id": 5,
+        "zone_name": "Aloe Refuge",
+        "population": 220
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 220,
+    "shelf_capacity": 220
+  },
+  {
+    "store_id": 12,
+    "store_name": "Ashfall Waystation",
+    "zones": [
+      {
+        "zone_id": 7,
+        "zone_name": "Suncrest Reach",
+        "population": 290
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 290,
+    "shelf_capacity": 310
+  },
+  {
+    "store_id": 13,
+    "store_name": "Gazelle Water Market",
+    "zones": [
+      {
+        "zone_id": 4,
+        "zone_name": "Hoopoe Ridge",
+        "population": 290
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 290,
+    "shelf_capacity": 310
+  },
+  {
+    "store_id": 14,
+    "store_name": "Gazelle Supply Counter",
+    "zones": [
+      {
+        "zone_id": 0,
+        "zone_name": "Sandsong Ridge",
+        "population": 450
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 450,
+    "shelf_capacity": 440
+  },
+  {
+    "store_id": 15,
+    "store_name": "Heat Haze Provision House",
+    "zones": [
+      {
+        "zone_id": 1,
+        "zone_name": "Flint Ridge",
+        "population": 350
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 350,
+    "shelf_capacity": 350
+  },
+  {
+    "store_id": 16,
+    "store_name": "Mesquite Market Hall",
+    "zones": [
+      {
+        "zone_id": 3,
+        "zone_name": "Sunflare Refuge",
+        "population": 390
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 390,
+    "shelf_capacity": 390
+  },
+  {
+    "store_id": 17,
+    "store_name": "Sandfire Exchange",
+    "zones": [
+      {
+        "zone_id": 0,
+        "zone_name": "Sandsong Ridge",
+        "population": 450
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 450,
+    "shelf_capacity": 440
+  },
+  {
+    "store_id": 18,
+    "store_name": "Creosote Dry Goods",
+    "zones": [
+      {
+        "zone_id": 5,
+        "zone_name": "Aloe Refuge",
+        "population": 220
+      },
+      {
+        "zone_id": 7,
+        "zone_name": "Suncrest Reach",
+        "population": 290
+      }
+    ],
+    "zone_count": 2,
+    "covered_population": 510,
+    "shelf_capacity": 310
+  },
+  {
+    "store_id": 19,
+    "store_name": "Badlands Spice Vault",
+    "zones": [
+      {
+        "zone_id": 2,
+        "zone_name": "Sandgrouse Basin",
+        "population": 400
+      },
+      {
+        "zone_id": 3,
+        "zone_name": "Sunflare Refuge",
+        "population": 390
+      }
+    ],
+    "zone_count": 2,
+    "covered_population": 790,
+    "shelf_capacity": 400
+  },
+  {
+    "store_id": 20,
+    "store_name": "Mirage Trading Post",
+    "zones": [
+      {
+        "zone_id": 2,
+        "zone_name": "Sandgrouse Basin",
+        "population": 400
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 400,
+    "shelf_capacity": 400
+  },
+  {
+    "store_id": 21,
+    "store_name": "Mesa Salt Shop",
+    "zones": [
+      {
+        "zone_id": 3,
+        "zone_name": "Sunflare Refuge",
+        "population": 390
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 390,
+    "shelf_capacity": 390
+  },
+  {
+    "store_id": 22,
+    "store_name": "Gazelle Trading Post",
+    "zones": [
+      {
+        "zone_id": 7,
+        "zone_name": "Suncrest Reach",
+        "population": 290
+      }
+    ],
+    "zone_count": 1,
+    "covered_population": 290,
+    "shelf_capacity": 310
+  },
+  {
+    "store_id": 23,
+    "store_name": "Malachite Salt Shop",
+    "zones": [
+      {
+        "zone_id": 0,
+        "zone_name": "Sandsong Ridge",
+        "population": 450
+      },
+      {
+        "zone_id": 1,
+        "zone_name": "Flint Ridge",
+        "population": 350
+      }
+    ],
+    "zone_count": 2,
+    "covered_population": 800,
+    "shelf_capacity": 440
+  }
+]
