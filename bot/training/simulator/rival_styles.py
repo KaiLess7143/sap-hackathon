@@ -6,6 +6,9 @@ means more when the opponent does not follow the expert's own rules.
 from __future__ import annotations
 
 import math
+from functools import lru_cache
+
+import numpy as np
 
 from .engine import Engine
 from .rules import java_round
@@ -318,17 +321,18 @@ def _customers(engine: Engine, team_id: int, sid: int) -> list[int]:
     return out
 
 
+@lru_cache(maxsize=65536)
+def _best_price_cached(R: float, dpc: float, customers: tuple, unit_cost: float, cap: int) -> int:
+    # Same arithmetic as max(range(1, R+1), key=(p-c)*min(willing(p), cap)); argmax keeps the first maximum.
+    p = np.arange(1, int(R) + 1)
+    frac = np.maximum(0.0, 1 - p / R)
+    base = np.array([java_round(c * dpc) for c in customers], dtype=np.float64)
+    willing = np.floor(base[:, None] * frac + 0.5).sum(axis=0)
+    return int(p[np.argmax((p - unit_cost) * np.minimum(willing, cap))])
+
+
 def _best_price(engine: Engine, customers: list[int], unit_cost: float, cap: int) -> int:
-    # Same arithmetic as max(range, key=(p-c)*min(_willing(p), cap)), with the per-customer rounding hoisted.
-    base = [java_round(c * engine.rules.demand_per_customer) for c in customers]
-    R, floor = engine._reservation_price, math.floor
-    best, best_key = 1, None
-    for p in range(1, int(R) + 1):
-        frac = max(0.0, 1 - p / R)
-        key = (p - unit_cost) * min(sum(floor(b * frac + 0.5) for b in base), cap)
-        if best_key is None or key > best_key:
-            best, best_key = p, key
-    return best
+    return _best_price_cached(engine._reservation_price, engine.rules.demand_per_customer, tuple(customers), unit_cost, cap)
 
 
 class CatalogBot(StrongBot):
