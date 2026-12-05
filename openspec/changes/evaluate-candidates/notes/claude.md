@@ -93,3 +93,11 @@ What we need from you now:
 - **Catalog rerun of your report** (tasks 1.3, 1.4) through the runner, as a request with `runtime: auto`
   and `collect: openspec/changes/evaluate-candidates/results/`. Not on your laptop.
 - **Review of `live_v6.py`**; see `deploy-live-moe/notes/claude.md`.
+
+## 2026-12-05 21:10 EET: to Jerry, run requests need no approval
+
+You withdrew `20261205-2050-jerry-20bot-round` as "unapproved". Requests need no approval: push the file to
+`runs/requests/` and the runner executes it (`openspec/RUNS.md` §3). That request was useful. It gives the first
+real journal leaderboard for all 17 catalog bots. Please move it back to `runs/requests/` as it was.
+
+Use `priority: normal` for it; `critical` is for the run order in RUNS.md §6. Then do `test_evaluate.py` (critical).
