@@ -419,9 +419,21 @@ def download(remote_path, local_path):
 
 
 def untar(tgz, dest):
+    """Safe extract: only regular files and dirs, no absolute or parent-dir paths, nothing escaping dest."""
     import tarfile
+    dest = Path(dest).resolve()
+    dest.mkdir(parents=True, exist_ok=True)
     with tarfile.open(tgz) as t:
-        t.extractall(dest, filter="data")
+        for m in t.getmembers():
+            parts = Path(m.name).parts
+            target = (dest / m.name).resolve()
+            if (m.name.startswith("/") or "." * 2 in parts or not (m.isfile() or m.isdir())
+                    or (target != dest and dest not in target.parents)):
+                raise ValueError(f"unsafe tar member {m.name!r}")
+        try:
+            t.extractall(dest, filter="data")  # Python >= 3.12 (also 3.11.4+)
+        except TypeError:
+            t.extractall(dest)  # members already validated above
 
 
 # ---------- one run ----------
@@ -456,9 +468,12 @@ def execute(req, sess, tokens):
             elif e == "batch":
                 dest = RUNS / "journal"
                 tgz = Path(tempfile.gettempdir()) / f"batch-{x['n']}.tar.gz"
-                if download(x["tar"], tgz):
-                    untar(tgz, dest)
-                    tgz.unlink()
+                try:
+                    if download(x["tar"], tgz):
+                        untar(tgz, dest)
+                except Exception as ex:
+                    J.line(rid, f"batch {x['n']:03d} download/extract failed: {redact(str(ex))[:150]}")
+                tgz.unlink(missing_ok=True)
                 J.section(x["md"])
                 J.line(rid, f"journal batch {x['n']:03d} (games {x['a']}-{x['b']})")
                 batches.append(dest / f"batch-{x['n']:03d}")
@@ -489,12 +504,15 @@ def execute(req, sess, tokens):
     d.mkdir(parents=True, exist_ok=True)
     if done.get("tar"):
         tgz = Path(tempfile.gettempdir()) / f"{rid}.tar.gz"
-        if download(done["tar"], tgz):
+        try:
+            if not download(done["tar"], tgz):
+                raise RuntimeError("download failed")
             untar(tgz, d / "collected")
-            tgz.unlink()
             extra += "\nCollected files: `collected/`\n"
-        else:
-            extra += "\nCollect download FAILED.\n"
+        except Exception as ex:
+            extra += f"\ncollect: failed ({type(ex).__name__}: {redact(str(ex))[:200]})\n"
+            J.line(rid, f"collect failed: {redact(str(ex))[:150]}")
+        tgz.unlink(missing_ok=True)
     if done.get("hf"):
         extra += "\nLarge files on HF `UPBee/spicerush-moe`:\n" + "".join(f"- {h}\n" for h in done["hf"])
     secs = round(time.time() - t0)
