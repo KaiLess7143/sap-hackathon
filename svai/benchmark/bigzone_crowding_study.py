@@ -23,9 +23,9 @@ from bot.training.tournament.common import Game, breakdown
 
 SCENARIOS = (1, 5, 10, 15)
 OPPONENTS = ("rival_reader", "bargain_hunter", "queue_jumper", "sniper", "monopoly_hunter")
-GAMES_PER_SCENARIO = 20
+GAMES_PER_SCENARIO = 100
 TICKS = 200
-START_SEED = 20261300
+START_SEED = 20261400
 
 
 def build_lobby(bigzone_count: int, game_index: int, scenario_index: int) -> list[tuple[str, str, int]]:
@@ -73,23 +73,34 @@ def play_one(task: tuple) -> list[dict]:
     return rows
 
 
-def aggregate(rows: list[dict], keys: tuple[str, ...]) -> list[dict]:
+def vector_stats(values: list[float], device: str) -> tuple[float, float, float]:
+    import torch
+    tensor = torch.tensor(values, dtype=torch.float64, device=device)
+    mean = float(tensor.mean().item())
+    median = float(torch.quantile(tensor, 0.5).item())
+    std = float(tensor.std(unbiased=True).item()) if len(values) > 1 else 0.0
+    return mean, median, std
+
+
+def aggregate(rows: list[dict], keys: tuple[str, ...], device: str) -> list[dict]:
     grouped = defaultdict(list)
     for row in rows:
         grouped[tuple(row[k] for k in keys)].append(row)
     result = []
     for key, group in grouped.items():
-        worth = [r["net_worth"] for r in group]
-        cash = [r["cash"] for r in group]
+        worth = [float(r["net_worth"]) for r in group]
+        cash = [float(r["cash"]) for r in group]
+        mean_worth, median_worth, sd_worth = vector_stats(worth, device)
+        mean_cash, median_cash, _ = vector_stats(cash, device)
         result.append({
             **dict(zip(keys, key)),
             "seats": len(group),
             "games": len({r["game"] for r in group}),
-            "mean_net_worth": statistics.fmean(worth),
-            "median_net_worth": statistics.median(worth),
-            "sd_net_worth": statistics.stdev(worth) if len(worth) > 1 else 0.0,
-            "mean_cash": statistics.fmean(cash),
-            "median_cash": statistics.median(cash),
+            "mean_net_worth": mean_worth,
+            "median_net_worth": median_worth,
+            "sd_net_worth": sd_worth,
+            "mean_cash": mean_cash,
+            "median_cash": median_cash,
             "mean_rank": statistics.fmean(r["rank"] for r in group),
             "wins": sum(r["rank"] == 1 for r in group),
             "games_with_win": sum(any(r["rank"] == 1 for r in game_rows)
@@ -176,13 +187,15 @@ def make_chart(scenario_rows: list[dict], opponent_rows: list[dict], path: Path)
 
 
 def make_report(scenario_rows: list[dict], opponent_rows: list[dict], paired: list[dict], games: int,
-                workers: int, elapsed: float, start_seed: int, chart_note: str) -> str:
+                workers: int, elapsed: float, start_seed: int, chart_note: str,
+                stats_device: str, gpu_name: str | None) -> str:
     lines = [
         "# BigZoneFighter crowding study",
         "",
         f"- Games: {games} per scenario; {games * len(SCENARIOS)} total.",
         f"- Lobby: 20 teams; 200 playing ticks; the same {games} seeds ({start_seed}–{start_seed + games - 1}) are reused in every scenario.",
         f"- Workers: {workers}; elapsed: {elapsed:.1f}s ({games * len(SCENARIOS) / elapsed:.2f} games/s).",
+        f"- CUDA: {gpu_name} used for summary mean/median/SD reductions (`{stats_device}`); game engine and rule bots remained CPU-only.",
         "- Strategies/parameters are unchanged. Copies are independent bot instances with the same rule configuration.",
         "- Every scenario includes BigZoneFighter plus the previous top non-BigZone strategies, balanced across remaining seats: rival_reader, bargain_hunter, queue_jumper, sniper, monopoly_hunter.",
         "- This is a fixed-parameter crowding evaluation, not training. Net worth = cash + inventory value + contract refund.",
@@ -200,7 +213,7 @@ def make_report(scenario_rows: list[dict], opponent_rows: list[dict], paired: li
             f"({r['qualification_rate']:.0%}) | {r['mean_stores']:.2f} |"
         )
     lines += ["", "## Paired change from one BigZone copy", "",
-              "Each difference compares the per-game average of BigZone copies with the one-copy scenario on the same seed. Intervals are approximate 95% normal intervals over 20 paired games.",
+              f"Each difference compares the per-game average of BigZone copies with the one-copy scenario on the same seed. Intervals are approximate 95% normal intervals over {games} paired games.",
               "", "| BigZone copies | Paired games | Mean net worth change | Approx. 95% interval | Mean rank change | Approx. 95% interval |",
               "|---:|---:|---:|---:|---:|---:|"]
     for r in paired:
@@ -230,7 +243,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--games-per-scenario", type=int, default=GAMES_PER_SCENARIO)
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--out", default="svai/benchmark/bigzone-crowding-paired-2026-12-05")
+    parser.add_argument("--out", default="svai/benchmark/bigzone-crowding-100-seed-2026-12-05")
     args = parser.parse_args()
     if args.games_per_scenario < 1 or args.workers < 1:
         parser.error("games-per-scenario and workers must be positive")
@@ -238,6 +251,9 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     records = out / "records"
     records.mkdir(parents=True, exist_ok=True)
+    import torch
+    stats_device = "cuda" if torch.cuda.is_available() else "cpu"
+    gpu_name = torch.cuda.get_device_name(0) if stats_device == "cuda" else None
     tasks = []
     for si, count in enumerate(SCENARIOS):
         for gi in range(args.games_per_scenario):
@@ -252,9 +268,9 @@ def main() -> None:
     elapsed = time.monotonic() - start
     rows = [r for result in result_sets for r in result]
     by_scenario = aggregate([r for r in rows if r["bot"] == "bigzone_fighter"],
-                            ("scenario_bigzone_copies",))
+                            ("scenario_bigzone_copies",), stats_device)
     opponent_rows = aggregate([r for r in rows if r["bot"] != "bigzone_fighter"],
-                              ("scenario_bigzone_copies", "bot"))
+                              ("scenario_bigzone_copies", "bot"), stats_device)
     by_scenario.sort(key=lambda r: int(r["scenario_bigzone_copies"]))
     opponent_rows.sort(key=lambda r: (int(r["scenario_bigzone_copies"]), r["bot"]))
     write_csv(out / "games.csv", rows)
@@ -265,7 +281,7 @@ def main() -> None:
     chart_note = make_chart(by_scenario, opponent_rows, out / "crowding.png")
     (out / "report.md").write_text(
         make_report(by_scenario, opponent_rows, paired, args.games_per_scenario, args.workers,
-                    elapsed, START_SEED, chart_note), encoding="utf-8")
+                    elapsed, START_SEED, chart_note, stats_device, gpu_name), encoding="utf-8")
     (out / "run.json").write_text(json.dumps({
         "games_per_scenario": args.games_per_scenario,
         "scenario_bigzone_copies": SCENARIOS,
@@ -273,6 +289,8 @@ def main() -> None:
         "common_seeds_across_scenarios": True,
         "ticks": TICKS,
         "workers": args.workers,
+        "statistics_device": stats_device,
+        "gpu_name": gpu_name,
         "elapsed_seconds": elapsed,
         "start_seed": START_SEED,
     }, indent=2), encoding="utf-8")

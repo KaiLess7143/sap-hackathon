@@ -1,0 +1,23 @@
+{
+  "games_per_scenario": 100,
+  "scenario_bigzone_copies": [
+    1,
+    5,
+    10,
+    15
+  ],
+  "opponents": [
+    "rival_reader",
+    "bargain_hunter",
+    "queue_jumper",
+    "sniper",
+    "monopoly_hunter"
+  ],
+  "common_seeds_across_scenarios": true,
+  "ticks": 200,
+  "workers": 4,
+  "statistics_device": "cuda",
+  "gpu_name": "NVIDIA GeForce GTX 1050 Ti",
+  "elapsed_seconds": 73.16337251100049,
+  "start_seed": 20261400
+}
