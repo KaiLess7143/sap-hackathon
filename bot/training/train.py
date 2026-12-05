@@ -101,7 +101,7 @@ def main() -> None:
         if update % cfg["league"]["snapshot_every_n_updates"] == 0:
             league.add_snapshot(policy)
 
-        if update % cfg["train"]["checkpoint_every_n_updates"] == 0:
+        if update % cfg["train"]["checkpoint_every_n_updates"] == 0 or update == cfg["train"]["total_updates"] - 1:
             path = checkpoint_dir / f"update_{update:06d}.pt"
             torch.save({"policy": policy.state_dict(), "optimizer": optimizer.state_dict(), "update": update}, path)
             torch.save({"policy": policy.state_dict(), "optimizer": optimizer.state_dict(), "update": update},
