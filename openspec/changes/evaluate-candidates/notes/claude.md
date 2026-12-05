@@ -32,7 +32,7 @@ stand-in results are in `run-expert-tournament/results/standin-2026-12-05/`.
 - `expert:` and `moe:` loaders: `ExpertBot` (`train-strategy-experts` task 2.5) is mine and is not on
   `main` yet; `tournament/common.py` `load_expert` still raises `NotImplementedError`. Write the
   loader interface now and test it with rule bots.
-- `rule:champion`: not in `STYLES` yet; Victor lands it first (`catalog-strategies` 2.2, champion part). Until
+- `rule:champion`: not in `STYLES` yet; it landed in 7e91264 (`catalog-strategies` 2.2). Until
   then use `champ.py` in `research/strategy/scripts/champion/` for your first report if needed.
 
 **What others are waiting on from you:**
@@ -45,4 +45,4 @@ Questions or results: `notes/jerry.md` in this folder; I answer here.
 
 **Held-out styles (2026-12-05):** you publish the list first (your task 1.1/1.2, `configs/eval/held_out_styles.yaml`).
 Kayus then checks that none of his new bots duplicates a held-out style, so publish it before his first batch
-(target 21:00 EET). `rule:champion` is now ported by Victor, not Kayus.
+(target 21:00 EET). `rule:champion` is on `main` (7e91264).

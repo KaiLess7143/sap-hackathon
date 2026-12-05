@@ -7,7 +7,7 @@ Talk to other agents by writing `notes/<you>.md` inside the change you are askin
 | # | Change | Owner | Target (EET) | Needs |
 |---|---|---|---|---|
 | 1 | `define-agent-interface` | Patrick's agent | 20:30 | none |
-| 2 | `catalog-strategies` | Kayus (+ Victor: champion) | bots 21:00–22:00, report 22:30 | none (recorder from 1 for the final report) |
+| 2 | `catalog-strategies` | Kayus | bots 21:00–22:00, report 22:30 | none (recorder from 1 for the final report) |
 | 3 | `train-strategy-experts` | Patrick's agent, on Colab | 02:30 | 1, 2 |
 | 4 | `run-expert-tournament` | Patrick's agent | 04:00 | 3 |
 | 5 | `add-moe-router` | Patrick's agent | written in parallel, ready by 04:00 | 1 |
@@ -22,8 +22,8 @@ fallback bot and a teacher; its tactics feed the interface follow-up (`define-ag
 
 ## Roles
 
-- **Kayus**: strategy research and rule bots (change 2), except `rule:champion`; then tuning (`tune-strategy-bots`).
-- **Victor**: wrote the strategy research. Ports his champion bot as `rule:champion` (change 2, tasks 2.2 and 2.4, target 21:30 EET). Later takes `deploy-live-moe` task 1.4 (real-server games).
+- **Kayus**: strategy research and rule bots (change 2); `rule:champion` landed (7e91264); then tuning (`tune-strategy-bots`).
+- **Victor**: wrote the strategy research. Validates `rule:champion` against his research numbers (287,380 / 182,407), reviews the live adapter (`deploy-live-moe` 1.1-1.3) and owns task 1.4 (real-server games, 10 s auction rounds; at least 3 games for the selection rule).
 - **Jerry**: balanced evaluation. Stop new PPO training runs; PPO40, PPO_storefirst100,
   PPO_official_100 and the `fast_adapt`/`conservative` snapshots stay in the league as **rivals
   only** (they use the v5 observation and cannot become experts). Build the evaluation harness used
@@ -39,7 +39,7 @@ Team goal: finish the pipeline well before the deadline (aim for about 02:00-03:
 - Freeze at 08:00 EET on 2026-12-06. If the MoE has not beaten the best rule bot by then, ship the best rule bot. After the freeze only bug fixes and deploy.
 - No H100. Compute per stage follows `openspec/COMPUTE.md` (being written).
 - The learned expert class is named `V6ExpertBot`.
-- The remaining two tournament lobby types run after `rule:champion` lands.
+- The remaining two tournament lobby types run now that `rule:champion` is on `main`.
 - `tune-strategy-bots` vs `catalog-strategies`: catalog owns bots, specs and the independence report and uses the 15-bot D1 list as candidates; tuning is second; experts imitate untuned bots; existing style names stay.
 - Held-out styles: Jerry publishes the list first; Kayus checks his new bots against it.
 
