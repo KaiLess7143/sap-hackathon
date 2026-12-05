@@ -482,3 +482,6 @@ rule:dynamic_economist is last (mean 4,170, mean rank 18.2); 2 bots had seats th
 22:54 EET | 20261205-2000-patrick-play-live-real3 | [spicerush-runner-0] cmd 0 FAILED rc=1 after 194.9s
 22:54 EET | 20261205-2000-patrick-play-live-real3 | [spicerush-runner-0] run end failed in 200s, CU 0.11
 22:55 EET | 20261205-2000-patrick-play-live-v3 | [spicerush-runner-0] run start commit=main runtime=t4 timeout=900s
+22:55 EET | 20261205-2000-patrick-play-live-v3 | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_play_live bot.training.tests.test_live bot.training.tests
+22:55 EET | 20261205-2000-patrick-play-live-v3 | [spicerush-runner-0] cmd 0 FAILED rc=1 after 2.8s
+22:55 EET | 20261205-2000-patrick-play-live-v3 | [spicerush-runner-0] run end failed in 8s, CU 0.0
