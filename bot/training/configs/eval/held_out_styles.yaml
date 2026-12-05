@@ -1,0 +1,6 @@
+# These styles are evaluation-only adversaries. Do not include them in tuning,
+# imitation data, or MoE training lobbies.
+styles:
+  - style_switcher
+  - zone_portfolio
+  - fast_adaptive
