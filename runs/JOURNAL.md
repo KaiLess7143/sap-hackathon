@@ -454,3 +454,6 @@ rule:dynamic_economist is last (mean 4,170, mean rank 18.2); 2 bots had seats th
 22:28 EET | 20261205-2000-patrick-play-live | [spicerush-runner-0] still running (8 min)
 22:40 EET | - | [spicerush-runner-0] session start t4 Tesla T4 15360MB vram, 2 vCPU, 12975MB RAM
 22:40 EET | 20261205-2000-patrick-play-live | [spicerush-runner-0] run start commit=main runtime=t4 timeout=900s
+22:40 EET | 20261205-2000-patrick-play-live | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_play_live bot.training.tests.test_live bot.training.tests
+22:40 EET | 20261205-2000-patrick-play-live | [spicerush-runner-0] cmd 0 FAILED rc=1 after 7.9s
+22:40 EET | 20261205-2000-patrick-play-live | [spicerush-runner-0] run end failed in 29s, CU 0.0
