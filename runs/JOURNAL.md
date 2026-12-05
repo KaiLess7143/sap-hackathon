@@ -469,3 +469,5 @@ rule:dynamic_economist is last (mean 4,170, mean rank 18.2); 2 bots had seats th
 22:47 EET | 20261205-2001-patrick-sim-speed | [spicerush-runner-0] collect failed: unsafe tar member '../../tmp/sp/pypy.json'
 22:47 EET | 20261205-2001-patrick-sim-speed | [spicerush-runner-0] run end passed in 122s, CU 0.11
 22:47 EET | 20261205-2000-patrick-play-live-real2 | [spicerush-runner-0] run start commit=main runtime=t4 timeout=2400s
+22:47 EET | 20261205-2000-patrick-play-live-real2 | [spicerush-runner-0] cmd 0: REPO=$PWD bash runs/live/real_server_check.sh
+22:50 EET | 20261205-2000-patrick-play-live-real2 | [spicerush-runner-0] still running (3 min)
