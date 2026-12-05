@@ -30,3 +30,4 @@ Written by runs/runner/runner.py. One line per event.
 20:44 EET | 20261205-2027-patrick-journal-smoke | cmd 4: du -sh games/20261205-2027-patrick-journal-smoke
 20:44 EET | 20261205-2027-patrick-journal-smoke | cmd 5: ls -l games/20261205-2027-patrick-journal-smoke | head -5
 20:44 EET | 20261205-2027-patrick-journal-smoke | failed before run: TypeError: TarFile.extractall() got an unexpected keyword argument 'filter'
+20:44 EET | - | session stop (runtime change), 0.6 min, CU spent 0.0
