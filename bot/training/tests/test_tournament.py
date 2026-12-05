@@ -70,7 +70,7 @@ class TournamentTests(unittest.TestCase):
 
     def test_unknown_specs(self):
         with self.assertWarns(UserWarning):
-            self.assertEqual(filter_specs(["rule:strong", "rule:champion"]), ["rule:strong"])
+            self.assertEqual(filter_specs(["rule:strong", "rule:no_such_bot"]), ["rule:strong"])
         with self.assertRaises(NotImplementedError):
             make_expert("expert:x.pt", 0)
         with self.assertRaises(UnknownExpert):

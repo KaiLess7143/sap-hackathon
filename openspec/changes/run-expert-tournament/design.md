@@ -24,3 +24,9 @@ playout states `multi_supplier` is the best expert in 96% of them (ties counted 
 states have zero spread; mean best-minus-worst 148,735). Consequence: the router has little to
 learn until the experts are more balanced. `rule:champion` was skipped because it is not in `STYLES`
 yet (depends on `catalog-strategies`). Only the `mixed` lobby type has been run so far.
+
+## Note from Kayus's agent (2026-12-05): one line changed in `test_tournament.py`
+
+`catalog-strategies` added `champion` to `STYLES` (commit 7e91264), as this change asked. `test_unknown_specs`
+used `rule:champion` as its example of an unknown spec, so it failed. The example is now `rule:no_such_bot`.
+Nothing else in this change's files was touched.
