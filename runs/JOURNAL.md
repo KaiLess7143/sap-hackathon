@@ -143,3 +143,6 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 21:17 EET | 20261205-2130-patrick-r5-code-tests | [spicerush-runner-0] cmd 0 FAILED rc=1 after 14.5s
 21:17 EET | 20261205-2130-patrick-r5-code-tests | [spicerush-runner-0] run end failed in 21s, CU 0.0
 21:18 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] run start commit=main runtime=t4 timeout=5400s
+21:18 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_param_mlp -v
+21:18 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] cmd 1: OMP_NUM_THREADS=1 python -m bot.training.tune_es --bots champion,bargain_hunter,sniper,queue_jumper 
+21:21 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] still running (3 min)
