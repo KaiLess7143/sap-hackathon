@@ -87,6 +87,25 @@ def summary(rows: list[tuple]) -> dict:
             "with_store": round(st.mean(r[2] for r in rows), 4)}
 
 
+def changed(space: list[Param], settings: dict) -> str:
+    """The settings that differ from the untuned bot, as 'name default->value'."""
+    parts = [f"{p.name} {p.default:g}->{settings[p.name]:g}" for p in space
+             if abs(settings[p.name] - p.default) > 1e-9]
+    return ", ".join(parts) or "none"
+
+
+def evaluate(pool, jobs: list, size: int, label: str) -> list[tuple]:
+    """Plays the jobs in order and prints one line for every `size` finished games."""
+    rows = []
+    for row in pool.imap(play, jobs, chunksize=2):
+        rows.append(row)
+        if len(rows) % size == 0:
+            block = summary(rows[-size:])
+            print(f"    {label} {len(rows) // size}/{len(jobs) // size}: score {block['score']:+.3f} "
+                  f"net worth {block['net_worth']:>11,} with store {block['with_store']:.0%}", flush=True)
+    return rows
+
+
 def tune(pool, name: str, args) -> None:
     target = OUT / f"{name}.json"
     if target.exists():
@@ -97,23 +116,30 @@ def tune(pool, name: str, args) -> None:
     rng = np.random.default_rng(len(name))
     mean, std = np.zeros(len(space)), np.full(len(space), 0.2)
     history = []
+    print(f"\n=== {name}: tuning {len(space)} settings: " + ", ".join(f"{p.name}={p.default:g}" for p in space), flush=True)
     for g in range(args.generations):
         candidates = [mean] + [mean + std * rng.standard_normal(len(space)) for _ in range(args.population - 1)]
         seeds = range(g * args.games, (g + 1) * args.games)  # same games for every candidate
         jobs = [(name, decode(space, x), s) for x in candidates for s in seeds]
-        rows = pool.map(play, jobs, chunksize=2)
+        began = time.time()
+        print(f"  generation {g + 1}/{args.generations} (candidate 1 = current settings)", flush=True)
+        rows = evaluate(pool, jobs, args.games, "candidate")
         fitness = [st.mean(r[0] for r in rows[i * args.games:(i + 1) * args.games]) for i in range(len(candidates))]
         elite = np.array([candidates[i] for i in np.argsort(fitness)[::-1][:max(2, args.population // 4)]])
         mean = elite.mean(axis=0)
         std = np.maximum(0.04, 0.4 * std + 0.6 * elite.std(axis=0))
         history.append({"generation": g + 1, "best": round(max(fitness), 4), "current": round(fitness[0], 4)})
-        print(f"{name} {g + 1}/{args.generations} best={max(fitness):.3f} current={fitness[0]:.3f}", flush=True)
+        left = (args.generations - g - 1) * (time.time() - began) / 60
+        print(f"{name} {g + 1}/{args.generations} best={max(fitness):.3f} current={fitness[0]:.3f} "
+              f"took {time.time() - began:.0f}s, about {left:.0f} min of search left for this bot\n"
+              f"  new settings: {changed(space, decode(space, mean))}", flush=True)
 
     # validation on unused games, untuned against tuned, paired by seed
     seeds = range(100_000, 100_000 + args.validation)
     tuned = decode(space, mean)
-    before = pool.map(play, [(name, {}, s) for s in seeds], chunksize=2)
-    after = pool.map(play, [(name, tuned, s) for s in seeds], chunksize=2)
+    print(f"  validation on {args.validation} unused games, untuned then tuned", flush=True)
+    before = evaluate(pool, [(name, {}, s) for s in seeds], max(1, args.validation // 4), "untuned part")
+    after = evaluate(pool, [(name, tuned, s) for s in seeds], max(1, args.validation // 4), "tuned part")
 
     def paired(index: int, keep) -> list:
         diff = [a[index] - b[index] for a, b in zip(after, before) if keep(b)]
@@ -128,7 +154,10 @@ def tune(pool, name: str, args) -> None:
     report["better"] = report["score_diff_ci95"][0] > report["score_diff_ci95"][1]
     target.write_text(json.dumps(report, indent=1))
     print(f"{name}: score {report['untuned']['score']:.3f} -> {report['tuned']['score']:.3f} "
-          f"diff {report['score_diff_ci95']} better={report['better']} ({report['minutes']} min)", flush=True)
+          f"diff {report['score_diff_ci95']} better={report['better']} ({report['minutes']} min)\n"
+          f"  net worth {report['untuned']['net_worth']:,} -> {report['tuned']['net_worth']:,}, "
+          f"with store {report['untuned']['with_store']:.0%} -> {report['tuned']['with_store']:.0%}\n"
+          f"  changed: {changed(space, tuned)}", flush=True)
 
 
 def main() -> None:
