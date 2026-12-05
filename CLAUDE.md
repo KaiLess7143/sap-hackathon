@@ -1,8 +1,9 @@
 # CLAUDE.md — reguli pentru agenții AI care lucrează în acest repo
 
 Acest repo e pentru botul de SpiceRush (SAP hackathon, HackItAll). Lucrăm pe 2 laptopuri,
-fiecare cu un agent AI (Claude) care scrie cod. Regulile de mai jos sunt obligatorii
-pentru orice agent AI, nu doar sugestii.
+fiecare cu un agent AI (indiferent de unealta/modelul folosit — Claude, sau orice alt
+assistant AI) care scrie cod. Regulile de mai jos sunt obligatorii pentru orice agent AI
+din acest repo, nu doar sugestii.
 
 ## 1. Workflow git
 
