@@ -1,1 +1,156 @@
+requirements unchanged: skip pip install
+test_cli_args (bot.training.tests.test_experts.BcPipelineTests.test_cli_args) ... {"best_epoch": 0, "epochs_run": 0, "train_loss": 0, "val_loss": 0, "heldout_accuracy": 0, "heldout_top3_accuracy": 0, "teacher_conversion_error_mean": 0}
+{"best_epoch": 0, "epochs_run": 0, "train_loss": 0, "val_loss": 0, "heldout_accuracy": 0, "heldout_top3_accuracy": 0, "teacher_conversion_error_mean": 0}
+ok
+test_datagen_bc_checkpoint (bot.training.tests.test_experts.BcPipelineTests.test_datagen_bc_checkpoint) ... epoch 1/1 train_loss 2.8899 val_loss 1.4439 best_epoch 1
+ok
+test_early_stopping_and_metrics (bot.training.tests.test_experts.BcPipelineTests.test_early_stopping_and_metrics) ... epoch 1/40 train_loss 1.6076 val_loss 1.5219 best_epoch 1
+epoch 2/40 train_loss 0.9938 val_loss 0.8280 best_epoch 2
+epoch 3/40 train_loss 0.6023 val_loss 0.3565 best_epoch 3
+epoch 4/40 train_loss 0.4091 val_loss 0.2640 best_epoch 4
+epoch 5/40 train_loss 0.2876 val_loss 0.1424 best_epoch 5
+epoch 6/40 train_loss 0.2018 val_loss 0.1330 best_epoch 6
+epoch 7/40 train_loss 0.1386 val_loss 0.1444 best_epoch 6
+early stop: no val improvement for 1 epochs
+ok
+test_soft_targets (bot.training.tests.test_experts.BcPipelineTests.test_soft_targets) ... ok
+test_excluded_seeds_raise (bot.training.tests.test_experts.GuardTests.test_excluded_seeds_raise) ... ok
+test_rival_pool_excludes_held_out_and_teacher (bot.training.tests.test_experts.GuardTests.test_rival_pool_excludes_held_out_and_teacher) ... ok
+test_defaults_and_flags (bot.training.tests.test_experts_r5.ArgTests.test_defaults_and_flags) ... ok
+test_rejects_unknown (bot.training.tests.test_experts_r5.ArgTests.test_rejects_unknown) ... usage: python -m unittest [-h] [--experts EXPERTS] [--games GAMES]
+                          [--seed-base SEED_BASE] [--workers WORKERS]
+                          [--max-minutes MAX_MINUTES] [--updates UPDATES]
+                          [--eval-games EVAL_GAMES] [--no-playcheck]
+                          [--playcheck-games PLAYCHECK_GAMES]
+                          [--bc-args BC_ARGS] [--ticks TICKS] [--force]
+                          {datagen,bc,ppo,eval,publish,summary}
+python -m unittest: error: argument stage: invalid choice: 'nostage' (choose from 'datagen', 'bc', 'ppo', 'eval', 'publish', 'summary')
+ok
+test_choose_final (bot.training.tests.test_experts_r5.CardTests.test_choose_final) ... ok
+test_model_card (bot.training.tests.test_experts_r5.CardTests.test_model_card) ... ok
+test_parse_summary_csv (bot.training.tests.test_experts_r5.CardTests.test_parse_summary_csv) ... ok
+test_bad_seed_args_rejected (bot.training.tests.test_experts_r5.ConstantsTests.test_bad_seed_args_rejected) ... ok
+test_seed_ranges_safe_and_disjoint (bot.training.tests.test_experts_r5.ConstantsTests.test_seed_ranges_safe_and_disjoint) ... ok
+test_thirteen_unique_and_styles_exist (bot.training.tests.test_experts_r5.ConstantsTests.test_thirteen_unique_and_styles_exist) ... ok
+test_args (bot.training.tests.test_experts_r5.PlaycheckTests.test_args) ... ok
+test_stage_runs_playcheck (bot.training.tests.test_experts_r5.PlaycheckTests.test_stage_runs_playcheck) ... [playcheck] sniper ratio=0.900 teacher=1000 bc=900 qualified bc/teacher=5/10
+[bc] sniper: -
+ok
+test_stage_survives_playcheck_error_and_can_skip (bot.training.tests.test_experts_r5.PlaycheckTests.test_stage_survives_playcheck_error_and_can_skip) ... [playcheck] sniper: ERROR RuntimeError: boom
+[bc] sniper: -
+[bc] sniper: -
+ok
+test_summary (bot.training.tests.test_experts_r5.PlaycheckTests.test_summary) ... ok
+test_datagen_runs_then_skips (bot.training.tests.test_experts_r5.StageTests.test_datagen_runs_then_skips) ... [datagen] sniper: uploaded -> r5/data/sniper
+[datagen] sniper: local shards exist
+ok
+test_datagen_skips_when_only_on_hf (bot.training.tests.test_experts_r5.StageTests.test_datagen_skips_when_only_on_hf) ... [datagen] sniper: shards already on HF, skip
+ok
+test_datagen_upload_failure_is_loud_and_keeps_local (bot.training.tests.test_experts_r5.StageTests.test_datagen_upload_failure_is_loud_and_keeps_local) ... ok
+test_ppo_skips_finished_and_uploads_after_run (bot.training.tests.test_experts_r5.StageTests.test_ppo_skips_finished_and_uploads_after_run) ... [ppo] sniper: finished state={"finished": true}
+[ppo] sniper: already finished, skip
+[ppo] sniper: finished state={"finished": true}
+ok
+test_placeholder_contract_labels_ignored (bot.training.tests.test_experts_diagnose.BcLabelTests.test_placeholder_contract_labels_ignored) ... ok
+test_group_taken_from_teacher (bot.training.tests.test_experts_diagnose.CombineTests.test_group_taken_from_teacher) ... ok
+test_no_teacher_action_and_all_heads (bot.training.tests.test_experts_diagnose.CombineTests.test_no_teacher_action_and_all_heads) ... ok
+test_placeholder_params_not_used (bot.training.tests.test_experts_diagnose.CombineTests.test_placeholder_params_not_used) ... ok
+test_groups_cover_every_head_once (bot.training.tests.test_experts_diagnose.GroupTests.test_groups_cover_every_head_once) ... ok
+test_variants (bot.training.tests.test_experts_diagnose.GroupTests.test_variants) ... ok
+test_auction_counts (bot.training.tests.test_experts_diagnose.StatsTests.test_auction_counts) ... ok
+test_merge (bot.training.tests.test_experts_diagnose.StatsTests.test_merge) ... ok
+test_playing_agreement_skips_params_without_sign (bot.training.tests.test_experts_diagnose.StatsTests.test_playing_agreement_skips_params_without_sign) ... ok
+test_table_and_ratio (bot.training.tests.test_experts_diagnose.SummaryTests.test_table_and_ratio) ... ok
 
+----------------------------------------------------------------------
+Ran 32 tests in 8.552s
+
+OK
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:00,  4.34it/s]
+Fetching 3 files: 100%|██████████| 3/3 [00:02<00:00,  1.27it/s]
+Fetching 3 files: 100%|██████████| 3/3 [00:02<00:00,  1.37it/s]
+[bc] two_store: downloaded from HF
+[bc] two_store: teacher=two_store epochs=30 epochs_run=11 best_epoch=7 device=cuda train_loss=3.168
+teacher reference mean net worth: 487,637
+variant                games     mean_nw   ratio  qualified  stores  errors
+bc_only                   20     110,539   0.227      20/20    1.45  
+teacher_store_bid         20     126,328   0.259      20/20    1.10  
+teacher_price_markup      20     154,422   0.317      20/20    1.45  
+teacher_contract          20     287,627   0.590      20/20    1.45  
+teacher_all               20     354,419   0.727      20/20    1.10  
+teacher                   20     354,419   0.727      20/20    1.10  
+bc_only_fastpoll          20      87,126   0.179      20/20    1.20  
+
+on-policy agreement expert vs teacher (bc_only); auction {'polls': 26400, 'teacher_bids': 119, 'expert_bids': 7454, 'both_bid': 105}; contract confusion {'teacher1_expert1': 3389, 'teacher1_expert0': 14190, 'teacher0_expert1': 1650, 'teacher0_expert0': 3458, 'teacher2_expert0': 612, 'teacher1_expert2': 710, 'teacher2_expert1': 1078, 'teacher2_expert2': 346, 'teacher0_expert2': 367}
+head              n   agree  within1
+store           119   1.000         
+bid           26400   0.997         
+price         25800   0.115    0.289
+contract      25800   0.279         
+supplier      18289   0.080         
+markup        18289   0.152    1.000
+quantity      18289   0.576    0.853
+duration      18289   0.102    0.217
+
+on-policy agreement expert vs teacher (bc_only_fastpoll); auction {'polls': 34320, 'teacher_bids': 181, 'expert_bids': 7509, 'both_bid': 129}; contract confusion {'teacher1_expert1': 3172, 'teacher1_expert0': 13321, 'teacher0_expert0': 3486, 'teacher1_expert2': 629, 'teacher0_expert1': 2211, 'teacher2_expert1': 1011, 'teacher2_expert2': 276, 'teacher0_expert2': 311, 'teacher2_expert0': 583}
+head              n   agree  within1
+store           181   1.000         
+bid           34320   0.995         
+price         25000   0.135    0.285
+contract      25000   0.277         
+supplier      17122   0.087         
+markup        17122   0.142    1.000
+quantity      17122   0.560    0.840
+duration      17122   0.100    0.219
++ /content/bin/python -m bot.training.experts.datagen --teacher two_store --games 200 --out r5_work/data/two_store --workers 2 --seed 20000 --ticks 200 --records games/20261205-2204-patrick-r5-diagnose-two_store --records-games 20
+200 games, 212800 records, 281.1s, 0.71 games/s, 1064 records/game; shards: ['r5_work/data/two_store/shard_00.pt', 'r5_work/data/two_store/shard_01.pt']
+[datagen] two_store: uploaded -> r5/data/two_store
++ /content/bin/python -m bot.training.experts.bc --teacher two_store --data r5_work/data/two_store --out r5_work/bc/two_store/bc.pt --metrics r5_work/bc/two_store/metrics.json
+epoch 1/30 train_loss 3.9306 val_loss 3.4515 best_epoch 1
+epoch 2/30 train_loss 3.1025 val_loss 3.3384 best_epoch 2
+epoch 3/30 train_loss 2.8307 val_loss 3.3755 best_epoch 2
+epoch 4/30 train_loss 2.6376 val_loss 3.3868 best_epoch 2
+epoch 5/30 train_loss 2.4690 val_loss 3.3384 best_epoch 5
+epoch 6/30 train_loss 2.3431 val_loss 3.4275 best_epoch 5
+epoch 7/30 train_loss 2.2080 val_loss 3.5065 best_epoch 5
+epoch 8/30 train_loss 2.0965 val_loss 3.5933 best_epoch 5
+epoch 9/30 train_loss 2.0054 val_loss 3.6138 best_epoch 5
+early stop: no val improvement for 4 epochs
+{"best_epoch": 5, "epochs_run": 9, "train_loss": 2.251828883176598, "val_loss": 3.3383502066406012, "heldout_accuracy": {"store": 1.0, "bid": 0.9940705128205128, "price": 0.7604761904761905, "contract": 0.7284200500059531, "supplier": 0.5433369447453954, "markup": 1.0, "quantity": 0.805630752571738, "duration": 0.9122902003248511}, "heldout_top3_accuracy": {"price": 0.9707142857142858, "markup": 1.0, "quantity": 0.9924201407688142, "duration": 0.9745533297238765}, "teacher_conversion_error_mean": 0.0395936518907547}
++ /content/bin/python -m bot.training.tournament.run --participants rule:two_store,expert:r5_work/bc/two_store/bc.pt --lobby mixed --seeds 40000:40020 --out r5_work/playcheck/two_store --workers 2 --reference rule:two_store --ticks 200 --records games/20261205-2204-patrick-r5-diagnose-two_store
+20 games in 59.3s (0.34 games/s) -> r5_work/playcheck/two_store
+[playcheck] two_store ratio=0.484 teacher=489461 bc=236922 qualified bc/teacher=20/20
+[bc] two_store: teacher=two_store epochs=30 epochs_run=9 best_epoch=5 device=cuda train_loss=2.252
+teacher reference mean net worth: 489,461
+variant                games     mean_nw   ratio  qualified  stores  errors
+bc_only                   20     236,922   0.484      20/20    1.50  
+teacher_store_bid         20     315,730   0.645      20/20    1.10  
+teacher_price_markup      20     302,789   0.619      20/20    1.50  
+teacher_contract          20     210,587   0.430      20/20    1.50  
+teacher_all               20     354,419   0.724      20/20    1.10  
+teacher                   20     354,419   0.724      20/20    1.10  
+bc_only_fastpoll          20     154,082   0.315      20/20    1.50  
+
+on-policy agreement expert vs teacher (bc_only); auction {'polls': 26400, 'teacher_bids': 13, 'expert_bids': 6991, 'both_bid': 0}; contract confusion {'teacher0_expert1': 3676, 'teacher0_expert0': 8559, 'teacher2_expert1': 708, 'teacher1_expert1': 4334, 'teacher1_expert0': 4501, 'teacher2_expert2': 709, 'teacher2_expert0': 1781, 'teacher1_expert2': 292, 'teacher0_expert2': 1240}
+head              n   agree  within1
+store            13   1.000         
+bid           26400   1.000         
+price         25800   0.501    0.714
+contract      25800   0.527         
+supplier       9127   0.542         
+markup         9127   1.000    1.000
+quantity       9127   0.783    0.944
+duration       9127   0.763    0.803
+
+on-policy agreement expert vs teacher (bc_only_fastpoll); auction {'polls': 34320, 'teacher_bids': 47, 'expert_bids': 7552, 'both_bid': 5}; contract confusion {'teacher1_expert1': 4420, 'teacher0_expert1': 5140, 'teacher0_expert0': 7892, 'teacher1_expert0': 4028, 'teacher2_expert0': 1776, 'teacher2_expert2': 677, 'teacher2_expert1': 805, 'teacher0_expert2': 1042, 'teacher1_expert2': 220}
+head              n   agree  within1
+store            47   1.000         
+bid           34320   0.999         
+price         26000   0.471    0.669
+contract      26000   0.500         
+supplier       8668   0.523         
+markup         8668   1.000    1.000
+quantity       8668   0.774    0.942
+duration       8668   0.763    0.809

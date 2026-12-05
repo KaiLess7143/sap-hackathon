@@ -1,0 +1,463 @@
+{
+ "expert": "two_store",
+ "ckpt": "r5_work/bc/two_store/bc.pt",
+ "seeds": [
+  40000,
+  40020
+ ],
+ "ticks": 200,
+ "groups": [
+  "none",
+  "store_bid",
+  "price_markup",
+  "contract",
+  "all_teacher",
+  "teacher",
+  "fastpoll"
+ ],
+ "seconds": 384.8,
+ "teacher_reference_mean": 489460.85,
+ "variants": [
+  {
+   "variant": "bc_only",
+   "games": 20,
+   "failed": 0,
+   "mean_net_worth": 236922.05,
+   "ratio_vs_teacher": 0.48404698761913234,
+   "qualified": 20,
+   "seats": 20,
+   "mean_stores": 1.5,
+   "errors": []
+  },
+  {
+   "variant": "teacher_store_bid",
+   "games": 20,
+   "failed": 0,
+   "mean_net_worth": 315730.5,
+   "ratio_vs_teacher": 0.6450577201424792,
+   "qualified": 20,
+   "seats": 20,
+   "mean_stores": 1.1,
+   "errors": []
+  },
+  {
+   "variant": "teacher_price_markup",
+   "games": 20,
+   "failed": 0,
+   "mean_net_worth": 302788.9,
+   "ratio_vs_teacher": 0.6186171989036509,
+   "qualified": 20,
+   "seats": 20,
+   "mean_stores": 1.5,
+   "errors": []
+  },
+  {
+   "variant": "teacher_contract",
+   "games": 20,
+   "failed": 0,
+   "mean_net_worth": 210587.45,
+   "ratio_vs_teacher": 0.43024370590620276,
+   "qualified": 20,
+   "seats": 20,
+   "mean_stores": 1.5,
+   "errors": []
+  },
+  {
+   "variant": "teacher_all",
+   "games": 20,
+   "failed": 0,
+   "mean_net_worth": 354419.0,
+   "ratio_vs_teacher": 0.7241008141917786,
+   "qualified": 20,
+   "seats": 20,
+   "mean_stores": 1.1,
+   "errors": []
+  },
+  {
+   "variant": "teacher",
+   "games": 20,
+   "failed": 0,
+   "mean_net_worth": 354419.0,
+   "ratio_vs_teacher": 0.7241008141917786,
+   "qualified": 20,
+   "seats": 20,
+   "mean_stores": 1.1,
+   "errors": []
+  },
+  {
+   "variant": "bc_only_fastpoll",
+   "games": 20,
+   "failed": 0,
+   "mean_net_worth": 154081.5,
+   "ratio_vs_teacher": 0.3147984154401726,
+   "qualified": 20,
+   "seats": 20,
+   "mean_stores": 1.5,
+   "errors": []
+  }
+ ],
+ "agreement": {
+  "bc_only": {
+   "store": {
+    "n": 13,
+    "acc": 1.0,
+    "within1": null
+   },
+   "bid": {
+    "n": 26400,
+    "acc": 0.9995075757575758,
+    "within1": null
+   },
+   "price": {
+    "n": 25800,
+    "acc": 0.5013953488372093,
+    "within1": 0.7141860465116279
+   },
+   "contract": {
+    "n": 25800,
+    "acc": 0.5272093023255814,
+    "within1": null
+   },
+   "supplier": {
+    "n": 9127,
+    "acc": 0.5415799276870823,
+    "within1": null
+   },
+   "markup": {
+    "n": 9127,
+    "acc": 1.0,
+    "within1": 1.0
+   },
+   "quantity": {
+    "n": 9127,
+    "acc": 0.7831708118768489,
+    "within1": 0.9444505313903802
+   },
+   "duration": {
+    "n": 9127,
+    "acc": 0.763120411964501,
+    "within1": 0.80300208173551
+   }
+  },
+  "teacher_store_bid": {
+   "store": {
+    "n": 983,
+    "acc": 1.0,
+    "within1": null
+   },
+   "bid": {
+    "n": 26400,
+    "acc": 0.9874621212121212,
+    "within1": null
+   },
+   "price": {
+    "n": 28200,
+    "acc": 0.4857446808510638,
+    "within1": 0.7004609929078014
+   },
+   "contract": {
+    "n": 28200,
+    "acc": 0.5652127659574468,
+    "within1": null
+   },
+   "supplier": {
+    "n": 12355,
+    "acc": 0.5248887090246863,
+    "within1": null
+   },
+   "markup": {
+    "n": 12355,
+    "acc": 1.0,
+    "within1": 1.0
+   },
+   "quantity": {
+    "n": 12355,
+    "acc": 0.7007689194658033,
+    "within1": 0.8968838526912182
+   },
+   "duration": {
+    "n": 12355,
+    "acc": 0.8658842573856738,
+    "within1": 0.907405908539053
+   }
+  },
+  "teacher_price_markup": {
+   "store": {
+    "n": 13,
+    "acc": 1.0,
+    "within1": null
+   },
+   "bid": {
+    "n": 26400,
+    "acc": 0.9995075757575758,
+    "within1": null
+   },
+   "price": {
+    "n": 25800,
+    "acc": 0.5284496124031007,
+    "within1": 0.7146511627906976
+   },
+   "contract": {
+    "n": 25800,
+    "acc": 0.5263565891472868,
+    "within1": null
+   },
+   "supplier": {
+    "n": 10616,
+    "acc": 0.5497362471740769,
+    "within1": null
+   },
+   "markup": {
+    "n": 10616,
+    "acc": 1.0,
+    "within1": 1.0
+   },
+   "quantity": {
+    "n": 10616,
+    "acc": 0.7092125094197438,
+    "within1": 0.9091936699321779
+   },
+   "duration": {
+    "n": 10616,
+    "acc": 0.7822155237377544,
+    "within1": 0.8269593067068576
+   }
+  },
+  "teacher_contract": {
+   "store": {
+    "n": 13,
+    "acc": 1.0,
+    "within1": null
+   },
+   "bid": {
+    "n": 26400,
+    "acc": 0.9995075757575758,
+    "within1": null
+   },
+   "price": {
+    "n": 25800,
+    "acc": 0.644922480620155,
+    "within1": 0.8708139534883721
+   },
+   "contract": {
+    "n": 25800,
+    "acc": 0.5825193798449613,
+    "within1": null
+   },
+   "supplier": {
+    "n": 5459,
+    "acc": 0.596446235574281,
+    "within1": null
+   },
+   "markup": {
+    "n": 5459,
+    "acc": 1.0,
+    "within1": 1.0
+   },
+   "quantity": {
+    "n": 5459,
+    "acc": 0.7805458875251877,
+    "within1": 0.9578677413445686
+   },
+   "duration": {
+    "n": 5459,
+    "acc": 0.7477559992672651,
+    "within1": 0.7891555229895585
+   }
+  },
+  "teacher_all": {
+   "store": {
+    "n": 983,
+    "acc": 1.0,
+    "within1": null
+   },
+   "bid": {
+    "n": 26400,
+    "acc": 0.9874621212121212,
+    "within1": null
+   },
+   "price": {
+    "n": 28200,
+    "acc": 0.7494326241134752,
+    "within1": 0.9759574468085106
+   },
+   "contract": {
+    "n": 28200,
+    "acc": 0.7098936170212766,
+    "within1": null
+   },
+   "supplier": {
+    "n": 5901,
+    "acc": 0.5663446873411286,
+    "within1": null
+   },
+   "markup": {
+    "n": 5901,
+    "acc": 1.0,
+    "within1": 1.0
+   },
+   "quantity": {
+    "n": 5901,
+    "acc": 0.8152855448229114,
+    "within1": 0.9579732248771394
+   },
+   "duration": {
+    "n": 5901,
+    "acc": 0.879173021521776,
+    "within1": 0.9235722758854431
+   }
+  },
+  "teacher": {},
+  "bc_only_fastpoll": {
+   "store": {
+    "n": 47,
+    "acc": 1.0,
+    "within1": null
+   },
+   "bid": {
+    "n": 34320,
+    "acc": 0.9987762237762238,
+    "within1": null
+   },
+   "price": {
+    "n": 26000,
+    "acc": 0.4712692307692308,
+    "within1": 0.6693461538461538
+   },
+   "contract": {
+    "n": 26000,
+    "acc": 0.4995769230769231,
+    "within1": null
+   },
+   "supplier": {
+    "n": 8668,
+    "acc": 0.5233041070604523,
+    "within1": null
+   },
+   "markup": {
+    "n": 8668,
+    "acc": 1.0,
+    "within1": 1.0
+   },
+   "quantity": {
+    "n": 8668,
+    "acc": 0.7742270419935394,
+    "within1": 0.9416243654822335
+   },
+   "duration": {
+    "n": 8668,
+    "acc": 0.7626903553299492,
+    "within1": 0.8088371019843101
+   }
+  }
+ },
+ "auction": {
+  "bc_only": {
+   "polls": 26400,
+   "teacher_bids": 13,
+   "expert_bids": 6991,
+   "both_bid": 0
+  },
+  "teacher_store_bid": {
+   "polls": 26400,
+   "teacher_bids": 983,
+   "expert_bids": 13869,
+   "both_bid": 966
+  },
+  "teacher_price_markup": {
+   "polls": 26400,
+   "teacher_bids": 13,
+   "expert_bids": 6991,
+   "both_bid": 0
+  },
+  "teacher_contract": {
+   "polls": 26400,
+   "teacher_bids": 13,
+   "expert_bids": 6991,
+   "both_bid": 0
+  },
+  "teacher_all": {
+   "polls": 26400,
+   "teacher_bids": 983,
+   "expert_bids": 13869,
+   "both_bid": 966
+  },
+  "teacher": null,
+  "bc_only_fastpoll": {
+   "polls": 34320,
+   "teacher_bids": 47,
+   "expert_bids": 7552,
+   "both_bid": 5
+  }
+ },
+ "contract_confusion": {
+  "bc_only": {
+   "teacher0_expert1": 3676,
+   "teacher0_expert0": 8559,
+   "teacher2_expert1": 708,
+   "teacher1_expert1": 4334,
+   "teacher1_expert0": 4501,
+   "teacher2_expert2": 709,
+   "teacher2_expert0": 1781,
+   "teacher1_expert2": 292,
+   "teacher0_expert2": 1240
+  },
+  "teacher_store_bid": {
+   "teacher1_expert1": 5005,
+   "teacher0_expert0": 10474,
+   "teacher2_expert0": 1603,
+   "teacher0_expert2": 823,
+   "teacher1_expert0": 6848,
+   "teacher0_expert1": 1951,
+   "teacher2_expert2": 460,
+   "teacher2_expert1": 534,
+   "teacher1_expert2": 502
+  },
+  "teacher_price_markup": {
+   "teacher0_expert1": 3144,
+   "teacher2_expert1": 577,
+   "teacher1_expert1": 4757,
+   "teacher1_expert0": 5558,
+   "teacher2_expert2": 615,
+   "teacher0_expert0": 8208,
+   "teacher2_expert0": 1712,
+   "teacher1_expert2": 301,
+   "teacher0_expert2": 928
+  },
+  "teacher_contract": {
+   "teacher0_expert1": 6184,
+   "teacher1_expert1": 3527,
+   "teacher2_expert0": 1228,
+   "teacher2_expert1": 558,
+   "teacher1_expert0": 1802,
+   "teacher0_expert0": 10757,
+   "teacher0_expert2": 869,
+   "teacher2_expert2": 745,
+   "teacher1_expert2": 130
+  },
+  "teacher_all": {
+   "teacher1_expert1": 2493,
+   "teacher0_expert0": 16593,
+   "teacher0_expert2": 982,
+   "teacher2_expert2": 933,
+   "teacher1_expert2": 283,
+   "teacher1_expert0": 3125,
+   "teacher2_expert0": 1650,
+   "teacher0_expert1": 1888,
+   "teacher2_expert1": 253
+  },
+  "teacher": null,
+  "bc_only_fastpoll": {
+   "teacher1_expert1": 4420,
+   "teacher0_expert1": 5140,
+   "teacher0_expert0": 7892,
+   "teacher1_expert0": 4028,
+   "teacher2_expert0": 1776,
+   "teacher2_expert2": 677,
+   "teacher2_expert1": 805,
+   "teacher0_expert2": 1042,
+   "teacher1_expert2": 220
+  }
+ },
+ "errors": {}
+}
