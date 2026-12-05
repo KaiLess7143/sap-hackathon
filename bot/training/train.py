@@ -1,0 +1,112 @@
+"""Entrypoint: python -m bot.training.train [--config path/to.yaml]
+
+Runs PPO self-play training (PLAN.md §7 steps 4-5). Safe to Ctrl+C and
+resume — pass --resume path/to/checkpoint.pt to continue from a saved
+policy+optimizer state instead of starting fresh.
+"""
+from __future__ import annotations
+
+import argparse
+import random
+import time
+from pathlib import Path
+
+import torch
+import yaml
+
+from .env import SpiceRushEnv
+from .league import League
+from .policy import ActionSpaceSizes, SpiceRushPolicy
+from .ppo import PPOConfig, collect_rollout, ppo_update
+from .simulator.map_loader import load_map
+
+
+def build_envs(game_map, league: League, cfg: dict, policy: SpiceRushPolicy, rng: random.Random):
+    envs = []
+    for _ in range(cfg["ppo"]["num_envs"]):
+        opponents = league.sample_opponents(cfg["game"]["num_opponents"], rng=rng, current_policy=policy)
+        envs.append(SpiceRushEnv(
+            game_map, opponents,
+            starting_balance=cfg["game"]["starting_balance"],
+            playing_ticks=cfg["game"]["playing_ticks"],
+            seed=rng.randrange(1 << 30),
+        ))
+    return envs
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", default=str(Path(__file__).parent / "configs" / "default.yaml"))
+    parser.add_argument("--resume", default=None)
+    args = parser.parse_args()
+
+    with open(args.config) as f:
+        cfg = yaml.safe_load(f)
+
+    device = cfg["train"]["device"] if torch.cuda.is_available() or cfg["train"]["device"] == "cpu" else "cpu"
+    if device != cfg["train"]["device"]:
+        print(f"CUDA not available, falling back to cpu (config asked for {cfg['train']['device']!r})")
+
+    rng = random.Random(cfg["train"]["seed"])
+    torch.manual_seed(cfg["train"]["seed"])
+
+    game_map = load_map()
+    sizes = ActionSpaceSizes(num_suppliers=len(game_map.suppliers))
+    policy = SpiceRushPolicy(sizes).to(device)
+    optimizer = torch.optim.Adam(policy.parameters(), lr=cfg["ppo"]["learning_rate"])
+
+    start_update = 0
+    if args.resume:
+        state = torch.load(args.resume, map_location=device)
+        policy.load_state_dict(state["policy"])
+        optimizer.load_state_dict(state["optimizer"])
+        start_update = state["update"] + 1
+        print(f"Resumed from {args.resume} at update {start_update}")
+
+    league = League(
+        heuristic_weight=cfg["league"]["heuristic_weight"],
+        self_play_weight=cfg["league"]["self_play_weight"],
+        random_weight=cfg["league"]["random_weight"],
+        max_snapshots=cfg["league"]["max_snapshots"],
+        device=device,
+    )
+    league.add_snapshot(policy)  # seed self-play with the untrained policy
+
+    ppo_cfg = PPOConfig(
+        num_envs=cfg["ppo"]["num_envs"], learning_rate=cfg["ppo"]["learning_rate"],
+        gamma=cfg["ppo"]["gamma"], gae_lambda=cfg["ppo"]["gae_lambda"], clip_eps=cfg["ppo"]["clip_eps"],
+        value_coef=cfg["ppo"]["value_coef"], entropy_coef=cfg["ppo"]["entropy_coef"],
+        epochs_per_update=cfg["ppo"]["epochs_per_update"], minibatch_size=cfg["ppo"]["minibatch_size"],
+        max_grad_norm=cfg["ppo"]["max_grad_norm"], device=device,
+    )
+
+    checkpoint_dir = Path(cfg["train"]["checkpoint_dir"])
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+
+    for update in range(start_update, cfg["train"]["total_updates"]):
+        t0 = time.time()
+        envs = build_envs(game_map, league, cfg, policy, rng)
+        rollout = collect_rollout(envs, policy, device)
+        stats = ppo_update(policy, optimizer, rollout, ppo_cfg)
+        elapsed = time.time() - t0
+
+        if update % cfg["train"]["log_every_n_updates"] == 0:
+            mean_net_worth = sum(rollout.net_worths) / len(rollout.net_worths)
+            print(
+                f"update {update:5d} | {elapsed:6.1f}s | mean_final_net_worth {mean_net_worth:10.1f} "
+                f"| policy_loss {stats['policy_loss']:.4f} | value_loss {stats['value_loss']:.4f} "
+                f"| entropy {stats['entropy']:.4f}"
+            )
+
+        if update % cfg["league"]["snapshot_every_n_updates"] == 0:
+            league.add_snapshot(policy)
+
+        if update % cfg["train"]["checkpoint_every_n_updates"] == 0:
+            path = checkpoint_dir / f"update_{update:06d}.pt"
+            torch.save({"policy": policy.state_dict(), "optimizer": optimizer.state_dict(), "update": update}, path)
+            torch.save({"policy": policy.state_dict(), "optimizer": optimizer.state_dict(), "update": update},
+                       checkpoint_dir / "latest.pt")
+
+
+if __name__ == "__main__":
+    main()
