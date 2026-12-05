@@ -1,5 +1,6 @@
 # Updateuri datate — branch `sv_commits`
 
+- [2026-12-05, 15:44 EET — corecție recompensă și trecere la 20](2026-12-05_15-44_update.md)
 - [2026-12-05, 15:37 EET — corecția licitației și PPO nou](2026-12-05_15-37_update.md)
 - [2026-12-05, 15:35 EET — magazin obligatoriu și primul meci live](2026-12-05_15-35_update.md)
 - [Jurnalul complet de antrenare](rl-progress.md)

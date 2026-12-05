@@ -86,7 +86,7 @@ def bid_from_auction_action(engine: Engine, team_id: int, participate: int, bid_
 
 # A team without a shop cannot trade in the playing phase. The auction outcome
 # must dominate the starting cash that a passive policy would otherwise keep.
-NO_STORE_PENALTY = 3.0
+NO_STORE_PENALTY = 300.0
 
 
 def apply_playing_action(engine: Engine, team_id: int, store_id: int, action: dict) -> None:

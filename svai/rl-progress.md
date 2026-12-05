@@ -2,6 +2,13 @@
 
 Actualizat: 2026-12-05, ora locală Europe/Bucharest. Ramura de lucru și jurnal: `sv_commits`.
 
+## Actualizare 15:44 — corecție numerică și 20 de jucători
+
+Am documentat eroarea de scară a penalizării, rezultatele checkpointurilor
+PPO 20/40/60 și planul pentru 20 de jucători în fișierul datat
+`svai/2026-12-05_15-44_update.md`. Corecția este și în fișierele datate
+anterioare, pentru ca valorile greșite să nu rămână ambigue.
+
 ## Actualizare 15:37 — fișiere datate și calificarea 50/50
 
 La cererea utilizatorului, fiecare update nou primește un fișier separat cu
@@ -15,9 +22,10 @@ branchul `sv_commits`, cu link direct transmis după push.
 Utilizatorul a precizat regula de selecție: **fără magazin, agentul nu poate
 juca runda**. Simulatorul marca deja lipsa magazinului `DNQ`/`DNS`, însă
 recompensa PPO era doar variația valorii contului; un agent pasiv putea păstra
-100.000 și părea acceptabil. Am adăugat o penalizare de `3,0` unități de
-recompensă la ieșirea din licitație fără magazin (echivalentul a 300.000 în
-scara scorului) și clasamentul din evaluator ordonează întâi calificarea,
+100.000 și părea acceptabil. Am adăugat inițial o penalizare de `3,0` unități de
+recompensă la ieșirea din licitație fără magazin. La 15:44 am corectat-o la
+`300,0`: deoarece recompensa este împărțită la 1.000, aceasta este
+echivalentul a 300.000 în scara scorului. Clasamentul din evaluator ordonează întâi calificarea,
 apoi net worth. Scorul brut și numărul calificărilor se raportează în continuare
 separat. Testul nou verifică penalizarea; toate cele 30 de teste Python trec.
 Runul PPO deja pornit înainte de modificare folosește vechea recompensă;

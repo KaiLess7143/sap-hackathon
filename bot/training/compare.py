@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import random
+import statistics
 
 import torch
 
@@ -164,9 +165,11 @@ def main() -> None:
                                        factory(), args.strong_rivals or 0, rival_styles,
                                        learner_seat=ep % (args.num_opponents + 1)))
         mean_worth = sum(r[0] for r in results) / len(results)
+        std_worth = statistics.pstdev(r[0] for r in results)
         mean_rank = sum(r[1] for r in results) / len(results)
         qualified = sum(r[2] for r in results)
-        print(f"{label}: mean net worth {mean_worth:.1f}, mean rank {mean_rank:.2f}/{args.num_opponents + 1}, "
+        print(f"{label}: mean net worth {mean_worth:.1f}, std {std_worth:.1f}, "
+              f"mean rank {mean_rank:.2f}/{args.num_opponents + 1}, "
               f"qualified {qualified}/{len(results)}")
 
 
