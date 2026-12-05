@@ -1,0 +1,218 @@
+LIVE 23:39:24 start bot=rule:sniper team=Sniper server=https://sap-hackathon-2026.durlea.com game=practice fixed dir=runs/live/20261205T213924Z-sniper-Sniper
+LIVE 23:39:32 rtt ms: median=67.6 p99=105.4 -> snipe delta=125 ms
+LIVE 23:39:32 model load 0 ms; agent=Sniper
+LIVE 23:39:32 open bidding no_snipe=True avoid=[4, 5, 14, 17]
+LIVE 23:39:32 team=Sniper phase=LOBBY teams={'Sniper': 0, 'Andreea (Andrei era ocupat)': 1, 'Byte M3 Pro': 2, 'Cardamom House': 3, 'Echipa 13': 4, 'Echipa 14': 5, 'Echipa 15': 6, 'Echipa 16': 7, 'Fennel House': 8, 'Ioan 1': 9, 'Ioan 2': 10, 'Mace House': 11, 'Moto1': 12, 'Octabot': 13, 'Q Jumper': 14, 'Razvan 1': 15, 'Razvan2': 16, 'Rival Leader': 17, 'Stefan 1': 18, 'Stefan 2': 19, 'Sumac House': 20, 'Wildcard1': 21, 'Wildcard2': 22, 'moto2': 23}
+LIVE 23:42:55 bid round=81 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:42:55 auction tick=0 action={'store': 2, 'amount': 50, 'round': 81, 'ok': False} sent=1 109 ms
+LIVE 23:42:56 bid round=81 amount=102 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 150'}
+LIVE 23:42:56 auction tick=0 action={'store': 2, 'amount': 102, 'round': 81, 'ok': False} sent=1 106 ms
+LIVE 23:42:56 ERROR event auction: KeyError('Clove House')
+LIVE 23:42:56 bid round=81 amount=207 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 275'}
+LIVE 23:42:56 auction tick=0 action={'store': 2, 'amount': 207, 'round': 81, 'ok': False} sent=1 111 ms
+LIVE 23:42:56 ERROR event auction: KeyError('Clove House')
+LIVE 23:42:57 bid round=81 amount=338 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 4}
+LIVE 23:42:57 auction tick=0 action={'store': 2, 'amount': 338, 'round': 81, 'ok': False} sent=1 99 ms
+LIVE 23:42:57 ERROR event auction: KeyError('Clove House')
+LIVE 23:42:57 bid round=81 amount=338 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 532'}
+LIVE 23:42:57 auction tick=0 action={'store': 2, 'amount': 338, 'round': 81, 'ok': False} sent=1 93 ms
+LIVE 23:42:57 ERROR event auction: KeyError('Clove House')
+LIVE 23:42:58 bid round=81 amount=1084 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 6}
+LIVE 23:42:58 auction tick=0 action={'store': 2, 'amount': 1084, 'round': 81, 'ok': False} sent=1 83 ms
+LIVE 23:42:58 ERROR event auction: KeyError('Clove House')
+LIVE 23:42:58 bid round=81 amount=1084 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1340'}
+LIVE 23:42:58 auction tick=0 action={'store': 2, 'amount': 1084, 'round': 81, 'ok': False} sent=1 80 ms
+LIVE 23:42:58 ERROR event auction: KeyError('Clove House')
+LIVE 23:42:58 bid round=81 amount=1956 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 9}
+LIVE 23:42:58 auction tick=0 action={'store': 2, 'amount': 1956, 'round': 81, 'ok': False} sent=1 67 ms
+LIVE 23:42:59 bid round=81 amount=3542 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 3642'}
+LIVE 23:42:59 auction tick=0 action={'store': 2, 'amount': 3542, 'round': 81, 'ok': False} sent=1 59 ms
+LIVE 23:42:59 ERROR event auction: KeyError('Clove House')
+LIVE 23:42:59 bid round=81 amount=6429 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 7885'}
+LIVE 23:42:59 auction tick=0 action={'store': 2, 'amount': 6429, 'round': 81, 'ok': False} sent=1 79 ms
+LIVE 23:42:59 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:00 bid round=81 amount=6429 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 10599'}
+LIVE 23:43:00 auction tick=0 action={'store': 2, 'amount': 6429, 'round': 81, 'ok': False} sent=1 94 ms
+LIVE 23:43:00 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:00 bid round=81 amount=11178 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 14}
+LIVE 23:43:00 auction tick=0 action={'store': 2, 'amount': 11178, 'round': 81, 'ok': False} sent=1 74 ms
+LIVE 23:43:00 bid round=81 amount=18358 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 23118'}
+LIVE 23:43:00 auction tick=0 action={'store': 2, 'amount': 18358, 'round': 81, 'ok': False} sent=1 59 ms
+LIVE 23:43:00 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:01 auction tick=0 action={'store': 2, 'amount': None, 'round': 81, 'sent': False} sent=0 0 ms
+LIVE 23:43:04 bid round=81 amount=31550 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 32450'}
+LIVE 23:43:04 auction tick=0 action={'store': 2, 'amount': 31550, 'round': 81, 'ok': False} sent=1 102 ms
+LIVE 23:43:04 auction tick=0 action={'store': 2, 'amount': None, 'round': 81, 'sent': False} sent=0 0 ms
+LIVE 23:43:05 bid round=82 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:43:05 auction tick=0 action={'store': 14, 'amount': 50, 'round': 82, 'ok': False} sent=1 153 ms
+LIVE 23:43:05 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:06 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:06 bid round=82 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 150'}
+LIVE 23:43:06 auction tick=0 action={'store': 14, 'amount': 50, 'round': 82, 'ok': False} sent=1 137 ms
+LIVE 23:43:06 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:07 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:07 bid round=82 amount=260 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 388'}
+LIVE 23:43:07 auction tick=0 action={'store': 14, 'amount': 260, 'round': 82, 'ok': False} sent=1 145 ms
+LIVE 23:43:07 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:07 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:08 bid round=82 amount=260 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1816'}
+LIVE 23:43:08 auction tick=0 action={'store': 14, 'amount': 260, 'round': 82, 'ok': False} sent=1 688 ms
+LIVE 23:43:08 bid round=82 amount=809 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 383}
+LIVE 23:43:08 auction tick=0 action={'store': 14, 'amount': 809, 'round': 82, 'ok': False} sent=1 94 ms
+LIVE 23:43:08 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:08 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:08 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:08 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:09 bid round=82 amount=809 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 3326'}
+LIVE 23:43:09 auction tick=0 action={'store': 14, 'amount': 809, 'round': 82, 'ok': False} sent=1 72 ms
+LIVE 23:43:09 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:09 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:09 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:09 bid round=82 amount=809 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 6076'}
+LIVE 23:43:09 auction tick=0 action={'store': 14, 'amount': 809, 'round': 82, 'ok': False} sent=1 92 ms
+LIVE 23:43:09 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:10 bid round=82 amount=809 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 10599'}
+LIVE 23:43:10 auction tick=0 action={'store': 14, 'amount': 809, 'round': 82, 'ok': False} sent=1 100 ms
+LIVE 23:43:10 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:10 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:10 bid round=82 amount=809 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 12722'}
+LIVE 23:43:10 auction tick=0 action={'store': 14, 'amount': 809, 'round': 82, 'ok': False} sent=1 214 ms
+LIVE 23:43:10 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:11 bid round=82 amount=809 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 25}
+LIVE 23:43:11 auction tick=0 action={'store': 14, 'amount': 809, 'round': 82, 'ok': False} sent=1 64 ms
+LIVE 23:43:11 bid round=82 amount=14523 -> 200 
+LIVE 23:43:11 auction tick=0 action={'store': 14, 'amount': 14523, 'round': 82, 'ok': True} sent=1 68 ms
+LIVE 23:43:12 bid round=82 amount=16245 -> 200 
+LIVE 23:43:12 auction tick=0 action={'store': 14, 'amount': 16245, 'round': 82, 'ok': True} sent=1 73 ms
+LIVE 23:43:12 bid round=82 amount=19685 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 20246'}
+LIVE 23:43:12 auction tick=0 action={'store': 14, 'amount': 19685, 'round': 82, 'ok': False} sent=1 97 ms
+LIVE 23:43:13 bid round=82 amount=23839 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 24519'}
+LIVE 23:43:13 auction tick=0 action={'store': 14, 'amount': 23839, 'round': 82, 'ok': False} sent=1 70 ms
+LIVE 23:43:13 bid round=82 amount=28850 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 29953'}
+LIVE 23:43:13 auction tick=0 action={'store': 14, 'amount': 28850, 'round': 82, 'ok': False} sent=1 88 ms
+LIVE 23:43:14 bid round=82 amount=36597 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 59309'}
+LIVE 23:43:14 auction tick=0 action={'store': 14, 'amount': 36597, 'round': 82, 'ok': False} sent=1 85 ms
+LIVE 23:43:15 bid round=82 amount=62324 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 75422'}
+LIVE 23:43:15 auction tick=0 action={'store': 14, 'amount': 62324, 'round': 82, 'ok': False} sent=1 91 ms
+LIVE 23:43:15 ERROR event auction: KeyError('Anise House')
+LIVE 23:43:15 bid round=83 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:43:15 auction tick=0 action={'store': 33, 'amount': 50, 'round': 83, 'ok': False} sent=1 63 ms
+LIVE 23:43:16 bid round=83 amount=102 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 104'}
+LIVE 23:43:16 auction tick=0 action={'store': 33, 'amount': 102, 'round': 83, 'ok': False} sent=1 67 ms
+LIVE 23:43:17 bid round=83 amount=213 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 289'}
+LIVE 23:43:17 auction tick=0 action={'store': 33, 'amount': 213, 'round': 83, 'ok': False} sent=1 212 ms
+LIVE 23:43:17 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:17 bid round=83 amount=353 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 129}
+LIVE 23:43:17 auction tick=0 action={'store': 33, 'amount': 353, 'round': 83, 'ok': False} sent=1 71 ms
+LIVE 23:43:17 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:17 bid round=83 amount=353 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 562'}
+LIVE 23:43:17 auction tick=0 action={'store': 33, 'amount': 353, 'round': 83, 'ok': False} sent=1 89 ms
+LIVE 23:43:17 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:18 bid round=83 amount=1145 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1176'}
+LIVE 23:43:18 auction tick=0 action={'store': 33, 'amount': 1145, 'round': 83, 'ok': False} sent=1 96 ms
+LIVE 23:43:18 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:18 bid round=83 amount=2072 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 2608'}
+LIVE 23:43:18 auction tick=0 action={'store': 33, 'amount': 2072, 'round': 83, 'ok': False} sent=1 81 ms
+LIVE 23:43:18 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:19 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:19 bid round=83 amount=3146 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 3902'}
+LIVE 23:43:19 auction tick=0 action={'store': 33, 'amount': 3146, 'round': 83, 'ok': False} sent=1 156 ms
+LIVE 23:43:20 bid round=83 amount=5184 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 32}
+LIVE 23:43:20 auction tick=0 action={'store': 33, 'amount': 5184, 'round': 83, 'ok': False} sent=1 112 ms
+LIVE 23:43:20 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:20 bid round=83 amount=5184 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 7572'}
+LIVE 23:43:20 auction tick=0 action={'store': 33, 'amount': 5184, 'round': 83, 'ok': False} sent=1 177 ms
+LIVE 23:43:20 ERROR event auction: KeyError('Clove House')
+LIVE 23:43:21 bid round=83 amount=8000 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 11666'}
+LIVE 23:43:21 auction tick=0 action={'store': 33, 'amount': 8000, 'round': 83, 'ok': False} sent=1 109 ms
+LIVE 23:43:21 ERROR event auction: KeyError('Nutmeg House')
+LIVE 23:43:21 bid round=83 amount=12299 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 17}
+LIVE 23:43:21 auction tick=0 action={'store': 33, 'amount': 12299, 'round': 83, 'ok': False} sent=1 205 ms
+LIVE 23:43:21 bid round=83 amount=20594 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 21181'}
+LIVE 23:43:21 auction tick=0 action={'store': 33, 'amount': 20594, 'round': 83, 'ok': False} sent=1 91 ms
+LIVE 23:43:22 auction tick=0 action={'store': 33, 'amount': None, 'round': 83, 'sent': False} sent=0 0 ms
+LIVE 23:43:22 bid round=83 amount=27285 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 28064'}
+LIVE 23:43:22 auction tick=0 action={'store': 33, 'amount': 27285, 'round': 83, 'ok': False} sent=1 136 ms
+LIVE 23:43:23 bid round=83 amount=33978 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 34948'}
+LIVE 23:43:23 auction tick=0 action={'store': 33, 'amount': 33978, 'round': 83, 'ok': False} sent=1 93 ms
+LIVE 23:43:23 auction tick=0 action={'store': 33, 'amount': None, 'round': 83, 'sent': False} sent=0 0 ms
+LIVE 23:43:23 bid round=83 amount=41475 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 66000'}
+LIVE 23:43:23 auction tick=0 action={'store': 33, 'amount': 41475, 'round': 83, 'ok': False} sent=1 81 ms
+LIVE 23:43:24 bid round=83 amount=69350 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 70000'}
+LIVE 23:43:24 auction tick=0 action={'store': 33, 'amount': 69350, 'round': 83, 'ok': False} sent=1 107 ms
+LIVE 23:43:24 auction tick=0 action={'store': 33, 'amount': None, 'round': 83, 'sent': False} sent=0 0 ms
+LIVE 23:43:25 ERROR event auction: KeyError('Anise House')
+LIVE 23:43:26 bid round=84 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:43:26 auction tick=0 action={'store': 36, 'amount': 50, 'round': 84, 'ok': False} sent=1 69 ms
+LIVE 23:43:26 auction tick=0 action={'store': 36, 'amount': None, 'round': 84, 'sent': False} sent=0 0 ms
+LIVE 23:43:29 bid round=84 amount=155 -> 200 
+LIVE 23:43:29 auction tick=0 action={'store': 36, 'amount': 155, 'round': 84, 'ok': True} sent=1 89 ms
+LIVE 23:43:29 bid round=84 amount=272 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 278'}
+LIVE 23:43:29 auction tick=0 action={'store': 36, 'amount': 272, 'round': 84, 'ok': False} sent=1 98 ms
+LIVE 23:43:30 bid round=84 amount=461 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 473'}
+LIVE 23:43:30 auction tick=0 action={'store': 36, 'amount': 461, 'round': 84, 'ok': False} sent=1 100 ms
+LIVE 23:43:30 bid round=84 amount=684 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 702'}
+LIVE 23:43:30 auction tick=0 action={'store': 36, 'amount': 684, 'round': 84, 'ok': False} sent=1 93 ms
+LIVE 23:43:31 bid round=84 amount=949 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 975'}
+LIVE 23:43:31 auction tick=0 action={'store': 36, 'amount': 949, 'round': 84, 'ok': False} sent=1 90 ms
+LIVE 23:43:31 bid round=84 amount=1337 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1374'}
+LIVE 23:43:31 auction tick=0 action={'store': 36, 'amount': 1337, 'round': 84, 'ok': False} sent=1 93 ms
+LIVE 23:43:32 bid round=84 amount=1845 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1896'}
+LIVE 23:43:32 auction tick=0 action={'store': 36, 'amount': 1845, 'round': 84, 'ok': False} sent=1 102 ms
+LIVE 23:43:33 bid round=84 amount=2524 -> 200 
+LIVE 23:43:33 auction tick=0 action={'store': 36, 'amount': 2524, 'round': 84, 'ok': True} sent=1 84 ms
+LIVE 23:43:33 bid round=84 amount=3239 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 3331'}
+LIVE 23:43:33 auction tick=0 action={'store': 36, 'amount': 3239, 'round': 84, 'ok': False} sent=1 324 ms
+LIVE 23:43:34 bid round=84 amount=3239 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 134}
+LIVE 23:43:34 auction tick=0 action={'store': 36, 'amount': 3239, 'round': 84, 'ok': False} sent=1 215 ms
+LIVE 23:43:34 bid round=84 amount=4301 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 4422'}
+LIVE 23:43:34 auction tick=0 action={'store': 36, 'amount': 4301, 'round': 84, 'ok': False} sent=1 153 ms
+LIVE 23:43:34 auction tick=0 action={'store': 36, 'amount': None, 'round': 84, 'sent': False} sent=0 0 ms
+LIVE 23:43:35 bid round=84 amount=5006 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 5287'}
+LIVE 23:43:35 auction tick=0 action={'store': 36, 'amount': 5006, 'round': 84, 'ok': False} sent=1 119 ms
+LIVE 23:43:36 bid round=85 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:43:36 auction tick=0 action={'store': 17, 'amount': 50, 'round': 85, 'ok': False} sent=1 155 ms
+LIVE 23:43:36 auction tick=0 action={'store': 17, 'amount': None, 'round': 85, 'sent': False} sent=0 0 ms
+LIVE 23:43:39 bid round=85 amount=155 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 158'}
+LIVE 23:43:39 auction tick=0 action={'store': 17, 'amount': 155, 'round': 85, 'ok': False} sent=1 105 ms
+LIVE 23:43:39 bid round=85 amount=272 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 278'}
+LIVE 23:43:39 auction tick=0 action={'store': 17, 'amount': 272, 'round': 85, 'ok': False} sent=1 94 ms
+LIVE 23:43:40 bid round=85 amount=435 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 446'}
+LIVE 23:43:40 auction tick=0 action={'store': 17, 'amount': 435, 'round': 85, 'ok': False} sent=1 75 ms
+LIVE 23:43:40 bid round=85 amount=641 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 658'}
+LIVE 23:43:40 auction tick=0 action={'store': 17, 'amount': 641, 'round': 85, 'ok': False} sent=1 74 ms
+LIVE 23:43:41 bid round=85 amount=940 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 3}
+LIVE 23:43:41 auction tick=0 action={'store': 17, 'amount': 940, 'round': 85, 'ok': False} sent=1 65 ms
+LIVE 23:43:41 bid round=85 amount=940 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1166'}
+LIVE 23:43:41 auction tick=0 action={'store': 17, 'amount': 940, 'round': 85, 'ok': False} sent=1 58 ms
+LIVE 23:43:42 auction tick=0 action={'store': 17, 'amount': None, 'round': 85, 'sent': False} sent=0 0 ms
+LIVE 23:43:42 bid round=85 amount=1667 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1713'}
+LIVE 23:43:42 auction tick=0 action={'store': 17, 'amount': 1667, 'round': 85, 'ok': False} sent=1 93 ms
+LIVE 23:43:43 bid round=85 amount=2241 -> 200 
+LIVE 23:43:43 auction tick=0 action={'store': 17, 'amount': 2241, 'round': 85, 'ok': True} sent=1 90 ms
+LIVE 23:43:43 bid round=85 amount=2990 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 3074'}
+LIVE 23:43:43 auction tick=0 action={'store': 17, 'amount': 2990, 'round': 85, 'ok': False} sent=1 94 ms
+LIVE 23:43:44 auction tick=0 action={'store': 17, 'amount': None, 'round': 85, 'sent': False} sent=0 0 ms
+LIVE 23:43:44 bid round=85 amount=5657 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 5817'}
+LIVE 23:43:44 auction tick=0 action={'store': 17, 'amount': 5657, 'round': 85, 'ok': False} sent=1 98 ms
+LIVE 23:43:45 bid round=85 amount=6846 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 7}
+LIVE 23:43:45 auction tick=0 action={'store': 17, 'amount': 6846, 'round': 85, 'ok': False} sent=1 85 ms
+LIVE 23:43:45 bid round=85 amount=6846 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 7040'}
+LIVE 23:43:45 auction tick=0 action={'store': 17, 'amount': 6846, 'round': 85, 'ok': False} sent=1 60 ms
+LIVE 23:43:45 auction tick=0 action={'store': 17, 'amount': None, 'round': 85, 'sent': False} sent=0 0 ms
+LIVE 23:43:46 bid round=85 amount=8329 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 8565'}
+LIVE 23:43:46 auction tick=0 action={'store': 17, 'amount': 8329, 'round': 85, 'ok': False} sent=1 76 ms
+LIVE 23:43:46 bid round=86 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:43:46 auction tick=0 action={'store': 28, 'amount': 50, 'round': 86, 'ok': False} sent=1 67 ms
+LIVE 23:43:47 auction tick=0 action={'store': 28, 'amount': None, 'round': 86, 'sent': False} sent=0 0 ms
+LIVE 23:43:49 bid round=86 amount=155 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 158'}
+LIVE 23:43:49 auction tick=0 action={'store': 28, 'amount': 155, 'round': 86, 'ok': False} sent=1 352 ms
+LIVE 23:43:49 auction tick=0 action={'store': 28, 'amount': None, 'round': 86, 'sent': False} sent=0 0 ms
+LIVE 23:43:49 bid round=86 amount=272 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 135}
+LIVE 23:43:49 auction tick=0 action={'store': 28, 'amount': 272, 'round': 86, 'ok': False} sent=1 100 ms
+LIVE 23:43:50 bid round=86 amount=272 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 278'}
+LIVE 23:43:50 auction tick=0 action={'store': 28, 'amount': 272, 'round': 86, 'ok': False} sent=1 106 ms
+LIVE 23:43:50 signal 15: stopping
+LIVE 23:43:50 bid round=86 amount=435 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 446'}
+LIVE 23:43:50 auction tick=0 action={'store': 28, 'amount': 435, 'round': 86, 'ok': False} sent=1 171 ms
+LIVE 23:43:50 done outcome=interrupted by signal decisions=93 errors=38 summary=runs/live/20261205T213924Z-sniper-Sniper/summary.md

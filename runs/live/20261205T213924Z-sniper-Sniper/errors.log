@@ -1,0 +1,380 @@
+23:42:56 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:42:56 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:42:57 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:42:57 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:42:58 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:42:58 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:42:59 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:42:59 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:00 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:00 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:05 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:06 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:06 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:07 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:07 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:07 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:08 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:08 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:08 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:08 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:09 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:09 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:09 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:09 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:10 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:10 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:10 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:15 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Anise House'
+
+23:43:17 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:17 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:17 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:18 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:18 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:19 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:20 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:20 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Clove House'
+
+23:43:21 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Nutmeg House'
+
+23:43:25 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/play_live.py", line 274, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/558095640590/scratchpad/sap-hackathon/bot/training/live.py", line 174, in on_auction
+    r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
+                      ~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'Anise House'
+

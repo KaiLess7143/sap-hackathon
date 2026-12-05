@@ -1,0 +1,1847 @@
+LIVE 23:43:52 start bot=rule:queue_jumper team=Q Jumper server=https://sap-hackathon-2026.durlea.com game=practice fixed dir=runs/live/20261205T213924Z-queue_jumper-Q_Jumper-r1
+LIVE 23:43:57 rtt ms: median=63.7 p99=75.1 -> snipe delta=95 ms
+LIVE 23:43:57 model load 0 ms; agent=QueueJumper
+LIVE 23:43:57 open bidding no_snipe=True avoid=[6, 7, 15, 16]
+LIVE 23:43:57 team=Q Jumper phase=AUCTION teams={'Q Jumper': 0, 'Andreea (Andrei era ocupat)': 1, 'Anise House': 2, 'Byte M3 Pro': 3, 'Cardamom House': 4, 'Clove House': 5, 'Echipa 13': 6, 'Echipa 14': 7, 'Fennel House': 8, 'Ioan 1': 9, 'Ioan 2': 10, 'Mace House': 11, 'Moto1': 12, 'Nutmeg House': 13, 'Octabot': 14, 'Rival Leader': 15, 'Sniper': 16, 'Stefan 1': 17, 'Stefan 2': 18, 'Sumac House': 19}
+LIVE 23:43:57 bid round=87 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:43:57 auction tick=0 action={'store': 7, 'amount': 50, 'round': 87, 'ok': False} sent=1 63 ms
+LIVE 23:43:58 auction tick=0 action={'store': 7, 'amount': None, 'round': 87, 'sent': False} sent=0 0 ms
+LIVE 23:43:59 bid round=87 amount=158 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 158'}
+LIVE 23:43:59 auction tick=0 action={'store': 7, 'amount': 158, 'round': 87, 'ok': False} sent=1 92 ms
+LIVE 23:43:59 auction tick=0 action={'store': 7, 'amount': None, 'round': 87, 'sent': False} sent=0 0 ms
+LIVE 23:43:59 bid round=87 amount=278 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 278'}
+LIVE 23:43:59 auction tick=0 action={'store': 7, 'amount': 278, 'round': 87, 'ok': False} sent=1 80 ms
+LIVE 23:44:00 bid round=87 amount=446 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 446'}
+LIVE 23:44:00 auction tick=0 action={'store': 7, 'amount': 446, 'round': 87, 'ok': False} sent=1 100 ms
+LIVE 23:44:00 auction tick=0 action={'store': 7, 'amount': None, 'round': 87, 'sent': False} sent=0 0 ms
+LIVE 23:44:00 bid round=87 amount=687 -> 200 
+LIVE 23:44:00 auction tick=0 action={'store': 7, 'amount': 687, 'round': 87, 'ok': True} sent=1 62 ms
+LIVE 23:44:01 bid round=87 amount=1013 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1013'}
+LIVE 23:44:01 auction tick=0 action={'store': 7, 'amount': 1013, 'round': 87, 'ok': False} sent=1 93 ms
+LIVE 23:44:02 auction tick=0 action={'store': 7, 'amount': None, 'round': 87, 'sent': False} sent=0 0 ms
+LIVE 23:44:02 bid round=87 amount=1373 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1373'}
+LIVE 23:44:02 auction tick=0 action={'store': 7, 'amount': 1373, 'round': 87, 'ok': False} sent=1 414 ms
+LIVE 23:44:02 auction tick=0 action={'store': 7, 'amount': None, 'round': 87, 'sent': False} sent=0 0 ms
+LIVE 23:44:03 bid round=87 amount=1903 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1903'}
+LIVE 23:44:03 auction tick=0 action={'store': 7, 'amount': 1903, 'round': 87, 'ok': False} sent=1 317 ms
+LIVE 23:44:03 auction tick=0 action={'store': 7, 'amount': None, 'round': 87, 'sent': False} sent=0 0 ms
+LIVE 23:44:03 bid round=87 amount=2471 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 2471'}
+LIVE 23:44:03 auction tick=0 action={'store': 7, 'amount': 2471, 'round': 87, 'ok': False} sent=1 125 ms
+LIVE 23:44:04 auction tick=0 action={'store': 7, 'amount': None, 'round': 87, 'sent': False} sent=0 0 ms
+LIVE 23:44:05 bid round=87 amount=3026 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 3026'}
+LIVE 23:44:05 auction tick=0 action={'store': 7, 'amount': 3026, 'round': 87, 'ok': False} sent=1 107 ms
+LIVE 23:44:06 bid round=87 amount=4312 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 4312'}
+LIVE 23:44:06 auction tick=0 action={'store': 7, 'amount': 4312, 'round': 87, 'ok': False} sent=1 102 ms
+LIVE 23:44:06 bid round=87 amount=5487 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 5487'}
+LIVE 23:44:06 auction tick=0 action={'store': 7, 'amount': 5487, 'round': 87, 'ok': False} sent=1 98 ms
+LIVE 23:44:07 bid round=88 amount=50 -> 200 
+LIVE 23:44:07 auction tick=0 action={'store': 29, 'amount': 50, 'round': 88, 'ok': True} sent=1 102 ms
+LIVE 23:44:09 bid round=88 amount=158 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 158'}
+LIVE 23:44:09 auction tick=0 action={'store': 29, 'amount': 158, 'round': 88, 'ok': False} sent=1 97 ms
+LIVE 23:44:09 bid round=88 amount=278 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 278'}
+LIVE 23:44:09 auction tick=0 action={'store': 29, 'amount': 278, 'round': 88, 'ok': False} sent=1 102 ms
+LIVE 23:44:10 bid round=88 amount=473 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 473'}
+LIVE 23:44:10 auction tick=0 action={'store': 29, 'amount': 473, 'round': 88, 'ok': False} sent=1 76 ms
+LIVE 23:44:10 auction tick=0 action={'store': 29, 'amount': None, 'round': 88, 'sent': False} sent=0 0 ms
+LIVE 23:44:11 bid round=88 amount=731 -> 200 
+LIVE 23:44:11 auction tick=0 action={'store': 29, 'amount': 731, 'round': 88, 'ok': True} sent=1 85 ms
+LIVE 23:44:11 bid round=88 amount=1023 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1023'}
+LIVE 23:44:11 auction tick=0 action={'store': 29, 'amount': 1023, 'round': 88, 'ok': False} sent=1 97 ms
+LIVE 23:44:12 auction tick=0 action={'store': 29, 'amount': None, 'round': 88, 'sent': False} sent=0 0 ms
+LIVE 23:44:12 bid round=88 amount=1366 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1366'}
+LIVE 23:44:12 auction tick=0 action={'store': 29, 'amount': 1366, 'round': 88, 'ok': False} sent=1 90 ms
+LIVE 23:44:13 bid round=88 amount=1776 -> 200 
+LIVE 23:44:13 auction tick=0 action={'store': 29, 'amount': 1776, 'round': 88, 'ok': True} sent=1 105 ms
+LIVE 23:44:13 bid round=88 amount=2269 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 2269'}
+LIVE 23:44:13 auction tick=0 action={'store': 29, 'amount': 2269, 'round': 88, 'ok': False} sent=1 96 ms
+LIVE 23:44:14 auction tick=0 action={'store': 29, 'amount': None, 'round': 88, 'sent': False} sent=0 0 ms
+LIVE 23:44:14 auction tick=0 action={'store': 29, 'amount': None, 'round': 88, 'sent': False} sent=0 1 ms
+LIVE 23:44:14 auction tick=0 action={'store': 29, 'amount': None, 'round': 88, 'sent': False} sent=0 0 ms
+LIVE 23:44:16 auction tick=0 action={'store': 29, 'amount': None, 'round': 88, 'sent': False} sent=0 1 ms
+LIVE 23:44:16 auction tick=0 action={'store': 29, 'amount': None, 'round': 88, 'sent': False} sent=0 1 ms
+LIVE 23:44:17 bid round=89 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:44:17 auction tick=0 action={'store': 8, 'amount': 50, 'round': 89, 'ok': False} sent=1 158 ms
+LIVE 23:44:17 auction tick=0 action={'store': 8, 'amount': None, 'round': 89, 'sent': False} sent=0 0 ms
+LIVE 23:44:19 bid round=89 amount=158 -> 200 
+LIVE 23:44:19 auction tick=0 action={'store': 8, 'amount': 158, 'round': 89, 'ok': True} sent=1 95 ms
+LIVE 23:44:19 bid round=89 amount=278 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 32}
+LIVE 23:44:19 auction tick=0 action={'store': 8, 'amount': 278, 'round': 89, 'ok': False} sent=1 60 ms
+LIVE 23:44:20 bid round=89 amount=278 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 278'}
+LIVE 23:44:20 auction tick=0 action={'store': 8, 'amount': 278, 'round': 89, 'ok': False} sent=1 123 ms
+LIVE 23:44:20 bid round=89 amount=473 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 33}
+LIVE 23:44:20 auction tick=0 action={'store': 8, 'amount': 473, 'round': 89, 'ok': False} sent=1 77 ms
+LIVE 23:44:20 auction tick=0 action={'store': 8, 'amount': None, 'round': 89, 'sent': False} sent=0 0 ms
+LIVE 23:44:21 bid round=89 amount=702 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 702'}
+LIVE 23:44:21 auction tick=0 action={'store': 8, 'amount': 702, 'round': 89, 'ok': False} sent=1 81 ms
+LIVE 23:44:21 bid round=89 amount=1037 -> 200 
+LIVE 23:44:21 auction tick=0 action={'store': 8, 'amount': 1037, 'round': 89, 'ok': True} sent=1 82 ms
+LIVE 23:44:22 bid round=89 amount=1404 -> 200 
+LIVE 23:44:22 auction tick=0 action={'store': 8, 'amount': 1404, 'round': 89, 'ok': True} sent=1 127 ms
+LIVE 23:44:22 bid round=89 amount=1830 -> 200 
+LIVE 23:44:22 auction tick=0 action={'store': 8, 'amount': 1830, 'round': 89, 'ok': True} sent=1 84 ms
+LIVE 23:44:23 bid round=89 amount=2455 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 2455'}
+LIVE 23:44:23 auction tick=0 action={'store': 8, 'amount': 2455, 'round': 89, 'ok': False} sent=1 71 ms
+LIVE 23:44:24 auction tick=0 action={'store': 8, 'amount': None, 'round': 89, 'sent': False} sent=0 0 ms
+LIVE 23:44:25 bid round=89 amount=58492 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 58492'}
+LIVE 23:44:25 auction tick=0 action={'store': 8, 'amount': 58492, 'round': 89, 'ok': False} sent=1 80 ms
+LIVE 23:44:25 auction tick=0 action={'store': 8, 'amount': None, 'round': 89, 'sent': False} sent=0 0 ms
+LIVE 23:44:27 bid round=90 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:44:27 auction tick=0 action={'store': 16, 'amount': 50, 'round': 90, 'ok': False} sent=1 77 ms
+LIVE 23:44:28 auction tick=0 action={'store': 16, 'amount': None, 'round': 90, 'sent': False} sent=0 0 ms
+LIVE 23:44:29 bid round=90 amount=158 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 158'}
+LIVE 23:44:29 auction tick=0 action={'store': 16, 'amount': 158, 'round': 90, 'ok': False} sent=1 114 ms
+LIVE 23:44:29 auction tick=0 action={'store': 16, 'amount': None, 'round': 90, 'sent': False} sent=0 0 ms
+LIVE 23:44:30 bid round=90 amount=278 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 278'}
+LIVE 23:44:30 auction tick=0 action={'store': 16, 'amount': 278, 'round': 90, 'ok': False} sent=1 195 ms
+LIVE 23:44:30 bid round=90 amount=446 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 446'}
+LIVE 23:44:30 auction tick=0 action={'store': 16, 'amount': 446, 'round': 90, 'ok': False} sent=1 137 ms
+LIVE 23:44:31 bid round=90 amount=658 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 658'}
+LIVE 23:44:31 auction tick=0 action={'store': 16, 'amount': 658, 'round': 90, 'ok': False} sent=1 275 ms
+LIVE 23:44:32 bid round=90 amount=918 -> 200 
+LIVE 23:44:32 auction tick=0 action={'store': 16, 'amount': 918, 'round': 90, 'ok': True} sent=1 415 ms
+LIVE 23:44:32 bid round=90 amount=1181 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1181'}
+LIVE 23:44:32 auction tick=0 action={'store': 16, 'amount': 1181, 'round': 90, 'ok': False} sent=1 88 ms
+LIVE 23:44:33 bid round=90 amount=1529 -> 200 
+LIVE 23:44:33 auction tick=0 action={'store': 16, 'amount': 1529, 'round': 90, 'ok': True} sent=1 90 ms
+LIVE 23:44:35 bid round=90 amount=1892 -> 200 
+LIVE 23:44:35 auction tick=0 action={'store': 16, 'amount': 1892, 'round': 90, 'ok': True} sent=1 90 ms
+LIVE 23:44:36 bid round=90 amount=2289 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 2289'}
+LIVE 23:44:36 auction tick=0 action={'store': 16, 'amount': 2289, 'round': 90, 'ok': False} sent=1 75 ms
+LIVE 23:44:37 auction tick=0 action={'store': 16, 'amount': None, 'round': 90, 'sent': False} sent=0 0 ms
+LIVE 23:44:37 bid round=91 amount=50 -> 200 
+LIVE 23:44:37 auction tick=0 action={'store': 4, 'amount': 50, 'round': 91, 'ok': True} sent=1 78 ms
+LIVE 23:44:39 bid round=91 amount=158 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 158'}
+LIVE 23:44:39 auction tick=0 action={'store': 4, 'amount': 158, 'round': 91, 'ok': False} sent=1 76 ms
+LIVE 23:44:40 bid round=91 amount=278 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 278'}
+LIVE 23:44:40 auction tick=0 action={'store': 4, 'amount': 278, 'round': 91, 'ok': False} sent=1 65 ms
+LIVE 23:44:40 bid round=91 amount=473 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 473'}
+LIVE 23:44:40 auction tick=0 action={'store': 4, 'amount': 473, 'round': 91, 'ok': False} sent=1 100 ms
+LIVE 23:44:41 bid round=91 amount=731 -> 200 
+LIVE 23:44:41 auction tick=0 action={'store': 4, 'amount': 731, 'round': 91, 'ok': True} sent=1 117 ms
+LIVE 23:44:41 bid round=91 amount=1023 -> 200 
+LIVE 23:44:41 auction tick=0 action={'store': 4, 'amount': 1023, 'round': 91, 'ok': True} sent=1 92 ms
+LIVE 23:44:42 bid round=91 amount=1451 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1451'}
+LIVE 23:44:42 auction tick=0 action={'store': 4, 'amount': 1451, 'round': 91, 'ok': False} sent=1 80 ms
+LIVE 23:44:42 bid round=91 amount=2005 -> 200 
+LIVE 23:44:42 auction tick=0 action={'store': 4, 'amount': 2005, 'round': 91, 'ok': True} sent=1 81 ms
+LIVE 23:44:43 bid round=91 amount=2500 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 2745'}
+LIVE 23:44:43 auction tick=0 action={'store': 4, 'amount': 2500, 'round': 91, 'ok': False} sent=1 148 ms
+LIVE 23:44:44 auction tick=0 action={'store': 4, 'amount': None, 'round': 91, 'sent': False} sent=0 0 ms
+LIVE 23:44:44 auction tick=0 action={'store': 4, 'amount': None, 'round': 91, 'sent': False} sent=0 1 ms
+LIVE 23:44:44 auction tick=0 action={'store': 4, 'amount': None, 'round': 91, 'sent': False} sent=0 0 ms
+LIVE 23:44:46 auction tick=0 action={'store': 4, 'amount': None, 'round': 91, 'sent': False} sent=0 0 ms
+LIVE 23:44:46 auction tick=0 action={'store': 4, 'amount': None, 'round': 91, 'sent': False} sent=0 0 ms
+LIVE 23:44:47 bid round=92 amount=50 -> 200 
+LIVE 23:44:47 auction tick=0 action={'store': 20, 'amount': 50, 'round': 92, 'ok': True} sent=1 73 ms
+LIVE 23:44:49 bid round=92 amount=158 -> 200 
+LIVE 23:44:49 auction tick=0 action={'store': 20, 'amount': 158, 'round': 92, 'ok': True} sent=1 69 ms
+LIVE 23:44:50 bid round=92 amount=278 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 278'}
+LIVE 23:44:50 auction tick=0 action={'store': 20, 'amount': 278, 'round': 92, 'ok': False} sent=1 101 ms
+LIVE 23:44:50 bid round=92 amount=473 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 473'}
+LIVE 23:44:50 auction tick=0 action={'store': 20, 'amount': 473, 'round': 92, 'ok': False} sent=1 86 ms
+LIVE 23:44:51 auction tick=0 action={'store': 20, 'amount': None, 'round': 92, 'sent': False} sent=0 0 ms
+LIVE 23:44:51 bid round=92 amount=702 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 702'}
+LIVE 23:44:51 auction tick=0 action={'store': 20, 'amount': 702, 'round': 92, 'ok': False} sent=1 105 ms
+LIVE 23:44:52 bid round=92 amount=1037 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1037'}
+LIVE 23:44:52 auction tick=0 action={'store': 20, 'amount': 1037, 'round': 92, 'ok': False} sent=1 115 ms
+LIVE 23:44:52 bid round=92 amount=1404 -> 200 
+LIVE 23:44:52 auction tick=0 action={'store': 20, 'amount': 1404, 'round': 92, 'ok': True} sent=1 69 ms
+LIVE 23:44:53 bid round=92 amount=1830 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1830'}
+LIVE 23:44:53 auction tick=0 action={'store': 20, 'amount': 1830, 'round': 92, 'ok': False} sent=1 90 ms
+LIVE 23:44:53 bid round=92 amount=2455 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 2455'}
+LIVE 23:44:53 auction tick=0 action={'store': 20, 'amount': 2455, 'round': 92, 'ok': False} sent=1 92 ms
+LIVE 23:44:54 bid round=92 amount=3269 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 3269'}
+LIVE 23:44:54 auction tick=0 action={'store': 20, 'amount': 3269, 'round': 92, 'ok': False} sent=1 105 ms
+LIVE 23:44:54 auction tick=0 action={'store': 20, 'amount': None, 'round': 92, 'sent': False} sent=0 0 ms
+LIVE 23:44:56 bid round=92 amount=3954 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 3954'}
+LIVE 23:44:56 auction tick=0 action={'store': 20, 'amount': 3954, 'round': 92, 'ok': False} sent=1 68 ms
+LIVE 23:44:57 auction tick=0 action={'store': 20, 'amount': None, 'round': 92, 'sent': False} sent=0 0 ms
+LIVE 23:44:57 bid round=92 amount=4634 -> 409 {'code': 'ROUND_EXPIRED', 'error': 'Auction round has expired'}
+LIVE 23:44:57 auction tick=0 action={'store': 20, 'amount': 4634, 'round': 92, 'ok': False} sent=1 182 ms
+LIVE 23:44:59 bid round=93 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:44:59 auction tick=0 action={'store': 30, 'amount': 50, 'round': 93, 'ok': False} sent=1 508 ms
+LIVE 23:44:59 auction tick=0 action={'store': 30, 'amount': None, 'round': 93, 'sent': False} sent=0 0 ms
+LIVE 23:44:59 bid round=93 amount=158 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 52}
+LIVE 23:44:59 auction tick=0 action={'store': 30, 'amount': 158, 'round': 93, 'ok': False} sent=1 88 ms
+LIVE 23:44:59 auction tick=0 action={'store': 30, 'amount': None, 'round': 93, 'sent': False} sent=0 0 ms
+LIVE 23:45:00 bid round=93 amount=274 -> 200 
+LIVE 23:45:00 auction tick=0 action={'store': 30, 'amount': 274, 'round': 93, 'ok': True} sent=1 98 ms
+LIVE 23:45:00 bid round=93 amount=466 -> 200 
+LIVE 23:45:00 auction tick=0 action={'store': 30, 'amount': 466, 'round': 93, 'ok': True} sent=1 69 ms
+LIVE 23:45:01 bid round=93 amount=692 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 692'}
+LIVE 23:45:01 auction tick=0 action={'store': 30, 'amount': 692, 'round': 93, 'ok': False} sent=1 89 ms
+LIVE 23:45:02 bid round=93 amount=962 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 962'}
+LIVE 23:45:02 auction tick=0 action={'store': 30, 'amount': 962, 'round': 93, 'ok': False} sent=1 116 ms
+LIVE 23:45:02 auction tick=0 action={'store': 30, 'amount': None, 'round': 93, 'sent': False} sent=0 0 ms
+LIVE 23:45:02 bid round=93 amount=1287 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1287'}
+LIVE 23:45:02 auction tick=0 action={'store': 30, 'amount': 1287, 'round': 93, 'ok': False} sent=1 90 ms
+LIVE 23:45:03 bid round=93 amount=1678 -> 200 
+LIVE 23:45:03 auction tick=0 action={'store': 30, 'amount': 1678, 'round': 93, 'ok': True} sent=1 101 ms
+LIVE 23:45:03 bid round=93 amount=2176 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 6}
+LIVE 23:45:03 auction tick=0 action={'store': 30, 'amount': 2176, 'round': 93, 'ok': False} sent=1 107 ms
+LIVE 23:45:03 auction tick=0 action={'store': 30, 'amount': None, 'round': 93, 'sent': False} sent=0 0 ms
+LIVE 23:45:05 bid round=93 amount=2591 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 36004'}
+LIVE 23:45:05 auction tick=0 action={'store': 30, 'amount': 2591, 'round': 93, 'ok': False} sent=1 69 ms
+LIVE 23:45:06 bid round=93 amount=38934 -> 200 
+LIVE 23:45:06 auction tick=0 action={'store': 30, 'amount': 38934, 'round': 93, 'ok': True} sent=1 98 ms
+LIVE 23:45:06 auction tick=0 action={'store': 30, 'amount': None, 'round': 93, 'sent': False} sent=0 0 ms
+LIVE 23:45:08 bid round=94 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:45:08 auction tick=0 action={'store': 37, 'amount': 50, 'round': 94, 'ok': False} sent=1 75 ms
+LIVE 23:45:08 bid round=94 amount=158 -> 200 
+LIVE 23:45:08 auction tick=0 action={'store': 37, 'amount': 158, 'round': 94, 'ok': True} sent=1 98 ms
+LIVE 23:45:09 bid round=94 amount=278 -> 200 
+LIVE 23:45:09 auction tick=0 action={'store': 37, 'amount': 278, 'round': 94, 'ok': True} sent=1 79 ms
+LIVE 23:45:09 bid round=94 amount=446 -> 200 
+LIVE 23:45:09 auction tick=0 action={'store': 37, 'amount': 446, 'round': 94, 'ok': True} sent=1 67 ms
+LIVE 23:45:10 bid round=94 amount=658 -> 200 
+LIVE 23:45:10 auction tick=0 action={'store': 37, 'amount': 658, 'round': 94, 'ok': True} sent=1 116 ms
+LIVE 23:45:11 bid round=94 amount=918 -> 200 
+LIVE 23:45:11 auction tick=0 action={'store': 37, 'amount': 918, 'round': 94, 'ok': True} sent=1 155 ms
+LIVE 23:45:12 bid round=94 amount=1233 -> 200 
+LIVE 23:45:12 auction tick=0 action={'store': 37, 'amount': 1233, 'round': 94, 'ok': True} sent=1 359 ms
+LIVE 23:45:12 bid round=94 amount=1613 -> 200 
+LIVE 23:45:12 auction tick=0 action={'store': 37, 'amount': 1613, 'round': 94, 'ok': True} sent=1 426 ms
+LIVE 23:45:13 bid round=94 amount=2071 -> 200 
+LIVE 23:45:13 auction tick=0 action={'store': 37, 'amount': 2071, 'round': 94, 'ok': True} sent=1 298 ms
+LIVE 23:45:14 bid round=94 amount=2500 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 115}
+LIVE 23:45:14 auction tick=0 action={'store': 37, 'amount': 2500, 'round': 94, 'ok': False} sent=1 89 ms
+LIVE 23:45:14 bid round=94 amount=2500 -> 200 
+LIVE 23:45:14 auction tick=0 action={'store': 37, 'amount': 2500, 'round': 94, 'ok': True} sent=1 59 ms
+LIVE 23:45:14 auction tick=0 action={'store': 37, 'amount': None, 'round': 94, 'sent': False} sent=0 0 ms
+LIVE 23:45:15 auction tick=0 action={'store': 37, 'amount': None, 'round': 94, 'sent': False} sent=0 1 ms
+LIVE 23:45:15 auction tick=0 action={'store': 37, 'amount': None, 'round': 94, 'sent': False} sent=0 0 ms
+LIVE 23:45:17 auction tick=0 action={'store': 37, 'amount': None, 'round': 94, 'sent': False} sent=0 1 ms
+LIVE 23:45:18 bid round=95 amount=50 -> 200 
+LIVE 23:45:18 auction tick=0 action={'store': 23, 'amount': 50, 'round': 95, 'ok': True} sent=1 57 ms
+LIVE 23:45:18 bid round=95 amount=158 -> 200 
+LIVE 23:45:18 auction tick=0 action={'store': 23, 'amount': 158, 'round': 95, 'ok': True} sent=1 87 ms
+LIVE 23:45:19 bid round=95 amount=278 -> 200 
+LIVE 23:45:19 auction tick=0 action={'store': 23, 'amount': 278, 'round': 95, 'ok': True} sent=1 97 ms
+LIVE 23:45:19 bid round=95 amount=473 -> 200 
+LIVE 23:45:19 auction tick=0 action={'store': 23, 'amount': 473, 'round': 95, 'ok': True} sent=1 89 ms
+LIVE 23:45:20 bid round=95 amount=702 -> 200 
+LIVE 23:45:20 auction tick=0 action={'store': 23, 'amount': 702, 'round': 95, 'ok': True} sent=1 77 ms
+LIVE 23:45:21 bid round=95 amount=975 -> 200 
+LIVE 23:45:21 auction tick=0 action={'store': 23, 'amount': 975, 'round': 95, 'ok': True} sent=1 101 ms
+LIVE 23:45:21 bid round=95 amount=1374 -> 200 
+LIVE 23:45:21 auction tick=0 action={'store': 23, 'amount': 1374, 'round': 95, 'ok': True} sent=1 66 ms
+LIVE 23:45:22 bid round=95 amount=1896 -> 200 
+LIVE 23:45:22 auction tick=0 action={'store': 23, 'amount': 1896, 'round': 95, 'ok': True} sent=1 91 ms
+LIVE 23:45:22 bid round=95 amount=2459 -> 200 
+LIVE 23:45:22 auction tick=0 action={'store': 23, 'amount': 2459, 'round': 95, 'ok': True} sent=1 110 ms
+LIVE 23:45:23 bid round=95 amount=3292 -> 200 
+LIVE 23:45:23 auction tick=0 action={'store': 23, 'amount': 3292, 'round': 95, 'ok': True} sent=1 58 ms
+LIVE 23:45:23 bid round=95 amount=4359 -> 200 
+LIVE 23:45:23 auction tick=0 action={'store': 23, 'amount': 4359, 'round': 95, 'ok': True} sent=1 56 ms
+LIVE 23:45:27 bid round=95 amount=7300 -> 200 
+LIVE 23:45:27 auction tick=0 action={'store': 23, 'amount': 7300, 'round': 95, 'ok': True} sent=1 75 ms
+LIVE 23:45:28 bid round=96 amount=50 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 50'}
+LIVE 23:45:28 auction tick=0 action={'store': 38, 'amount': 50, 'round': 96, 'ok': False} sent=1 67 ms
+LIVE 23:45:29 bid round=96 amount=158 -> 200 
+LIVE 23:45:29 auction tick=0 action={'store': 38, 'amount': 158, 'round': 96, 'ok': True} sent=1 80 ms
+LIVE 23:45:29 bid round=96 amount=278 -> 200 
+LIVE 23:45:29 auction tick=0 action={'store': 38, 'amount': 278, 'round': 96, 'ok': True} sent=1 94 ms
+LIVE 23:45:31 bid round=96 amount=446 -> 200 
+LIVE 23:45:31 auction tick=0 action={'store': 38, 'amount': 446, 'round': 96, 'ok': True} sent=1 1119 ms
+LIVE 23:45:31 bid round=96 amount=585 -> 200 
+LIVE 23:45:31 auction tick=0 action={'store': 38, 'amount': 585, 'round': 96, 'ok': True} sent=1 99 ms
+LIVE 23:45:32 bid round=96 amount=799 -> 200 
+LIVE 23:45:32 auction tick=0 action={'store': 38, 'amount': 799, 'round': 96, 'ok': True} sent=1 102 ms
+LIVE 23:45:32 bid round=96 amount=1104 -> 200 
+LIVE 23:45:32 auction tick=0 action={'store': 38, 'amount': 1104, 'round': 96, 'ok': True} sent=1 84 ms
+LIVE 23:45:33 bid round=96 amount=1463 -> 429 {'code': 'BID_RATE_LIMITED', 'error': 'Wait before bidding again', 'retryAfterMs': 1}
+LIVE 23:45:33 auction tick=0 action={'store': 38, 'amount': 1463, 'round': 96, 'ok': False} sent=1 82 ms
+LIVE 23:45:33 auction tick=0 action={'store': 38, 'amount': None, 'round': 96, 'sent': False} sent=0 0 ms
+LIVE 23:45:33 bid round=96 amount=1925 -> 200 
+LIVE 23:45:33 auction tick=0 action={'store': 38, 'amount': 1925, 'round': 96, 'ok': True} sent=1 66 ms
+LIVE 23:45:34 bid round=96 amount=2572 -> 200 
+LIVE 23:45:34 auction tick=0 action={'store': 38, 'amount': 2572, 'round': 96, 'ok': True} sent=1 90 ms
+LIVE 23:45:36 bid round=96 amount=3148 -> 200 
+LIVE 23:45:36 auction tick=0 action={'store': 38, 'amount': 3148, 'round': 96, 'ok': True} sent=1 98 ms
+LIVE 23:45:37 bid round=96 amount=4549 -> 200 
+LIVE 23:45:37 auction tick=0 action={'store': 38, 'amount': 4549, 'round': 96, 'ok': True} sent=1 96 ms
+LIVE 23:45:38 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:38 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:39 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:39 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:39 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:40 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:40 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:41 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:41 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:41 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:42 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:42 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:42 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:42 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:43 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:43 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:43 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:43 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:44 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:46 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:46 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:48 auction tick=0 action={'store': 15, 'amount': None, 'round': 97, 'sent': False} sent=0 0 ms
+LIVE 23:45:48 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:48 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:49 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:49 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:49 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:50 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:50 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:50 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:50 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:51 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:51 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:51 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:51 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:52 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:52 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:52 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:53 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:53 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:53 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:54 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:57 auction tick=0 action={'store': 3, 'amount': None, 'round': 98, 'sent': False} sent=0 0 ms
+LIVE 23:45:59 auction tick=0 action={'store': 26, 'amount': None, 'round': 99, 'sent': False} sent=0 0 ms
+LIVE 23:46:08 auction tick=0 action={'store': 26, 'amount': None, 'round': 99, 'sent': False} sent=0 0 ms
+LIVE 23:46:09 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:09 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:10 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:10 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:10 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:10 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:10 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:11 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:11 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:11 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:11 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:12 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:12 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:12 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:12 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:13 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:13 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:13 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:14 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:14 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:14 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:15 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:15 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:15 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:15 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:16 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:17 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:19 auction tick=0 action={'store': 24, 'amount': None, 'round': 100, 'sent': False} sent=0 0 ms
+LIVE 23:46:19 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:19 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:19 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:20 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:20 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:20 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:20 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:21 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:21 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:21 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:22 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:22 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:22 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:22 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:23 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:23 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:23 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:23 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:24 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:24 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:24 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:24 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:25 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:25 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:27 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:28 auction tick=0 action={'store': 25, 'amount': None, 'round': 101, 'sent': False} sent=0 0 ms
+LIVE 23:46:29 auction tick=0 action={'store': 19, 'amount': None, 'round': 102, 'sent': False} sent=0 0 ms
+LIVE 23:46:38 auction tick=0 action={'store': 19, 'amount': None, 'round': 102, 'sent': False} sent=0 0 ms
+LIVE 23:46:39 auction tick=0 action={'store': 9, 'amount': None, 'round': 103, 'sent': False} sent=0 0 ms
+LIVE 23:46:50 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:50 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:50 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:51 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:51 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:51 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:51 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:51 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:52 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:52 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:52 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:53 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:53 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:53 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:53 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:53 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:54 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:54 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:54 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:55 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:55 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:55 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:55 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:56 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:56 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:56 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:56 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:57 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:46:57 auction tick=0 action={'store': 1, 'amount': None, 'round': 104, 'sent': False} sent=0 0 ms
+LIVE 23:47:00 auction tick=0 action={'store': 27, 'amount': None, 'round': 105, 'sent': False} sent=0 0 ms
+LIVE 23:47:10 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:10 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:10 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:11 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:11 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:11 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:11 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:12 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:12 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:12 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:12 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:13 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:13 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:13 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:13 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:14 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:14 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:14 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:15 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:15 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:15 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:15 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:16 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:16 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:16 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:16 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:17 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:17 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:19 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:19 auction tick=0 action={'store': 34, 'amount': None, 'round': 106, 'sent': False} sent=0 0 ms
+LIVE 23:47:20 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:20 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:21 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:21 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:21 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:21 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:22 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:22 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:22 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:22 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:23 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:23 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:23 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:23 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:24 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:24 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:24 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:24 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:25 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:25 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:25 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:26 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:26 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:26 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:27 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:27 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:28 auction tick=0 action={'store': 21, 'amount': None, 'round': 107, 'sent': False} sent=0 0 ms
+LIVE 23:47:31 auction tick=0 action={'store': 39, 'amount': None, 'round': 108, 'sent': False} sent=0 0 ms
+LIVE 23:47:39 auction tick=0 action={'store': 39, 'amount': None, 'round': 108, 'sent': False} sent=0 0 ms
+LIVE 23:47:41 auction tick=0 action={'store': 31, 'amount': None, 'round': 109, 'sent': False} sent=0 0 ms
+LIVE 23:47:50 auction tick=0 action={'store': 31, 'amount': None, 'round': 109, 'sent': False} sent=0 0 ms
+LIVE 23:47:51 auction tick=0 action={'store': 0, 'amount': None, 'round': 110, 'sent': False} sent=0 0 ms
+LIVE 23:48:00 auction tick=0 action={'store': 0, 'amount': None, 'round': 110, 'sent': False} sent=0 0 ms
+LIVE 23:48:01 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:01 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:02 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:02 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:02 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:02 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:02 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:03 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:03 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:03 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:03 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:04 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:04 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:04 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:04 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:05 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:05 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:05 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:06 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:06 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:06 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:06 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:07 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:07 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:07 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:07 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:08 auction tick=0 action={'store': 35, 'amount': None, 'round': 111, 'sent': False} sent=0 0 ms
+LIVE 23:48:11 auction tick=0 action={'store': 18, 'amount': None, 'round': 112, 'sent': False} sent=0 0 ms
+LIVE 23:48:19 auction tick=0 action={'store': 18, 'amount': None, 'round': 112, 'sent': False} sent=0 0 ms
+LIVE 23:48:21 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:21 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:22 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:22 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:22 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:22 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:23 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:23 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:23 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:23 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:24 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:24 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:24 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:24 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:25 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:25 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:26 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:26 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:26 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:27 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:27 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:27 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:27 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:28 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:28 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:28 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:31 auction tick=0 action={'store': 11, 'amount': None, 'round': 113, 'sent': False} sent=0 0 ms
+LIVE 23:48:31 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:31 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:32 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:32 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:32 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:33 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:33 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:33 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:33 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:34 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:34 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:34 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:35 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:35 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:35 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:35 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:36 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:36 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:36 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:36 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:37 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:37 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:37 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:38 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:38 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:38 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:38 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:39 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:41 auction tick=0 action={'store': 10, 'amount': None, 'round': 114, 'sent': False} sent=0 0 ms
+LIVE 23:48:42 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:42 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:42 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:43 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:43 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:43 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:43 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:44 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:44 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:44 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:44 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:45 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:45 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:45 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:45 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:46 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:46 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:46 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:47 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:47 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:47 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:47 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:48 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:48 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:48 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:49 auction tick=0 action={'store': 13, 'amount': None, 'round': 115, 'sent': False} sent=0 0 ms
+LIVE 23:48:52 auction tick=0 action={'store': 32, 'amount': None, 'round': 116, 'sent': False} sent=0 0 ms
+LIVE 23:48:52 auction tick=0 action={'store': 32, 'amount': None, 'round': 116, 'sent': False} sent=0 0 ms
+LIVE 23:49:01 auction tick=0 action={'store': 32, 'amount': None, 'round': 116, 'sent': False} sent=0 0 ms
+LIVE 23:49:02 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:02 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:03 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:03 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:03 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:04 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:04 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:04 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:04 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:05 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:05 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:05 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:05 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:05 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:06 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:06 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:06 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:07 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:07 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:07 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:08 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:08 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:08 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:08 auction tick=0 action={'store': 22, 'amount': None, 'round': 117, 'sent': False} sent=0 0 ms
+LIVE 23:49:13 auction tick=0 action={'store': 6, 'amount': None, 'round': 118, 'sent': False} sent=0 0 ms
+LIVE 23:49:13 auction tick=0 action={'store': 6, 'amount': None, 'round': 118, 'sent': False} sent=0 0 ms
+LIVE 23:49:22 auction tick=0 action={'store': 6, 'amount': None, 'round': 118, 'sent': False} sent=0 1 ms
+LIVE 23:49:24 auction tick=0 action={'store': 5, 'amount': None, 'round': 119, 'sent': False} sent=0 0 ms
+LIVE 23:49:32 auction tick=0 action={'store': 5, 'amount': None, 'round': 119, 'sent': False} sent=0 0 ms
+LIVE 23:49:33 auction tick=0 action={'store': 12, 'amount': None, 'round': 120, 'sent': False} sent=0 0 ms
+LIVE 23:49:42 auction tick=0 action={'store': 12, 'amount': None, 'round': 120, 'sent': False} sent=0 0 ms
+LIVE 23:49:45 tick=1 price store=Outpost 24 62 -> 200 
+LIVE 23:49:45 tick=1 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 59, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:49:45 tick=1 price store=Outpost 39 62 -> 200 
+LIVE 23:49:45 tick=1 contract {'supplierId': 2, 'storeId': 39, 'quantityPerTick': 56, 'offeredPrice': 21, 'durationTicks': 19} -> 200 
+LIVE 23:49:45 tick=1 decision 249.6 ms (primary)
+LIVE 23:49:45 playing tick=1 action=None sent=4 319 ms
+LIVE 23:49:47 tick=2 price store=Outpost 24 42 -> 200 
+LIVE 23:49:47 tick=2 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 2, 'offeredPrice': 21, 'durationTicks': 4} -> 200 
+LIVE 23:49:47 tick=2 price store=Outpost 39 42 -> 200 
+LIVE 23:49:47 tick=2 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 2, 'offeredPrice': 21, 'durationTicks': 4} -> 200 
+LIVE 23:49:47 tick=2 decision 279.9 ms (primary)
+LIVE 23:49:47 playing tick=2 action=None sent=4 374 ms
+LIVE 23:49:49 tick=3 price store=Outpost 24 41 -> 200 
+LIVE 23:49:49 tick=3 price store=Outpost 39 43 -> 200 
+LIVE 23:49:49 tick=3 decision 133.1 ms (primary)
+LIVE 23:49:49 playing tick=3 action=None sent=2 226 ms
+LIVE 23:49:51 tick=4 decision 0.1 ms (primary)
+LIVE 23:49:51 playing tick=4 action=None sent=0 123 ms
+LIVE 23:49:53 tick=5 cancel 5158 -> 200 
+LIVE 23:49:53 tick=5 cancel 5159 -> 200 
+LIVE 23:49:53 tick=5 decision 153.2 ms (primary)
+LIVE 23:49:53 playing tick=5 action=None sent=2 233 ms
+LIVE 23:49:55 tick=6 decision 0.1 ms (primary)
+LIVE 23:49:55 playing tick=6 action=None sent=0 67 ms
+LIVE 23:49:57 tick=7 price store=Outpost 39 42 -> 200 
+LIVE 23:49:57 tick=7 decision 84.4 ms (primary)
+LIVE 23:49:57 playing tick=7 action=None sent=1 179 ms
+LIVE 23:49:59 tick=8 decision 0.1 ms (primary)
+LIVE 23:49:59 playing tick=8 action=None sent=0 96 ms
+LIVE 23:50:01 tick=9 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 3, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:50:01 tick=9 decision 68.4 ms (primary)
+LIVE 23:50:01 playing tick=9 action=None sent=1 157 ms
+LIVE 23:50:03 tick=10 decision 0.1 ms (primary)
+LIVE 23:50:03 playing tick=10 action=None sent=0 81 ms
+LIVE 23:50:05 tick=11 decision 0.2 ms (primary)
+LIVE 23:50:05 playing tick=11 action=None sent=0 130 ms
+LIVE 23:50:07 tick=12 decision 0.1 ms (primary)
+LIVE 23:50:07 playing tick=12 action=None sent=0 99 ms
+LIVE 23:50:09 tick=13 decision 0.2 ms (primary)
+LIVE 23:50:09 playing tick=13 action=None sent=0 104 ms
+LIVE 23:50:11 tick=14 decision 0.1 ms (primary)
+LIVE 23:50:11 playing tick=14 action=None sent=0 94 ms
+LIVE 23:50:13 tick=15 decision 0.1 ms (primary)
+LIVE 23:50:13 playing tick=15 action=None sent=0 105 ms
+LIVE 23:50:15 tick=16 decision 0.1 ms (primary)
+LIVE 23:50:15 playing tick=16 action=None sent=0 98 ms
+LIVE 23:50:17 tick=17 decision 0.1 ms (primary)
+LIVE 23:50:17 playing tick=17 action=None sent=0 88 ms
+LIVE 23:50:19 tick=18 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 27, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:50:19 tick=18 decision 68.0 ms (primary)
+LIVE 23:50:19 playing tick=18 action=None sent=1 126 ms
+LIVE 23:50:21 tick=19 cancel 5129 -> 200 
+LIVE 23:50:21 tick=19 price store=Outpost 39 43 -> 200 
+LIVE 23:50:21 tick=19 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 20, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:50:21 tick=19 decision 195.8 ms (primary)
+LIVE 23:50:21 playing tick=19 action=None sent=3 249 ms
+LIVE 23:50:23 tick=20 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 7, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:50:23 tick=20 decision 60.5 ms (primary)
+LIVE 23:50:23 playing tick=20 action=None sent=1 134 ms
+LIVE 23:50:25 tick=21 decision 0.1 ms (primary)
+LIVE 23:50:25 playing tick=21 action=None sent=0 98 ms
+LIVE 23:50:27 tick=22 decision 0.1 ms (primary)
+LIVE 23:50:27 playing tick=22 action=None sent=0 91 ms
+LIVE 23:50:29 tick=23 decision 0.1 ms (primary)
+LIVE 23:50:29 playing tick=23 action=None sent=0 96 ms
+LIVE 23:50:31 tick=24 price store=Outpost 39 42 -> 200 
+LIVE 23:50:31 tick=24 decision 74.7 ms (primary)
+LIVE 23:50:31 playing tick=24 action=None sent=1 155 ms
+LIVE 23:50:33 tick=25 decision 0.3 ms (primary)
+LIVE 23:50:33 playing tick=25 action=None sent=0 422 ms
+LIVE 23:50:35 tick=26 price store=Outpost 24 42 -> 200 
+LIVE 23:50:35 tick=26 decision 78.2 ms (primary)
+LIVE 23:50:35 playing tick=26 action=None sent=1 162 ms
+LIVE 23:50:37 tick=27 decision 0.1 ms (primary)
+LIVE 23:50:37 playing tick=27 action=None sent=0 98 ms
+LIVE 23:50:39 tick=28 price store=Outpost 39 43 -> 200 
+LIVE 23:50:39 tick=28 decision 61.7 ms (primary)
+LIVE 23:50:39 playing tick=28 action=None sent=1 160 ms
+LIVE 23:50:41 tick=29 decision 0.1 ms (primary)
+LIVE 23:50:41 playing tick=29 action=None sent=0 87 ms
+LIVE 23:50:43 tick=30 decision 0.2 ms (primary)
+LIVE 23:50:43 playing tick=30 action=None sent=0 88 ms
+LIVE 23:50:45 tick=31 decision 0.2 ms (primary)
+LIVE 23:50:45 playing tick=31 action=None sent=0 87 ms
+LIVE 23:50:47 tick=32 price store=Outpost 39 42 -> 200 
+LIVE 23:50:47 tick=32 decision 194.3 ms (primary)
+LIVE 23:50:47 playing tick=32 action=None sent=1 340 ms
+LIVE 23:50:49 tick=33 decision 0.1 ms (primary)
+LIVE 23:50:49 playing tick=33 action=None sent=0 96 ms
+LIVE 23:50:51 tick=34 decision 0.1 ms (primary)
+LIVE 23:50:51 playing tick=34 action=None sent=0 79 ms
+LIVE 23:50:53 tick=35 decision 0.1 ms (primary)
+LIVE 23:50:53 playing tick=35 action=None sent=0 91 ms
+LIVE 23:50:55 tick=36 price store=Outpost 39 40 -> 200 
+LIVE 23:50:55 tick=36 decision 68.5 ms (primary)
+LIVE 23:50:55 playing tick=36 action=None sent=1 157 ms
+LIVE 23:50:57 tick=37 decision 0.1 ms (primary)
+LIVE 23:50:57 playing tick=37 action=None sent=0 92 ms
+LIVE 23:50:59 tick=38 decision 0.1 ms (primary)
+LIVE 23:50:59 playing tick=38 action=None sent=0 99 ms
+LIVE 23:51:01 tick=39 price store=Outpost 24 41 -> 200 
+LIVE 23:51:01 tick=39 decision 131.9 ms (primary)
+LIVE 23:51:01 playing tick=39 action=None sent=1 291 ms
+LIVE 23:51:03 tick=40 decision 0.1 ms (primary)
+LIVE 23:51:03 playing tick=40 action=None sent=0 89 ms
+LIVE 23:51:05 tick=41 price store=Outpost 39 42 -> 200 
+LIVE 23:51:05 tick=41 decision 65.7 ms (primary)
+LIVE 23:51:05 playing tick=41 action=None sent=1 157 ms
+LIVE 23:51:07 tick=42 decision 0.1 ms (primary)
+LIVE 23:51:07 playing tick=42 action=None sent=0 77 ms
+LIVE 23:51:09 tick=43 decision 0.1 ms (primary)
+LIVE 23:51:09 playing tick=43 action=None sent=0 97 ms
+LIVE 23:51:11 tick=44 decision 0.1 ms (primary)
+LIVE 23:51:11 playing tick=44 action=None sent=0 95 ms
+LIVE 23:51:13 tick=45 decision 0.1 ms (primary)
+LIVE 23:51:13 playing tick=45 action=None sent=0 85 ms
+LIVE 23:51:16 tick=46 price store=Outpost 39 40 -> 200 
+LIVE 23:51:16 tick=46 decision 280.7 ms (primary)
+LIVE 23:51:16 playing tick=46 action=None sent=1 783 ms
+LIVE 23:51:17 tick=47 decision 0.1 ms (primary)
+LIVE 23:51:17 playing tick=47 action=None sent=0 89 ms
+LIVE 23:51:19 tick=48 decision 0.1 ms (primary)
+LIVE 23:51:19 playing tick=48 action=None sent=0 97 ms
+LIVE 23:51:21 tick=49 decision 0.1 ms (primary)
+LIVE 23:51:21 playing tick=49 action=None sent=0 90 ms
+LIVE 23:51:23 tick=50 cancel 5127 -> 200 
+LIVE 23:51:23 tick=50 decision 94.2 ms (primary)
+LIVE 23:51:23 playing tick=50 action=None sent=1 185 ms
+LIVE 23:51:25 tick=51 price store=Outpost 39 42 -> 200 
+LIVE 23:51:25 tick=51 decision 62.3 ms (primary)
+LIVE 23:51:25 playing tick=51 action=None sent=1 126 ms
+LIVE 23:51:28 tick=52 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 16, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:51:28 tick=52 decision 443.2 ms (primary)
+LIVE 23:51:28 playing tick=52 action=None sent=1 526 ms
+LIVE 23:51:29 tick=53 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 35, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:51:29 tick=53 decision 71.9 ms (primary)
+LIVE 23:51:29 playing tick=53 action=None sent=1 164 ms
+LIVE 23:51:31 tick=54 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 5, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:51:31 tick=54 decision 68.6 ms (primary)
+LIVE 23:51:31 playing tick=54 action=None sent=1 164 ms
+LIVE 23:51:33 tick=55 price store=Outpost 39 40 -> 200 
+LIVE 23:51:33 tick=55 decision 129.1 ms (primary)
+LIVE 23:51:33 playing tick=55 action=None sent=1 219 ms
+LIVE 23:51:35 tick=56 decision 0.1 ms (primary)
+LIVE 23:51:35 playing tick=56 action=None sent=0 80 ms
+LIVE 23:51:37 tick=57 decision 0.1 ms (primary)
+LIVE 23:51:37 playing tick=57 action=None sent=0 100 ms
+LIVE 23:51:39 tick=58 cancel 5403 -> 200 
+LIVE 23:51:39 tick=58 decision 60.9 ms (primary)
+LIVE 23:51:39 playing tick=58 action=None sent=1 142 ms
+LIVE 23:51:42 tick=59 price store=Outpost 24 42 -> 200 
+LIVE 23:51:42 tick=59 decision 99.8 ms (primary)
+LIVE 23:51:42 playing tick=59 action=None sent=1 347 ms
+LIVE 23:51:43 tick=60 price store=Outpost 39 42 -> 200 
+LIVE 23:51:43 tick=60 decision 93.3 ms (primary)
+LIVE 23:51:43 playing tick=60 action=None sent=1 409 ms
+LIVE 23:51:45 tick=61 decision 0.1 ms (primary)
+LIVE 23:51:45 playing tick=61 action=None sent=0 93 ms
+LIVE 23:51:47 tick=62 decision 0.1 ms (primary)
+LIVE 23:51:47 playing tick=62 action=None sent=0 91 ms
+LIVE 23:51:49 tick=63 decision 0.1 ms (primary)
+LIVE 23:51:49 playing tick=63 action=None sent=0 87 ms
+LIVE 23:51:51 tick=64 decision 0.2 ms (primary)
+LIVE 23:51:51 playing tick=64 action=None sent=0 92 ms
+LIVE 23:51:53 tick=65 decision 0.1 ms (primary)
+LIVE 23:51:53 playing tick=65 action=None sent=0 91 ms
+LIVE 23:51:55 tick=66 decision 0.2 ms (primary)
+LIVE 23:51:55 playing tick=66 action=None sent=0 312 ms
+LIVE 23:51:57 tick=67 cancel 5665 -> 200 
+LIVE 23:51:57 tick=67 decision 59.4 ms (primary)
+LIVE 23:51:57 playing tick=67 action=None sent=1 126 ms
+LIVE 23:51:59 tick=68 cancel 5699 -> 200 
+LIVE 23:51:59 tick=68 price store=Outpost 24 43 -> 200 
+LIVE 23:51:59 tick=68 decision 137.8 ms (primary)
+LIVE 23:51:59 playing tick=68 action=None sent=2 228 ms
+LIVE 23:52:01 tick=69 cancel 5722 -> 200 
+LIVE 23:52:01 tick=69 contract {'supplierId': 2, 'storeId': 39, 'quantityPerTick': 43, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:52:01 tick=69 decision 118.1 ms (primary)
+LIVE 23:52:01 playing tick=69 action=None sent=2 232 ms
+LIVE 23:52:03 tick=70 contract {'supplierId': 2, 'storeId': 39, 'quantityPerTick': 7, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:52:03 tick=70 decision 68.3 ms (primary)
+LIVE 23:52:03 playing tick=70 action=None sent=1 164 ms
+LIVE 23:52:05 tick=71 decision 0.1 ms (primary)
+LIVE 23:52:05 playing tick=71 action=None sent=0 95 ms
+LIVE 23:52:07 tick=72 decision 0.2 ms (primary)
+LIVE 23:52:07 playing tick=72 action=None sent=0 78 ms
+LIVE 23:52:09 tick=73 decision 0.1 ms (primary)
+LIVE 23:52:09 playing tick=73 action=None sent=0 134 ms
+LIVE 23:52:11 tick=74 decision 0.1 ms (primary)
+LIVE 23:52:11 playing tick=74 action=None sent=0 88 ms
+LIVE 23:52:13 tick=75 decision 0.1 ms (primary)
+LIVE 23:52:13 playing tick=75 action=None sent=0 98 ms
+LIVE 23:52:15 tick=76 price store=Outpost 24 42 -> 200 
+LIVE 23:52:15 tick=76 decision 82.8 ms (primary)
+LIVE 23:52:15 playing tick=76 action=None sent=1 181 ms
+LIVE 23:52:17 tick=77 decision 0.1 ms (primary)
+LIVE 23:52:17 playing tick=77 action=None sent=0 88 ms
+LIVE 23:52:19 tick=78 decision 0.1 ms (primary)
+LIVE 23:52:19 playing tick=78 action=None sent=0 107 ms
+LIVE 23:52:21 tick=79 decision 0.2 ms (primary)
+LIVE 23:52:21 playing tick=79 action=None sent=0 86 ms
+LIVE 23:52:23 tick=80 decision 1.7 ms (primary)
+LIVE 23:52:23 playing tick=80 action=None sent=0 412 ms
+LIVE 23:52:25 tick=81 decision 0.1 ms (primary)
+LIVE 23:52:25 playing tick=81 action=None sent=0 96 ms
+LIVE 23:52:27 tick=82 decision 0.2 ms (primary)
+LIVE 23:52:27 playing tick=82 action=None sent=0 103 ms
+LIVE 23:52:29 tick=83 decision 0.1 ms (primary)
+LIVE 23:52:29 playing tick=83 action=None sent=0 89 ms
+LIVE 23:52:31 tick=84 price store=Outpost 24 43 -> 200 
+LIVE 23:52:31 tick=84 price store=Outpost 39 43 -> 200 
+LIVE 23:52:31 tick=84 decision 127.9 ms (primary)
+LIVE 23:52:31 playing tick=84 action=None sent=2 213 ms
+LIVE 23:52:33 tick=85 decision 0.1 ms (primary)
+LIVE 23:52:33 playing tick=85 action=None sent=0 93 ms
+LIVE 23:52:35 tick=86 decision 0.1 ms (primary)
+LIVE 23:52:35 playing tick=86 action=None sent=0 84 ms
+LIVE 23:52:37 tick=87 price store=Outpost 39 42 -> 200 
+LIVE 23:52:37 tick=87 decision 156.8 ms (primary)
+LIVE 23:52:37 playing tick=87 action=None sent=1 288 ms
+LIVE 23:52:39 tick=88 decision 0.1 ms (primary)
+LIVE 23:52:39 playing tick=88 action=None sent=0 89 ms
+LIVE 23:52:41 tick=89 decision 0.1 ms (primary)
+LIVE 23:52:41 playing tick=89 action=None sent=0 105 ms
+LIVE 23:52:43 tick=90 price store=Outpost 39 43 -> 200 
+LIVE 23:52:43 tick=90 decision 65.2 ms (primary)
+LIVE 23:52:43 playing tick=90 action=None sent=1 161 ms
+LIVE 23:52:45 tick=91 decision 0.1 ms (primary)
+LIVE 23:52:45 playing tick=91 action=None sent=0 85 ms
+LIVE 23:52:47 tick=92 price store=Outpost 24 42 -> 200 
+LIVE 23:52:47 tick=92 decision 67.4 ms (primary)
+LIVE 23:52:47 playing tick=92 action=None sent=1 154 ms
+LIVE 23:52:49 tick=93 price store=Outpost 39 42 -> 200 
+LIVE 23:52:49 tick=93 decision 65.4 ms (primary)
+LIVE 23:52:49 playing tick=93 action=None sent=1 166 ms
+LIVE 23:52:51 tick=94 decision 0.2 ms (primary)
+LIVE 23:52:51 playing tick=94 action=None sent=0 89 ms
+LIVE 23:52:53 tick=95 decision 0.1 ms (primary)
+LIVE 23:52:53 playing tick=95 action=None sent=0 158 ms
+LIVE 23:52:55 tick=96 decision 0.1 ms (primary)
+LIVE 23:52:55 playing tick=96 action=None sent=0 84 ms
+LIVE 23:52:57 tick=97 price store=Outpost 39 40 -> 200 
+LIVE 23:52:57 tick=97 decision 76.9 ms (primary)
+LIVE 23:52:57 playing tick=97 action=None sent=1 180 ms
+LIVE 23:52:59 tick=98 decision 0.1 ms (primary)
+LIVE 23:52:59 playing tick=98 action=None sent=0 91 ms
+LIVE 23:53:01 tick=99 decision 0.1 ms (primary)
+LIVE 23:53:01 playing tick=99 action=None sent=0 79 ms
+LIVE 23:53:03 tick=100 price store=Outpost 24 40 -> 200 
+LIVE 23:53:03 tick=100 decision 68.4 ms (primary)
+LIVE 23:53:03 playing tick=100 action=None sent=1 160 ms
+LIVE 23:53:05 tick=101 cancel 6331 -> 200 
+LIVE 23:53:05 tick=101 decision 130.7 ms (primary)
+LIVE 23:53:05 playing tick=101 action=None sent=1 278 ms
+LIVE 23:53:07 tick=102 cancel 6353 -> 200 
+LIVE 23:53:07 tick=102 price store=Outpost 39 42 -> 200 
+LIVE 23:53:07 tick=102 decision 191.6 ms (primary)
+LIVE 23:53:07 playing tick=102 action=None sent=2 273 ms
+LIVE 23:53:09 tick=103 cancel 6371 -> 200 
+LIVE 23:53:09 tick=103 decision 73.1 ms (primary)
+LIVE 23:53:09 playing tick=103 action=None sent=1 164 ms
+LIVE 23:53:11 tick=104 decision 0.1 ms (primary)
+LIVE 23:53:11 playing tick=104 action=None sent=0 92 ms
+LIVE 23:53:13 tick=105 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 12, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:53:13 tick=105 price store=Outpost 39 40 -> 200 
+LIVE 23:53:13 tick=105 decision 157.3 ms (primary)
+LIVE 23:53:13 playing tick=105 action=None sent=2 247 ms
+LIVE 23:53:15 tick=106 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 38, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:53:15 tick=106 decision 66.4 ms (primary)
+LIVE 23:53:15 playing tick=106 action=None sent=1 165 ms
+LIVE 23:53:17 tick=107 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 7, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:53:17 tick=107 decision 62.1 ms (primary)
+LIVE 23:53:17 playing tick=107 action=None sent=1 155 ms
+LIVE 23:53:19 tick=108 decision 0.2 ms (primary)
+LIVE 23:53:19 playing tick=108 action=None sent=0 361 ms
+LIVE 23:53:21 tick=109 decision 0.1 ms (primary)
+LIVE 23:53:21 playing tick=109 action=None sent=0 90 ms
+LIVE 23:53:23 tick=110 price store=Outpost 39 43 -> 200 
+LIVE 23:53:23 tick=110 decision 72.7 ms (primary)
+LIVE 23:53:23 playing tick=110 action=None sent=1 161 ms
+LIVE 23:53:25 tick=111 decision 0.1 ms (primary)
+LIVE 23:53:25 playing tick=111 action=None sent=0 103 ms
+LIVE 23:53:27 tick=112 decision 0.1 ms (primary)
+LIVE 23:53:27 playing tick=112 action=None sent=0 89 ms
+LIVE 23:53:29 tick=113 decision 0.1 ms (primary)
+LIVE 23:53:29 playing tick=113 action=None sent=0 104 ms
+LIVE 23:53:31 tick=114 price store=Outpost 39 40 -> 200 
+LIVE 23:53:31 tick=114 decision 68.0 ms (primary)
+LIVE 23:53:31 playing tick=114 action=None sent=1 167 ms
+LIVE 23:53:33 tick=115 decision 0.1 ms (primary)
+LIVE 23:53:33 playing tick=115 action=None sent=0 158 ms
+LIVE 23:53:35 tick=116 decision 0.1 ms (primary)
+LIVE 23:53:35 playing tick=116 action=None sent=0 134 ms
+LIVE 23:53:37 tick=117 decision 0.1 ms (primary)
+LIVE 23:53:37 playing tick=117 action=None sent=0 70 ms
+LIVE 23:53:39 tick=118 cancel 6540 -> 200 
+LIVE 23:53:39 tick=118 decision 76.8 ms (primary)
+LIVE 23:53:39 playing tick=118 action=None sent=1 175 ms
+LIVE 23:53:41 tick=119 cancel 6549 -> 200 
+LIVE 23:53:41 tick=119 price store=Outpost 24 42 -> 200 
+LIVE 23:53:41 tick=119 price store=Outpost 39 42 -> 200 
+LIVE 23:53:41 tick=119 decision 197.7 ms (primary)
+LIVE 23:53:41 playing tick=119 action=None sent=3 291 ms
+LIVE 23:53:43 tick=120 decision 0.1 ms (primary)
+LIVE 23:53:43 playing tick=120 action=None sent=0 87 ms
+LIVE 23:53:45 tick=121 decision 0.1 ms (primary)
+LIVE 23:53:45 playing tick=121 action=None sent=0 152 ms
+LIVE 23:53:48 tick=122 decision 0.1 ms (primary)
+LIVE 23:53:48 playing tick=122 action=None sent=0 142 ms
+LIVE 23:53:49 tick=123 decision 0.3 ms (primary)
+LIVE 23:53:49 playing tick=123 action=None sent=0 98 ms
+LIVE 23:53:51 tick=124 decision 0.1 ms (primary)
+LIVE 23:53:51 playing tick=124 action=None sent=0 95 ms
+LIVE 23:53:53 tick=125 decision 0.1 ms (primary)
+LIVE 23:53:53 playing tick=125 action=None sent=0 101 ms
+LIVE 23:53:55 tick=126 contract {'supplierId': 2, 'storeId': 39, 'quantityPerTick': 34, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:53:55 tick=126 decision 82.3 ms (primary)
+LIVE 23:53:55 playing tick=126 action=None sent=1 194 ms
+LIVE 23:53:57 tick=127 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 6, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:53:57 tick=127 decision 69.5 ms (primary)
+LIVE 23:53:57 playing tick=127 action=None sent=1 157 ms
+LIVE 23:53:59 tick=128 price store=Outpost 24 40 -> 200 
+LIVE 23:53:59 tick=128 decision 71.2 ms (primary)
+LIVE 23:53:59 playing tick=128 action=None sent=1 155 ms
+LIVE 23:54:01 tick=129 decision 0.3 ms (primary)
+LIVE 23:54:01 playing tick=129 action=None sent=0 139 ms
+LIVE 23:54:03 tick=130 decision 0.1 ms (primary)
+LIVE 23:54:03 playing tick=130 action=None sent=0 153 ms
+LIVE 23:54:05 tick=131 decision 0.3 ms (primary)
+LIVE 23:54:05 playing tick=131 action=None sent=0 96 ms
+LIVE 23:54:07 tick=132 decision 0.1 ms (primary)
+LIVE 23:54:07 playing tick=132 action=None sent=0 88 ms
+LIVE 23:54:09 tick=133 decision 0.1 ms (primary)
+LIVE 23:54:09 playing tick=133 action=None sent=0 94 ms
+LIVE 23:54:11 tick=134 decision 0.1 ms (primary)
+LIVE 23:54:11 playing tick=134 action=None sent=0 82 ms
+LIVE 23:54:13 tick=135 decision 0.2 ms (primary)
+LIVE 23:54:13 playing tick=135 action=None sent=0 89 ms
+LIVE 23:54:15 tick=136 decision 0.2 ms (primary)
+LIVE 23:54:15 playing tick=136 action=None sent=0 166 ms
+LIVE 23:54:17 tick=137 decision 0.1 ms (primary)
+LIVE 23:54:17 playing tick=137 action=None sent=0 103 ms
+LIVE 23:54:19 tick=138 decision 0.2 ms (primary)
+LIVE 23:54:19 playing tick=138 action=None sent=0 81 ms
+LIVE 23:54:21 tick=139 decision 0.1 ms (primary)
+LIVE 23:54:21 playing tick=139 action=None sent=0 113 ms
+LIVE 23:54:23 tick=140 decision 0.1 ms (primary)
+LIVE 23:54:23 playing tick=140 action=None sent=0 95 ms
+LIVE 23:54:25 tick=141 decision 0.1 ms (primary)
+LIVE 23:54:25 playing tick=141 action=None sent=0 82 ms
+LIVE 23:54:27 tick=142 decision 0.5 ms (primary)
+LIVE 23:54:27 playing tick=142 action=None sent=0 89 ms
+LIVE 23:54:29 tick=143 decision 0.1 ms (primary)
+LIVE 23:54:29 playing tick=143 action=None sent=0 155 ms
+LIVE 23:54:31 tick=144 price store=Outpost 24 42 -> 200 
+LIVE 23:54:31 tick=144 decision 61.6 ms (primary)
+LIVE 23:54:31 playing tick=144 action=None sent=1 142 ms
+LIVE 23:54:33 tick=145 price store=Outpost 39 41 -> 200 
+LIVE 23:54:33 tick=145 decision 66.2 ms (primary)
+LIVE 23:54:33 playing tick=145 action=None sent=1 146 ms
+LIVE 23:54:35 tick=146 decision 0.1 ms (primary)
+LIVE 23:54:35 playing tick=146 action=None sent=0 79 ms
+LIVE 23:54:37 tick=147 decision 0.1 ms (primary)
+LIVE 23:54:37 playing tick=147 action=None sent=0 94 ms
+LIVE 23:54:39 tick=148 decision 0.1 ms (primary)
+LIVE 23:54:39 playing tick=148 action=None sent=0 91 ms
+LIVE 23:54:41 tick=149 decision 0.1 ms (primary)
+LIVE 23:54:41 playing tick=149 action=None sent=0 53 ms
+LIVE 23:54:43 tick=150 decision 0.2 ms (primary)
+LIVE 23:54:43 playing tick=150 action=None sent=0 144 ms
+LIVE 23:54:45 tick=151 decision 0.1 ms (primary)
+LIVE 23:54:45 playing tick=151 action=None sent=0 95 ms
+LIVE 23:54:47 tick=152 decision 0.1 ms (primary)
+LIVE 23:54:47 playing tick=152 action=None sent=0 113 ms
+LIVE 23:54:49 tick=153 price store=Outpost 24 40 -> 200 
+LIVE 23:54:49 tick=153 decision 78.9 ms (primary)
+LIVE 23:54:49 playing tick=153 action=None sent=1 178 ms
+LIVE 23:54:51 tick=154 cancel 6847 -> 200 
+LIVE 23:54:51 tick=154 decision 167.2 ms (primary)
+LIVE 23:54:51 playing tick=154 action=None sent=1 289 ms
+LIVE 23:54:53 tick=155 cancel 6857 -> 200 
+LIVE 23:54:53 tick=155 decision 65.1 ms (primary)
+LIVE 23:54:53 playing tick=155 action=None sent=1 157 ms
+LIVE 23:54:55 tick=156 cancel 6866 -> 200 
+LIVE 23:54:55 tick=156 decision 61.0 ms (primary)
+LIVE 23:54:55 playing tick=156 action=None sent=1 135 ms
+LIVE 23:54:57 tick=157 decision 0.1 ms (primary)
+LIVE 23:54:57 playing tick=157 action=None sent=0 155 ms
+LIVE 23:54:59 tick=158 decision 0.1 ms (primary)
+LIVE 23:54:59 playing tick=158 action=None sent=0 93 ms
+LIVE 23:55:01 tick=159 decision 0.2 ms (primary)
+LIVE 23:55:01 playing tick=159 action=None sent=0 93 ms
+LIVE 23:55:03 tick=160 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 9, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:55:03 tick=160 decision 70.6 ms (primary)
+LIVE 23:55:03 playing tick=160 action=None sent=1 162 ms
+LIVE 23:55:05 tick=161 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 36, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:55:05 tick=161 decision 62.8 ms (primary)
+LIVE 23:55:05 playing tick=161 action=None sent=1 153 ms
+LIVE 23:55:07 tick=162 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 8, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:55:07 tick=162 decision 67.7 ms (primary)
+LIVE 23:55:07 playing tick=162 action=None sent=1 157 ms
+LIVE 23:55:09 tick=163 price store=Outpost 39 44 -> 200 
+LIVE 23:55:09 tick=163 decision 74.6 ms (primary)
+LIVE 23:55:09 playing tick=163 action=None sent=1 158 ms
+LIVE 23:55:11 tick=164 decision 0.1 ms (primary)
+LIVE 23:55:11 playing tick=164 action=None sent=0 162 ms
+LIVE 23:55:13 tick=165 decision 0.1 ms (primary)
+LIVE 23:55:13 playing tick=165 action=None sent=0 91 ms
+LIVE 23:55:15 tick=166 price store=Outpost 39 41 -> 200 
+LIVE 23:55:15 tick=166 decision 70.1 ms (primary)
+LIVE 23:55:15 playing tick=166 action=None sent=1 162 ms
+LIVE 23:55:17 tick=167 decision 0.1 ms (primary)
+LIVE 23:55:17 playing tick=167 action=None sent=0 86 ms
+LIVE 23:55:19 tick=168 decision 0.1 ms (primary)
+LIVE 23:55:19 playing tick=168 action=None sent=0 95 ms
+LIVE 23:55:21 tick=169 price store=Outpost 24 42 -> 200 
+LIVE 23:55:21 tick=169 decision 61.8 ms (primary)
+LIVE 23:55:21 playing tick=169 action=None sent=1 144 ms
+LIVE 23:55:23 tick=170 price store=Outpost 39 43 -> 200 
+LIVE 23:55:23 tick=170 decision 69.3 ms (primary)
+LIVE 23:55:23 playing tick=170 action=None sent=1 161 ms
+LIVE 23:55:25 tick=171 decision 0.1 ms (primary)
+LIVE 23:55:25 playing tick=171 action=None sent=0 157 ms
+LIVE 23:55:27 tick=172 decision 0.1 ms (primary)
+LIVE 23:55:27 playing tick=172 action=None sent=0 87 ms
+LIVE 23:55:29 tick=173 price store=Outpost 39 41 -> 200 
+LIVE 23:55:29 tick=173 decision 64.9 ms (primary)
+LIVE 23:55:29 playing tick=173 action=None sent=1 149 ms
+LIVE 23:55:31 tick=174 decision 0.1 ms (primary)
+LIVE 23:55:31 playing tick=174 action=None sent=0 85 ms
+LIVE 23:55:33 tick=175 cancel 6994 -> 200 
+LIVE 23:55:33 tick=175 decision 65.7 ms (primary)
+LIVE 23:55:33 playing tick=175 action=None sent=1 163 ms
+LIVE 23:55:35 tick=176 cancel 6999 -> 200 
+LIVE 23:55:35 tick=176 price store=Outpost 39 43 -> 200 
+LIVE 23:55:35 tick=176 decision 124.0 ms (primary)
+LIVE 23:55:35 playing tick=176 action=None sent=2 219 ms
+LIVE 23:55:37 tick=177 decision 0.3 ms (primary)
+LIVE 23:55:37 playing tick=177 action=None sent=0 88 ms
+LIVE 23:55:39 tick=178 decision 1.0 ms (primary)
+LIVE 23:55:39 playing tick=178 action=None sent=0 156 ms
+LIVE 23:55:41 tick=179 price store=Outpost 39 40 -> 200 
+LIVE 23:55:41 tick=179 decision 165.1 ms (primary)
+LIVE 23:55:41 playing tick=179 action=None sent=1 311 ms
+LIVE 23:55:43 tick=180 decision 0.1 ms (primary)
+LIVE 23:55:43 playing tick=180 action=None sent=0 75 ms
+LIVE 23:55:45 tick=181 decision 0.1 ms (primary)
+LIVE 23:55:45 playing tick=181 action=None sent=0 82 ms
+LIVE 23:55:47 tick=182 decision 0.1 ms (primary)
+LIVE 23:55:47 playing tick=182 action=None sent=0 77 ms
+LIVE 23:55:49 tick=183 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 22, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:55:49 tick=183 decision 63.5 ms (primary)
+LIVE 23:55:49 playing tick=183 action=None sent=1 139 ms
+LIVE 23:55:51 tick=184 price store=Outpost 39 42 -> 200 
+LIVE 23:55:51 tick=184 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 4, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:55:51 tick=184 decision 163.0 ms (primary)
+LIVE 23:55:51 playing tick=184 action=None sent=2 246 ms
+LIVE 23:55:53 tick=185 contract {'supplierId': 2, 'storeId': 39, 'quantityPerTick': 3, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:55:53 tick=185 decision 64.2 ms (primary)
+LIVE 23:55:53 playing tick=185 action=None sent=1 209 ms
+LIVE 23:55:55 tick=186 decision 0.1 ms (primary)
+LIVE 23:55:55 playing tick=186 action=None sent=0 90 ms
+LIVE 23:55:57 tick=187 decision 0.1 ms (primary)
+LIVE 23:55:57 playing tick=187 action=None sent=0 89 ms
+LIVE 23:55:59 tick=188 price store=Outpost 39 40 -> 200 
+LIVE 23:55:59 tick=188 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 4, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:55:59 tick=188 decision 122.2 ms (primary)
+LIVE 23:55:59 playing tick=188 action=None sent=2 204 ms
+LIVE 23:56:01 tick=189 decision 0.1 ms (primary)
+LIVE 23:56:01 playing tick=189 action=None sent=0 90 ms
+LIVE 23:56:03 tick=190 decision 0.1 ms (primary)
+LIVE 23:56:03 playing tick=190 action=None sent=0 86 ms
+LIVE 23:56:05 tick=191 decision 0.5 ms (primary)
+LIVE 23:56:05 playing tick=191 action=None sent=0 93 ms
+LIVE 23:56:07 tick=192 price store=Outpost 39 42 -> 200 
+LIVE 23:56:07 tick=192 decision 131.8 ms (primary)
+LIVE 23:56:07 playing tick=192 action=None sent=1 297 ms
+LIVE 23:56:10 tick=193 decision 0.1 ms (primary)
+LIVE 23:56:10 playing tick=193 action=None sent=0 103 ms
+LIVE 23:56:11 tick=194 decision 0.1 ms (primary)
+LIVE 23:56:11 playing tick=194 action=None sent=0 93 ms
+LIVE 23:56:13 tick=195 price store=Outpost 39 43 -> 200 
+LIVE 23:56:13 tick=195 decision 75.8 ms (primary)
+LIVE 23:56:13 playing tick=195 action=None sent=1 167 ms
+LIVE 23:56:15 tick=196 decision 0.1 ms (primary)
+LIVE 23:56:15 playing tick=196 action=None sent=0 91 ms
+LIVE 23:56:17 tick=197 decision 0.4 ms (primary)
+LIVE 23:56:17 playing tick=197 action=None sent=0 105 ms
+LIVE 23:56:19 tick=198 price store=Outpost 39 42 -> 200 
+LIVE 23:56:19 tick=198 decision 67.5 ms (primary)
+LIVE 23:56:19 playing tick=198 action=None sent=1 175 ms
+LIVE 23:56:21 tick=199 decision 0.2 ms (primary)
+LIVE 23:56:21 playing tick=199 action=None sent=0 241 ms
+LIVE 23:56:23 tick=200 decision 0.1 ms (primary)
+LIVE 23:56:23 playing tick=200 action=None sent=0 86 ms
+LIVE 23:56:25 tick=201 price store=Outpost 39 40 -> 200 
+LIVE 23:56:25 tick=201 decision 130.5 ms (primary)
+LIVE 23:56:25 playing tick=201 action=None sent=1 231 ms
+LIVE 23:56:27 tick=202 decision 0.1 ms (primary)
+LIVE 23:56:27 playing tick=202 action=None sent=0 95 ms
+LIVE 23:56:29 tick=203 decision 0.2 ms (primary)
+LIVE 23:56:29 playing tick=203 action=None sent=0 84 ms
+LIVE 23:56:31 tick=204 decision 0.1 ms (primary)
+LIVE 23:56:31 playing tick=204 action=None sent=0 98 ms
+LIVE 23:56:33 tick=205 decision 0.5 ms (primary)
+LIVE 23:56:33 playing tick=205 action=None sent=0 84 ms
+LIVE 23:56:35 tick=206 price store=Outpost 39 42 -> 200 
+LIVE 23:56:35 tick=206 decision 71.0 ms (primary)
+LIVE 23:56:35 playing tick=206 action=None sent=1 144 ms
+LIVE 23:56:37 tick=207 decision 0.4 ms (primary)
+LIVE 23:56:37 playing tick=207 action=None sent=0 162 ms
+LIVE 23:56:39 tick=208 decision 0.2 ms (primary)
+LIVE 23:56:39 playing tick=208 action=None sent=0 88 ms
+LIVE 23:56:41 tick=209 cancel 7258 -> 200 
+LIVE 23:56:41 tick=209 decision 63.3 ms (primary)
+LIVE 23:56:41 playing tick=209 action=None sent=1 154 ms
+LIVE 23:56:43 tick=210 cancel 7264 -> 200 
+LIVE 23:56:43 tick=210 price store=Outpost 39 43 -> 200 
+LIVE 23:56:43 tick=210 decision 153.2 ms (primary)
+LIVE 23:56:43 playing tick=210 action=None sent=2 251 ms
+LIVE 23:56:45 tick=211 cancel 7272 -> 200 
+LIVE 23:56:45 tick=211 decision 59.6 ms (primary)
+LIVE 23:56:45 playing tick=211 action=None sent=1 180 ms
+LIVE 23:56:47 tick=212 decision 0.1 ms (primary)
+LIVE 23:56:47 playing tick=212 action=None sent=0 66 ms
+LIVE 23:56:49 tick=213 price store=Outpost 39 42 -> 200 
+LIVE 23:56:49 tick=213 decision 71.6 ms (primary)
+LIVE 23:56:49 playing tick=213 action=None sent=1 160 ms
+LIVE 23:56:51 tick=214 decision 0.1 ms (primary)
+LIVE 23:56:51 playing tick=214 action=None sent=0 178 ms
+LIVE 23:56:53 tick=215 decision 0.1 ms (primary)
+LIVE 23:56:53 playing tick=215 action=None sent=0 97 ms
+LIVE 23:56:55 tick=216 price store=Outpost 24 43 -> 200 
+LIVE 23:56:55 tick=216 decision 70.7 ms (primary)
+LIVE 23:56:55 playing tick=216 action=None sent=1 158 ms
+LIVE 23:56:57 tick=217 price store=Outpost 39 41 -> 200 
+LIVE 23:56:57 tick=217 decision 52.5 ms (primary)
+LIVE 23:56:57 playing tick=217 action=None sent=1 115 ms
+LIVE 23:56:59 tick=218 decision 0.2 ms (primary)
+LIVE 23:56:59 playing tick=218 action=None sent=0 107 ms
+LIVE 23:57:01 tick=219 decision 0.1 ms (primary)
+LIVE 23:57:01 playing tick=219 action=None sent=0 78 ms
+LIVE 23:57:03 tick=220 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 18, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:57:03 tick=220 decision 70.9 ms (primary)
+LIVE 23:57:03 playing tick=220 action=None sent=1 163 ms
+LIVE 23:57:05 tick=221 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 18, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:57:05 tick=221 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 1, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:57:06 tick=221 price store=Outpost 39 42 -> 200 
+LIVE 23:57:06 tick=221 decision 424.0 ms (primary)
+LIVE 23:57:06 playing tick=221 action=None sent=3 560 ms
+LIVE 23:57:07 tick=222 decision 0.1 ms (primary)
+LIVE 23:57:07 playing tick=222 action=None sent=0 78 ms
+LIVE 23:57:09 tick=223 decision 0.1 ms (primary)
+LIVE 23:57:09 playing tick=223 action=None sent=0 85 ms
+LIVE 23:57:11 tick=224 decision 0.1 ms (primary)
+LIVE 23:57:11 playing tick=224 action=None sent=0 89 ms
+LIVE 23:57:13 tick=225 price store=Outpost 24 42 -> 200 
+LIVE 23:57:13 tick=225 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 7, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:57:13 tick=225 price store=Outpost 39 41 -> 200 
+LIVE 23:57:13 tick=225 decision 214.1 ms (primary)
+LIVE 23:57:13 playing tick=225 action=None sent=3 300 ms
+LIVE 23:57:15 tick=226 decision 0.1 ms (primary)
+LIVE 23:57:15 playing tick=226 action=None sent=0 69 ms
+LIVE 23:57:17 tick=227 decision 0.1 ms (primary)
+LIVE 23:57:17 playing tick=227 action=None sent=0 95 ms
+LIVE 23:57:19 tick=228 decision 0.3 ms (primary)
+LIVE 23:57:19 playing tick=228 action=None sent=0 146 ms
+LIVE 23:57:21 tick=229 price store=Outpost 39 42 -> 200 
+LIVE 23:57:21 tick=229 decision 67.7 ms (primary)
+LIVE 23:57:21 playing tick=229 action=None sent=1 159 ms
+LIVE 23:57:23 tick=230 decision 0.1 ms (primary)
+LIVE 23:57:23 playing tick=230 action=None sent=0 89 ms
+LIVE 23:57:25 tick=231 decision 0.1 ms (primary)
+LIVE 23:57:25 playing tick=231 action=None sent=0 84 ms
+LIVE 23:57:27 tick=232 cancel 7422 -> 200 
+LIVE 23:57:27 tick=232 decision 62.0 ms (primary)
+LIVE 23:57:27 playing tick=232 action=None sent=1 146 ms
+LIVE 23:57:29 tick=233 cancel 7435 -> 200 
+LIVE 23:57:29 tick=233 price store=Outpost 39 41 -> 200 
+LIVE 23:57:29 tick=233 decision 130.6 ms (primary)
+LIVE 23:57:29 playing tick=233 action=None sent=2 213 ms
+LIVE 23:57:31 tick=234 cancel 7446 -> 200 
+LIVE 23:57:31 tick=234 decision 71.2 ms (primary)
+LIVE 23:57:31 playing tick=234 action=None sent=1 164 ms
+LIVE 23:57:34 tick=235 decision 0.2 ms (primary)
+LIVE 23:57:34 playing tick=235 action=None sent=0 764 ms
+LIVE 23:57:35 tick=236 decision 0.1 ms (primary)
+LIVE 23:57:35 playing tick=236 action=None sent=0 96 ms
+LIVE 23:57:37 tick=237 cancel 7475 -> 200 
+LIVE 23:57:37 tick=237 price store=Outpost 39 40 -> 200 
+LIVE 23:57:37 tick=237 decision 132.3 ms (primary)
+LIVE 23:57:37 playing tick=237 action=None sent=2 218 ms
+LIVE 23:57:39 tick=238 decision 0.1 ms (primary)
+LIVE 23:57:39 playing tick=238 action=None sent=0 89 ms
+LIVE 23:57:41 tick=239 price store=Outpost 24 43 -> 200 
+LIVE 23:57:41 tick=239 decision 59.5 ms (primary)
+LIVE 23:57:41 playing tick=239 action=None sent=1 160 ms
+LIVE 23:57:43 tick=240 decision 0.2 ms (primary)
+LIVE 23:57:43 playing tick=240 action=None sent=0 75 ms
+LIVE 23:57:46 tick=241 decision 0.2 ms (primary)
+LIVE 23:57:46 playing tick=241 action=None sent=0 635 ms
+LIVE 23:57:47 tick=242 price store=Outpost 39 41 -> 200 
+LIVE 23:57:47 tick=242 decision 156.3 ms (primary)
+LIVE 23:57:47 playing tick=242 action=None sent=1 306 ms
+LIVE 23:57:49 tick=243 decision 0.1 ms (primary)
+LIVE 23:57:49 playing tick=243 action=None sent=0 85 ms
+LIVE 23:57:51 tick=244 decision 0.2 ms (primary)
+LIVE 23:57:51 playing tick=244 action=None sent=0 154 ms
+LIVE 23:57:53 tick=245 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 10, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:57:53 tick=245 decision 73.5 ms (primary)
+LIVE 23:57:53 playing tick=245 action=None sent=1 140 ms
+LIVE 23:57:55 tick=246 price store=Outpost 39 40 -> 200 
+LIVE 23:57:55 tick=246 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 14, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:57:55 tick=246 decision 117.4 ms (primary)
+LIVE 23:57:55 playing tick=246 action=None sent=2 183 ms
+LIVE 23:57:57 tick=247 decision 0.1 ms (primary)
+LIVE 23:57:57 playing tick=247 action=None sent=0 76 ms
+LIVE 23:57:59 tick=248 price store=Outpost 24 42 -> 200 
+LIVE 23:57:59 tick=248 decision 65.7 ms (primary)
+LIVE 23:57:59 playing tick=248 action=None sent=1 163 ms
+LIVE 23:58:02 tick=249 decision 0.3 ms (primary)
+LIVE 23:58:02 playing tick=249 action=None sent=0 606 ms
+LIVE 23:58:03 tick=250 decision 0.1 ms (primary)
+LIVE 23:58:03 playing tick=250 action=None sent=0 90 ms
+LIVE 23:58:05 tick=251 decision 0.1 ms (primary)
+LIVE 23:58:05 playing tick=251 action=None sent=0 91 ms
+LIVE 23:58:07 tick=252 price store=Outpost 39 42 -> 200 
+LIVE 23:58:07 tick=252 decision 62.8 ms (primary)
+LIVE 23:58:07 playing tick=252 action=None sent=1 140 ms
+LIVE 23:58:09 tick=253 decision 0.1 ms (primary)
+LIVE 23:58:09 playing tick=253 action=None sent=0 94 ms
+LIVE 23:58:11 tick=254 decision 0.1 ms (primary)
+LIVE 23:58:11 playing tick=254 action=None sent=0 83 ms
+LIVE 23:58:14 tick=255 price store=Outpost 39 40 -> 200 
+LIVE 23:58:14 tick=255 decision 104.7 ms (primary)
+LIVE 23:58:14 playing tick=255 action=None sent=1 443 ms
+LIVE 23:58:16 tick=256 decision 0.3 ms (primary)
+LIVE 23:58:16 playing tick=256 action=None sent=0 794 ms
+LIVE 23:58:17 tick=257 decision 0.1 ms (primary)
+LIVE 23:58:17 playing tick=257 action=None sent=0 82 ms
+LIVE 23:58:19 tick=258 decision 0.1 ms (primary)
+LIVE 23:58:19 playing tick=258 action=None sent=0 82 ms
+LIVE 23:58:21 tick=259 decision 0.1 ms (primary)
+LIVE 23:58:21 playing tick=259 action=None sent=0 120 ms
+LIVE 23:58:23 tick=260 decision 0.1 ms (primary)
+LIVE 23:58:23 playing tick=260 action=None sent=0 84 ms
+LIVE 23:58:25 tick=261 price store=Outpost 39 42 -> 200 
+LIVE 23:58:25 tick=261 decision 66.6 ms (primary)
+LIVE 23:58:25 playing tick=261 action=None sent=1 151 ms
+LIVE 23:58:28 tick=262 decision 0.4 ms (primary)
+LIVE 23:58:28 playing tick=262 action=None sent=0 1129 ms
+LIVE 23:58:29 tick=263 price store=Outpost 24 40 -> 200 
+LIVE 23:58:29 tick=263 decision 65.8 ms (primary)
+LIVE 23:58:29 playing tick=263 action=None sent=1 153 ms
+LIVE 23:58:31 tick=264 price store=Outpost 24 42 -> 200 
+LIVE 23:58:31 tick=264 price store=Outpost 39 43 -> 200 
+LIVE 23:58:31 tick=264 decision 121.6 ms (primary)
+LIVE 23:58:31 playing tick=264 action=None sent=2 212 ms
+LIVE 23:58:33 tick=265 price store=Outpost 24 40 -> 200 
+LIVE 23:58:33 tick=265 decision 89.1 ms (primary)
+LIVE 23:58:33 playing tick=265 action=None sent=1 171 ms
+LIVE 23:58:35 tick=266 decision 0.1 ms (primary)
+LIVE 23:58:35 playing tick=266 action=None sent=0 87 ms
+LIVE 23:58:37 tick=267 price store=Outpost 39 42 -> 200 
+LIVE 23:58:37 tick=267 decision 58.6 ms (primary)
+LIVE 23:58:37 playing tick=267 action=None sent=1 157 ms
+LIVE 23:58:39 tick=268 decision 0.1 ms (primary)
+LIVE 23:58:39 playing tick=268 action=None sent=0 79 ms
+LIVE 23:58:42 tick=269 cancel 7682 -> 200 
+LIVE 23:58:42 tick=269 decision 640.9 ms (primary)
+LIVE 23:58:42 playing tick=269 action=None sent=1 1195 ms
+LIVE 23:58:43 tick=270 cancel 7693 -> 200 
+LIVE 23:58:43 tick=270 cancel 7694 -> 200 
+LIVE 23:58:43 tick=270 price store=Outpost 24 42 -> 200 
+LIVE 23:58:43 tick=270 price store=Outpost 39 44 -> 200 
+LIVE 23:58:43 tick=270 decision 286.6 ms (primary)
+LIVE 23:58:43 playing tick=270 action=None sent=4 433 ms
+LIVE 23:58:45 tick=271 price store=Outpost 24 40 -> 200 
+LIVE 23:58:45 tick=271 decision 60.3 ms (primary)
+LIVE 23:58:45 playing tick=271 action=None sent=1 139 ms
+LIVE 23:58:47 tick=272 decision 0.1 ms (primary)
+LIVE 23:58:47 playing tick=272 action=None sent=0 96 ms
+LIVE 23:58:49 tick=273 price store=Outpost 39 42 -> 200 
+LIVE 23:58:49 tick=273 decision 69.2 ms (primary)
+LIVE 23:58:49 playing tick=273 action=None sent=1 155 ms
+LIVE 23:58:51 tick=274 cancel 7730 -> 200 
+LIVE 23:58:51 tick=274 decision 78.0 ms (primary)
+LIVE 23:58:51 playing tick=274 action=None sent=1 182 ms
+LIVE 23:58:53 tick=275 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 17, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:58:53 tick=275 decision 64.0 ms (primary)
+LIVE 23:58:53 playing tick=275 action=None sent=1 148 ms
+LIVE 23:58:55 tick=276 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 23, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:58:55 tick=276 price store=Outpost 39 39 -> 200 
+LIVE 23:58:55 tick=276 decision 154.3 ms (primary)
+LIVE 23:58:55 playing tick=276 action=None sent=2 268 ms
+LIVE 23:58:57 tick=277 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 3, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 23:58:57 tick=277 decision 76.2 ms (primary)
+LIVE 23:58:57 playing tick=277 action=None sent=1 166 ms
+LIVE 23:58:59 tick=278 price store=Outpost 24 42 -> 200 
+LIVE 23:58:59 tick=278 decision 58.1 ms (primary)
+LIVE 23:58:59 playing tick=278 action=None sent=1 140 ms
+LIVE 23:59:01 tick=279 price store=Outpost 24 40 -> 200 
+LIVE 23:59:01 tick=279 decision 55.7 ms (primary)
+LIVE 23:59:01 playing tick=279 action=None sent=1 123 ms
+LIVE 23:59:03 tick=280 price store=Outpost 24 42 -> 200 
+LIVE 23:59:03 tick=280 decision 68.7 ms (primary)
+LIVE 23:59:03 playing tick=280 action=None sent=1 191 ms
+LIVE 23:59:05 tick=281 price store=Outpost 24 40 -> 200 
+LIVE 23:59:05 tick=281 price store=Outpost 39 43 -> 200 
+LIVE 23:59:05 tick=281 decision 220.6 ms (primary)
+LIVE 23:59:05 playing tick=281 action=None sent=2 292 ms
+LIVE 23:59:07 tick=282 price store=Outpost 24 42 -> 200 
+LIVE 23:59:07 tick=282 decision 74.3 ms (primary)
+LIVE 23:59:07 playing tick=282 action=None sent=1 167 ms
+LIVE 23:59:09 tick=283 price store=Outpost 24 40 -> 200 
+LIVE 23:59:09 tick=283 decision 96.6 ms (primary)
+LIVE 23:59:09 playing tick=283 action=None sent=1 204 ms
+LIVE 23:59:12 tick=284 price store=Outpost 24 42 -> 200 
+LIVE 23:59:12 tick=284 decision 91.8 ms (primary)
+LIVE 23:59:12 playing tick=284 action=None sent=1 712 ms
+LIVE 23:59:13 tick=285 price store=Outpost 24 40 -> 200 
+LIVE 23:59:13 tick=285 decision 73.4 ms (primary)
+LIVE 23:59:13 playing tick=285 action=None sent=1 161 ms
+LIVE 23:59:15 tick=286 price store=Outpost 24 42 -> 200 
+LIVE 23:59:15 tick=286 decision 67.6 ms (primary)
+LIVE 23:59:15 playing tick=286 action=None sent=1 149 ms
+LIVE 23:59:17 tick=287 price store=Outpost 24 40 -> 200 
+LIVE 23:59:17 tick=287 decision 63.3 ms (primary)
+LIVE 23:59:17 playing tick=287 action=None sent=1 149 ms
+LIVE 23:59:19 tick=288 price store=Outpost 24 42 -> 200 
+LIVE 23:59:19 tick=288 decision 117.5 ms (primary)
+LIVE 23:59:19 playing tick=288 action=None sent=1 207 ms
+LIVE 23:59:21 tick=289 price store=Outpost 24 40 -> 200 
+LIVE 23:59:21 tick=289 price store=Outpost 39 42 -> 200 
+LIVE 23:59:21 tick=289 decision 124.4 ms (primary)
+LIVE 23:59:21 playing tick=289 action=None sent=2 212 ms
+LIVE 23:59:23 tick=290 price store=Outpost 24 42 -> 200 
+LIVE 23:59:23 tick=290 decision 151.9 ms (primary)
+LIVE 23:59:23 playing tick=290 action=None sent=1 288 ms
+LIVE 23:59:26 tick=291 price store=Outpost 24 40 -> 200 
+LIVE 23:59:26 tick=291 decision 87.3 ms (primary)
+LIVE 23:59:26 playing tick=291 action=None sent=1 695 ms
+LIVE 23:59:27 tick=292 decision 0.7 ms (primary)
+LIVE 23:59:27 playing tick=292 action=None sent=0 74 ms
+LIVE 23:59:29 tick=293 price store=Outpost 24 42 -> 200 
+LIVE 23:59:29 tick=293 decision 63.0 ms (primary)
+LIVE 23:59:29 playing tick=293 action=None sent=1 149 ms
+LIVE 23:59:31 tick=294 cancel 7893 -> 200 
+LIVE 23:59:31 tick=294 price store=Outpost 24 40 -> 200 
+LIVE 23:59:31 tick=294 decision 134.7 ms (primary)
+LIVE 23:59:31 playing tick=294 action=None sent=2 217 ms
+LIVE 23:59:33 tick=295 cancel 7904 -> 200 
+LIVE 23:59:33 tick=295 price store=Outpost 24 42 -> 200 
+LIVE 23:59:33 tick=295 decision 142.1 ms (primary)
+LIVE 23:59:33 playing tick=295 action=None sent=2 242 ms
+LIVE 23:59:35 tick=296 price store=Outpost 24 40 -> 200 
+LIVE 23:59:35 tick=296 decision 72.4 ms (primary)
+LIVE 23:59:35 playing tick=296 action=None sent=1 157 ms
+LIVE 23:59:37 tick=297 price store=Outpost 24 42 -> 200 
+LIVE 23:59:37 tick=297 decision 118.2 ms (primary)
+LIVE 23:59:37 playing tick=297 action=None sent=1 204 ms
+LIVE 23:59:39 tick=298 price store=Outpost 24 40 -> 200 
+LIVE 23:59:39 tick=298 decision 107.9 ms (primary)
+LIVE 23:59:39 playing tick=298 action=None sent=1 235 ms
+LIVE 23:59:41 tick=299 price store=Outpost 24 42 -> 200 
+LIVE 23:59:41 tick=299 decision 65.5 ms (primary)
+LIVE 23:59:41 playing tick=299 action=None sent=1 161 ms
+LIVE 23:59:43 tick=300 price store=Outpost 24 40 -> 200 
+LIVE 23:59:43 tick=300 decision 69.7 ms (primary)
+LIVE 23:59:43 playing tick=300 action=None sent=1 169 ms
+LIVE 23:59:45 tick=301 price store=Outpost 24 42 -> 200 
+LIVE 23:59:45 tick=301 price store=Outpost 39 41 -> 200 
+LIVE 23:59:45 tick=301 decision 117.8 ms (primary)
+LIVE 23:59:45 playing tick=301 action=None sent=2 202 ms
+LIVE 23:59:47 tick=302 price store=Outpost 24 40 -> 200 
+LIVE 23:59:47 tick=302 decision 67.1 ms (primary)
+LIVE 23:59:47 playing tick=302 action=None sent=1 160 ms
+LIVE 23:59:49 tick=303 price store=Outpost 24 42 -> 200 
+LIVE 23:59:49 tick=303 decision 76.5 ms (primary)
+LIVE 23:59:49 playing tick=303 action=None sent=1 164 ms
+LIVE 23:59:51 tick=304 price store=Outpost 24 40 -> 200 
+LIVE 23:59:51 tick=304 decision 55.1 ms (primary)
+LIVE 23:59:51 playing tick=304 action=None sent=1 116 ms
+LIVE 23:59:53 tick=305 price store=Outpost 24 42 -> 200 
+LIVE 23:59:53 tick=305 decision 102.8 ms (primary)
+LIVE 23:59:53 playing tick=305 action=None sent=1 216 ms
+LIVE 23:59:55 tick=306 price store=Outpost 24 40 -> 200 
+LIVE 23:59:55 tick=306 decision 84.0 ms (primary)
+LIVE 23:59:55 playing tick=306 action=None sent=1 161 ms
+LIVE 23:59:57 tick=307 price store=Outpost 24 42 -> 200 
+LIVE 23:59:57 tick=307 decision 69.6 ms (primary)
+LIVE 23:59:57 playing tick=307 action=None sent=1 158 ms
+LIVE 23:59:59 tick=308 price store=Outpost 24 40 -> 200 
+LIVE 23:59:59 tick=308 decision 64.7 ms (primary)
+LIVE 23:59:59 playing tick=308 action=None sent=1 136 ms
+LIVE 00:00:01 tick=309 price store=Outpost 24 42 -> 200 
+LIVE 00:00:01 tick=309 decision 93.3 ms (primary)
+LIVE 00:00:01 playing tick=309 action=None sent=1 216 ms
+LIVE 00:00:03 tick=310 price store=Outpost 24 40 -> 200 
+LIVE 00:00:03 tick=310 decision 84.8 ms (primary)
+LIVE 00:00:03 playing tick=310 action=None sent=1 198 ms
+LIVE 00:00:05 tick=311 price store=Outpost 24 42 -> 200 
+LIVE 00:00:05 tick=311 decision 66.4 ms (primary)
+LIVE 00:00:05 playing tick=311 action=None sent=1 142 ms
+LIVE 00:00:07 tick=312 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 15, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:00:07 tick=312 decision 72.3 ms (primary)
+LIVE 00:00:07 playing tick=312 action=None sent=1 207 ms
+LIVE 00:00:09 tick=313 price store=Outpost 24 40 -> 200 
+LIVE 00:00:09 tick=313 decision 67.6 ms (primary)
+LIVE 00:00:09 playing tick=313 action=None sent=1 151 ms
+LIVE 00:00:11 tick=314 price store=Outpost 24 42 -> 200 
+LIVE 00:00:11 tick=314 decision 72.0 ms (primary)
+LIVE 00:00:11 playing tick=314 action=None sent=1 152 ms
+LIVE 00:00:13 tick=315 decision 0.1 ms (primary)
+LIVE 00:00:13 playing tick=315 action=None sent=0 92 ms
+LIVE 00:00:15 tick=316 price store=Outpost 24 40 -> 200 
+LIVE 00:00:15 tick=316 price store=Outpost 39 44 -> 200 
+LIVE 00:00:15 tick=316 decision 129.2 ms (primary)
+LIVE 00:00:15 playing tick=316 action=None sent=2 229 ms
+LIVE 00:00:17 tick=317 price store=Outpost 24 42 -> 200 
+LIVE 00:00:17 tick=317 decision 75.5 ms (primary)
+LIVE 00:00:17 playing tick=317 action=None sent=1 177 ms
+LIVE 00:00:19 tick=318 decision 0.2 ms (primary)
+LIVE 00:00:19 playing tick=318 action=None sent=0 96 ms
+LIVE 00:00:21 tick=319 price store=Outpost 24 40 -> 200 
+LIVE 00:00:21 tick=319 price store=Outpost 39 40 -> 200 
+LIVE 00:00:21 tick=319 decision 189.0 ms (primary)
+LIVE 00:00:21 playing tick=319 action=None sent=2 338 ms
+LIVE 00:00:23 tick=320 price store=Outpost 24 42 -> 200 
+LIVE 00:00:23 tick=320 decision 72.6 ms (primary)
+LIVE 00:00:23 playing tick=320 action=None sent=1 154 ms
+LIVE 00:00:25 tick=321 decision 0.1 ms (primary)
+LIVE 00:00:25 playing tick=321 action=None sent=0 97 ms
+LIVE 00:00:27 tick=322 price store=Outpost 24 40 -> 200 
+LIVE 00:00:27 tick=322 decision 64.9 ms (primary)
+LIVE 00:00:27 playing tick=322 action=None sent=1 162 ms
+LIVE 00:00:29 tick=323 price store=Outpost 24 42 -> 200 
+LIVE 00:00:29 tick=323 decision 64.1 ms (primary)
+LIVE 00:00:29 playing tick=323 action=None sent=1 145 ms
+LIVE 00:00:31 tick=324 cancel 8150 -> 200 
+LIVE 00:00:31 tick=324 price store=Outpost 24 40 -> 200 
+LIVE 00:00:31 tick=324 price store=Outpost 39 44 -> 200 
+LIVE 00:00:31 tick=324 decision 175.0 ms (primary)
+LIVE 00:00:31 playing tick=324 action=None sent=3 258 ms
+LIVE 00:00:33 tick=325 cancel 8154 -> 200 
+LIVE 00:00:33 tick=325 price store=Outpost 24 42 -> 200 
+LIVE 00:00:33 tick=325 decision 140.2 ms (primary)
+LIVE 00:00:33 playing tick=325 action=None sent=2 218 ms
+LIVE 00:00:35 tick=326 cancel 8161 -> 200 
+LIVE 00:00:35 tick=326 decision 144.2 ms (primary)
+LIVE 00:00:35 playing tick=326 action=None sent=1 246 ms
+LIVE 00:00:37 tick=327 price store=Outpost 24 40 -> 200 
+LIVE 00:00:37 tick=327 price store=Outpost 39 40 -> 200 
+LIVE 00:00:37 tick=327 decision 135.0 ms (primary)
+LIVE 00:00:37 playing tick=327 action=None sent=2 197 ms
+LIVE 00:00:39 tick=328 price store=Outpost 24 42 -> 200 
+LIVE 00:00:39 tick=328 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 9, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:00:39 tick=328 decision 150.6 ms (primary)
+LIVE 00:00:39 playing tick=328 action=None sent=2 257 ms
+LIVE 00:00:41 tick=329 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 27, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:00:41 tick=329 decision 65.5 ms (primary)
+LIVE 00:00:41 playing tick=329 action=None sent=1 145 ms
+LIVE 00:00:43 tick=330 price store=Outpost 24 40 -> 200 
+LIVE 00:00:43 tick=330 contract {'supplierId': 2, 'storeId': 24, 'quantityPerTick': 11, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:00:43 tick=330 price store=Outpost 39 43 -> 200 
+LIVE 00:00:43 tick=330 decision 192.9 ms (primary)
+LIVE 00:00:43 playing tick=330 action=None sent=3 281 ms
+LIVE 00:00:45 tick=331 price store=Outpost 24 42 -> 200 
+LIVE 00:00:45 tick=331 decision 64.0 ms (primary)
+LIVE 00:00:45 playing tick=331 action=None sent=1 152 ms
+LIVE 00:00:47 tick=332 decision 0.1 ms (primary)
+LIVE 00:00:47 playing tick=332 action=None sent=0 100 ms
+LIVE 00:00:50 tick=333 price store=Outpost 24 40 -> 200 
+LIVE 00:00:50 tick=333 price store=Outpost 39 40 -> 200 
+LIVE 00:00:50 tick=333 decision 214.4 ms (primary)
+LIVE 00:00:50 playing tick=333 action=None sent=2 448 ms
+LIVE 00:00:51 tick=334 price store=Outpost 24 42 -> 200 
+LIVE 00:00:51 tick=334 decision 89.3 ms (primary)
+LIVE 00:00:51 playing tick=334 action=None sent=1 201 ms
+LIVE 00:00:53 tick=335 decision 0.2 ms (primary)
+LIVE 00:00:53 playing tick=335 action=None sent=0 119 ms
+LIVE 00:00:55 tick=336 decision 0.1 ms (primary)
+LIVE 00:00:55 playing tick=336 action=None sent=0 85 ms
+LIVE 00:00:57 tick=337 decision 0.1 ms (primary)
+LIVE 00:00:57 playing tick=337 action=None sent=0 131 ms
+LIVE 00:00:59 tick=338 price store=Outpost 39 43 -> 200 
+LIVE 00:00:59 tick=338 decision 67.4 ms (primary)
+LIVE 00:00:59 playing tick=338 action=None sent=1 151 ms
+LIVE 00:01:02 tick=339 decision 0.4 ms (primary)
+LIVE 00:01:02 playing tick=339 action=None sent=0 318 ms
+LIVE 00:01:04 tick=340 decision 0.5 ms (primary)
+LIVE 00:01:04 playing tick=340 action=None sent=0 317 ms
+LIVE 00:01:05 tick=341 price store=Outpost 39 41 -> 200 
+LIVE 00:01:05 tick=341 decision 80.4 ms (primary)
+LIVE 00:01:05 playing tick=341 action=None sent=1 153 ms
+LIVE 00:01:07 tick=342 decision 0.2 ms (primary)
+LIVE 00:01:07 playing tick=342 action=None sent=0 79 ms
+LIVE 00:01:09 tick=343 decision 0.3 ms (primary)
+LIVE 00:01:09 playing tick=343 action=None sent=0 112 ms
+LIVE 00:01:11 tick=344 decision 0.2 ms (primary)
+LIVE 00:01:11 playing tick=344 action=None sent=0 81 ms
+LIVE 00:01:13 tick=345 price store=Outpost 39 43 -> 200 
+LIVE 00:01:13 tick=345 decision 64.9 ms (primary)
+LIVE 00:01:13 playing tick=345 action=None sent=1 138 ms
+LIVE 00:01:15 tick=346 decision 0.1 ms (primary)
+LIVE 00:01:15 playing tick=346 action=None sent=0 79 ms
+LIVE 00:01:17 tick=347 decision 0.1 ms (primary)
+LIVE 00:01:17 playing tick=347 action=None sent=0 90 ms
+LIVE 00:01:19 tick=348 price store=Outpost 39 41 -> 200 
+LIVE 00:01:19 tick=348 decision 58.4 ms (primary)
+LIVE 00:01:19 playing tick=348 action=None sent=1 143 ms
+LIVE 00:01:21 tick=349 decision 0.1 ms (primary)
+LIVE 00:01:21 playing tick=349 action=None sent=0 71 ms
+LIVE 00:01:23 tick=350 decision 0.1 ms (primary)
+LIVE 00:01:23 playing tick=350 action=None sent=0 92 ms
+LIVE 00:01:25 tick=351 decision 0.1 ms (primary)
+LIVE 00:01:25 playing tick=351 action=None sent=0 61 ms
+LIVE 00:01:27 tick=352 price store=Outpost 39 40 -> 200 
+LIVE 00:01:27 tick=352 decision 71.2 ms (primary)
+LIVE 00:01:27 playing tick=352 action=None sent=1 152 ms
+LIVE 00:01:29 tick=353 decision 0.1 ms (primary)
+LIVE 00:01:29 playing tick=353 action=None sent=0 90 ms
+LIVE 00:01:31 tick=354 decision 0.1 ms (primary)
+LIVE 00:01:31 playing tick=354 action=None sent=0 172 ms
+LIVE 00:01:33 tick=355 decision 0.1 ms (primary)
+LIVE 00:01:33 playing tick=355 action=None sent=0 98 ms
+LIVE 00:01:35 tick=356 price store=Outpost 39 43 -> 200 
+LIVE 00:01:35 tick=356 decision 66.5 ms (primary)
+LIVE 00:01:35 playing tick=356 action=None sent=1 151 ms
+LIVE 00:01:37 tick=357 decision 0.1 ms (primary)
+LIVE 00:01:37 playing tick=357 action=None sent=0 87 ms
+LIVE 00:01:39 tick=358 decision 0.1 ms (primary)
+LIVE 00:01:39 playing tick=358 action=None sent=0 85 ms
+LIVE 00:01:41 tick=359 price store=Outpost 39 42 -> 200 
+LIVE 00:01:41 tick=359 decision 60.3 ms (primary)
+LIVE 00:01:41 playing tick=359 action=None sent=1 140 ms
+LIVE 00:01:43 tick=360 decision 0.1 ms (primary)
+LIVE 00:01:43 playing tick=360 action=None sent=0 91 ms
+LIVE 00:01:45 tick=361 cancel 8475 -> 200 
+LIVE 00:01:45 tick=361 decision 69.4 ms (primary)
+LIVE 00:01:45 playing tick=361 action=None sent=1 181 ms
+LIVE 00:01:47 tick=362 decision 0.2 ms (primary)
+LIVE 00:01:47 playing tick=362 action=None sent=0 111 ms
+LIVE 00:01:49 tick=363 decision 0.2 ms (primary)
+LIVE 00:01:49 playing tick=363 action=None sent=0 76 ms
+LIVE 00:01:51 tick=364 decision 0.1 ms (primary)
+LIVE 00:01:51 playing tick=364 action=None sent=0 90 ms
+LIVE 00:01:53 tick=365 decision 0.1 ms (primary)
+LIVE 00:01:53 playing tick=365 action=None sent=0 68 ms
+LIVE 00:01:55 tick=366 decision 0.1 ms (primary)
+LIVE 00:01:55 playing tick=366 action=None sent=0 103 ms
+LIVE 00:01:57 tick=367 decision 0.2 ms (primary)
+LIVE 00:01:57 playing tick=367 action=None sent=0 96 ms
+LIVE 00:02:00 tick=368 decision 0.1 ms (primary)
+LIVE 00:02:00 playing tick=368 action=None sent=0 235 ms
+LIVE 00:02:01 tick=369 decision 0.1 ms (primary)
+LIVE 00:02:01 playing tick=369 action=None sent=0 74 ms
+LIVE 00:02:03 tick=370 decision 0.1 ms (primary)
+LIVE 00:02:03 playing tick=370 action=None sent=0 70 ms
+LIVE 00:02:05 tick=371 decision 0.1 ms (primary)
+LIVE 00:02:05 playing tick=371 action=None sent=0 61 ms
+LIVE 00:02:07 tick=372 decision 0.1 ms (primary)
+LIVE 00:02:07 playing tick=372 action=None sent=0 70 ms
+LIVE 00:02:09 tick=373 decision 0.1 ms (primary)
+LIVE 00:02:09 playing tick=373 action=None sent=0 70 ms
+LIVE 00:02:11 tick=374 decision 0.1 ms (primary)
+LIVE 00:02:11 playing tick=374 action=None sent=0 103 ms
+LIVE 00:02:13 tick=375 decision 0.1 ms (primary)
+LIVE 00:02:13 playing tick=375 action=None sent=0 150 ms
+LIVE 00:02:15 tick=376 decision 0.2 ms (primary)
+LIVE 00:02:15 playing tick=376 action=None sent=0 70 ms
+LIVE 00:02:17 tick=377 cancel 8587 -> 200 
+LIVE 00:02:17 tick=377 decision 64.4 ms (primary)
+LIVE 00:02:17 playing tick=377 action=None sent=1 148 ms
+LIVE 00:02:19 tick=378 cancel 8594 -> 200 
+LIVE 00:02:19 tick=378 decision 61.7 ms (primary)
+LIVE 00:02:19 playing tick=378 action=None sent=1 152 ms
+LIVE 00:02:21 tick=379 cancel 8605 -> 200 
+LIVE 00:02:21 tick=379 decision 60.0 ms (primary)
+LIVE 00:02:21 playing tick=379 action=None sent=1 129 ms
+LIVE 00:02:23 tick=380 decision 0.1 ms (primary)
+LIVE 00:02:23 playing tick=380 action=None sent=0 130 ms
+LIVE 00:02:25 tick=381 decision 0.1 ms (primary)
+LIVE 00:02:25 playing tick=381 action=None sent=0 96 ms
+LIVE 00:02:28 tick=382 decision 0.1 ms (primary)
+LIVE 00:02:28 playing tick=382 action=None sent=0 222 ms
+LIVE 00:02:29 tick=383 decision 0.1 ms (primary)
+LIVE 00:02:29 playing tick=383 action=None sent=0 87 ms
+LIVE 00:02:31 tick=384 decision 0.1 ms (primary)
+LIVE 00:02:31 playing tick=384 action=None sent=0 94 ms
+LIVE 00:02:33 tick=385 decision 0.1 ms (primary)
+LIVE 00:02:33 playing tick=385 action=None sent=0 107 ms
+LIVE 00:02:35 tick=386 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 9, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:02:35 tick=386 decision 62.1 ms (primary)
+LIVE 00:02:35 playing tick=386 action=None sent=1 151 ms
+LIVE 00:02:37 tick=387 decision 0.1 ms (primary)
+LIVE 00:02:37 playing tick=387 action=None sent=0 113 ms
+LIVE 00:02:39 tick=388 decision 0.1 ms (primary)
+LIVE 00:02:39 playing tick=388 action=None sent=0 79 ms
+LIVE 00:02:42 tick=389 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 28, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:02:42 tick=389 decision 767.0 ms (primary)
+LIVE 00:02:42 playing tick=389 action=None sent=1 1106 ms
+LIVE 00:02:43 tick=390 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 11, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:02:43 tick=390 decision 74.8 ms (primary)
+LIVE 00:02:43 playing tick=390 action=None sent=1 167 ms
+LIVE 00:02:45 tick=391 decision 0.1 ms (primary)
+LIVE 00:02:45 playing tick=391 action=None sent=0 89 ms
+LIVE 00:02:47 tick=392 decision 0.2 ms (primary)
+LIVE 00:02:47 playing tick=392 action=None sent=0 92 ms
+LIVE 00:02:49 tick=393 decision 0.1 ms (primary)
+LIVE 00:02:49 playing tick=393 action=None sent=0 72 ms
+LIVE 00:02:51 tick=394 decision 0.1 ms (primary)
+LIVE 00:02:51 playing tick=394 action=None sent=0 86 ms
+LIVE 00:02:53 tick=395 decision 0.1 ms (primary)
+LIVE 00:02:53 playing tick=395 action=None sent=0 94 ms
+LIVE 00:02:55 tick=396 decision 0.1 ms (primary)
+LIVE 00:02:55 playing tick=396 action=None sent=0 143 ms
+LIVE 00:02:57 tick=397 decision 0.1 ms (primary)
+LIVE 00:02:57 playing tick=397 action=None sent=0 99 ms
+LIVE 00:02:59 tick=398 decision 0.1 ms (primary)
+LIVE 00:02:59 playing tick=398 action=None sent=0 115 ms
+LIVE 00:03:01 tick=399 decision 0.2 ms (primary)
+LIVE 00:03:01 playing tick=399 action=None sent=0 88 ms
+LIVE 00:03:03 tick=400 decision 0.3 ms (primary)
+LIVE 00:03:03 playing tick=400 action=None sent=0 159 ms
+LIVE 00:03:05 tick=401 decision 0.2 ms (primary)
+LIVE 00:03:05 playing tick=401 action=None sent=0 78 ms
+LIVE 00:03:07 tick=402 decision 0.3 ms (primary)
+LIVE 00:03:07 playing tick=402 action=None sent=0 205 ms
+LIVE 00:03:09 tick=403 decision 0.1 ms (primary)
+LIVE 00:03:09 playing tick=403 action=None sent=0 140 ms
+LIVE 00:03:11 tick=404 decision 0.1 ms (primary)
+LIVE 00:03:11 playing tick=404 action=None sent=0 78 ms
+LIVE 00:03:13 tick=405 decision 0.1 ms (primary)
+LIVE 00:03:13 playing tick=405 action=None sent=0 84 ms
+LIVE 00:03:15 tick=406 decision 0.1 ms (primary)
+LIVE 00:03:15 playing tick=406 action=None sent=0 110 ms
+LIVE 00:03:17 tick=407 decision 0.1 ms (primary)
+LIVE 00:03:17 playing tick=407 action=None sent=0 86 ms
+LIVE 00:03:19 tick=408 decision 0.2 ms (primary)
+LIVE 00:03:19 playing tick=408 action=None sent=0 117 ms
+LIVE 00:03:21 tick=409 decision 0.2 ms (primary)
+LIVE 00:03:21 playing tick=409 action=None sent=0 487 ms
+LIVE 00:03:23 tick=410 decision 0.1 ms (primary)
+LIVE 00:03:23 playing tick=410 action=None sent=0 86 ms
+LIVE 00:03:25 tick=411 decision 0.1 ms (primary)
+LIVE 00:03:25 playing tick=411 action=None sent=0 79 ms
+LIVE 00:03:27 tick=412 decision 0.2 ms (primary)
+LIVE 00:03:27 playing tick=412 action=None sent=0 101 ms
+LIVE 00:03:29 tick=413 decision 0.1 ms (primary)
+LIVE 00:03:29 playing tick=413 action=None sent=0 89 ms
+LIVE 00:03:31 tick=414 decision 0.1 ms (primary)
+LIVE 00:03:31 playing tick=414 action=None sent=0 84 ms
+LIVE 00:03:33 tick=415 decision 0.2 ms (primary)
+LIVE 00:03:33 playing tick=415 action=None sent=0 93 ms
+LIVE 00:03:36 tick=416 decision 0.1 ms (primary)
+LIVE 00:03:36 playing tick=416 action=None sent=0 368 ms
+LIVE 00:03:38 tick=417 price store=Outpost 24 43 -> 200 
+LIVE 00:03:38 tick=417 decision 68.9 ms (primary)
+LIVE 00:03:38 playing tick=417 action=None sent=1 155 ms
+LIVE 00:03:39 tick=418 price store=Outpost 24 42 -> 200 
+LIVE 00:03:39 tick=418 decision 57.0 ms (primary)
+LIVE 00:03:39 playing tick=418 action=None sent=1 152 ms
+LIVE 00:03:41 tick=419 price store=Outpost 24 43 -> 200 
+LIVE 00:03:41 tick=419 decision 58.5 ms (primary)
+LIVE 00:03:41 playing tick=419 action=None sent=1 150 ms
+LIVE 00:03:43 tick=420 decision 0.1 ms (primary)
+LIVE 00:03:43 playing tick=420 action=None sent=0 92 ms
+LIVE 00:03:45 tick=421 decision 0.1 ms (primary)
+LIVE 00:03:45 playing tick=421 action=None sent=0 92 ms
+LIVE 00:03:47 tick=422 decision 0.2 ms (primary)
+LIVE 00:03:47 playing tick=422 action=None sent=0 97 ms
+LIVE 00:03:49 tick=423 decision 0.6 ms (primary)
+LIVE 00:03:49 playing tick=423 action=None sent=0 173 ms
+LIVE 00:03:51 tick=424 decision 0.3 ms (primary)
+LIVE 00:03:51 playing tick=424 action=None sent=0 151 ms
+LIVE 00:03:53 tick=425 decision 0.3 ms (primary)
+LIVE 00:03:53 playing tick=425 action=None sent=0 82 ms
+LIVE 00:03:55 tick=426 decision 0.2 ms (primary)
+LIVE 00:03:55 playing tick=426 action=None sent=0 94 ms
+LIVE 00:03:57 tick=427 decision 0.3 ms (primary)
+LIVE 00:03:57 playing tick=427 action=None sent=0 89 ms
+LIVE 00:03:59 tick=428 decision 0.2 ms (primary)
+LIVE 00:03:59 playing tick=428 action=None sent=0 80 ms
+LIVE 00:04:01 tick=429 decision 0.1 ms (primary)
+LIVE 00:04:01 playing tick=429 action=None sent=0 61 ms
+LIVE 00:04:03 tick=430 decision 0.4 ms (primary)
+LIVE 00:04:03 playing tick=430 action=None sent=0 131 ms
+LIVE 00:04:05 tick=431 decision 0.3 ms (primary)
+LIVE 00:04:05 playing tick=431 action=None sent=0 219 ms
+LIVE 00:04:07 tick=432 decision 0.3 ms (primary)
+LIVE 00:04:07 playing tick=432 action=None sent=0 65 ms
+LIVE 00:04:09 tick=433 decision 0.1 ms (primary)
+LIVE 00:04:09 playing tick=433 action=None sent=0 76 ms
+LIVE 00:04:11 tick=434 decision 0.1 ms (primary)
+LIVE 00:04:11 playing tick=434 action=None sent=0 86 ms
+LIVE 00:04:13 tick=435 cancel 9042 -> 200 
+LIVE 00:04:13 tick=435 decision 60.8 ms (primary)
+LIVE 00:04:13 playing tick=435 action=None sent=1 154 ms
+LIVE 00:04:15 tick=436 decision 0.3 ms (primary)
+LIVE 00:04:15 playing tick=436 action=None sent=0 106 ms
+LIVE 00:04:17 tick=437 decision 0.2 ms (primary)
+LIVE 00:04:17 playing tick=437 action=None sent=0 112 ms
+LIVE 00:04:19 tick=438 cancel 9070 -> 200 
+LIVE 00:04:19 tick=438 decision 148.5 ms (primary)
+LIVE 00:04:19 playing tick=438 action=None sent=1 304 ms
+LIVE 00:04:21 tick=439 cancel 9078 -> 200 
+LIVE 00:04:21 tick=439 decision 65.6 ms (primary)
+LIVE 00:04:21 playing tick=439 action=None sent=1 156 ms
+LIVE 00:04:23 tick=440 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 20, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:04:23 tick=440 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 9, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:04:23 tick=440 decision 140.5 ms (primary)
+LIVE 00:04:23 playing tick=440 action=None sent=2 224 ms
+LIVE 00:04:25 tick=441 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 17, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:04:25 tick=441 decision 64.2 ms (primary)
+LIVE 00:04:25 playing tick=441 action=None sent=1 164 ms
+LIVE 00:04:27 tick=442 decision 0.1 ms (primary)
+LIVE 00:04:27 playing tick=442 action=None sent=0 87 ms
+LIVE 00:04:29 tick=443 decision 0.1 ms (primary)
+LIVE 00:04:29 playing tick=443 action=None sent=0 82 ms
+LIVE 00:04:31 tick=444 decision 0.1 ms (primary)
+LIVE 00:04:31 playing tick=444 action=None sent=0 142 ms
+LIVE 00:04:33 tick=445 price store=Outpost 24 42 -> 200 
+LIVE 00:04:33 tick=445 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 4, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 00:04:33 tick=445 decision 307.0 ms (primary)
+LIVE 00:04:33 playing tick=445 action=None sent=2 480 ms
+LIVE 00:04:35 tick=446 decision 0.2 ms (primary)
+LIVE 00:04:35 playing tick=446 action=None sent=0 122 ms
+LIVE 00:04:37 tick=447 decision 0.1 ms (primary)
+LIVE 00:04:37 playing tick=447 action=None sent=0 86 ms
+LIVE 00:04:39 tick=448 decision 0.1 ms (primary)
+LIVE 00:04:39 playing tick=448 action=None sent=0 101 ms
+LIVE 00:04:41 tick=449 decision 0.1 ms (primary)
+LIVE 00:04:41 playing tick=449 action=None sent=0 102 ms
+LIVE 00:04:43 tick=450 decision 0.1 ms (primary)
+LIVE 00:04:43 playing tick=450 action=None sent=0 82 ms
+LIVE 00:04:45 tick=451 decision 0.1 ms (primary)
+LIVE 00:04:45 playing tick=451 action=None sent=0 94 ms
+LIVE 00:04:47 tick=452 decision 0.2 ms (primary)
+LIVE 00:04:47 playing tick=452 action=None sent=0 102 ms
+LIVE 00:04:49 tick=453 decision 0.1 ms (primary)
+LIVE 00:04:49 playing tick=453 action=None sent=0 99 ms
+LIVE 00:04:51 tick=454 decision 0.1 ms (primary)
+LIVE 00:04:51 playing tick=454 action=None sent=0 89 ms
+LIVE 00:04:53 tick=455 decision 0.1 ms (primary)
+LIVE 00:04:53 playing tick=455 action=None sent=0 95 ms
+LIVE 00:04:55 tick=456 decision 0.2 ms (primary)
+LIVE 00:04:55 playing tick=456 action=None sent=0 87 ms
+LIVE 00:04:57 tick=457 price store=Outpost 24 43 -> 200 
+LIVE 00:04:57 tick=457 decision 63.9 ms (primary)
+LIVE 00:04:57 playing tick=457 action=None sent=1 146 ms
+LIVE 00:04:59 tick=458 decision 0.1 ms (primary)
+LIVE 00:04:59 playing tick=458 action=None sent=0 94 ms
+LIVE 00:05:01 tick=459 decision 0.3 ms (primary)
+LIVE 00:05:01 playing tick=459 action=None sent=0 106 ms
+LIVE 00:05:04 tick=460 decision 0.2 ms (primary)
+LIVE 00:05:04 playing tick=460 action=None sent=0 102 ms
+LIVE 00:05:05 tick=461 decision 0.1 ms (primary)
+LIVE 00:05:05 playing tick=461 action=None sent=0 66 ms
+LIVE 00:05:07 tick=462 decision 0.1 ms (primary)
+LIVE 00:05:07 playing tick=462 action=None sent=0 70 ms
+LIVE 00:05:09 tick=463 decision 0.1 ms (primary)
+LIVE 00:05:09 playing tick=463 action=None sent=0 69 ms
+LIVE 00:05:11 tick=464 decision 0.1 ms (primary)
+LIVE 00:05:11 playing tick=464 action=None sent=0 67 ms
+LIVE 00:05:13 tick=465 decision 0.1 ms (primary)
+LIVE 00:05:13 playing tick=465 action=None sent=0 75 ms
+LIVE 00:05:16 tick=466 decision 0.2 ms (primary)
+LIVE 00:05:16 playing tick=466 action=None sent=0 410 ms
+LIVE 00:05:17 tick=467 decision 0.1 ms (primary)
+LIVE 00:05:17 playing tick=467 action=None sent=0 92 ms
+LIVE 00:05:19 tick=468 decision 0.1 ms (primary)
+LIVE 00:05:19 playing tick=468 action=None sent=0 79 ms
+LIVE 00:05:21 tick=469 decision 0.1 ms (primary)
+LIVE 00:05:21 playing tick=469 action=None sent=0 75 ms
+LIVE 00:05:23 tick=470 decision 0.3 ms (primary)
+LIVE 00:05:23 playing tick=470 action=None sent=0 83 ms
+LIVE 00:05:25 tick=471 decision 0.1 ms (primary)
+LIVE 00:05:25 playing tick=471 action=None sent=0 88 ms
+LIVE 00:05:27 tick=472 decision 0.1 ms (primary)
+LIVE 00:05:27 playing tick=472 action=None sent=0 83 ms
+LIVE 00:05:29 tick=473 decision 0.1 ms (primary)
+LIVE 00:05:29 playing tick=473 action=None sent=0 144 ms
+LIVE 00:05:31 tick=474 decision 0.1 ms (primary)
+LIVE 00:05:31 playing tick=474 action=None sent=0 160 ms
+LIVE 00:05:33 tick=475 decision 0.1 ms (primary)
+LIVE 00:05:33 playing tick=475 action=None sent=0 83 ms
+LIVE 00:05:35 tick=476 decision 0.1 ms (primary)
+LIVE 00:05:35 playing tick=476 action=None sent=0 92 ms
+LIVE 00:05:37 tick=477 decision 0.1 ms (primary)
+LIVE 00:05:37 playing tick=477 action=None sent=0 105 ms
+LIVE 00:05:39 tick=478 decision 0.1 ms (primary)
+LIVE 00:05:39 playing tick=478 action=None sent=0 81 ms
+LIVE 00:05:41 tick=479 decision 0.1 ms (primary)
+LIVE 00:05:41 playing tick=479 action=None sent=0 78 ms
+LIVE 00:05:43 tick=480 decision 0.1 ms (primary)
+LIVE 00:05:43 playing tick=480 action=None sent=0 116 ms
+LIVE 00:05:45 tick=481 decision 0.1 ms (primary)
+LIVE 00:05:45 playing tick=481 action=None sent=0 164 ms
+LIVE 00:05:47 tick=482 decision 0.1 ms (primary)
+LIVE 00:05:47 playing tick=482 action=None sent=0 91 ms
+LIVE 00:05:49 tick=483 decision 0.1 ms (primary)
+LIVE 00:05:49 playing tick=483 action=None sent=0 94 ms
+LIVE 00:05:51 tick=484 decision 0.1 ms (primary)
+LIVE 00:05:51 playing tick=484 action=None sent=0 88 ms
+LIVE 00:05:53 tick=485 decision 0.0 ms (primary)
+LIVE 00:05:53 playing tick=485 action=None sent=0 68 ms
+LIVE 00:05:55 tick=486 decision 0.2 ms (primary)
+LIVE 00:05:55 playing tick=486 action=None sent=0 94 ms
+LIVE 00:05:57 tick=487 decision 0.1 ms (primary)
+LIVE 00:05:57 playing tick=487 action=None sent=0 154 ms
+LIVE 00:06:00 tick=488 decision 0.1 ms (primary)
+LIVE 00:06:00 playing tick=488 action=None sent=0 59 ms
+LIVE 00:06:01 tick=489 cancel 9394 -> 200 
+LIVE 00:06:01 tick=489 cancel 9395 -> 200 
+LIVE 00:06:01 tick=489 decision 176.5 ms (primary)
+LIVE 00:06:01 playing tick=489 action=None sent=2 255 ms
+LIVE 00:06:03 tick=490 cancel 9407 -> 200 
+LIVE 00:06:03 tick=490 price store=Outpost 24 42 -> 200 
+LIVE 00:06:03 tick=490 decision 129.0 ms (primary)
+LIVE 00:06:03 playing tick=490 action=None sent=2 196 ms
+LIVE 00:06:05 tick=491 decision 0.1 ms (primary)
+LIVE 00:06:05 playing tick=491 action=None sent=0 88 ms
+LIVE 00:06:07 tick=492 decision 0.1 ms (primary)
+LIVE 00:06:07 playing tick=492 action=None sent=0 94 ms
+LIVE 00:06:09 tick=493 decision 0.0 ms (primary)
+LIVE 00:06:09 playing tick=493 action=None sent=0 75 ms
+LIVE 00:06:11 tick=494 cancel 9438 -> 200 
+LIVE 00:06:11 tick=494 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 36, 'offeredPrice': 21, 'durationTicks': 7} -> 200 
+LIVE 00:06:12 tick=494 contract {'supplierId': 3, 'storeId': 39, 'quantityPerTick': 9, 'offeredPrice': 21, 'durationTicks': 7} -> 200 
+LIVE 00:06:12 tick=494 decision 987.0 ms (primary)
+LIVE 00:06:12 playing tick=494 action=None sent=3 1095 ms
+LIVE 00:06:13 tick=495 contract {'supplierId': 3, 'storeId': 24, 'quantityPerTick': 5, 'offeredPrice': 21, 'durationTicks': 6} -> 200 
+LIVE 00:06:13 tick=495 decision 139.9 ms (primary)
+LIVE 00:06:13 playing tick=495 action=None sent=1 315 ms
+LIVE 00:06:15 tick=496 decision 0.0 ms (primary)
+LIVE 00:06:15 playing tick=496 action=None sent=0 90 ms
+LIVE 00:06:17 tick=497 decision 0.0 ms (primary)
+LIVE 00:06:17 playing tick=497 action=None sent=0 67 ms
+LIVE 00:06:19 tick=498 decision 0.0 ms (primary)
+LIVE 00:06:19 playing tick=498 action=None sent=0 66 ms
+LIVE 00:06:21 tick=499 price store=Outpost 24 39 -> 200 
+LIVE 00:06:21 tick=499 decision 67.5 ms (primary)
+LIVE 00:06:21 playing tick=499 action=None sent=1 136 ms
+LIVE 00:06:23 done outcome=finished decisions=987 errors=0 summary=runs/live/20261205T213924Z-queue_jumper-Q_Jumper-r1/summary.md
