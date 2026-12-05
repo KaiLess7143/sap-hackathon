@@ -187,3 +187,4 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 21:55 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] still running (5 min)
 22:03 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] still running (13 min)
 22:06 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] run end queued in 939s, CU 0.33
+22:06 EET | - | [spicerush-runner-0] session stop (exit), 15.8 min, CU spent ~0.33
