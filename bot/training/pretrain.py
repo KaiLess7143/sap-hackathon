@@ -14,6 +14,7 @@ from .env import ActionSpaceSizes, SpiceRushEnv, AUCTION
 from .expert import expert_action
 from .policy import AUCTION_HEADS, PLAYING_HEADS, SpiceRushPolicy
 from .simulator.heuristic_bot import HeuristicBot, VARIED_CONFIGS
+from .simulator.strong_bot import StrongBot
 from .simulator.map_loader import load_map
 from .simulator.rules import GameRules
 
@@ -25,7 +26,11 @@ def collect_examples(config: dict, episodes: int, seed: int):
     observations, auction_labels, playing_labels, phases, owned_counts = [], [], [], [], []
     worths = []
     for ep in range(episodes):
-        opponents = [HeuristicBot(i + 1, rng.choice(VARIED_CONFIGS))
+        demonstration_rivals = game.get("demonstration_rivals")
+        if demonstration_rivals and len(demonstration_rivals) != game["num_opponents"]:
+            raise ValueError("demonstration_rivals must have one entry per opponent")
+        opponents = [StrongBot(i + 1) if demonstration_rivals and demonstration_rivals[i] == "strong"
+                     else HeuristicBot(i + 1, rng.choice(VARIED_CONFIGS))
                      for i in range(game["num_opponents"])]
         env = SpiceRushEnv(game_map, opponents, game["starting_balance"],
                            game["playing_ticks"], seed=rng.randrange(1 << 30),

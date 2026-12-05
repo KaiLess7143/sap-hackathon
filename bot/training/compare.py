@@ -7,7 +7,7 @@ import random
 import torch
 
 from .checkpoint import validate_checkpoint
-from .env import ActionSpaceSizes, apply_playing_action, bid_from_auction_action, encode_observation
+from .env import ActionSpaceSizes, MAX_RIVALS, apply_playing_action, bid_from_auction_action, encode_observation
 from .expert import expert_action
 from .policy import SpiceRushPolicy, sample_action
 from .simulator.engine import AUCTION, PLAYING, Engine
@@ -15,6 +15,11 @@ from .simulator.heuristic_bot import HeuristicBot, VARIED_CONFIGS
 from .simulator.map_loader import load_map
 from .simulator.rules import GameRules
 from .simulator.strong_bot import StrongBot
+from .simulator.rival_styles import STYLES
+
+DEFAULT_TEN_PLAYER_RIVALS = ["strong", "strong", "high_bidder", "price_cutter",
+                             "supplier_hoarder", "multi_supplier", "style_switcher",
+                             "sloppy", "heuristic"]
 
 
 class PolicyBot:
@@ -54,11 +59,22 @@ class ExpertBot:
 
 
 def run_episode(game_map, game_cfg: dict, seed: int, rival_configs: list,
-                learner, strong_rivals: int = 0) -> tuple[float, int, bool]:
+                learner, strong_rivals: int = 0,
+                rival_styles: list[str] | None = None,
+                learner_seat: int = 0) -> tuple[float, int, bool]:
+    if len(rival_configs) < 9:
+        raise ValueError("strategic simulations require at least ten player teams")
     rng = random.Random(seed)
-    opponents = [StrongBot(i + 1) if i < strong_rivals else HeuristicBot(i + 1, cfg)
-                 for i, cfg in enumerate(rival_configs)]
-    engine = Engine(game_map, list(range(len(opponents) + 1)),
+    team_ids = list(range(len(rival_configs) + 1))
+    if learner_seat not in team_ids:
+        raise ValueError("learner_seat must be a team ID in the game")
+    opponent_ids = [team_id for team_id in team_ids if team_id != learner_seat]
+    learner.team_id = learner_seat
+    opponents = [(HeuristicBot(team_id, cfg) if rival_styles and rival_styles[i] == "heuristic" else
+                  STYLES[rival_styles[i]](team_id) if rival_styles else
+                  StrongBot(team_id) if i < strong_rivals else HeuristicBot(team_id, cfg))
+                 for i, (team_id, cfg) in enumerate(zip(opponent_ids, rival_configs))]
+    engine = Engine(game_map, team_ids,
                     starting_balance=game_cfg["starting_balance"],
                     playing_ticks=game_cfg["playing_ticks"], rng=rng,
                     rules=GameRules(**game_cfg.get("rules", {})))
@@ -86,9 +102,9 @@ def run_episode(game_map, game_cfg: dict, seed: int, rival_configs: list,
         for controller in order:
             controller.act_playing(engine)
         engine.step_tick()
-    worth = engine.net_worth(0)
-    rank = 1 + sum(engine.net_worth(t) >= worth for t in engine.teams if t != 0)
-    return worth, rank, engine.classification(0) is None
+    worth = engine.net_worth(learner_seat)
+    rank = 1 + sum(engine.net_worth(t) >= worth for t in engine.teams if t != learner_seat)
+    return worth, rank, engine.classification(learner_seat) is None
 
 
 def main() -> None:
@@ -97,7 +113,11 @@ def main() -> None:
     parser.add_argument("--episodes", type=int, default=20)
     parser.add_argument("--seed", type=int, default=20261206)
     parser.add_argument("--policy-only", action="store_true")
-    parser.add_argument("--strong-rivals", type=int, default=0, choices=range(4))
+    parser.add_argument("--num-opponents", type=int, default=9)
+    parser.add_argument("--strong-rivals", type=int, default=None)
+    parser.add_argument("--rivals", help="Comma-separated named rival styles, e.g. high_bidder,price_cutter,supplier_hoarder")
+    parser.add_argument("--candidates", default="RL,discrete_expert,strong_direct",
+                        help="Comma-separated learner candidates; names include RL, discrete_expert and rival styles")
     args = parser.parse_args()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     state = torch.load(args.checkpoint, map_location=device)
@@ -109,21 +129,42 @@ def main() -> None:
     policy = SpiceRushPolicy(sizes).to(device)
     policy.load_state_dict(state["policy"])
     policy.eval()
-    candidates = (("RL", lambda: PolicyBot(0, policy, device)),
-                  ("discrete_expert", lambda: ExpertBot(0)),
-                  ("strong_direct", lambda: StrongBot(0)))
-    for label, factory in candidates[:1] if args.policy_only else candidates:
+    if args.num_opponents < 9:
+        parser.error("evaluations require at least 9 opponents (10 players total)")
+    if args.num_opponents > MAX_RIVALS:
+        parser.error(f"observation supports at most {MAX_RIVALS} opponents")
+    if args.strong_rivals is not None and not 0 <= args.strong_rivals <= args.num_opponents:
+        parser.error("--strong-rivals must be between 0 and --num-opponents")
+    if args.rivals and args.strong_rivals is not None:
+        parser.error("use --rivals or --strong-rivals, not both")
+    rival_styles = (args.rivals.split(",") if args.rivals else
+                    None if args.strong_rivals is not None else
+                    [DEFAULT_TEN_PLAYER_RIVALS[i % len(DEFAULT_TEN_PLAYER_RIVALS)]
+                     for i in range(args.num_opponents)])
+    if rival_styles and (len(rival_styles) != args.num_opponents or
+                         any(name not in STYLES and name != "heuristic" for name in rival_styles)):
+        parser.error("--rivals needs one name per opponent from: heuristic, " + ", ".join(STYLES))
+    candidate_names = ["RL"] if args.policy_only else args.candidates.split(",")
+    candidates = {"RL": lambda: PolicyBot(0, policy, device),
+                  "discrete_expert": lambda: ExpertBot(0),
+                  "strong_direct": lambda: StrongBot(0)}
+    candidates.update({name: (lambda style=style: style(0)) for name, style in STYLES.items()})
+    if any(name not in candidates for name in candidate_names):
+        parser.error("unknown candidate; choose from " + ", ".join(candidates))
+    for label in candidate_names:
+        factory = candidates[label]
         results = []
         for ep in range(args.episodes):
             opponent_rng = random.Random(args.seed + ep)
-            configs = [opponent_rng.choice(VARIED_CONFIGS) for _ in range(3)]
+            configs = [opponent_rng.choice(VARIED_CONFIGS) for _ in range(args.num_opponents)]
             torch.manual_seed(args.seed + ep)
-            results.append(run_episode(game_map, game_cfg, args.seed + ep, configs, factory(),
-                                       args.strong_rivals))
+            results.append(run_episode(game_map, game_cfg, args.seed + ep, configs,
+                                       factory(), args.strong_rivals or 0, rival_styles,
+                                       learner_seat=ep % (args.num_opponents + 1)))
         mean_worth = sum(r[0] for r in results) / len(results)
         mean_rank = sum(r[1] for r in results) / len(results)
         qualified = sum(r[2] for r in results)
-        print(f"{label}: mean net worth {mean_worth:.1f}, mean rank {mean_rank:.2f}/4, "
+        print(f"{label}: mean net worth {mean_worth:.1f}, mean rank {mean_rank:.2f}/{args.num_opponents + 1}, "
               f"qualified {qualified}/{len(results)}")
 
 

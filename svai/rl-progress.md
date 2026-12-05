@@ -44,6 +44,49 @@ testul cu adversari eterogeni.
 
 Planul detaliat pentru mai mulți agenți este în `svai/plan-antrenare-agenti.md`.
 
+## Actualizare 15:14 — minimum zece jucători
+
+Utilizatorul a cerut ca toate simulările strategice de acum înainte să aibă
+minimum zece jucători. Evaluatorul respinge mai puțin de nouă adversari și
+folosește implicit nouă stiluri amestecate: 2 StrongBot, high bidder, price
+cutter, supplier hoarder, multi-supplier, style switcher, sloppy bidder și o
+euristică. Candidatul ocupă pe rând fiecare dintre cele 10 locuri. Am extins memoria de la șapte la
+15 rivali, deci observația este versiunea 4 și checkpointurile v3 trebuie
+reantrenate pentru intrarea nouă. Am adăugat o configurație cu nouă adversari
+pentru demonstrații și pentru PPO. Rezultatele mai sus sunt istorice, din
+lobby de patru, și nu le compar direct cu următorul tabel.
+
+Am rulat un smoke test pentru cele șapte stiluri pe cinci seeduri cu zece
+jucători și testul automat le verifică pe un seed: toate termină jocul și
+scorurile diferă. High bidder cheltuiește adesea prea mult la licitație;
+acesta este un stres util, nu o strategie finală. Primele 500 de demonstrații
+pentru v4 (trei StrongBot și șase euristici ca rivali, zece jucători total)
+au avut mean net worth 137.877. Asta este media expertului din datele de
+antrenare, nu rezultatul modelului v4 pe holdout.
+Preantrenarea v4 s-a terminat după 50 de epoci; lossul de imitare a ajuns la
+0,2539. Checkpointul este
+`bot/training/checkpoints/expert_pretrain_v4_ten.pt`. Evaluarea de 50 de
+seeduri cu lobby de zece jucători este în curs. Un loss mic arată că modelul
+imită deciziile expertului din date, nu că obține un scor bun în jocuri noi.
+
+Evaluarea v4 pe 50 seeduri noi (`20261260`–`20261309`) cu zece jucători,
+locul candidatului rotit și adversari amestecați: RL v4 **86.185**, rang
+**5,70/10**, 21/50 calificări; expertul discret vechi **88.664**, rang
+5,48/10, 21/50; StrongBot direct **82.132**, rang 6,24/10, 21/50. Am încercat
+un fallback spre magazine cu o zonă: expertul direct a ajuns la 50/50
+calificări, dar numai 76.556 net worth. Explicația probabilă este că 225 de
+unități/tick plătite înainte de livrare sunt prea multe pentru cererea unui
+magazin cu o singură zonă.
+
+Am rulat `python -m bot.training.sweep_ten --episodes 12 --seed 20261300`,
+48 combinații de preț/cantitate/plafon de licitație, toate cu zece jucători.
+Combinația cu cel mai bun scor dintre cele care s-au calificat 12/12:
+`AdaptiveBot(price=44, quantity=100, multi_bid_cap=30000,
+single_bid_cap=2000)`: mean net worth **205.768**, rang **1,42/10**.
+Acesta este un rezultat de căutare pe 12 seeduri, deci există risc de
+supraadaptare. Urmează confirmarea pe 50 de seeduri noi și imitarea variantei
+discrete a acestui expert.
+
 ## Obiectiv
 
 Construim o strategie cu scor și clasament cât mai bune în jocul real.

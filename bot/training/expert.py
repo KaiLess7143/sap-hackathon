@@ -12,19 +12,28 @@ def expert_action(engine: Engine, team_id: int = 0) -> dict:
             sum(engine.map.zones[z].population for z in engine.map.stores[a.store_id].zone_ids),
             len(engine.map.stores[a.store_id].zone_ids)), reverse=True)
         sid = candidates[0].store_id
+        remaining_multi = sum(engine.store_owner[s.id] == -1 and len(s.zone_ids) >= 2
+                              for s in engine.map.stores)
+        # In a crowded lobby, waiting for only the few overlapping stores can
+        # leave us with no shop. Start buying a one-zone fallback once those
+        # opportunities have become scarce relative to the roster.
+        allow_single_zone = remaining_multi < max(2, len(engine.teams) // 3)
         for auction in candidates:
             store = engine.map.stores[auction.store_id]
-            if len(store.zone_ids) < 2 or len(team.owned_stores) >= engine.max_stores_per_team:
+            if (len(store.zone_ids) < 2 and not allow_single_zone) or len(team.owned_stores) >= engine.max_stores_per_team:
                 continue
             if auction.high_bid and auction.high_bid.team_id == team_id:
                 continue
             minimum = auction.high_bid.amount + 1 if auction.high_bid else 1
+            ceiling = 30_000 if len(store.zone_ids) >= 2 else 8_000
             if minimum > min(team.balance - int(engine.starting_balance * .20),
-                             engine.rules.auction_max_bid, 30_000):
+                             engine.rules.auction_max_bid, ceiling):
                 continue
             # The legal minimum is applied by bid_from_auction_action. Aim for
             # a cheap first bid; increase automatically if a rival leads.
-            bucket = min(range(len(BID_BUCKETS)), key=lambda i:
+            legal_buckets = [i for i, fraction in enumerate(BID_BUCKETS)
+                             if fraction * team.balance <= ceiling]
+            bucket = min(legal_buckets, key=lambda i:
                          abs(BID_BUCKETS[i] * team.balance - max(1_000, minimum)))
             return {"auction_store": auction.store_id, "participate": 1,
                     "bid_bucket": bucket}

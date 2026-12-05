@@ -12,6 +12,12 @@ clasamentului și calificării, apoi o verificăm pe serverul oficial. Un model
 RL care a făcut multe updateuri nu este automat un candidat bun: trebuie să
 bată alternativele măsurate.
 
+**Regulă nouă de la utilizator:** de acum toate meciurile de evaluare și
+antrenare strategică au minimum **10 jucători** (candidatul + cel puțin nouă
+adversari). Testele unitare mici pentru reguli rămân scenarii tehnice, nu
+rezultate de performanță. Rezultatele vechi cu patru jucători rămân în jurnal
+ca istoric și nu sunt comparate direct cu rezultatele noi.
+
 „Personalitate” în acest plan înseamnă o politică de decizie diferită:
 licitație agresivă sau conservatoare, preț mic pentru rating, aprovizionare
 cu premium ca să câștige capacitatea, ori echilibru între profit și risc.
@@ -80,9 +86,10 @@ price cutter și botul de referință oficial ca adversari de holdout.
 4. **Stiluri diferite:** rulez o a doua variantă cu alt amestec de adversari
    și/sau altă agresivitate în acțiuni; construiesc separat boții de stres.
    Fiecare variantă primește un nume, config și rezultate separate.
-5. **Turneu:** finaliștii joacă pe minimum 50 seeduri noi, cu rotația locului
+5. **Turneu:** finaliștii joacă pe minimum 50 seeduri noi cu cel puțin zece
+   jucători, cu rotația locului
    în meci și ordinea acțiunilor amestecată. Rulez atât 1 rival puternic + 2
-   alți rivali, cât și 3 rivali puternici și un grup eterogen. Raportez mean
+   alți rivali, cât și adversari puternici și un grup eterogen. Raportez mean
    net worth, rangul mediu, numărul de calificări și variația scorului.
 6. **Server real:** Patrick pregătește adaptorul HTTP/SSE; eu îl rulez cu
    aceeași configurație pentru model și StrongBot. Dacă modelul nu are un

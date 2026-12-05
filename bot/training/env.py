@@ -34,8 +34,8 @@ from .simulator.map_loader import GameMap
 from .simulator.rules import GameRules, java_round
 
 MAX_STORES, MAX_ZONES, MAX_SUPPLIERS = 24, 8, 7
-OBSERVATION_VERSION = 3
-MAX_RIVALS, RIVAL_FEATURES = 7, 6
+OBSERVATION_VERSION = 4
+MAX_RIVALS, RIVAL_FEATURES = 15, 6
 
 BID_BUCKETS = [0.0, 0.01, 0.03, 0.05, 0.10, 0.20, 0.40]
 PRICE_BUCKETS = [0.20, 0.35, 0.50, 0.65, 0.80, 0.95]
@@ -133,6 +133,8 @@ def encode_observation(engine: Engine, team_id: int) -> list[float]:
     No private rival contract or stock state enters this vector.
     """
     validate_training_map(engine.map, engine.rules)
+    if len(engine.teams) - 1 > MAX_RIVALS:
+        raise ValueError(f"Observation supports at most {MAX_RIVALS} rivals; enlarge and retrain")
     team = engine.teams[team_id]
     scale = max(1, engine.starting_balance)
     obs = [float(engine.phase == p) for p in (LOBBY, AUCTION, PLAYING, FINISHED)]
@@ -201,6 +203,8 @@ class SpiceRushEnv:
                  rules: Optional[GameRules] = None, auction_decision_ms: int = 500):
         self.rules = rules or GameRules()
         validate_training_map(game_map, self.rules)
+        if len(opponents) > MAX_RIVALS:
+            raise ValueError(f"Training supports at most {MAX_RIVALS} opponents; enlarge and retrain")
         if type(auction_decision_ms) is not int or auction_decision_ms <= 0:
             raise ValueError("auction_decision_ms must be positive")
         self.auction_decision_ms = auction_decision_ms

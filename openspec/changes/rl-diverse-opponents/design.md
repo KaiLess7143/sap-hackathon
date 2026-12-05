@@ -8,7 +8,7 @@ available for comparison through the pre-memory evaluator.
 
 PLAYING action order is shuffled with the episode RNG each tick. Evaluation
 uses paired seeds, a conservative rank on ties, seat rotations and at least
-50 episodes for the final comparison. Opponent styles are separate rule bots.
+50 episodes for the final comparison, with at least ten player teams. Opponent styles are separate rule bots.
 We keep some styles out of training to measure generalization.
 
 The Go competition bot stays unchanged until the selected policy passes a
