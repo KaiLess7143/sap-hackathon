@@ -1,0 +1,8 @@
+bot,PPO40,PPO_storefirst100,discrete_expert,multi_supplier,adaptive,heuristic_H4,heuristic_H7
+PPO40,0,29,37,46,49,50,50
+PPO_storefirst100,21,0,40,43,48,49,49
+discrete_expert,13,10,0,39,41,47,47
+multi_supplier,4,7,11,0,27,38,39
+adaptive,1,2,9,23,0,31,33
+heuristic_H4,0,1,3,12,19,0,46
+heuristic_H7,0,1,3,11,17,4,0
