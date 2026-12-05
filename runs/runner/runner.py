@@ -20,6 +20,12 @@ POLL = 30
 EET = timezone(timedelta(hours=2))
 SECRETS = []  # redacted from every log/status/journal/stdout line
 stop_flag = threading.Event()
+GIT_LOCK = threading.RLock()  # serializes git and writes to tracked result files
+ALLOC_LOCK = threading.Lock()  # colab new shares one local state file
+STATE_LOCK = threading.Lock()
+CLAIMED = set()  # request ids being run
+MAX = {"n": 3, "logged": False}  # max concurrent sessions; lowered when the account refuses one
+TL = threading.local()  # TL.tag = session name for journal lines
 ONLY = ""  # --only substring filter on request ids
 
 
@@ -44,6 +50,10 @@ class Unavailable(RuntimeError):
 
 class ProbeFailed(RuntimeError):
     pass
+
+
+class SlotRefused(Unavailable):
+    """An extra (parallel) session was refused: the request is fine, the account limit is reached."""
 
 
 def clean_err(s):
@@ -89,6 +99,11 @@ def git(*args):
 
 
 def sync(msg, paths):
+    with GIT_LOCK:
+        _sync(msg, paths)
+
+
+def _sync(msg, paths):
     """Commit `paths` and push, with pull --rebase retries. Never forces."""
     git("add", "--", *[str(p) for p in paths])
     if git("diff", "--cached", "--quiet").returncode == 0:
@@ -112,17 +127,21 @@ class Journal:
         self.dirty = False
         self.last_push = time.time()
 
-    def line(self, rid, event):
-        if not self.path.exists():
-            self.path.write_text("# Run journal\n\nWritten by runs/runner/runner.py. One line per event.\n\n")
-        with self.path.open("a") as f:
-            f.write(redact(f"{now()} | {rid} | {event}") + "\n")
-        self.dirty = True
+    def line(self, rid, event, tag=None):
+        tag = tag or getattr(TL, "tag", None)
+        if tag:
+            event = f"[{tag}] {event}"
+        with GIT_LOCK:
+            if not self.path.exists():
+                self.path.write_text("# Run journal\n\nWritten by runs/runner/runner.py. One line per event.\n\n")
+            with self.path.open("a") as f:
+                f.write(redact(f"{now()} | {rid} | {event}") + "\n")
+            self.dirty = True
 
     def section(self, md):
-        with self.path.open("a") as f:
+        with GIT_LOCK, self.path.open("a") as f:
             f.write("\n" + redact(md.rstrip()) + "\n\n")
-        self.dirty = True
+            self.dirty = True
 
     def push(self, msg="journal", extra=()):
         if self.dirty or extra:
@@ -177,10 +196,11 @@ def status_state(rid):
 
 
 def pending():
-    git("pull", "--rebase", "--autostash", "-q")
+    with GIT_LOCK:
+        git("pull", "--rebase", "--autostash", "-q")
     reqs = []
     for p in sorted((RUNS / "requests").glob("*.md")):
-        if status_state(p.stem) in TERMINAL:
+        if status_state(p.stem) in TERMINAL or p.stem in CLAIMED:
             continue
         try:
             reqs.append(parse_request(p))
@@ -219,41 +239,33 @@ def pick_runtime(req):
 
 # ---------- colab session ----------
 class Session:
-    def __init__(self):
+    def __init__(self, k):
+        self.k = k
+        self.name = f"{SESSION}-{k}"
         self.runtime = None
         self.hw = None
         self.since = 0
         self.cu0 = None
+        self.busy = False
+        self.allocating = False
+        self.idle_since = time.time()
 
     @property
     def alive(self):
         return self.runtime is not None
 
-    def start(self, runtime):
+    def start(self, runtime, others_live=0):
         self.cu0 = balance()
-        for attempt in range(3):
-            print(f"RUNNER alloc {GPU[runtime]} (timeout {ALLOC_TIMEOUT}s, try {attempt + 1}/3)", flush=True)
-            try:
-                r = colab("new", "-s", SESSION, "--gpu", GPU[runtime], timeout=ALLOC_TIMEOUT)
-                err = clean_err(f"{r.stdout}\n{r.stderr}")[-300:] if r.returncode else ""
-                err = f"colab new failed: {err}" if r.returncode else ""
-            except subprocess.TimeoutExpired:
-                err = f"allocation of {GPU[runtime]} timed out after {ALLOC_TIMEOUT}s (503/no capacity?)"
-            if not err:
-                break
-            colab("stop", "-s", SESSION, timeout=60)  # no half-created session
-            # "precondition failed" is transient: an orphan assignment may still count
-            if "precondition" in err.lower() and attempt < 2 and not stop_flag.is_set():
-                stop_orphans()
-                print(f"RUNNER alloc precondition failed, retry in 60s", flush=True)
-                stop_flag.wait(60)
-                continue
-            raise Unavailable(err)
+        self.allocating = True
+        try:
+            self._alloc(runtime, others_live)
+        finally:
+            self.allocating = False
         self.runtime, self.since = runtime, time.time()
         self.hw = None
         try:
             for attempt in range(2):
-                res = remote({"mode": "probe"}, {}, 120)
+                res = remote(self.name, {"mode": "probe"}, {}, 120)
                 if "hw" in res:
                     self.hw = res["hw"]
                     break
@@ -265,31 +277,54 @@ class Session:
             self.stop("probe failed")
             raise
         hw = self.hw
-        J.line("-", f"session start {runtime} {hw['gpu']} {hw['gpu_mb']}MB vram, {hw['vcpus']} vCPU, {hw['ram_mb']}MB RAM")
-        say("-", f"session start {runtime} {hw['gpu']}")
+        J.line("-", f"session start {runtime} {hw['gpu']} {hw['gpu_mb']}MB vram, {hw['vcpus']} vCPU, {hw['ram_mb']}MB RAM", self.name)
+        say("-", f"session {self.name} start {runtime} {hw['gpu']}")
         if hw["gpu_mb"] < MIN_GPU_MB or hw["ram_mb"] < MIN_RAM_MB:
             self.stop("below minimum hardware")
             raise RuntimeError(f"runtime below minimum (GPU {hw['gpu_mb']} MB, RAM {hw['ram_mb']} MB)")
 
+    def _alloc(self, runtime, others_live):
+        tries = 1 if others_live else 3  # an extra session is refused once; a lone one may retry
+        for attempt in range(tries):
+            print(f"RUNNER alloc {GPU[runtime]} {self.name} (timeout {ALLOC_TIMEOUT}s, try {attempt + 1}/{tries})", flush=True)
+            try:
+                with ALLOC_LOCK:
+                    r = colab("new", "-s", self.name, "--gpu", GPU[runtime], timeout=ALLOC_TIMEOUT)
+                last = (clean_err(f"{r.stdout}\n{r.stderr}").splitlines() or ["?"])[-1][:300]
+                err = f"colab new failed: {last}" if r.returncode else ""
+            except subprocess.TimeoutExpired:
+                err = f"allocation of {GPU[runtime]} timed out after {ALLOC_TIMEOUT}s (503/no capacity?)"
+            if not err:
+                return
+            colab("stop", "-s", self.name, timeout=60)  # no half-created session
+            if others_live:
+                raise SlotRefused(err)
+            # "precondition failed" is transient right after a restart (an orphan may still count)
+            if "precondition" in err.lower() and attempt < tries - 1 and not stop_flag.is_set():
+                print("RUNNER alloc precondition failed, retry in 60s", flush=True)
+                stop_flag.wait(60)
+                continue
+            raise Unavailable(err)
+
     def stop(self, why="done"):
-        if not self.alive and not any(SESSION in l for l in colab("sessions").stdout.splitlines()):
+        if not self.alive and not any(self.name in l for l in colab("sessions").stdout.splitlines()):
             return
-        colab("stop", "-s", SESSION, timeout=120)
+        colab("stop", "-s", self.name, timeout=120)
         spent = None
         if self.cu0 is not None and (b := balance()) is not None:
-            spent = round(self.cu0 - b, 2)
-        J.line("-", f"session stop ({why}), {round((time.time() - self.since) / 60, 1)} min, CU spent {spent}")
-        say("-", f"session stop ({why}) CU {spent}")
+            spent = round(self.cu0 - b, 2)  # approximate: includes other sessions running meanwhile
+        J.line("-", f"session stop ({why}), {round((time.time() - self.since) / 60, 1)} min, CU spent ~{spent}", self.name)
+        say("-", f"session {self.name} stop ({why}) CU ~{spent}")
         self.runtime = None
         J.push("session stop")
 
 
 def stop_orphans():
-    """Stop our own session and orphan ('[?]') assignments left by a killed daemon."""
+    """Startup cleanup: stop every `spicerush-runner*` session and orphan ('[?]') assignments."""
     for l in colab("sessions").stdout.splitlines():
         m = re.match(r"\[([^\]]*)\]\s+(\S+)", l)
-        if m and m.group(1) in (SESSION, "?"):
-            colab("stop", "-s", SESSION if m.group(1) == SESSION else m.group(2), timeout=120)
+        if m and (m.group(1).startswith(SESSION) or m.group(1) == "?"):
+            colab("stop", "-s", m.group(1) if m.group(1) != "?" else m.group(2), timeout=120)
             print(f"RUNNER stopped leftover session {m.group(1)} {m.group(2)}", flush=True)
 
 
@@ -300,19 +335,18 @@ def balance():
 
 def scrub_history():
     """colab logs exec code incl. --env values in its history; blank the tokens there."""
-    h = Path.home() / ".config/colab-cli/history" / f"{SESSION}.jsonl"
-    if h.exists():
+    for h in (Path.home() / ".config/colab-cli/history").glob(f"{SESSION}*.jsonl"):
         s = h.read_text()
         n = redact(s)
         if n != s:
             h.write_text(n)
 
 
-def remote(spec, env, timeout, on_line=None):
+def remote(sname, spec, env, timeout, on_line=None):
     """Run remote.py on the VM; return parsed events. on_line(raw) sees each non-event line."""
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
         f.write(REMOTE.read_text())
-    args = ["colab", "exec", "-s", SESSION, "-f", f.name, "--timeout", "0", "--env", "RUN_SPEC=" + json.dumps(spec)]
+    args = ["colab", "exec", "-s", sname, "-f", f.name, "--timeout", "0", "--env", "RUN_SPEC=" + json.dumps(spec)]
     for k, v in env.items():
         args += ["--env", f"{k}={v}"]
     p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, start_new_session=True)
@@ -328,7 +362,7 @@ def remote(spec, env, timeout, on_line=None):
             l = ""
             if stop_flag.is_set() or time.time() > t_end:
                 p.kill()
-                colab("restart-kernel", "-s", SESSION, timeout=120)
+                colab("restart-kernel", "-s", sname, timeout=120)
                 res["aborted"] = "interrupted" if stop_flag.is_set() else "watchdog"
                 break
             if on_line:
@@ -389,6 +423,11 @@ def test_report(lines):
 
 
 def write_results(req, state, info, lines, secs, cu, extra=""):
+    with GIT_LOCK:
+        return _write_results(req, state, info, lines, secs, cu, extra)
+
+
+def _write_results(req, state, info, lines, secs, cu, extra=""):
     d = RUNS / "results" / req["id"]
     d.mkdir(parents=True, exist_ok=True)
     hw = info.get("hw") or {}
@@ -412,9 +451,9 @@ def write_results(req, state, info, lines, secs, cu, extra=""):
     return d
 
 
-def download(remote_path, local_path):
+def download(sname, remote_path, local_path):
     Path(local_path).parent.mkdir(parents=True, exist_ok=True)
-    r = colab("download", "-s", SESSION, remote_path, str(local_path), timeout=600)
+    r = colab("download", "-s", sname, remote_path, str(local_path), timeout=600)
     return r.returncode == 0
 
 
@@ -469,7 +508,7 @@ def execute(req, sess, tokens):
                 dest = RUNS / "journal"
                 tgz = Path(tempfile.gettempdir()) / f"batch-{x['n']}.tar.gz"
                 try:
-                    if download(x["tar"], tgz):
+                    if download(sess.name, x["tar"], tgz):
                         untar(tgz, dest)
                 except Exception as ex:
                     J.line(rid, f"batch {x['n']:03d} download/extract failed: {redact(str(ex))[:150]}")
@@ -481,7 +520,7 @@ def execute(req, sess, tokens):
                 J.push(f"journal batch {x['n']:03d}", [dest / f"batch-{x['n']:03d}"])
 
     env = {"GH_TOKEN": tokens["gh"], "HF_TOKEN": tokens["hf"]}
-    res = remote(spec, env, req["timeout_s"], on_line)
+    res = remote(sess.name, spec, env, req["timeout_s"], on_line)
     lines = res["lines"]
     done = res.get("done", {})
     state = done.get("state", "failed")
@@ -491,6 +530,8 @@ def execute(req, sess, tokens):
         extra = "\nRun interrupted by runner shutdown; will be retried.\n"
     elif res.get("aborted"):
         state, extra = "timeout", "\nRunner watchdog killed the run.\n"
+    elif not done and stop_flag.is_set():
+        state, extra = "queued", "\nRun interrupted by runner shutdown; will be retried.\n"
     elif not done:
         lines.append(f"[runner] no result event from VM (exec rc={res['rc']})")
         extra = "\nVM script ended without a result (session lost?).\n"
@@ -505,7 +546,7 @@ def execute(req, sess, tokens):
     if done.get("tar"):
         tgz = Path(tempfile.gettempdir()) / f"{rid}.tar.gz"
         try:
-            if not download(done["tar"], tgz):
+            if not download(sess.name, done["tar"], tgz):
                 raise RuntimeError("download failed")
             untar(tgz, d / "collected")
             extra += "\nCollected files: `collected/`\n"
@@ -523,7 +564,7 @@ def execute(req, sess, tokens):
     info["sha"] = res.get("commit", {}).get("sha", req["commit"])
     d = write_results(req, state, info, lines, secs, cu, extra)
     J.line(rid, f"run end {state} in {secs}s, CU {cu}")
-    say(rid, f"{state} {secs // 60}m{secs % 60:02d}s {sess.runtime}")
+    say(rid, f"{state} {secs // 60}m{secs % 60:02d}s {sess.runtime} {sess.name}")
     sync(f"runs: {rid} {state}", [d, J.path, *(RUNS / "journal").glob("batch-*")])
     J.dirty = False
 
@@ -536,16 +577,95 @@ def tokens():
     return {"gh": gh, "hf": hf}
 
 
-# ---------- main loop ----------
+# ---------- workers and main loop ----------
+def live_others(sess, slots):
+    return sum(1 for s in slots.values() if s is not sess and (s.alive or s.allocating))
+
+
+def worker(sess, slots, req, tok):
+    TL.tag = sess.name
+    try:
+        try:
+            rt = pick_runtime(req)
+            if sess.alive and sess.runtime != rt:
+                sess.stop("runtime change")
+            if not sess.alive:
+                try:
+                    sess.start(rt, live_others(sess, slots))
+                except SlotRefused:
+                    raise
+                except Unavailable as e:
+                    if rt == "t4" or "bench" in req["id"] or stop_flag.is_set():
+                        raise
+                    req["note"] = f"Requested {rt} unavailable ({e}); fell back to t4."
+                    J.line(req["id"], req["note"])
+                    say(req["id"], f"{rt} unavailable, falling back to t4")
+                    sess.start("t4", live_others(sess, slots))
+            execute(req, sess, tok)
+        except SlotRefused as e:
+            n = live_others(sess, slots)
+            MAX["n"] = max(1, min(MAX["n"], n))
+            if not MAX["logged"]:
+                MAX["logged"] = True
+                J.line("-", f"max sessions = {MAX['n']} ({e})")
+                print(f"RUNNER max sessions = {MAX['n']} ({redact(str(e))[:120]})", flush=True)
+            say(req["id"], f"extra session refused, request stays queued")
+        except Exception as e:
+            if stop_flag.is_set():
+                return
+            msg = redact(f"{type(e).__name__}: {e}")
+            if isinstance(e, ProbeFailed) and RETRIES[req["id"]] < 1:
+                RETRIES[req["id"]] += 1
+                J.line(req["id"], f"probe failed, requeued once: {msg[:150]}")
+                say(req["id"], "probe failed, requeued")
+                return
+            state = "unavailable" if isinstance(e, Unavailable) else "failed"
+            say(req["id"], f"{state}: {msg}")
+            J.line(req["id"], f"{state} before run: {msg}")
+            d = write_results(req, state, {}, [msg], 0, "?", f"\nRunner error: {msg}\n")
+            sync(f"runs: {req['id']} {state}", [d, J.path])
+    finally:
+        with STATE_LOCK:
+            CLAIMED.discard(req["id"])
+        sess.idle_since = time.time()
+        sess.busy = False
+
+
+def assign(q, slots, tok, threads):
+    """Give queued requests (priority order) to free slots: reuse a matching live session first."""
+    for req in q:
+        try:
+            rt = pick_runtime(req)
+        except ValueError:
+            rt = None
+        free = [s for k, s in sorted(slots.items()) if k < MAX["n"] and not s.busy]
+        if not free:
+            return
+        pick = next((s for s in free if s.alive and s.runtime == rt), None) or next((s for s in free if not s.alive), None) or free[0]
+        with STATE_LOCK:
+            if req["id"] in CLAIMED:
+                continue
+            CLAIMED.add(req["id"])
+        pick.busy = True
+        t = threading.Thread(target=worker, args=(pick, slots, req, tok), daemon=True)
+        threads.append(t)
+        t.start()
+        time.sleep(2)  # stagger colab state-file access
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true", help="drain the queue, then exit")
     ap.add_argument("--only", default="", help="only run requests whose id contains this")
+    ap.add_argument("--max-sessions", type=int, default=3, help="concurrent Colab sessions (lowered if the account refuses one)")
     a = ap.parse_args()
     global ONLY
     ONLY = a.only
-    sess, tok = Session(), tokens()
+    MAX["n"] = max(1, a.max_sessions)
+    tok = tokens()
+    slots = {k: Session(k) for k in range(MAX["n"])}
     stop_orphans()
+
     def on_signal(*_):
         stop_flag.set()
         kill_children()
@@ -553,54 +673,29 @@ def main():
     signal.signal(signal.SIGTERM, on_signal)
     signal.signal(signal.SIGINT, on_signal)
     last_idle = 0
-    idle_since = time.time()
+    threads = []
     try:
         while not stop_flag.is_set():
+            threads[:] = [t for t in threads if t.is_alive()]
             q = pending()
-            if not q:
-                if a.once or (sess.alive and time.time() - idle_since > IDLE_STOP):
-                    if sess.alive:
-                        sess.stop("idle" if not a.once else "queue empty")
-                    if a.once:
-                        break
+            if q:
+                assign(q, slots, tok, threads)
+            busy = [s for s in slots.values() if s.busy]
+            if not q and not busy:
+                if a.once:
+                    break
                 if time.time() - last_idle > 600:
                     print("RUNNER idle", flush=True)
                     last_idle = time.time()
-                stop_flag.wait(POLL)
-                continue
-            req = q[0]
-            try:
-                rt = pick_runtime(req)
-                if sess.alive and sess.runtime != rt:
-                    sess.stop("runtime change")
-                if not sess.alive:
-                    try:
-                        sess.start(rt)
-                    except Unavailable as e:
-                        if rt == "t4" or "bench" in req["id"] or stop_flag.is_set():
-                            raise
-                        req["note"] = f"Requested {rt} unavailable ({e}); fell back to t4."
-                        J.line(req["id"], req["note"])
-                        say(req["id"], f"{rt} unavailable, falling back to t4")
-                        sess.start("t4")
-                execute(req, sess, tok)
-            except Exception as e:
-                if stop_flag.is_set():
-                    break
-                msg = redact(f"{type(e).__name__}: {e}")
-                if isinstance(e, ProbeFailed) and RETRIES[req["id"]] < 1:
-                    RETRIES[req["id"]] += 1
-                    J.line(req["id"], f"probe failed, requeued once: {redact(str(e))[:150]}")
-                    say(req["id"], "probe failed, requeued")
-                    continue
-                state = "unavailable" if isinstance(e, Unavailable) else "failed"
-                say(req["id"], f"{state}: {msg}")
-                J.line(req["id"], f"{state} before run: {msg}")
-                d = write_results(req, state, {}, [msg], 0, "?", f"\nRunner error: {msg}\n")
-                sync(f"runs: {req['id']} {state}", [d, J.path])
-            idle_since = time.time()
+            for s in slots.values():
+                if s.alive and not s.busy and time.time() - s.idle_since > IDLE_STOP:
+                    s.stop("idle")
+            stop_flag.wait(POLL if not busy else 10)
     finally:
-        sess.stop("exit")
+        for t in threads:
+            t.join(timeout=60)
+        for s in slots.values():
+            s.stop("exit")
         J.push("journal")
 
 

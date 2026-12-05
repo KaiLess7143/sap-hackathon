@@ -36,6 +36,7 @@ Push one file to `main`: `runs/requests/<YYYYMMDD-HHMM>-<author>-<slug>.md`.
 author:   kayus | jerry | patrick
 commit:   <sha>        # or main; the runner checks out exactly this
 runtime:  t4 | l4 | a100 | auto        # GPU only; auto = the COMPUTE.md choice for this stage
+stage:    rN                           # optional; with runtime auto, the COMPUTE.md row looked up (default: the run id)
 timeout:  30m
 priority: critical | normal             # critical = on the pipeline path (section 6)
 commands:
