@@ -18,6 +18,8 @@ training on a laptop.
 **Every run uses a GPU runtime. There are no exceptions** (Patrick, 2026-12-05). That includes
 unit tests, games and datagen, so the whole pipeline moves faster.
 
+- **Minimum: 8 GB of GPU memory and 8 GB of system RAM.** T4 (16 GB), L4 (24 GB) and A100 (40 GB)
+  all qualify.
 - The weight of the loop picks the GPU: take the cheapest that fits (T4 before L4 before A100).
   **Never H100.** Run R2 measures each stage.
 - A heavy loop is one where the model step dominates: BC, PPO and MoE league updates. It can
@@ -87,7 +89,7 @@ minutes while something runs.
 | Run | What | Code by | Results analyzed by | Runtime |
 |---|---|---|---|---|
 | R0 | Runner, game-record exporter, journal renderer: smoke run | Patrick | Patrick | t4 |
-| R1 | Unit tests on `main`: catalog, interface, tournament, evaluator | everyone | each owner | t4 |
+| R1 | Every unit test on `main` (catalog, interface, tournament, evaluator, experts, MoE), run once on Colab as the baseline | the runner | each owner, for their own modules | t4 |
 | R2 | Benchmark: sim workers vs vCPUs, BC/PPO/MoE step speed on T4 vs L4 vs A100; writes `COMPUTE.md` | Patrick | Patrick | t4, l4, a100 |
 | R3 | Independence report (`strategy_independence --seeds 0:20`): number of kept strategies = number of experts | Kayus | Kayus | auto |
 | R4 | Champion check: `rule:champion` vs the research numbers (287,380 / 182,407 in 20-team fields) | Kayus | Kayus | auto |
