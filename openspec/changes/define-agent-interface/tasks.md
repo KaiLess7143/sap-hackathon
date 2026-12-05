@@ -37,3 +37,9 @@ files while this change is open; write to `notes/<you>.md` in this folder instea
 
 - [x] 6.1 All tests in `bot/training/tests` pass (torch tests run on Colab with the expert training)
 - [x] 6.2 Note in `notes/claude.md`: final flat dimension, token counts, recorder error per rule bot
+
+## 7. Research follow-up (see notes/claude-research.md)
+
+- [ ] 7.1 Price choice 32 = shield (ceil(R)); N_PRICE 33; recorder maps prices at or above R to it
+- [ ] 7.2 Cancel targets the live contract of the store closest to its end
+- [ ] 7.3 Tests for both; update spec and design
