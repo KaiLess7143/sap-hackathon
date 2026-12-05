@@ -1,23 +1,8 @@
-"""A fast, single-process re-implementation of the SpiceRush game rules
-(docs/GAME_MANUAL.md), for RL training. Not the real server — see
-"Known approximations" below and bot/training/README.md for the validation
-plan (sim_validate.py) before trusting policies trained on this.
+"""Accelerated competition rules, pinned in rules.py.
 
-Known approximations vs. the real server:
-  - Auction: the real server runs live, incremental bidding over a 10s
-    window per round. Here each team submits exactly ONE sealed bid per
-    store (or passes); the highest valid bid wins, using the same
-    affordability/cap resolution rule as the real "closing" algorithm. The
-    back-and-forth raising dynamic within a round is not modeled.
-  - Everything in PLAYING (contracts, pricing, demand, rating, scoring) is
-    implemented tick-for-tick exactly per the manual's formulas.
-
-This module simulates ONE game. Running many games in parallel (for RL
-rollout throughput) is done by holding a list of independent `Engine`
-instances (see env.py) — there is no cross-game numpy batching, since
-auction/contract state is inherently per-team and not a fixed-shape tensor.
-If more raw throughput is needed later, parallelize that list with
-multiprocessing; not needed for the training budget in PLAN.md.
+Economic transitions follow the Java server. Auctions use a virtual clock and
+ordered requests (auction.py). Network transport is not simulated. See README
+for tested parity coverage and unspecified upstream ordering boundaries.
 """
 from __future__ import annotations
 
@@ -27,22 +12,12 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from .map_loader import GameMap
+from .auction import AuctionMixin
+from .rules import GameRules, java_round
+from .public_memory import PublicMemory
 
 LOBBY, AUCTION, PLAYING, FINISHED = "LOBBY", "AUCTION", "PLAYING", "FINISHED"
 
-# Game-rule constants from docs/GAME_MANUAL.md (server defaults).
-DEMAND_PER_CUSTOMER = 1.5
-DEMAND_ELASTICITY_K = 3
-FULFILLMENT_TARGET = 0.8
-FULFILLMENT_REWARD_SCALE = 0.02
-STOCKOUT_PENALTY_SCALE = 0.05
-RATING_DELTA_SCALE = 0.05
-RATING_FLOOR, RATING_CEILING = 0.5, 5.0
-INITIAL_RATING = 3.0
-CONTRACT_CANCEL_PENALTY_PERCENT = 20
-MAX_CONTRACT_DURATION_FRACTION = 0.1
-MAX_STORES_PER_TEAM = 2
-MIN_BID, MAX_BID = 1, 1_000_000
 
 
 @dataclass
@@ -63,17 +38,19 @@ class Contract:
     def original_cost(self) -> int:
         return self.offered_price * self.quantity_per_tick * self.duration_ticks
 
-    def cancellation_value(self, current_tick: int) -> int:
+    def cancellation_value(self, current_tick: int, penalty_percent: int = 20) -> int:
         """Current refund-with-penalty value, used in net worth (manual
         "The Goal") and as the DELETE /contracts/{id} refund."""
         if self.status == "QUEUED":
+            if current_tick >= self.end_tick:
+                return 0
             remaining_ticks = self.duration_ticks
         elif self.status == "ACTIVE":
             remaining_ticks = max(0, self.duration_ticks - (current_tick - self.start_tick))
         else:
             return 0
         remaining_cost = self.offered_price * self.quantity_per_tick * remaining_ticks
-        refund = remaining_cost - math.floor(remaining_cost * CONTRACT_CANCEL_PENALTY_PERCENT / 100)
+        refund = remaining_cost - remaining_cost * penalty_percent // 100
         return max(0, min(refund, self.original_cost))
 
 
@@ -81,19 +58,28 @@ class Contract:
 class TeamState:
     id: int
     balance: int
+    identified: bool = True  # training opponents identify before auction
+    disqualified: bool = False
+    total_revenue: int = 0
     owned_stores: set = field(default_factory=set)
     contracts: dict[int, Contract] = field(default_factory=dict)
 
 
-class Engine:
+class Engine(AuctionMixin):
     """One game. team_ids are small ints 0..N-1 (map 1:1 to RL agent seats)."""
 
     def __init__(self, game_map: GameMap, team_ids: list[int], starting_balance: int = 100_000,
-                 playing_ticks: int = 200, max_stores_per_team: int = MAX_STORES_PER_TEAM,
-                 rng: Optional[random.Random] = None):
+                 playing_ticks: int = 200, max_stores_per_team: Optional[int] = None,
+                 rng: Optional[random.Random] = None, rules: Optional[GameRules] = None,
+                 auction_order: Optional[list[int]] = None):
+        self.rules = rules or GameRules()
+        if type(playing_ticks) is not int or not 1 <= playing_ticks <= 100000:
+            raise ValueError("playing_ticks must be an integer in [1, 100000]")
+        if type(starting_balance) is not int or starting_balance < 0:
+            raise ValueError("starting_balance must be a nonnegative integer")
         self.map = game_map
         self.playing_ticks = playing_ticks
-        self.max_stores_per_team = max_stores_per_team
+        self.max_stores_per_team = max_stores_per_team if max_stores_per_team is not None else self.rules.auction_max_stores_per_team
         self.rng = rng or random.Random()
 
         self.phase = LOBBY
@@ -102,78 +88,29 @@ class Engine:
         self.starting_balance = starting_balance
 
         self.teams: dict[int, TeamState] = {t: TeamState(id=t, balance=starting_balance) for t in team_ids}
+        self.public_memory = PublicMemory(team_ids, starting_balance, len(game_map.suppliers))
 
         num_stores = len(game_map.stores)
         num_suppliers = len(game_map.suppliers)
         self.store_owner = [-1] * num_stores
-        self.store_rating = [INITIAL_RATING] * num_stores
+        self.store_rating = [self.rules.initial_rating] * num_stores
         self.store_price = [0] * num_stores
         self.store_stock = [0] * num_stores
         self.supplier_used_capacity = [0] * num_suppliers
 
-        self._reservation_price = DEMAND_ELASTICITY_K * game_map.avg_wholesale_cost
+        self._reservation_price = self.rules.demand_elasticity_k * game_map.avg_wholesale_cost
         self._min_supplier_price = min(s.price_per_unit for s in game_map.suppliers)
 
-        self._auction_order = list(range(num_stores))
-        self.rng.shuffle(self._auction_order)
-        self._auction_index = 0
-        self.last_auction_result: Optional[dict] = None
-
-        self.phase = AUCTION
-
-    # ---------------------------------------------------------------- auction
-
-    @property
-    def current_auction_store(self) -> Optional[int]:
-        if self.phase != AUCTION or self._auction_index >= len(self._auction_order):
-            return None
-        return self._auction_order[self._auction_index]
-
-    def step_auction_round(self, bids: dict[int, Optional[int]]) -> dict:
-        """bids: team_id -> integer bid (None/0 = pass). Resolves one store,
-        then advances to the next store or to PLAYING if that was the last."""
-        assert self.phase == AUCTION
-        store_id = self.current_auction_store
-        assert store_id is not None
-
-        candidates = []
-        for team_id, amount in bids.items():
-            if not amount:
-                continue
-            team = self.teams[team_id]
-            if not (MIN_BID <= amount <= MAX_BID):
-                continue
-            if amount > team.balance:
-                continue
-            candidates.append((amount, team_id))
-        candidates.sort(key=lambda x: (-x[0], x[1]))
-
-        winner = None
-        for amount, team_id in candidates:
-            if len(self.teams[team_id].owned_stores) < self.max_stores_per_team:
-                winner = (team_id, amount)
-                break
-
-        if winner:
-            team_id, amount = winner
-            self.teams[team_id].balance -= amount
-            self.teams[team_id].owned_stores.add(store_id)
-            self.store_owner[store_id] = team_id
-
-        self.last_auction_result = {"store_id": store_id, "winner": winner}
-        self._auction_index += 1
-        if self._auction_index >= len(self._auction_order):
-            self.phase = PLAYING
-        return self.last_auction_result
+        self._init_auction(auction_order)
 
     # ---------------------------------------------------------------- pricing
 
     def set_price(self, team_id: int, store_id: int, price: int) -> bool:
         if self.phase not in (AUCTION, PLAYING):
             return False
-        if self.store_owner[store_id] != team_id:
+        if not self._owns(team_id, store_id):
             return False
-        if not (1 <= price <= 1_000_000):
+        if type(price) is not int or not (1 <= price <= 1_000_000):
             return False
         self.store_price[store_id] = price
         return True
@@ -181,13 +118,17 @@ class Engine:
     # -------------------------------------------------------------- contracts
 
     def max_duration_ticks(self) -> int:
-        return max(1, math.floor(self.playing_ticks * MAX_CONTRACT_DURATION_FRACTION))
+        return max(1, min(self.playing_ticks, math.floor(self.playing_ticks * self.rules.max_contract_duration_fraction)))
 
     def sign_contract(self, team_id: int, store_id: int, supplier_id: int,
                        quantity_per_tick: int, offered_price: int, duration_ticks: int) -> Optional[int]:
         if self.phase != PLAYING:
             return None
-        if self.store_owner[store_id] != team_id:
+        if not self._owns(team_id, store_id):
+            return None
+        if type(supplier_id) is not int or not 0 <= supplier_id < len(self.map.suppliers):
+            return None
+        if any(type(x) is not int for x in (quantity_per_tick, offered_price, duration_ticks)):
             return None
         supplier = self.map.suppliers[supplier_id]
         if offered_price < supplier.price_per_unit or offered_price > 1_000_000:
@@ -198,7 +139,9 @@ class Engine:
             return None
         cost = offered_price * quantity_per_tick * duration_ticks
         team = self.teams[team_id]
-        if cost > team.balance:
+        if cost > team.balance or len(team.contracts) >= self.rules.max_contracts_per_team:
+            return None
+        if sum(c.status in ("QUEUED", "ACTIVE") for c in team.contracts.values()) >= self.rules.max_live_contracts_per_team:
             return None
         team.balance -= cost
         contract = Contract(
@@ -213,11 +156,13 @@ class Engine:
     def cancel_contract(self, team_id: int, contract_id: int) -> Optional[int]:
         if self.phase != PLAYING:
             return None
+        if team_id not in self.teams or self.teams[team_id].disqualified:
+            return None
         team = self.teams[team_id]
         contract = team.contracts.get(contract_id)
         if contract is None or contract.status not in ("QUEUED", "ACTIVE"):
             return None
-        refund = contract.cancellation_value(self.tick)
+        refund = contract.cancellation_value(self.tick, self.rules.contract_cancel_penalty_percent)
         if contract.status == "ACTIVE":
             self.supplier_used_capacity[contract.supplier_id] -= contract.quantity_per_tick
         contract.status = "CANCELLED"
@@ -240,7 +185,7 @@ class Engine:
                     self.store_stock[c.store_id] += max(0, min(c.quantity_per_tick, free))
 
         # 3. expire overdue QUEUED, then activate queued (by offeredPrice desc).
-        all_contracts = [c for team in self.teams.values() for c in team.contracts.values()]
+        all_contracts = sorted((c for team in self.teams.values() for c in team.contracts.values()), key=lambda c: c.id)
         for c in all_contracts:
             if c.status == "QUEUED" and self.tick >= c.end_tick:
                 c.status = "EXPIRED"
@@ -271,11 +216,11 @@ class Engine:
             if total_rating <= 0:
                 continue
             for sid in eligible:
-                customers = round(zone.population * self.store_rating[sid] / total_rating)
-                max_demand = round(customers * DEMAND_PER_CUSTOMER)
+                customers = java_round(zone.population * self.store_rating[sid] / total_rating)
+                max_demand = java_round(customers * self.rules.demand_per_customer)
                 price = self.store_price[sid]
                 frac = max(0.0, 1 - price / self._reservation_price) if price > 0 else 1.0
-                willing = round(max_demand * frac)
+                willing = java_round(max_demand * frac)
                 willing_by_store_zone[(sid, zone.id)] = willing
 
         for sid, store in enumerate(self.map.stores):
@@ -290,10 +235,11 @@ class Engine:
                 continue
             # Split shared stock across zones proportional to willing demand;
             # largest-remainder method, ties to lower zone id.
-            shares = {zid: stock * w / total_willing for zid, w in zone_willing.items()}
-            alloc = {zid: int(math.floor(s)) for zid, s in shares.items()}
-            remainder = stock - sum(alloc.values())
-            order = sorted(store.zone_ids, key=lambda zid: (-(shares[zid] - alloc[zid]), zid))
+            available = min(stock, total_willing)
+            numerators = {zid: available * w for zid, w in zone_willing.items()}
+            alloc = {zid: n // total_willing for zid, n in numerators.items()}
+            remainder = available - sum(alloc.values())
+            order = sorted(store.zone_ids, key=lambda zid: (-(numerators[zid] % total_willing), zid))
             for zid in order[:remainder]:
                 alloc[zid] += 1
             total_sold = 0
@@ -302,9 +248,11 @@ class Engine:
                 sold_by_store_zone[(sid, zid)] = sold
                 total_sold += sold
                 self.teams[self.store_owner[sid]].balance += sold * self.store_price[sid]
+                self.teams[self.store_owner[sid]].total_revenue += sold * self.store_price[sid]
             self.store_stock[sid] -= total_sold
 
         # 6. re-rate.
+        zone_average = {}
         for zone in self.map.zones:
             zone_sold_value = sum(
                 sold_by_store_zone.get((sid, zone.id), 0) * self.store_price[sid] for sid in zone.store_ids
@@ -312,7 +260,7 @@ class Engine:
             zone_sold_units = sum(sold_by_store_zone.get((sid, zone.id), 0) for sid in zone.store_ids)
             sellers = sum(1 for sid in zone.store_ids if sold_by_store_zone.get((sid, zone.id), 0) > 0)
             zone_avg_price = zone_sold_value / zone_sold_units if zone_sold_units > 0 else 0.0
-            zone._avg_price = zone_avg_price if sellers >= 2 else 0.0  # type: ignore[attr-defined]
+            zone_average[zone.id] = zone_avg_price if sellers >= 2 else 0.0
 
         for sid, store in enumerate(self.map.stores):
             if self.store_owner[sid] == -1:
@@ -321,34 +269,48 @@ class Engine:
             sold_total = sum(sold_by_store_zone.get((sid, zid), 0) for zid in store.zone_ids)
             fulfillment_adj = 0.0
             if willing_total > 0:
-                gap = sold_total / willing_total - FULFILLMENT_TARGET
-                scale = FULFILLMENT_REWARD_SCALE if gap >= 0 else STOCKOUT_PENALTY_SCALE
+                gap = sold_total / willing_total - self.rules.fulfillment_target
+                scale = self.rules.fulfillment_reward_scale if gap >= 0 else self.rules.stockout_penalty_scale
                 fulfillment_adj = gap * scale
             price_adj = 0.0
             if sold_total > 0:
                 acc = 0.0
                 for zid in store.zone_ids:
-                    zone = self.map.zones[zid]
-                    zone_avg = getattr(zone, "_avg_price", 0.0)
+                    zone_avg = zone_average[zid]
                     units = sold_by_store_zone.get((sid, zid), 0)
                     if zone_avg > 0 and units > 0:
-                        delta = (zone_avg - self.store_price[sid]) / zone_avg * RATING_DELTA_SCALE
-                        acc += units * delta
-                price_adj = acc / sold_total
+                        delta = (zone_avg - self.store_price[sid]) / zone_avg * self.rules.rating_delta_scale
+                        acc += (units / sold_total) * delta
+                price_adj = acc
             new_rating = self.store_rating[sid] + fulfillment_adj + price_adj
-            self.store_rating[sid] = max(RATING_FLOOR, min(RATING_CEILING, new_rating))
+            self.store_rating[sid] = max(self.rules.min_rating, min(self.rules.max_rating, new_rating))
 
         # 7. score + finish.
+        self.public_memory.observe_tick(self.teams, self.map.suppliers,
+                                        self.supplier_used_capacity)
         if self.tick >= self.playing_ticks:
             self.phase = FINISHED
 
     # ------------------------------------------------------------------- score
 
-    def net_worth(self, team_id: int) -> float:
+    def _owns(self, team_id, store_id):
+        return (team_id in self.teams and not self.teams[team_id].disqualified
+                and type(store_id) is int and 0 <= store_id < len(self.store_owner)
+                and self.store_owner[store_id] == team_id)
+
+    def classification(self, team_id):
+        team = self.teams[team_id]
+        if team.disqualified:
+            return "DSQ"
+        if team.owned_stores:
+            return None
+        return "DNQ" if team.identified else "DNS"
+
+    def net_worth(self, team_id: int) -> int:
         """Score formula from docs/GAME_MANUAL.md "The Goal"."""
         team = self.teams[team_id]
         inventory_value = sum(
             self.store_stock[sid] * self._min_supplier_price for sid in team.owned_stores
         )
-        contracts_value = sum(c.cancellation_value(self.tick) for c in team.contracts.values())
+        contracts_value = sum(c.cancellation_value(self.tick, self.rules.contract_cancel_penalty_percent) for c in team.contracts.values())
         return team.balance + inventory_value + contracts_value

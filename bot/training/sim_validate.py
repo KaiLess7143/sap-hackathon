@@ -1,18 +1,7 @@
-"""python -m bot.training.sim_validate
+"""Print a scripted local trace (not an automatic server comparison).
 
-Runs one fully deterministic, scripted scenario through the simulator and
-prints a tick-by-tick trace (net worth, stock, rating per team). This is
-one half of PLAN.md §1.3's validation: the other half is manually
-reproducing the exact same scenario against the REAL server (via the
-Player Console or scripts/run-match.sh with manual bids) and comparing the
-printed numbers by hand — see "Validating against the real server" in
-README.md for the step-by-step.
-
-The scenario is deliberately simple and avoids auction-order randomness
-(each team only bids 1 on rounds until it hits the 2-store cap, so final
-OWNERSHIP COUNTS are deterministic even though which specific stores end up
-owned depends on the server's random round order — compare the FORMULAS'
-behavior over ticks, not exact store identities, against a real run).
+For automated comparison with the pinned Java services, run
+python -m bot.training.reference_validate --upstream ../SpiceRush.
 """
 from __future__ import annotations
 
