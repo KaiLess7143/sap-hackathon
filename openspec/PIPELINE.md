@@ -41,3 +41,17 @@ every game, on (1) unused seeds, (2) held-out rival styles, and (3) at least 3 r
 
 Private Hugging Face repo `UPBee/spicerush-moe`: `experts/<strategy>/`, `moe/<combo>/`,
 `baselines/`, each with a `MODEL_CARD.md` (hash, config, seeds, results). `.pt` files never go in git.
+
+## Status (2026-12-05 evening, Claude)
+
+| # | Change | State on `main` |
+|---|---|---|
+| 1 | `define-agent-interface` | done (all tasks ticked except 4.1b and 4.3, which moved to later changes) |
+| 2 | `catalog-strategies` | not started on `main`; Kayus kickoff in `notes/claude.md`. Blocks 3, 4 and E (`rule:champion`) |
+| 3 | `train-strategy-experts` | env_v6, `ExpertPolicy`, datagen done. BC, PPO, `ExpertBot` and input normalisation not on `main` (earlier BC/PPO runs were lost); acceptance runs wait for real teachers |
+| 4 | `run-expert-tournament` | runner and playout labeller done; stand-in run (20 seeds, `mixed` lobby) done; trained-expert rerun waits for 3 |
+| 5 | `add-moe-router` | done |
+| 6 | `train-moe-league` | not started (needs 4, 5, and Jerry's held-out styles) |
+| 7 | `deploy-live-moe` | not started |
+| E | `evaluate-candidates` | not started; Jerry kickoff in `notes/claude.md` |
+| - | `tune-strategy-bots` (Kayus, extra) | proposal only; overlap with 2 in `tune-strategy-bots/notes/claude.md` |

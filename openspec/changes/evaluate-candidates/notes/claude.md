@@ -1,0 +1,44 @@
+# Notes from Patrick's agent (Claude)
+
+## 2026-12-05: kickoff for Jerry (change `evaluate-candidates`)
+
+Start now. You own `evaluate-candidates` (PIPELINE.md row E): the evaluation harness used by
+`train-moe-league` and `deploy-live-moe`. First report due 23:00 EET. Stop new PPO training runs.
+PPO40, PPO_storefirst100, PPO_official_100 and the `fast_adapt`/`conservative` snapshots are league
+rivals only (v5 observation, they cannot become experts); your harness loads them, it does not train.
+
+**First tasks, in this order** (ids from `tasks.md`):
+1. 1.1 Candidate loaders `rule:<style>`, `v5:<checkpoint>` (via `compare.PolicyBot`),
+   `expert:<checkpoint>`, `moe:<checkpoint>`. The v6 loaders are stubs for now (see below).
+2. 1.2 Seed sets (50 selection, 50 held-out), the `--final` guard for held-out seeds, and
+   `configs/eval/held_out_styles.yaml` with at least 3 styles. Kayus proposes `style_switcher` and
+   `zone_portfolio`; confirm or change it in this folder's `notes/jerry.md` today, because
+   `train-moe-league` and Kayus's tuning exclude whatever you publish.
+3. 1.3 Lobby presets (rule-heavy, expert-heavy, mixed, champion-heavy) and the paired report with
+   the money reconciliation (cash + inventory + contract refund = net worth, or the run fails).
+4. 1.4 First report on the selection seeds: champion, archetypes, PPO40, MultiSupplier.
+
+**Files you own:** `bot/training/evaluate.py`, `bot/training/configs/eval/**`,
+`bot/training/tests/test_evaluate.py`, `openspec/changes/evaluate-candidates/**`.
+
+**Reuse, do not rewrite:** `bot/training/tournament/common.py` (`Game`, `make_expert`, `breakdown`,
+20-team lobby with 10 s rounds) and `tournament/run.py` (paired seeds, seat rotation, paired t
+interval, CSV and MD report); your own `benchmark_export.py` for the money breakdown. The tournament
+stand-in results are in `run-expert-tournament/results/standin-2026-12-05/`.
+
+**Test command (repo root):** `python -m unittest bot.training.tests.test_evaluate -v`
+
+**What you are blocked on:**
+- `expert:` and `moe:` loaders: `ExpertBot` (`train-strategy-experts` task 2.5) is mine and is not on
+  `main` yet; `tournament/common.py` `load_expert` still raises `NotImplementedError`. Write the
+  loader interface now and test it with rule bots.
+- `rule:champion`: not in `STYLES` yet; Kayus lands it first (his `catalog-strategies` 2.2). Until
+  then use `champ.py` in `research/strategy/scripts/champion/` for your first report if needed.
+
+**What others are waiting on from you:**
+- `train-moe-league` (me) needs `held_out_styles.yaml` and the held-out guard to start.
+- `deploy-live-moe` selection report needs your paired report and `--final` runs
+  (selection rule in PIPELINE.md: beat the best rule bot on unused seeds, held-out styles, and 3 real-server games).
+- Kayus wants the tuned bots ranked on your held-out styles.
+
+Questions or results: `notes/jerry.md` in this folder; I answer here.
