@@ -49,3 +49,14 @@ The training signal SHALL penalize completing the auction without a store more t
 #### Scenario: No store after auction
 - **WHEN** the learner enters the playing phase without owning a store
 - **THEN** it receives a one-time negative reward and the episode is recorded as unqualified
+
+### Requirement: Store qualification for every candidate
+Every rule opponent SHALL bid for a first store, including one-zone stores when needed, and avoid buying a second store when doing so consumes the remaining qualification opportunities. Tournament results SHALL subtract at least 300,000 from the competitive score of every evaluated team without a store and mark a candidate as finalist eligible only if it qualifies in every evaluated episode. Official net worth SHALL remain separately visible.
+
+#### Scenario: Crowded auction
+- **WHEN** a team lacks a store and remaining stores approach the number of unqualified teams
+- **THEN** it raises its first-store bid budget and considers every open store type
+
+#### Scenario: Unqualified candidate
+- **WHEN** a candidate has a high raw net worth but no store in any episode
+- **THEN** its tournament score includes the no-store penalty and it is ineligible as a finalist

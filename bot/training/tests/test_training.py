@@ -5,6 +5,7 @@ import torch
 from torch import nn
 from bot.training.env import SpiceRushEnv, OBS_DIM, MAX_RIVALS, RIVAL_FEATURES, NO_STORE_PENALTY, encode_observation, validate_training_map, bid_from_auction_action
 from bot.training.policy import SpiceRushPolicy, ActionSpaceSizes, sample_action_batch, log_prob_of
+from bot.training.ppo import normalize_advantages_by_phase
 from bot.training.simulator.rules import GameRules
 from bot.training.checkpoint import validate_checkpoint, map_fingerprint
 from bot.training.migrate_v4_to_v5 import transfer_policy
@@ -14,13 +15,44 @@ from bot.training.simulator.strong_bot import StrongBot
 from bot.training.simulator.rival_styles import STYLES, AdaptiveBot, MultiSupplier
 from bot.training.simulator.map_loader import load_map
 from bot.training.simulator.heuristic_bot import VARIED_CONFIGS
-from bot.training.compare import run_episode
+from bot.training.compare import run_episode, paired_difference, competitive_score
 from bot.training.expert import expert_action
 from bot.training.league import League
 from test_simulator import small_map, playing
 
 
 class TrainingTests(unittest.TestCase):
+    def test_phase_advantage_normalization_preserves_playing_signal(self):
+        advantages = torch.tensor([[-300.0, 0.0], [1.0, -1.0], [1.0, -1.0]])
+        global_scale = (advantages - advantages.mean()) / advantages.std()
+        separate = normalize_advantages_by_phase(advantages, [True, False, False])
+        self.assertLess(global_scale[1:].std(unbiased=False).item(), 0.1)
+        self.assertAlmostEqual(separate[1:].std(unbiased=False).item(), 1.0)
+        self.assertAlmostEqual(separate[1:].mean().item(), 0.0)
+
+    def test_paired_score_difference_uses_matched_episodes(self):
+        mean, se, wins = paired_difference([(10, 1, True), (20, 1, True), (30, 1, True)],
+                                           [(7, 1, True), (18, 1, True), (33, 1, True)])
+        self.assertAlmostEqual(mean, 2 / 3)
+        self.assertGreater(se, 0)
+        self.assertEqual(wins, 2)
+
+    def test_no_store_candidate_loses_to_qualified_candidate(self):
+        self.assertEqual(competitive_score(100_000, False), -200_000)
+        mean, _, wins = paired_difference([(100_000, 20, False)], [(1_000, 1, True)])
+        self.assertEqual((mean, wins), (-201_000, 0))
+
+    def test_rival_dnq_count_is_reported_in_twenty_player_game(self):
+        game = {'starting_balance': 100000, 'playing_ticks': 2,
+                'auction_decision_ms': 500,
+                'rules': {'auction_round_duration_ms': 1000}}
+        details = {}
+        run_episode(load_map(), game, 20261255,
+                    [VARIED_CONFIGS[i % len(VARIED_CONFIGS)] for i in range(19)],
+                    AdaptiveBot(0), rival_styles=['strong'] * 19, details=details)
+        self.assertGreaterEqual(details['rival_dnq'], 0)
+        self.assertLessEqual(details['rival_dnq'], 19)
+
     def test_v4_policy_transfer_preserves_existing_predictions(self):
         game_map = load_map()
         sizes = ActionSpaceSizes(num_suppliers=len(game_map.suppliers))

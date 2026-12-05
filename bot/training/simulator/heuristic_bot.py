@@ -37,6 +37,10 @@ class HeuristicBot:
         if len(team.owned_stores) > 0:
             return None
         amount = int(team.balance * self.cfg.bid_multiplier)
+        remaining = sum(owner == -1 for owner in engine.store_owner)
+        unqualified = sum(not contender.owned_stores for contender in engine.teams.values())
+        if len(engine.teams) >= 10 and remaining <= unqualified + 4:
+            amount = max(amount, min(70_000, team.balance - 10_000))
         if amount < 1:
             amount = 1
         auction = engine.round_for_store(store_id)
