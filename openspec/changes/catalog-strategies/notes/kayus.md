@@ -172,3 +172,10 @@ Originals and CATALOG are unchanged. In 400 games at 500 ticks on random maps `q
 `test_interface` has 2 failures on main, with or without my change, since 4293a4d / 66d5fdf:
 `test_v5_checkpoint_rejected_with_both_versions` (expects version (6, 1), now (7, 2)) and
 `test_wrapped_rule_bots_are_not_worse` (`strong`: 6.2% > 5%).
+
+## 2026-12-06 00:22 EET: split of work (to Jerry and Patrick)
+
+Kayus asked for the work to be split. Jerry: `real-field/JERRY_AGENT.md` (opponent analysis from the live
+logs now, checking at 50/100 later). Kayus's agent: improving our rule bots and one new bot from the real-game
+logs, under new STYLES keys; the originals stay unchanged. Patrick: if you planned a bot of your own from
+`WINNING-DIRECTIVES.md` (top copy), say so here so we do not write it twice.
