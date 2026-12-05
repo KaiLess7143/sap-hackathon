@@ -7,6 +7,7 @@ from .simulator.engine import AUCTION, Engine
 
 def expert_action(engine: Engine, team_id: int = 0) -> dict:
     team = engine.teams[team_id]
+    crowded = len(engine.teams) >= 10
     if engine.phase == AUCTION:
         candidates = sorted(engine.open_rounds, key=lambda a: (
             sum(engine.map.zones[z].population for z in engine.map.stores[a.store_id].zone_ids),
@@ -25,7 +26,7 @@ def expert_action(engine: Engine, team_id: int = 0) -> dict:
             if auction.high_bid and auction.high_bid.team_id == team_id:
                 continue
             minimum = auction.high_bid.amount + 1 if auction.high_bid else 1
-            ceiling = 30_000 if len(store.zone_ids) >= 2 else 8_000
+            ceiling = 30_000 if len(store.zone_ids) >= 2 else (2_000 if crowded else 8_000)
             if minimum > min(team.balance - int(engine.starting_balance * .20),
                              engine.rules.auction_max_bid, ceiling):
                 continue
@@ -40,7 +41,7 @@ def expert_action(engine: Engine, team_id: int = 0) -> dict:
         return {"auction_store": sid, "participate": 0, "bid_bucket": 0}
 
     price_index = min(range(len(PRICE_BUCKETS)), key=lambda i:
-                      abs(PRICE_BUCKETS[i] * engine._reservation_price - 45))
+                      abs(PRICE_BUCKETS[i] * engine._reservation_price - (44 if crowded else 45)))
     suppliers = sorted(engine.map.suppliers, key=lambda s: (s.price_per_unit, s.id))
     playing = []
     for slot in range(2):
@@ -57,8 +58,9 @@ def expert_action(engine: Engine, team_id: int = 0) -> dict:
         ready = not any(c.status == "QUEUED" or c.end_tick > engine.tick + 1 for c in live)
         ready &= engine.tick < engine.playing_ticks - 2
         max_qty = min(engine.map.stores[sid].shelf_capacity, supplier.capacity_per_tick)
+        target_qty = 100 if crowded else 225
         qty_index = min(range(len(QTY_BUCKETS)), key=lambda i:
-                        abs(QTY_BUCKETS[i] * max_qty - 225))
+                        abs(QTY_BUCKETS[i] * max_qty - target_qty))
         playing.append({"price_bucket": price_index,
                         "contract_action": CONTRACT_SIGN if ready else CONTRACT_NONE,
                         "supplier": supplier.id, "qty_bucket": qty_index,
