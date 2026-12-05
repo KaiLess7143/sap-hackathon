@@ -272,3 +272,22 @@ domine.
 - **Zgomot:** 12 jocuri per candidat dau un fitness zgomotos. Common random numbers, fitness-ul pe
   ranguri și validarea finală pe 200 de jocuri țin zgomotul sub control.
 - **Timp:** dacă boții întârzie, se tunează întâi primii 6, care au impactul cel mai mare.
+
+## Implementare (2026-12-05, scrisă fără rulare, conform `openspec/RUNS.md`)
+
+Deciziile de mai jos înlocuiesc punctele corespondente din D1, D2, D4, D6–D8 și D11.
+
+- **Boții nu se modifică.** `TunedBot` (în `param_mlp.py`) schimbă doar `CatalogBot.cfg` înainte de fiecare decizie.
+  Profesorii experților rămân exact cei din `catalog-strategies`.
+- **Boți:** cei din `CATALOG` (17), nu lista D1; `rating_cutter` și `refund_cycler` nu există.
+- **Parametri:** același spațiu pentru toți (13), plus 0–2 specifici selecției; `snipe_ms` rămâne fix (pasul de 1000 ms).
+- **D2:** ieșirea este `clip(default + (hi − lo)·tanh(z), lo, hi)`, ca la pasul 0 să fie exact default-ul și când
+  default-ul stă pe marginea intervalului.
+- **D4:** faza A folosește cross-entropy diagonal (fără dependență de CMA). Se exportă doar o variantă care bate
+  botul netunat pe 200 de serii nefolosite (interval pereche 95% > 0).
+- **D5/D6:** fără snapshot-uri PPO v5 (checkpoint-urile nu sunt în git). Adversari: 60% catalog, 40% stiluri vechi,
+  fără cele trei hold-out ale lui Jerry. Seed-uri de tuning 100–3999, de validare 4100–4299.
+- **D7/D8:** rulează prin `runs/requests/` pe runner-ul lui Patrick, fără notebook și fără Drive; checkpoint-urile
+  `.ckpt.npz` sunt în folderul `results/`, iar aceeași comandă reia de unde a rămas.
+- **D11:** capacitatea totală a furnizorilor este 0,8–2,8 din cererea estimată (Default e ≈2,6, în afara intervalului
+  0,6–1,5 propus). Latența nu se simulează; ordinea cererilor se amestecă la fiecare pas.
