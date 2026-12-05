@@ -220,7 +220,7 @@ def run_playcheck(a, name: str, out: Path) -> None:
         lo, hi = eval_seeds(name, a.playcheck_games)
         bc = out / "bc.pt"
         tdir = work_dir() / "playcheck" / name
-        run(tournament_cmd([f"rule:{name}", f"expert:{bc}"], lo, hi, tdir, a.workers, a.ticks))
+        run(tournament_cmd([f"rule:{name}", f"expert:{bc}"], lo, hi, tdir, a.workers, a.play_ticks))
         res = playcheck_summary(tdir / "summary.csv", name, str(bc), [lo, hi])
     except (Exception, SystemExit) as e:
         print(f"[playcheck] {name}: ERROR {type(e).__name__}: {e}")
@@ -297,7 +297,7 @@ def stage_eval(a, name: str) -> None:
     ppo = pick_ppo_ckpt(pdir)
     lo, hi = eval_seeds(name, a.eval_games)
     parts = [f"rule:{name}", f"expert:{bc}"] + ([f"expert:{ppo}"] if ppo else [])
-    run(tournament_cmd(parts, lo, hi, out, a.workers, a.ticks))
+    run(tournament_cmd(parts, lo, hi, out, a.workers, a.play_ticks))
     result = {"expert": name, "seeds": [lo, hi], "lobby": "mixed", "ppo_ckpt": ppo.name if ppo else None,
               "results": parse_summary_csv(out / "summary.csv", name, str(bc), str(ppo) if ppo else None)}
     res.write_text(json.dumps(result, indent=1))
@@ -452,7 +452,8 @@ def parse_args(argv=None):
     ap.add_argument("--no-playcheck", dest="playcheck", action="store_false", help="bc: skip the teacher-vs-BC play check")
     ap.add_argument("--playcheck-games", type=int, default=20, help="bc: play-check games (eval seeds, max 100)")
     ap.add_argument("--bc-args", default="", help="bc: extra flags for bc.py, e.g. '--ordinal-smooth 0.1'")
-    ap.add_argument("--ticks", type=int, default=200, help="playing ticks for datagen and play-check/eval games (real game: 200)")
+    ap.add_argument("--ticks", default="200,500,1000", help="datagen: playing-tick horizons cycled over the games (the official length is unknown)")
+    ap.add_argument("--play-ticks", type=int, default=200, help="play-check/eval games length")
     ap.add_argument("--force", action="store_true", help="redo ppo/eval/publish even when finished")
     a = ap.parse_args(argv)
     a.experts = [e for e in a.experts.split(",") if e]

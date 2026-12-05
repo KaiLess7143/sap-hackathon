@@ -170,7 +170,7 @@ def _worker(args):
     teacher, games, base_seed, out, k, ticks, records, records_games = args
     rows = []
     for g in games:
-        rows += play_game(teacher, base_seed + g, g, ticks=ticks, records_dir=records if g < records_games else None)
+        rows += play_game(teacher, base_seed + g, g, ticks=ticks[g % len(ticks)], records_dir=records if g < records_games else None)
     path = save_shard(pack(rows, teacher), Path(out) / f"shard_{k:02d}")
     return str(path), len(rows), len(games)
 
@@ -180,6 +180,7 @@ def generate(teacher: str, games: int, out, workers: int | None = None, seed: in
     if teacher not in STYLES:
         raise SystemExit(f"unknown teacher {teacher!r}; choose from {sorted(STYLES)}")
     check_seeds(range(seed, seed + games))
+    ticks = tuple(int(t) for t in str(ticks).split(","))  # horizons cycle over the games, e.g. "200,500,1000"
     workers = workers or os.cpu_count() or 1
     Path(out).mkdir(parents=True, exist_ok=True)
     workers = max(1, min(workers, games))
@@ -196,7 +197,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--ticks", type=int, default=50)
+    ap.add_argument("--ticks", default="50", help="playing ticks, or a comma list cycled over games (mixed horizons)")
     ap.add_argument("--records", default=None, help="dir for game_records JSON of the first --records-games games")
     ap.add_argument("--records-games", type=int, default=20)
     a = ap.parse_args()
