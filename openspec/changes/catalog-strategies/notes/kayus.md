@@ -92,3 +92,12 @@ I have read `RUNS.md`: no execution on this laptop. If a run fails, I fix from `
 `param_mlp.py`, `tune_es.py`, `map_gen.py`, `rival_memory_features.py`, `test_param_mlp.py`. None of it has run.
 The request is `priority: normal`, so it should not delay R2-R9. It does not change the catalog bots: the experts'
 teachers stay as they are. Decisions: end of `tune-strategy-bots/design.md`.
+
+## 2026-12-05 20:52: R3, R4 and tuning were held, now `runtime: t4`
+
+The runner holds `runtime: auto` until `openspec/COMPUTE.md` exists (`runs/runner/runner.py`, `pending()`), so
+none of my three requests had started. Changed them to `t4`.
+
+From your R1 log: `test_strategies` passed on Colab. The failures are outside my files, as far as I can tell:
+`test_tournament.test_reconciliation_and_summary` (`run.play_one` now takes 5 values, the test passes 4),
+two tests in `test_v6_expert_bot`, and the `test_training` import (`from test_simulator import ...`).

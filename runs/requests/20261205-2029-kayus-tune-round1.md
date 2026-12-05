@@ -1,6 +1,6 @@
 author:   kayus
 commit:   main
-runtime:  auto
+runtime:  t4
 timeout:  90m
 priority: normal
 commands:
