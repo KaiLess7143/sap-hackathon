@@ -1,0 +1,144 @@
+import unittest
+from unittest.mock import patch
+import torch
+from bot.training.env import SpiceRushEnv, OBS_DIM, encode_observation, validate_training_map, bid_from_auction_action
+from bot.training.policy import SpiceRushPolicy, ActionSpaceSizes, sample_action_batch, log_prob_of
+from bot.training.simulator.rules import GameRules
+from bot.training.checkpoint import validate_checkpoint
+from bot.training.simulator.heuristic_bot import HeuristicBot
+from bot.training.simulator.strong_bot import StrongBot
+from bot.training.league import League
+from test_simulator import small_map, playing
+
+
+class TrainingTests(unittest.TestCase):
+    def test_supply_observation_and_privacy(self):
+        e = playing()
+        original = encode_observation(e, 0)
+        self.assertEqual(len(original), OBS_DIM)
+        prior_public_balance = e.teams[1].balance
+        e.sign_contract(1, 1, 0, 10, 20, 5)
+        # A queued rival contract is private; hold the public leaderboard
+        # balance constant to isolate the private contract state.
+        e.teams[1].balance = prior_public_balance
+        self.assertEqual(encode_observation(e, 0), original)
+        e.sign_contract(0, 0, 0, 10, 20, 5)
+        self.assertNotEqual(encode_observation(e, 0), original)
+
+    def test_public_rival_memory_features(self):
+        e = playing()
+        obs = encode_observation(e, 0)
+        rival = obs[-49:-43]
+        self.assertAlmostEqual(rival[0], 1 / 20)  # one public winning bid
+        self.assertAlmostEqual(rival[1], 1 / 100000)
+        self.assertAlmostEqual(rival[2], 1 / 100000)
+        self.assertAlmostEqual(rival[3], 99999 / 100000)
+        self.assertEqual(rival[4:], [0.0, 0.0])
+        e.sign_contract(0, 0, 0, 10, 20, 5)
+        e.step_tick()
+        obs = encode_observation(e, 0)
+        self.assertAlmostEqual(obs[-7], 0.1)  # public used capacity, 10 / 100
+        self.assertAlmostEqual(obs[-49 + 3], 99999 / 100000)
+
+    def test_playing_turn_order_is_not_fixed_to_learner_first(self):
+        order = []
+
+        class Rival:
+            def act_playing(self, engine):
+                order.append('rival')
+
+        env = SpiceRushEnv(small_map(), [Rival()], playing_ticks=12, seed=7)
+        env.reset()
+        env.engine.step_auction_round({0: 1})
+        env.engine.step_auction_round({1: 1})
+        from bot.training.env import apply_playing_action
+
+        def learner_action(*args):
+            order.append('learner')
+            return apply_playing_action(*args)
+
+        pairs = []
+        with patch('bot.training.env.apply_playing_action', side_effect=learner_action):
+            for _ in range(12):
+                order.clear()
+                env.step({'playing': [{'price_bucket': 3, 'contract_action': 0}] * 2})
+                pairs.append(tuple(order))
+        self.assertIn(('learner', 'rival'), pairs)
+        self.assertIn(('rival', 'learner'), pairs)
+
+    def test_minimum_bid_and_public_auction(self):
+        env = SpiceRushEnv(small_map(), [HeuristicBot(1)])
+        env.reset()
+        e = env.engine
+        sid = e.current_auction_store
+        self.assertEqual(bid_from_auction_action(e, 0, 1, 0, sid), 1)
+        before = encode_observation(e, 0)
+        e.submit_bid(1, e.open_rounds[0].id, 100)
+        self.assertEqual(bid_from_auction_action(e, 0, 1, 0, sid), 101)
+        self.assertNotEqual(encode_observation(e, 0), before)
+
+    def test_policy_selects_only_open_rounds_and_recomputes_probability(self):
+        for strategy in ('SEQUENTIAL', 'ZONE_PARALLEL'):
+            env = SpiceRushEnv(small_map(), [], rules=GameRules(auction_strategy=strategy))
+            obs = env.reset()
+            policy = SpiceRushPolicy(ActionSpaceSizes(num_suppliers=1))
+            out = policy(torch.tensor([obs] * 16))
+            actions, old = sample_action_batch(out, 'AUCTION')
+            valid = {r.store_id for r in env.engine.open_rounds}
+            self.assertTrue(all(a['auction_store'] in valid for a in actions))
+            new, entropy = log_prob_of(out, torch.ones(16, dtype=torch.bool), actions)
+            self.assertTrue(torch.allclose(old, new))
+            self.assertTrue(torch.isfinite(entropy).all())
+
+    def test_playing_probability_ignores_empty_slots_and_unused_supply_heads(self):
+        obs = torch.tensor([encode_observation(playing(), 0)] * 8)
+        policy = SpiceRushPolicy(ActionSpaceSizes(num_suppliers=1))
+        out = policy(obs)
+        actions, old = sample_action_batch(out, 'PLAYING', obs)
+        new, _ = log_prob_of(out, torch.zeros(8, dtype=torch.bool), actions, obs)
+        self.assertTrue(torch.allclose(old, new))
+        for action in actions:
+            action['playing'][1]['price_bucket'] = (action['playing'][1]['price_bucket'] + 1) % 6
+            if action['playing'][0]['contract_action'] != 1:
+                action['playing'][0]['qty_bucket'] = (action['playing'][0]['qty_bucket'] + 1) % 4
+        masked, _ = log_prob_of(out, torch.zeros(8, dtype=torch.bool), actions, obs)
+        self.assertTrue(torch.allclose(old, masked))
+
+    def test_episode_repeated_decisions_and_reward_telescope(self):
+        for strategy in ('SEQUENTIAL', 'ZONE_PARALLEL'):
+            env = SpiceRushEnv(small_map(), [], playing_ticks=20, auction_decision_ms=500,
+                              rules=GameRules(auction_strategy=strategy))
+            env.reset()
+            rewards, steps = 0, 0
+            while True:
+                sid = env.engine.current_auction_store
+                a = {'auction_store': sid or 0, 'participate': 1, 'bid_bucket': 0,
+                     'playing': [{'price_bucket': 3, 'contract_action': 0}] * 2}
+                obs, reward, done, info = env.step(a)
+                rewards += reward
+                steps += 1
+                self.assertEqual(len(obs), OBS_DIM)
+                if done:
+                    break
+            self.assertEqual(steps, (40 if strategy == 'SEQUENTIAL' else 20) + 20)
+            self.assertAlmostEqual(rewards, (info['net_worth'] - 100000) / 1000)
+            self.assertIsNone(info['classification'])
+
+    def test_legacy_checkpoint_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'Retrain'):
+            validate_checkpoint({'policy': {}})
+
+    def test_strong_opponent_pool(self):
+        league = League(heuristic_weight=0, self_play_weight=0,
+                        random_weight=0, strong_weight=1)
+        league.add_snapshot(SpiceRushPolicy(ActionSpaceSizes(num_suppliers=1)))
+        opponents = league.sample_opponents(3)
+        self.assertTrue(all(isinstance(opp, StrongBot) for opp in opponents))
+
+    def test_unsupported_policy_capacity_rejected(self):
+        with self.assertRaisesRegex(ValueError, '2 owned stores'):
+            validate_training_map(small_map(), GameRules(auction_max_stores_per_team=3))
+
+
+if __name__ == '__main__':
+    unittest.main()

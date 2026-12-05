@@ -1,0 +1,32 @@
+# Short, reproducible RL probe while CUDA access is unavailable.
+game:
+  num_opponents: 3
+  starting_balance: 100000
+  playing_ticks: 50
+
+league:
+  heuristic_weight: 0.7
+  self_play_weight: 0.2
+  random_weight: 0.1
+  max_snapshots: 10
+  snapshot_every_n_updates: 10
+
+ppo:
+  num_envs: 8
+  learning_rate: 0.0001
+  gamma: 0.999
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.03
+  epochs_per_update: 2
+  minibatch_size: 128
+  max_grad_norm: 0.5
+
+train:
+  total_updates: 60
+  checkpoint_every_n_updates: 20
+  checkpoint_dir: bot/training/checkpoints/cpu_probe
+  log_every_n_updates: 1
+  device: cpu
+  seed: 20261205

@@ -1,3 +1,5 @@
+> Historical design. The implemented v2 rules, auction timing, observation format and validation commands are documented in [README.md](README.md). The sealed-bid assumptions below are superseded.
+
 # Plan: simulator rapid + politică neuronală (PPO) pentru SpiceRush
 
 Experiment paralel, izolat în `bot/training/`. Nu înlocuiește botul live din
