@@ -44,8 +44,10 @@ class LiveEngineTests(unittest.TestCase):
         e = self.engine
         self.assertEqual(e.team_index, {"Team Beta": 0, "Team Alpha": 1})
         self.assertEqual([s.source_id for s in e.map.stores], [11, 12])
-        e.on_auction({"roundId": 9, "storeName": "North", "currentHighBid": 700, "currentLeader": "Team Alpha",
-                      "endsAtEpochMs": 2 ** 50, "status": "OPEN"})
+        # The first auction event must trigger a re-read: lobby balances are 0.
+        self.assertTrue(e.on_auction({"roundId": 9, "storeName": "North", "currentHighBid": 700,
+                                      "currentLeader": "Team Alpha", "endsAtEpochMs": 2 ** 50,
+                                      "status": "OPEN"}))
         self.assertEqual(e.phase, "AUCTION")
         r = e.round_for_store(0)
         self.assertEqual((r.id, r.high_bid.team_id, r.high_bid.amount), (9, 1, 700))

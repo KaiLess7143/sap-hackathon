@@ -158,7 +158,8 @@ class LiveEngine(Engine):
             self.supplier_used_capacity[self.supplier_index[s["id"]]] = int(s["usedCapacity"])
 
     def on_auction(self, ev: dict) -> bool:
-        """Returns True when a round closed (ownership changed)."""
+        """Returns True when the mirror must re-read the server: a round closed
+        (ownership changed) or the auction just started (lobby balances read 0)."""
         self.now_ms = now_ms()
         rid = int(ev["roundId"])
         r = self.auction_rounds.get(rid)
@@ -170,13 +171,14 @@ class LiveEngine(Engine):
             amount = int(ev["currentHighBid"])
             if not r.bids or r.bids[-1].amount != amount:
                 r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
-        if ev["status"] == "OPEN" and self.phase not in (AUCTION, PLAYING, FINISHED):
+        started = ev["status"] == "OPEN" and self.phase not in (AUCTION, PLAYING, FINISHED)
+        if started:
             self.phase = AUCTION  # lobby -> auction; no tick event marks it
         closed = ev["status"] != "OPEN" and r.status == "OPEN"
         r.status = "OPEN" if ev["status"] == "OPEN" else "CLOSED"
         self._auction_index = sum(x.status == "CLOSED" for x in self.auction_rounds.values())
         self.public_memory.observe_auction_poll(self.open_rounds)
-        return closed
+        return closed or started
 
     def on_tick(self, ev: dict) -> None:
         self.phase, self.tick = ev["phase"], int(ev["tick"])
