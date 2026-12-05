@@ -20,6 +20,14 @@ Prin urmare, agentul poate compara un magazin cu o zonă mare cu unul care deser
 
 Pe harta default sunt 8 zone, 24 magazine și 7 furnizori; 5 magazine deservesc câte două zone. Cu 20 de echipe și cel mult două magazine per echipă, există suficientă ofertă totală pentru prima calificare, însă licitațiile pentru magazine secundare pot lăsa participanți fără oportunitate dacă strategia nu ține cont de magazinele rămase.
 
+## Cerință nouă: cunoaștere și memorie pentru fiecare bot
+
+Fiecare candidat, indiferent dacă este PPO sau strategie cu reguli, trebuie să ia decizia din același set de informații legale și disponibile. Înainte de licitații primește harta completă: legătura magazin–zone, populația fiecărei zone, capacitatea fiecărui raft, furnizorii și prețurile/capacitățile lor, plus regulile și soldul inițial. Datele statice se încarcă și se păstrează pentru tot meciul; botul nu trebuie să redescopere structura hărții din licitații.
+
+Pe măsură ce jocul avansează, fiecare bot își actualizează memoria cu starea publică observabilă: cine a câștigat fiecare magazin, valoarea ofertelor vizibile, cine are magazine, disponibilitatea rundelor și schimbările publice din piață. Separat păstrează starea proprie: sold, costuri/contracte proprii, stoc/preț propriu și acțiunile trimise. În deciziile viitoare poate folosi un rezumat al comportamentului observat al rivalilor (de exemplu, cât de sus licitează și ce magazine preferă), cu timestamp/rundă ca să nu trateze informația veche ca stare actuală.
+
+Nu presupunem acces la date pe care jocul le ascunde, cum ar fi stocul privat ori contractele private ale rivalilor. Memorie persistentă între meciuri poate păstra numai reguli învățate și statistici anonimizate/permise; nu trebuie să transforme informația privată dintr-un meci într-un avantaj în următorul. Înainte de antrenare verificăm prin teste că PPO și toți botii regulați primesc aceleași fapte publice, iar rivalul nu poate citi accidental starea internă privată a altuia.
+
 ## De ce benchmarkul curent nu e suficient
 
 Raportul existent a pus cei 19 candidați împreună în 50 de jocuri. PPO40 a avut net worth mediu 130.792 și rang 1,78; PPO_storefirst100 123.659 și rang 2,02. Majoritatea stilurilor fixe au fost mult în urma lor. Asta măsoară performanța în acel roster dezechilibrat. Nu demonstrează că PPO poate câștiga contra unor adversari antrenați la același nivel și nici că celelalte stiluri au fost optimizate.
@@ -29,6 +37,8 @@ Raportul existent a pus cei 19 candidați împreună în 50 de jocuri. PPO40 a a
 ### 1. Instrumentăm contabilitatea și stabilim linia de bază
 
 Extindem exportul fiecărui meci astfel încât pentru fiecare bot să avem: sold la start/final, cheltuieli și preț câștigător la licitație, magazine deținute, costuri de aprovizionare, venituri din vânzări, profit, calificare, rang și victorii. Salvăm seedul, locul, rosterul, configurația jocului și fingerprintul hărții. Verificăm reconcilierea banilor cu regulile motorului înainte să interpretăm scorurile.
+
+În aceeași etapă, adăugăm un adaptor comun de observație pentru toate strategiile. Adaptorul oferă faptele statice ale hărții și memoria dinamică publică/proprie într-un format comun; strategiile fixe pot avea alte reguli de decizie, dar nu pot primi mai puține date decât PPO sau să citească secretele rivals.
 
 ### 2. Construim un evaluator echilibrat
 
@@ -69,4 +79,5 @@ După fiecare etapă publicăm commit și update cu configurația, seedurile, c�
 
 1. Confirmi că obiectivul de selecție este **victoria/rata de victorii**, cu calificarea obligatorie și averea/profitul drept metrici secundare?
 2. Pentru populația de stiluri, preferi să păstrăm cel mult **7 finaliști diferiți** sau să lăsăm selecția să păstreze orice număr de politici care trec pragul de performanță?
+3. Confirmi că „toate datele” înseamnă toate datele publice/legal accesibile fiecărui bot, cu memorie completă a lor în timpul meciului, fără informații private ale rivalilor pe care API-ul nu le expune?
 
