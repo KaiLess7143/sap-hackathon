@@ -6,7 +6,7 @@ timeout:  15m
 priority: critical
 commands:
   - git worktree add /tmp/base 7a7f78e
-  - cd /tmp/base && python -m bot.training.sim_bench --games 20 > /tmp/base.txt; cat /tmp/base.txt
+  - cp bot/training/sim_bench.py /tmp/base/bot/training/ && cd /tmp/base && python -m bot.training.sim_bench --games 20
   - python -m bot.training.sim_bench --games 20
   - python -c "import json,sys,subprocess;from bot.training.sim_bench import run;print('GOLD',json.dumps({s:v for s,v in run(range(100,104)).items()}))"
   - python -m bot.training.sim_bench --games 20 --profile 2>&1 | head -22
