@@ -1,0 +1,36 @@
+#### supply=rivals+me baseline HOLD ladder; rivals price 33
+  me@33: NW    148198  min   119462  final rating 2.87
+  me@38: NW    187275  min   142308  final rating 2.69
+  me@40: NW    202215  min   150110  final rating 2.63
+  me@42: NW    205465  min   145576  final rating 2.54
+  me@44: NW    216571  min   168771  final rating 2.48
+  me@46: NW    222129  min   163729  final rating 2.42
+  me@50: NW    217931  min   162206  final rating 2.24
+  (reference me@33 = 148198)
+#### supply=rivals+me baseline HOLD ladder; rivals price 44
+  me@33: NW    166359  min   136463  final rating 3.24
+  me@38: NW    208506  min   153975  final rating 3.10
+  me@40: NW    211786  min   154985  final rating 3.02
+  me@42: NW    223070  min   166902  final rating 2.99
+  me@44: NW    226829  min   160869  final rating 2.93
+  me@46: NW    230543  min   161343  final rating 2.87
+  me@50: NW    222438  min   167564  final rating 2.73
+  (reference me@44 = 226829)
+#### supply=rivals+me CANCEL+split nocheap; rivals price 33
+  me@33: NW    108817  min    77539  final rating 2.54
+  me@38: NW    149648  min   122744  final rating 2.41
+  me@40: NW    157161  min   118727  final rating 2.29
+  me@42: NW    164703  min   133016  final rating 2.25
+  me@44: NW    173522  min   137696  final rating 2.17
+  me@46: NW    176240  min   134171  final rating 2.07
+  me@50: NW    179156  min   134534  final rating 1.89
+  (reference me@33 = 108817)
+#### supply=rivals+me CANCEL+split nocheap; rivals price 44
+  me@33: NW    130515  min   113210  final rating 2.97
+  me@38: NW    171952  min   134071  final rating 2.87
+  me@40: NW    176828  min   135801  final rating 2.78
+  me@42: NW    183124  min   143428  final rating 2.72
+  me@44: NW    190611  min   149726  final rating 2.69
+  me@46: NW    196290  min   150702  final rating 2.64
+  me@50: NW    194607  min   148958  final rating 2.54
+  (reference me@44 = 190611)

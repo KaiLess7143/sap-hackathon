@@ -1,0 +1,25 @@
+rivals baseline ladder
+   me CANCEL+split nocheap         dNW    +24526 (min    +4565) NW    251355 sold   8118
+   me CANCEL+split+prem1 safe300   dNW    +33116 (min    +9180) NW    259945 sold   8238
+   me CANCEL+split+prem1 safe500   dNW    +22953 (min    +1960) NW    249782 sold   8214
+   me CANCEL+split+prem1 ladder    dNW    +49568 (min   +20496) NW    276397 sold   8277
+rivals baseline idorder
+   me CANCEL+split nocheap         dNW     -8783 (min   -24065) NW    253836 sold   8202
+   me CANCEL+split+prem1 safe300   dNW    +13503 (min    +3085) NW    276122 sold   8222
+   me CANCEL+split+prem1 safe500   dNW     +3240 (min   -10964) NW    265859 sold   8200
+   me CANCEL+split+prem1 ladder    dNW    +16652 (min    +4217) NW    279271 sold   8232
+rivals baseline random
+   me CANCEL+split nocheap         dNW     -9731 (min   -30154) NW    249033 sold   8010
+   me CANCEL+split+prem1 safe300   dNW    +16619 (min    +1345) NW    275384 sold   8111
+   me CANCEL+split+prem1 safe500   dNW     +3432 (min    -9371) NW    262196 sold   8114
+   me CANCEL+split+prem1 ladder    dNW    +20406 (min    +4308) NW    279170 sold   8116
+rivals HOLD+split+prem1
+   me CANCEL+split nocheap         dNW    +60947 (min   +24824) NW    254295 sold   8236
+   me CANCEL+split+prem1 safe300   dNW    +37906 (min     +590) NW    231254 sold   7398
+   me CANCEL+split+prem1 safe500   dNW    +54035 (min   +21703) NW    247384 sold   8053
+   me CANCEL+split+prem1 ladder    dNW    -32510 (min   -87526) NW    160838 sold   4530
+rivals CANCEL+split+prem1
+   me CANCEL+split nocheap         dNW    +55417 (min   +14261) NW    252010 sold   8173
+   me CANCEL+split+prem1 safe300   dNW    +38316 (min    +7504) NW    234910 sold   7700
+   me CANCEL+split+prem1 safe500   dNW    +46802 (min    +6163) NW    243396 sold   8065
+   me CANCEL+split+prem1 ladder    dNW        +0 (min       +0) NW    196594 sold   5796

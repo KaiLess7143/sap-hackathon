@@ -1,0 +1,4 @@
+price 33 baseline HOLD ladder  : shield gain   +2978 NW  (+2.01%)
+price 33 CANCEL+split nocheap  : shield gain   +1595 NW  (+0.94%)
+price 44 baseline HOLD ladder  : shield gain   +1870 NW  (+0.82%)
+price 44 CANCEL+split nocheap  : shield gain   +2297 NW  (+0.91%)
