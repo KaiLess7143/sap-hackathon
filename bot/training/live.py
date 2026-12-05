@@ -281,7 +281,10 @@ def same_map_shape(game_map) -> dict:
     return d
 
 
-def make_bot(name: str, team_id: int, checkpoint: str | None, game_map):
+def make_bot(name: str, team_id: int, checkpoint: str | None, game_map, fallback: str | None = None, log=print):
+    if name.partition(":")[0] in ("moe", "expert", "rule") and ":" in name:
+        from . import live_v6  # v6 interface agents: checkpoint in the spec, rule-bot fallback
+        return live_v6.build_bot(name, team_id, fallback or live_v6.DEFAULT_FALLBACK, log=log)
     if name == "policy":
         import torch  # only the policy needs torch
         from .checkpoint import validate_checkpoint
@@ -324,7 +327,9 @@ def play(args) -> int:
     stop = threading.Event()
     threading.Thread(target=client.stream, args=(events, stop), daemon=True).start()
     engine = LiveEngine(client, args.playing_ticks, args.max_contract_fraction, log=log)
-    bot = make_bot(args.bot, engine.team_id, args.checkpoint, engine.map)
+    bot = make_bot(args.bot, engine.team_id, args.checkpoint, engine.map, args.fallback, log=log)
+    if hasattr(bot, "prepare"):  # v6 agents: capacity check and RTT calibration in the lobby
+        bot.prepare(engine, client)
     # Cross-game rival memory by public teamName (define-agent-interface D8).
     rival_memory = RivalMemory.load(args.rival_memory)
     bot.rival_memory = rival_memory
@@ -333,7 +338,7 @@ def play(args) -> int:
     acted_tick = -1
     while engine.phase != FINISHED:
         try:
-            event, data = events.get(timeout=0.2)
+            event, data = events.get(timeout=bot.wake_in(engine) if hasattr(bot, "wake_in") else 0.2)
         except queue.Empty:
             event, data = None, None
         if event == "_connected":
@@ -355,7 +360,8 @@ def play(args) -> int:
         engine.now_ms = now_ms()
         if engine.phase == AUCTION and engine.open_rounds:
             last = engine._last_bid_attempt.get(engine.team_id, 0)
-            if engine.now_ms - last >= engine.rules.auction_bid_cooldown_ms:
+            if (bot.auction_due(engine) if hasattr(bot, "auction_due")
+                    else engine.now_ms - last >= engine.rules.auction_bid_cooldown_ms):
                 sid, amount = bot.decide_auction(engine)
                 r = engine.round_for_store(sid)
                 if r is not None and amount is not None and engine.now_ms < r.ends_at_ms:
@@ -368,6 +374,8 @@ def play(args) -> int:
                                               engine.supplier_used_capacity)
             bot.act_playing(engine)
     stop.set()
+    if hasattr(bot, "summary"):
+        log(f"timing: {bot.summary()}")
     board = client.get("/leaderboard")
     log(f"FINISHED leaderboard: {json.dumps(board)}")
     scores = {engine.team_index[r["teamName"]]: r["score"] for r in board if r["teamName"] in engine.team_index}
@@ -446,7 +454,10 @@ def main() -> None:
     common.add_argument("--checkpoint")
     p = sub.add_parser("play", parents=[common])
     p.add_argument("--api-key")
-    p.add_argument("--bot", default="strong")
+    p.add_argument("--bot", default="strong",
+                   help="style, policy, expert (v5), or v6: moe:<ckpt>, expert:<ckpt>, rule:<style>")
+    p.add_argument("--fallback", default=None,
+                   help="v6 bots: rule bot or expert:<ckpt> used after any model error (default champion)")
     p.add_argument("--rival-memory", default="rival_memory.json",
                    help="public per-teamName stats, read at start and updated at FINISHED")
     m = sub.add_parser("match", parents=[common])
