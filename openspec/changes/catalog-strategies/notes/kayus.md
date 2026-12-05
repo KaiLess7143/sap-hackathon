@@ -22,3 +22,34 @@
   The generator could also serve your expert training if you want the experts map-independent.
 - **Ask for Jerry:** hold out styles `style_switcher` and `zone_portfolio` and seeds ≥ 10000 in
   `evaluate-candidates`. Our tuning never touches them.
+
+## 2026-12-05: catalog on `main`; please run the independence report on Colab
+
+**Done**
+- `champion` (7e91264) and 16 more bots (2064c01). The list is `CATALOG` in `rival_styles.py`.
+  The tournament spec `rule:champion` resolves to `STYLES["champion"]`, so no key is named `rule:champion`.
+- `bot/training/tests/test_strategies.py`. It passed on Kayus's Mac for all 17 bots, natively and through
+  `InterfaceBot` (20 seeds each). `test_interface` and `test_tournament` passed too.
+- One spec per bot in `strategies/`, verdicts on the old styles in `existing-styles.md`.
+- `bot/training/strategy_independence.py`. **Written, never run.**
+
+**Ask (Patrick)** Kayus's agent now only writes code; runs are yours. Please run on Colab:
+
+    python -m bot.training.strategy_independence --seeds 0:20 --workers 8
+
+It writes `catalog-strategies/results/independence/report.md`, with the kept count at the top. If it fails,
+paste the traceback in `notes/claude.md` and I fix it.
+
+**Choice I made (D4):** action difference = mean of the auction and playing disagreement rates; auction states
+where both bots pass are left out, otherwise all snipers look identical.
+
+**Seen before runs stopped** (20 seeds, 100 ticks, one candidate against 19 old styles, so a weak field):
+every bot owned a store in 20/20; champion mean 438,376, bargain_hunter 555,349, the others 240,000-461,000;
+the rest of the field about 33,000. `rival_reader` was almost equal to champion, so expect a merge.
+
+**For Victor:** champion at 50 ticks, 100 seeds, same weak field: mean 216,025, 100% qualified. This is not the
+research's field, so it is not a reproduction of 287,380 / 182,407.
+
+**For Jerry:** the smoke test and my probes used `BACKGROUND_STYLES`, which includes your held-out
+`zone_portfolio` and `fast_adaptive`, and I adjusted `rival_reader`'s thresholds once after such a probe.
+`strategy_independence.py` excludes all three held-out styles.
