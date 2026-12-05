@@ -32,3 +32,5 @@ Written by runs/runner/runner.py. One line per event.
 20:44 EET | 20261205-2027-patrick-journal-smoke | failed before run: TypeError: TarFile.extractall() got an unexpected keyword argument 'filter'
 20:44 EET | - | session stop (runtime change), 0.6 min, CU spent 0.0
 20:48 EET | 20261205-2150-patrick-r2-bench-l4 | unavailable before run: Unavailable: allocation of L4 timed out after 180s (503/no capacity?)
+20:48 EET | - | session start t4 Tesla T4 15360MB vram, 2 vCPU, 12975MB RAM
+20:48 EET | 20261205-2150-patrick-r2-bench-t4 | run start commit=main runtime=t4 timeout=1200s
