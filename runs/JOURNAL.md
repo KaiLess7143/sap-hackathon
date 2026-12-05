@@ -94,3 +94,4 @@ rule:champion leads with mean net worth 132,050 and 20 wins in 60 seats, 99% abo
 rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended with no store.
 
 20:49 EET | 20261205-2027-patrick-journal-smoke | journal batch 001 (games 1-20)
+20:49 EET | 20261205-2027-patrick-journal-smoke | run end passed in 22s, CU 0.0
