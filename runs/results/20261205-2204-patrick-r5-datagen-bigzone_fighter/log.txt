@@ -1,1 +1,4 @@
-
+requirements unchanged: skip pip install
++ /content/bin/python -m bot.training.experts.datagen --teacher bigzone_fighter --games 200 --out r5_work/data/bigzone_fighter --workers 2 --seed 25000 --records games/20261205-2204-patrick-r5-datagen-bigzone_fighter --records-games 20
+200 games, 157900 records, 174.3s, 1.15 games/s, 790 records/game; shards: ['r5_work/data/bigzone_fighter/shard_00.pt', 'r5_work/data/bigzone_fighter/shard_01.pt']
+[datagen] bigzone_fighter: uploaded -> r5/data/bigzone_fighter
