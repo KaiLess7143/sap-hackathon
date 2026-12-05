@@ -58,8 +58,8 @@ class V6ExpertBotTests(unittest.TestCase):
 
         e.submit_bid = bid
         e = g.run()
-        # cooldown / already-leading are ordinary races, anything else means an illegal bid
-        self.assertEqual(set(errors) - {"BID_RATE_LIMITED", "ALREADY_LEADING", "ROUND_EXPIRED"}, set())
+        # cooldown, already-leading and too-low (a rival bid first) are ordinary races, anything else means an illegal bid
+        self.assertEqual(set(errors) - {"BID_RATE_LIMITED", "ALREADY_LEADING", "ROUND_EXPIRED", "BID_TOO_LOW"}, set())
         return [e.net_worth(t) for t in sorted(e.teams)]
 
     def test_full_game_deterministic_and_legal(self):
