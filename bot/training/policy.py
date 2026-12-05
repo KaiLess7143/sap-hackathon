@@ -13,9 +13,9 @@ import torch
 import torch.nn as nn
 from torch.distributions import Categorical
 
-from .env import ActionSpaceSizes, OBS_DIM
+from .env import ActionSpaceSizes, OBS_DIM, MAX_STORES, STORE_FEATURES
 
-MAX_STORE_SLOTS = 2  # mirrors simulator.engine.MAX_STORES_PER_TEAM
+MAX_STORE_SLOTS = 2  # encoder limit; GameRules may specify fewer owned stores
 
 
 @dataclass
@@ -35,6 +35,7 @@ class SpiceRushPolicy(nn.Module):
         )
 
         # Auction heads.
+        self.head_auction_store = nn.Linear(hidden, self.sizes.auction_store)
         self.head_participate = nn.Linear(hidden, self.sizes.participate)
         self.head_bid_bucket = nn.Linear(hidden, self.sizes.bid_bucket)
 
@@ -55,7 +56,12 @@ class SpiceRushPolicy(nn.Module):
         batch = obs.shape[0]
         h = self.encoder(obs)
 
+        open_mask = obs[:, 6 + 6:6 + MAX_STORES * STORE_FEATURES:STORE_FEATURES] > 0
+        # Auction heads are unused in PLAYING; keep one finite logit there.
+        open_mask = open_mask.clone()
+        open_mask[~open_mask.any(dim=1), 0] = True
         logits = {
+            "auction_store": self.head_auction_store(h).masked_fill(~open_mask, -1e9),
             "participate": self.head_participate(h),
             "bid_bucket": self.head_bid_bucket(h),
         }
@@ -84,7 +90,7 @@ class SpiceRushPolicy(nn.Module):
         return PolicyOutput(logits=logits, value=value)
 
 
-AUCTION_HEADS = ("participate", "bid_bucket")
+AUCTION_HEADS = ("auction_store", "participate", "bid_bucket")
 PLAYING_HEADS = ("price_bucket", "contract_action", "supplier", "qty_bucket", "markup_bucket", "duration_bucket")
 
 

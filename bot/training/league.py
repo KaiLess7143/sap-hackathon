@@ -63,6 +63,15 @@ class PolicySnapshotOpponent:
         self.team_id = 0  # set externally per episode
 
     @torch.no_grad()
+    def decide_auction(self, engine):
+        from .env import bid_from_auction_action, encode_observation
+        from .policy import sample_action
+        obs = torch.tensor([encode_observation(engine, self.team_id)], dtype=torch.float32, device=self.device)
+        action, _ = sample_action(self.policy(obs), "AUCTION")
+        sid = action["auction_store"]
+        return sid, bid_from_auction_action(engine, self.team_id, action["participate"], action["bid_bucket"], sid)
+
+    @torch.no_grad()
     def decide_bid(self, engine: Engine, store_id: int) -> Optional[int]:
         from .env import bid_from_auction_action, encode_observation
 
@@ -72,7 +81,7 @@ class PolicySnapshotOpponent:
         logits_bid = out.logits["bid_bucket"][0]
         participate = int(torch.distributions.Categorical(logits=logits_participate).sample().item())
         bid_bucket = int(torch.distributions.Categorical(logits=logits_bid).sample().item())
-        return bid_from_auction_action(engine, self.team_id, participate, bid_bucket)
+        return bid_from_auction_action(engine, self.team_id, participate, bid_bucket, store_id)
 
     @torch.no_grad()
     def act_playing(self, engine: Engine) -> None:
@@ -80,7 +89,7 @@ class PolicySnapshotOpponent:
         from .policy import MAX_STORE_SLOTS
 
         team = engine.teams[self.team_id]
-        slots = list(team.owned_stores)
+        slots = sorted(team.owned_stores)
         if not slots:
             return
         obs = torch.tensor([encode_observation(engine, self.team_id)], dtype=torch.float32, device=self.device)
@@ -119,7 +128,7 @@ class League:
                 cfg = rng.choice(VARIED_CONFIGS)
                 opp = HeuristicBot(team_id, cfg)
             elif kind < self.heuristic_weight + self.self_play_weight:
-                policy = SpiceRushPolicy()
+                policy = SpiceRushPolicy(current_policy.sizes if current_policy is not None else None)
                 policy.load_state_dict(rng.choice(self.snapshots))
                 policy.to(self.device)
                 policy.eval()

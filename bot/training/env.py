@@ -10,7 +10,8 @@ Action spaces (all discrete/multi-discrete, chosen over continuous Gaussian
 heads for faster, more robust convergence on a short training budget —
 PLAN.md §3):
 
-  AUCTION  (one decision per store round):
+  AUCTION  (one decision per auction_decision_ms, default 500 virtual ms):
+    auction_store : 24  (masked to currently open rounds)
     participate   : 2   (0=pass, 1=bid)
     bid_bucket    : 7   (fraction of balance, see BID_BUCKETS)
 
@@ -30,8 +31,12 @@ from typing import Optional, Protocol
 
 from .simulator.engine import AUCTION, FINISHED, LOBBY, PLAYING, Engine
 from .simulator.map_loader import GameMap
+from .simulator.rules import GameRules, java_round
 
-BID_BUCKETS = [0.10, 0.25, 0.40, 0.55, 0.70, 0.85, 1.00]
+MAX_STORES, MAX_ZONES, MAX_SUPPLIERS = 24, 8, 7
+OBSERVATION_VERSION = 2
+
+BID_BUCKETS = [0.0, 0.05, 0.10, 0.25, 0.40, 0.70, 1.00]
 PRICE_BUCKETS = [0.20, 0.35, 0.50, 0.65, 0.80, 0.95]
 QTY_BUCKETS = [0.25, 0.50, 0.75, 1.00]
 MARKUP_BUCKETS = [0.0, 0.10, 0.25, 0.50]
@@ -46,6 +51,7 @@ class Opponent(Protocol):
 
 @dataclass
 class ActionSpaceSizes:
+    auction_store: int = MAX_STORES
     participate: int = 2
     bid_bucket: int = len(BID_BUCKETS)
     price_bucket: int = len(PRICE_BUCKETS)
@@ -56,20 +62,28 @@ class ActionSpaceSizes:
     num_suppliers: int = 7  # overwritten from the real map at Env construction
 
 
-def bid_from_auction_action(engine: Engine, team_id: int, participate: int, bid_bucket: int) -> Optional[int]:
-    if not participate or engine.current_auction_store is None:
+def bid_from_auction_action(engine: Engine, team_id: int, participate: int, bid_bucket: int,
+                            store_id: int | None = None) -> Optional[int]:
+    if not participate:
         return None
+    store_id = engine.current_auction_store if store_id is None else store_id
+    auction = engine.round_for_store(store_id)
     team = engine.teams[team_id]
-    if team.balance < 1:
+    if auction is None or len(team.owned_stores) >= engine.max_stores_per_team:
         return None
-    amount = int(team.balance * BID_BUCKETS[bid_bucket])
-    return max(1, min(amount, team.balance))
+    if auction.high_bid and auction.high_bid.team_id == team_id:
+        return None
+    minimum = max(engine.rules.auction_min_bid, auction.high_bid.amount + 1 if auction.high_bid else 1)
+    amount = max(minimum, int(team.balance * BID_BUCKETS[bid_bucket]))
+    if amount > min(team.balance, engine.rules.auction_max_bid):
+        return None
+    return amount
 
 
 def apply_playing_action(engine: Engine, team_id: int, store_id: int, action: dict) -> None:
     """Applies one store-slot's PLAYING sub-action (price + contract)."""
     reservation = engine._reservation_price  # noqa: SLF001 — same module family
-    price = max(1, round(PRICE_BUCKETS[action["price_bucket"]] * reservation))
+    price = max(1, java_round(PRICE_BUCKETS[action["price_bucket"]] * reservation))
     engine.set_price(team_id, store_id, price)
 
     contract_action = action["contract_action"]
@@ -77,9 +91,9 @@ def apply_playing_action(engine: Engine, team_id: int, store_id: int, action: di
         supplier = engine.map.suppliers[action["supplier"] % len(engine.map.suppliers)]
         store = engine.map.stores[store_id]
         max_qty = max(1, min(store.shelf_capacity, supplier.capacity_per_tick))
-        qty = max(1, round(QTY_BUCKETS[action["qty_bucket"]] * max_qty))
-        offered_price = max(supplier.price_per_unit, round(supplier.price_per_unit * (1 + MARKUP_BUCKETS[action["markup_bucket"]])))
-        duration = max(1, round(DURATION_BUCKETS[action["duration_bucket"]] * engine.max_duration_ticks()))
+        qty = max(1, java_round(QTY_BUCKETS[action["qty_bucket"]] * max_qty))
+        offered_price = max(supplier.price_per_unit, java_round(supplier.price_per_unit * (1 + MARKUP_BUCKETS[action["markup_bucket"]])))
+        duration = max(1, java_round(DURATION_BUCKETS[action["duration_bucket"]] * engine.max_duration_ticks()))
         engine.sign_contract(team_id, store_id, supplier.id, qty, offered_price, duration)
     elif contract_action == CONTRACT_CANCEL:
         team = engine.teams[team_id]
@@ -89,57 +103,87 @@ def apply_playing_action(engine: Engine, team_id: int, store_id: int, action: di
             engine.cancel_contract(team_id, oldest.id)
 
 
-def encode_observation(engine: Engine, team_id: int, max_store_slots: int = 24, max_zones: int = 8) -> list[float]:
-    """Fixed-size observation vector, restricted to what the real API would
-    expose a team (own stores private, everything else public) — PLAN.md §2."""
+def validate_training_map(game_map, rules):
+    if len(game_map.stores) > MAX_STORES or len(game_map.zones) > MAX_ZONES or len(game_map.suppliers) > MAX_SUPPLIERS:
+        raise ValueError("Map exceeds encoder capacity (24 stores / 8 zones / 7 suppliers); enlarge encoder and retrain")
+    if rules.auction_max_stores_per_team > 2:
+        raise ValueError("Policy supports at most 2 owned stores; enlarge policy slots and retrain")
+
+
+def encode_observation(engine: Engine, team_id: int) -> list[float]:
+    """Public map/auction state plus own inventory and supply commitments.
+
+    Dense map indices are local; runtime external IDs stay in GameMap.source_id.
+    No private rival contract or stock state enters this vector.
+    """
+    validate_training_map(engine.map, engine.rules)
     team = engine.teams[team_id]
-    phase_onehot = [1.0 if engine.phase == p else 0.0 for p in (LOBBY, AUCTION, PLAYING, FINISHED)]
-    tick_frac = engine.tick / max(1, engine.playing_ticks)
-    balance_frac = min(2.0, team.balance / max(1, engine.starting_balance))
-    current_store = engine.current_auction_store
-
-    store_feats: list[float] = []
-    for sid, store in enumerate(engine.map.stores[:max_store_slots]):
+    scale = max(1, engine.starting_balance)
+    obs = [float(engine.phase == p) for p in (LOBBY, AUCTION, PLAYING, FINISHED)]
+    obs += [engine.tick / engine.playing_ticks, team.balance / scale]
+    for sid in range(MAX_STORES):
+        if sid >= len(engine.map.stores):
+            obs += [0.0] * STORE_FEATURES
+            continue
+        store = engine.map.stores[sid]
         owner = engine.store_owner[sid]
-        is_mine = 1.0 if owner == team_id else 0.0
-        is_rival = 1.0 if owner not in (-1, team_id) else 0.0
-        stock_frac = (engine.store_stock[sid] / store.shelf_capacity) if is_mine else 0.0
-        price_frac = (engine.store_price[sid] / max(1.0, engine._reservation_price)) if is_mine else 0.0  # noqa: SLF001
-        is_current = 1.0 if sid == current_store else 0.0
-        store_feats.extend([
-            engine.store_rating[sid] / 5.0, is_mine, is_rival,
-            store.shelf_capacity / 500.0, stock_frac, price_frac, is_current,
-        ])
-    store_feats.extend([0.0] * 7 * max(0, max_store_slots - len(engine.map.stores)))
+        mine = owner == team_id
+        visible = mine or engine.rules.public_store_visibility
+        auction = engine.round_for_store(sid)
+        high = auction.high_bid if auction else None
+        obs += [engine.store_rating[sid] / engine.rules.max_rating, float(mine),
+                float(owner not in (-1, team_id)), store.shelf_capacity / 500.0,
+                engine.store_stock[sid] / store.shelf_capacity if visible else 0.0,
+                engine.store_price[sid] / engine._reservation_price if visible else 0.0,
+                float(auction is not None)]
+        obs += [float(zid in store.zone_ids) for zid in range(MAX_ZONES)]
+        obs += [high.amount / scale if high else 0.0, float(high is not None and high.team_id == team_id),
+                max(0, auction.ends_at_ms - engine.now_ms) / engine.rules.auction_round_duration_ms if auction else 0.0]
+    for supplier_id in range(MAX_SUPPLIERS):
+        if supplier_id >= len(engine.map.suppliers):
+            obs += [0.0] * 4
+            continue
+        supplier = engine.map.suppliers[supplier_id]
+        queued = sum(c.quantity_per_tick for t in engine.teams.values() for c in t.contracts.values()
+                     if c.supplier_id == supplier_id and c.status == "QUEUED") if engine.rules.expose_queued_demand else 0
+        obs += [supplier.price_per_unit / 30.0, supplier.capacity_per_tick / 1000.0,
+                engine.supplier_used_capacity[supplier_id] / supplier.capacity_per_tick,
+                queued / supplier.capacity_per_tick]
+    obs += [z.population / 500.0 for z in engine.map.zones] + [0.0] * (MAX_ZONES - len(engine.map.zones))
+    live = [c for c in team.contracts.values() if c.status in ("ACTIVE", "QUEUED")]
+    for sid in range(MAX_STORES):
+        for supplier_id in range(MAX_SUPPLIERS):
+            contracts = [c for c in live if c.store_id == sid and c.supplier_id == supplier_id]
+            obs += [sum(c.quantity_per_tick for c in contracts if c.status == "ACTIVE") / 500.0,
+                    sum(c.quantity_per_tick for c in contracts if c.status == "QUEUED") / 500.0,
+                    min((max(0, c.end_tick - engine.tick) for c in contracts), default=0) / engine.playing_ticks,
+                    max((max(0, c.end_tick - engine.tick) for c in contracts), default=0) / engine.playing_ticks,
+                    sum(c.cancellation_value(engine.tick, engine.rules.contract_cancel_penalty_percent)
+                        for c in contracts) / scale]
+    last = engine._last_bid_attempt.get(team_id, -engine.rules.auction_bid_cooldown_ms)
+    obs += [len(team.owned_stores) / engine.max_stores_per_team,
+            engine._auction_index / max(1, len(engine._auction_order)),
+            max(0, engine.rules.auction_bid_cooldown_ms - (engine.now_ms - last)) / engine.rules.auction_bid_cooldown_ms,
+            len(live) / engine.rules.max_live_contracts_per_team,
+            len(team.contracts) / engine.rules.max_contracts_per_team]
+    return obs
 
-    supplier_feats: list[float] = []
-    for supplier in engine.map.suppliers:
-        used = engine.supplier_used_capacity[supplier.id]
-        supplier_feats.extend([supplier.price_per_unit / 30.0, used / max(1, supplier.capacity_per_tick)])
 
-    zone_feats = [z.population / 500.0 for z in engine.map.zones[:max_zones]]
-    zone_feats.extend([0.0] * max(0, max_zones - len(engine.map.zones)))
-
-    # No running high-bid signal: our auction is a one-shot sealed bid per
-    # round (see engine.py docstring), so there is nothing to show here yet.
-    auction_high_bid_frac = 0.0
-    stores_owned_frac = len(team.owned_stores) / max(1, engine.max_stores_per_team)
-    auction_progress = (engine._auction_index / max(1, len(engine._auction_order))) if engine.phase == AUCTION else 1.0  # noqa: SLF001
-
-    return (
-        phase_onehot + [tick_frac, balance_frac] + store_feats + supplier_feats + zone_feats
-        + [auction_high_bid_frac, stores_owned_frac, auction_progress]
-    )
-
-
-OBS_DIM = 4 + 2 + 7 * 24 + 2 * 7 + 8 + 3
+STORE_FEATURES = 7 + MAX_ZONES + 3
+OBS_DIM = 6 + MAX_STORES * STORE_FEATURES + MAX_SUPPLIERS * 4 + MAX_ZONES + MAX_STORES * MAX_SUPPLIERS * 5 + 5
 
 
 class SpiceRushEnv:
     """One episode = one full game (AUCTION through FINISHED) for team 0."""
 
     def __init__(self, game_map: GameMap, opponents: list[Opponent], starting_balance: int = 100_000,
-                 playing_ticks: int = 200, seed: Optional[int] = None):
+                 playing_ticks: int = 200, seed: Optional[int] = None,
+                 rules: Optional[GameRules] = None, auction_decision_ms: int = 500):
+        self.rules = rules or GameRules()
+        validate_training_map(game_map, self.rules)
+        if type(auction_decision_ms) is not int or auction_decision_ms <= 0:
+            raise ValueError("auction_decision_ms must be positive")
+        self.auction_decision_ms = auction_decision_ms
         self.game_map = game_map
         self.opponents = opponents
         self.starting_balance = starting_balance
@@ -158,7 +202,7 @@ class SpiceRushEnv:
         rng = random.Random(self.seed)
         self.engine = Engine(
             self.game_map, team_ids, starting_balance=self.starting_balance,
-            playing_ticks=self.playing_ticks, rng=rng,
+            playing_ticks=self.playing_ticks, rng=rng, rules=self.rules,
         )
         self._prev_net_worth = self.engine.net_worth(self.learner_id)
         self._advance_opponents_only_until_learner_turn()
@@ -175,13 +219,28 @@ class SpiceRushEnv:
         assert engine is not None, "call reset() first"
 
         if engine.phase == AUCTION:
-            store_id = engine.current_auction_store
-            bids = {self.learner_id: bid_from_auction_action(engine, self.learner_id, action["participate"], action["bid_bucket"])}
+            requests = []
+            sid = action["auction_store"]
+            auction = engine.round_for_store(sid)
+            if auction:
+                amount = bid_from_auction_action(engine, self.learner_id, action["participate"], action["bid_bucket"], sid)
+                requests.append((self.learner_id, auction.id, amount))
             for opp_id, opp in zip(range(1, len(self.opponents) + 1), self.opponents):
-                bids[opp_id] = opp.decide_bid(engine, store_id)
-            engine.step_auction_round(bids)
+                if hasattr(opp, "decide_auction"):
+                    sid, amount = opp.decide_auction(engine)
+                    auction = engine.round_for_store(sid)
+                    if auction:
+                        requests.append((opp_id, auction.id, amount))
+                else:
+                    auction = engine.rng.choice(engine.open_rounds)
+                    requests.append((opp_id, auction.id, opp.decide_bid(engine, auction.store_id)))
+            engine.rng.shuffle(requests)
+            for team_id, round_id, amount in requests:
+                if amount is not None:
+                    engine.submit_bid(team_id, round_id, amount)
+            engine.advance_auction(self.auction_decision_ms)
         elif engine.phase == PLAYING:
-            slots = list(engine.teams[self.learner_id].owned_stores)
+            slots = sorted(engine.teams[self.learner_id].owned_stores)
             for i, sub_action in enumerate(action["playing"]):
                 if i < len(slots):
                     apply_playing_action(engine, self.learner_id, slots[i], sub_action)
@@ -196,5 +255,6 @@ class SpiceRushEnv:
         self._prev_net_worth = net_worth
         done = engine.phase == FINISHED
         obs = encode_observation(engine, self.learner_id) if not done else [0.0] * OBS_DIM
-        info = {"net_worth": net_worth, "phase": engine.phase, "tick": engine.tick}
+        info = {"net_worth": net_worth, "phase": engine.phase, "tick": engine.tick,
+                "classification": engine.classification(self.learner_id) if done else None}
         return obs, reward, done, info

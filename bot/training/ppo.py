@@ -1,7 +1,7 @@
 """PPO training loop (clipped surrogate + GAE), PLAN.md §4.
 
 Rollout collection is lockstep across M parallel envs: AUCTION always has
-exactly len(map.stores) rounds and PLAYING always has exactly
+a fixed number of timed windows for a shared map/ruleset and PLAYING has
 `playing_ticks` ticks, so every env in a batch is at the same phase at the
 same global step — this lets us batch the policy forward pass across the
 whole batch at every decision point without any ragged-episode handling.

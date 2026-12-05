@@ -4,7 +4,18 @@
 game:
   num_opponents: 3       # learner + N opponents per episode (<= 7, local map default roster)
   starting_balance: 100000
-  playing_ticks: 200
+  playing_ticks: 50     # upstream local-practice preset; override for organizer settings
+  auction_decision_ms: 500
+  # map_path: ../SpiceRush/game-server/src/main/resources/config
+  # A JSON bundle of runtime map reads is also accepted as map_path.
+  rules:
+    auction_strategy: SEQUENTIAL  # also supports ZONE_PARALLEL
+    auction_round_duration_ms: 10000
+    auction_poll_interval_ms: 250
+    auction_bid_cooldown_ms: 500
+    auction_max_stores_per_team: 2
+    max_contract_duration_fraction: 0.1
+    contract_cancel_penalty_percent: 20
 
 league:
   heuristic_weight: 0.5   # fraction of opponent seats filled by varied heuristic bots
@@ -26,7 +37,7 @@ ppo:
   max_grad_norm: 0.5
 
 train:
-  total_updates: 2000      # stop condition; with num_envs=32 this is ~2000 full games per opponent slot
+  total_updates: 2000      # updates; num_envs full games per update
   checkpoint_every_n_updates: 20
   checkpoint_dir: bot/training/checkpoints
   log_every_n_updates: 1

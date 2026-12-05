@@ -36,13 +36,15 @@ class HeuristicBot:
         team = engine.teams[self.team_id]
         if len(team.owned_stores) > 0:
             return None
-        if store_id in self._bid_rounds:
-            return None
         amount = int(team.balance * self.cfg.bid_multiplier)
         if amount < 1:
             amount = 1
-        self._bid_rounds.add(store_id)
-        return min(amount, team.balance)
+        auction = engine.round_for_store(store_id)
+        if auction is None or (auction.high_bid and auction.high_bid.team_id == self.team_id):
+            return None
+        if auction.high_bid and amount <= auction.high_bid.amount:
+            return None
+        return min(amount, team.balance, engine.rules.auction_max_bid)
 
     def act_playing(self, engine: Engine) -> None:
         """Mirrors handleContracts + handlePricing, called once per tick."""
@@ -63,7 +65,8 @@ class HeuristicBot:
                     continue
                 contract_id = engine.sign_contract(
                     self.team_id, store_id, supplier.id,
-                    self.cfg.contract_qty, supplier.price_per_unit, self.cfg.contract_dur,
+                    min(self.cfg.contract_qty, supplier.capacity_per_tick), supplier.price_per_unit,
+                    min(self.cfg.contract_dur, engine.max_duration_ticks()),
                 )
                 if contract_id is not None:
                     covered_suppliers.add(supplier.id)

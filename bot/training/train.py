@@ -19,6 +19,8 @@ from .league import League
 from .policy import ActionSpaceSizes, SpiceRushPolicy
 from .ppo import PPOConfig, collect_rollout, ppo_update
 from .simulator.map_loader import load_map
+from .simulator.rules import GameRules
+from .checkpoint import checkpoint_payload, validate_checkpoint
 
 
 def build_envs(game_map, league: League, cfg: dict, policy: SpiceRushPolicy, rng: random.Random):
@@ -30,6 +32,8 @@ def build_envs(game_map, league: League, cfg: dict, policy: SpiceRushPolicy, rng
             starting_balance=cfg["game"]["starting_balance"],
             playing_ticks=cfg["game"]["playing_ticks"],
             seed=rng.randrange(1 << 30),
+            rules=GameRules(**cfg["game"].get("rules", {})),
+            auction_decision_ms=cfg["game"].get("auction_decision_ms", 500),
         ))
     return envs
 
@@ -50,7 +54,7 @@ def main() -> None:
     rng = random.Random(cfg["train"]["seed"])
     torch.manual_seed(cfg["train"]["seed"])
 
-    game_map = load_map()
+    game_map = load_map(cfg["game"].get("map_path"))
     sizes = ActionSpaceSizes(num_suppliers=len(game_map.suppliers))
     policy = SpiceRushPolicy(sizes).to(device)
     optimizer = torch.optim.Adam(policy.parameters(), lr=cfg["ppo"]["learning_rate"])
@@ -58,8 +62,11 @@ def main() -> None:
     start_update = 0
     if args.resume:
         state = torch.load(args.resume, map_location=device)
+        validate_checkpoint(state, cfg, sizes, game_map)
         policy.load_state_dict(state["policy"])
         optimizer.load_state_dict(state["optimizer"])
+        for group in optimizer.param_groups:
+            group["lr"] = cfg["ppo"]["learning_rate"]
         start_update = state["update"] + 1
         print(f"Resumed from {args.resume} at update {start_update}")
 
@@ -103,8 +110,8 @@ def main() -> None:
 
         if update % cfg["train"]["checkpoint_every_n_updates"] == 0:
             path = checkpoint_dir / f"update_{update:06d}.pt"
-            torch.save({"policy": policy.state_dict(), "optimizer": optimizer.state_dict(), "update": update}, path)
-            torch.save({"policy": policy.state_dict(), "optimizer": optimizer.state_dict(), "update": update},
+            torch.save(checkpoint_payload(policy, optimizer, update, cfg, game_map), path)
+            torch.save(checkpoint_payload(policy, optimizer, update, cfg, game_map),
                        checkpoint_dir / "latest.pt")
 
 
