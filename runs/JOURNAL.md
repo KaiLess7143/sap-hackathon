@@ -110,3 +110,4 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 20:55 EET | 20261205-2105-patrick-r2b-bench-t4 | [spicerush-runner-0] run start commit=main runtime=t4 timeout=1200s
 20:55 EET | 20261205-2105-patrick-r2b-bench-t4 | [spicerush-runner-0] cmd 0: python -m bot.training.bench_compute --out runs/results/r2b-bench-t4.json
 20:57 EET | 20261205-2105-patrick-r2b-bench-t4 | [spicerush-runner-0] run end passed in 86s, CU 0.0
+20:57 EET | 20261205-2026-kayus-r3-independence | [spicerush-runner-0] run start commit=main runtime=t4 timeout=2700s
