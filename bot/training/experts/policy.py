@@ -19,9 +19,10 @@ class ExpertPolicy(nn.Module):
                                    nn.Linear(hidden, hidden), nn.ReLU())
         self.heads = nn.ModuleDict({k: nn.Linear(hidden, n) for k, n in interface.HEADS.items()})
         self.value_head = nn.Linear(hidden, 1)
-        # D6: raw flat in, normalised inside; identity until BC sets them. Not in state_dict (stored in extra).
-        self.register_buffer("flat_mean", torch.zeros(interface.FLAT_DIM), persistent=False)
-        self.register_buffer("flat_std", torch.ones(interface.FLAT_DIM), persistent=False)
+        # D6: raw flat in, normalised inside; identity until BC sets them. Persistent, so a MoE state_dict keeps
+        # the normalisation of every expert it holds.
+        self.register_buffer("flat_mean", torch.zeros(interface.FLAT_DIM))
+        self.register_buffer("flat_std", torch.ones(interface.FLAT_DIM))
 
     def set_normalisation(self, mean: torch.Tensor, std: torch.Tensor) -> None:
         self.flat_mean.copy_(mean)
@@ -49,8 +50,7 @@ class ExpertPolicy(nn.Module):
 
     def to_payload(self, optimizer_state=None, update=0, config=None, strategy="", extra=None) -> dict:
         return v6_payload(self.state_dict(), optimizer_state, update, config or {}, kind="expert",
-                          extra={"strategy": strategy, "hidden": self.hidden, "flat_mean": self.flat_mean.tolist(),
-                                 "flat_std": self.flat_std.tolist(), **(extra or {})})
+                          extra={"strategy": strategy, "hidden": self.hidden, **(extra or {})})
 
     @classmethod
     def from_checkpoint(cls, path_or_state) -> "ExpertPolicy":
@@ -60,8 +60,6 @@ class ExpertPolicy(nn.Module):
             raise ValueError(f"checkpoint kind {state.get('kind')!r} is not 'expert'")
         policy = cls(state["extra"].get("hidden", 256))
         policy.load_state_dict(state["model"])
-        if "flat_mean" in state["extra"]:
-            policy.set_normalisation(torch.tensor(state["extra"]["flat_mean"]), torch.tensor(state["extra"]["flat_std"]))
         return policy
 
 

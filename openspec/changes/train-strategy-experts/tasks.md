@@ -9,7 +9,7 @@ Owner: Patrick's agent (code by Sonnet subagents). Files: `bot/training/env_v6.p
 - [x] 2.1 `experts/datagen.py`: multiprocessing games, `InterfaceBot` recording, shards (`.pt`) with seeds
 - [ ] 2.2 `experts/bc.py`: masked CE training, held-out accuracy per head, checkpoint via `v6_payload`
 - [ ] 2.3 Acceptance run: BC expert vs teacher, 50 paired seeds (deferred until real teachers from `catalog-strategies` exist)
-- [ ] 2.4 Input normalisation: `flat_mean` / `flat_std` computed on the training shards, stored in the checkpoint (`extra`) and applied in `ExpertPolicy` before the first layer (see design D6)
+- [ ] 2.4 Input normalisation: `flat_mean` / `flat_std` computed on the training shards, stored in the checkpoint (`state_dict` buffers, so MoE checkpoints keep them) and applied in `ExpertPolicy` before the first layer (see design D6)
 
 ## 2b. Tournament adapter
 - [ ] 2.5 `experts/bot.py`: `V6ExpertBot` wraps an expert checkpoint (`validate_v6`, normalisation from 2.4, greedy or sampled heads, `InterfaceBot`-style v1 actions) so `tournament/common.py` `load_expert` can run `expert:<checkpoint>` participants (see design D7)

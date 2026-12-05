@@ -23,8 +23,8 @@ in `evaluate-candidates` never appear here.
 scales (cash in tens of thousands, fractions near 0 to 1), and a smoke-test BC run drove the loss to
 0.0, so the expert memorises instead of generalising. The BC step computes `flat_mean` and
 `flat_std` (std floored to a small epsilon, constant features get std 1) on the training shards. Both
-are stored in the checkpoint (`extra`) and applied inside `ExpertPolicy` before the first layer, so
-every consumer (tournament, MoE, live) sees raw observations. Status: done (task 2.4): buffers on `ExpertPolicy` (not in the state_dict), stored in `extra`, identity when absent.
+are stored in the checkpoint (as `state_dict` buffers, so a MoE checkpoint keeps every expert's) and applied inside `ExpertPolicy` before the first layer, so
+every consumer (tournament, MoE, live) sees raw observations. Status: done (task 2.4): buffers on `ExpertPolicy`, persistent, identity until BC sets them.
 
 **D7. `V6ExpertBot` (tournament adapter).** `experts/bot.py` defines `V6ExpertBot(checkpoint, team_id)`: it
 loads and validates a v6 expert, encodes the observation with `interface.encode`, applies D6,

@@ -1,0 +1,18 @@
+# MoE combination c. Experts are the R5 outputs; names are a placeholder until R3 fixes the kept set.
+name: combo_c
+out: runs/moe/combo_c
+experts:
+  - runs/experts/champion.pt
+  - runs/experts/monopoly_hunter.pt
+  - runs/experts/lean_jit.pt
+  - runs/experts/cash_fortress.pt
+  - runs/experts/queue_jumper.pt
+rules: [rule:strong, rule:adaptive, rule:multi_supplier, rule:high_bidder, rule:price_cutter, rule:supplier_hoarder, rule:champion]
+others: []   # v5:<old PPO checkpoint> entries (rivals only) and tuned bots from tune-strategy-bots
+moes: []
+supervised:
+  shards: runs/playouts   # R6 output
+episodes_per_update: 20
+router_updates: 50
+full_updates: 150
+playing_ticks: 100

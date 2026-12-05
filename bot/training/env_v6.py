@@ -93,6 +93,8 @@ class SpiceRushV6Env:
         self.rng = random.Random(seed)
         self.engine: Optional[Engine] = None
         self.seat = 0
+        self.memory_fn: Optional[Callable] = None  # (seat, rival team ids) -> (RivalMemory, {team: name}); league D2
+        self.memory, self.names = None, None
 
     # ------------------------------------------------------------------ api
     def reset(self, seed: Optional[int] = None) -> tuple[Observation, dict]:
@@ -102,6 +104,7 @@ class SpiceRushV6Env:
         self.engine = Engine(self.map, list(range(self.teams)), starting_balance=self.starting_balance,
                              playing_ticks=self.playing_ticks, rng=random.Random(game_seed), rules=self.rules)
         rivals = [t for t in range(self.teams) if t != self.seat]
+        self.memory, self.names = self.memory_fn(self.seat, rivals) if self.memory_fn else (None, None)
         # roster shorter than the lobby is cycled
         self.bots = [make_rival(self.roster[i % len(self.roster)], t, self.map) for i, t in enumerate(rivals)]
         self._by_id = {b.team_id: b for b in self.bots}
@@ -127,7 +130,7 @@ class SpiceRushV6Env:
             reward -= NO_STORE_PENALTY
         info = {"phase": e.phase, "net_worth": nw, "tick": e.tick, "seat": self.seat, "seed": self.seed,
                 "classification": e.classification(self.seat)}
-        return encode(e, self.seat), reward, True, info
+        return encode(e, self.seat, self.memory, self.names), reward, True, info
 
     # ------------------------------------------------------------- internals
     def _decision(self) -> tuple[Observation, dict]:
@@ -141,7 +144,7 @@ class SpiceRushV6Env:
             info["store_id"] = sid
             info["slot"] = sorted(e.teams[self.seat].owned_stores).index(sid)
             info["masks"] = playing_masks(e, self.seat, sid)
-        return encode(e, self.seat), info
+        return encode(e, self.seat, self.memory, self.names), info
 
     def _auction_moment(self, action: Optional[dict]) -> None:
         e = self.engine
