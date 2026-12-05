@@ -2,6 +2,15 @@
 
 Actualizat: 2026-12-05, ora locală Europe/Bucharest. Ramura de lucru și jurnal: `sv_commits`.
 
+## Actualizare 15:54 — primul model de 20 de jucători
+
+Detaliile schimbării de format V5, migrarea checkpointului V4, testele și
+primele rezultate de 20 de jucători sunt în fișierul datat
+`svai/2026-12-05_15-54_update.md`. Holdoutul de 50 de seeduri este complet:
+RL transferat 174.202 și 50/50 calificări, `MultiSupplier` 166.934 și
+50/50. Finetuningul PPO rulează; această comparație încă nu include
+checkpointurile sale.
+
 ## Actualizare 15:44 — corecție numerică și 20 de jucători
 
 Am documentat eroarea de scară a penalizării, rezultatele checkpointurilor

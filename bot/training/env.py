@@ -34,8 +34,8 @@ from .simulator.map_loader import GameMap
 from .simulator.rules import GameRules, java_round
 
 MAX_STORES, MAX_ZONES, MAX_SUPPLIERS = 24, 8, 7
-OBSERVATION_VERSION = 4
-MAX_RIVALS, RIVAL_FEATURES = 15, 6
+OBSERVATION_VERSION = 5
+MAX_RIVALS, RIVAL_FEATURES = 19, 6
 
 BID_BUCKETS = [0.0, 0.01, 0.03, 0.05, 0.10, 0.20, 0.40]
 PRICE_BUCKETS = [0.20, 0.35, 0.50, 0.65, 0.80, 0.95]

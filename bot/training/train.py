@@ -75,6 +75,8 @@ def main() -> None:
         self_play_weight=cfg["league"]["self_play_weight"],
         random_weight=cfg["league"]["random_weight"],
         strong_weight=cfg["league"].get("strong_weight", 0.0),
+        adaptive_weight=cfg["league"].get("adaptive_weight", 0.0),
+        multi_supplier_weight=cfg["league"].get("multi_supplier_weight", 0.0),
         max_snapshots=cfg["league"]["max_snapshots"],
         device=cfg["league"].get("device", device),
     )

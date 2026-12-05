@@ -15,6 +15,7 @@ from .expert import expert_action
 from .policy import AUCTION_HEADS, PLAYING_HEADS, SpiceRushPolicy
 from .simulator.heuristic_bot import HeuristicBot, VARIED_CONFIGS
 from .simulator.strong_bot import StrongBot
+from .simulator.rival_styles import AdaptiveBot, MultiSupplier
 from .simulator.map_loader import load_map
 from .simulator.rules import GameRules
 
@@ -29,13 +30,15 @@ def collect_examples(config: dict, episodes: int, seed: int):
         demonstration_rivals = game.get("demonstration_rivals")
         if demonstration_rivals and len(demonstration_rivals) != game["num_opponents"]:
             raise ValueError("demonstration_rivals must have one entry per opponent")
-        if demonstration_rivals and any(style not in ("strong", "heuristic")
+        if demonstration_rivals and any(style not in ("strong", "heuristic", "adaptive", "multi_supplier")
                                       for style in demonstration_rivals):
-            raise ValueError("demonstration_rivals supports strong and heuristic styles")
+            raise ValueError("demonstration_rivals supports strong, heuristic, adaptive and multi_supplier styles")
         seat_styles = list(demonstration_rivals) if demonstration_rivals else []
         if game.get("shuffle_demonstration_rivals", False):
             rng.shuffle(seat_styles)
         opponents = [StrongBot(i + 1) if seat_styles and seat_styles[i] == "strong"
+                     else AdaptiveBot(i + 1) if seat_styles and seat_styles[i] == "adaptive"
+                     else MultiSupplier(i + 1) if seat_styles and seat_styles[i] == "multi_supplier"
                      else HeuristicBot(i + 1, rng.choice(VARIED_CONFIGS))
                      for i in range(game["num_opponents"])]
         env = SpiceRushEnv(game_map, opponents, game["starting_balance"],
