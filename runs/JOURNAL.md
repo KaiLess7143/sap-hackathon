@@ -723,3 +723,4 @@ rule:dynamic_economist is last (mean 4,236, mean rank 17.4); 4 bots had seats th
 
 23:04 EET | 20261205-2204-patrick-r5-datagen-bigzone_fighter | [spicerush-runner-0] journal batch 007 (games 1-20)
 23:06 EET | 20261205-2204-patrick-r5-datagen-bigzone_fighter | [spicerush-runner-0] run end passed in 198s, CU 0.0
+23:06 EET | 20261205-2204-patrick-r5-diagnose-two_store | [spicerush-runner-0] run start commit=ade3dd4 runtime=t4 timeout=2700s
