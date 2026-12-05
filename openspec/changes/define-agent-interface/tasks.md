@@ -5,25 +5,26 @@ files while this change is open; write to `notes/<you>.md` in this folder instea
 
 ## 1. Observation
 
-- [ ] 1.1 `interface.py`: caps, versions, `Observation(flat, tokens, token_mask)`, `encode(engine, team_id, rival_memory)`
-- [ ] 1.2 Entity token features per `design.md` table; flat vector built from the same values
-- [ ] 1.3 `PublicMemory`: per-rival ring buffer of the last 8 events (D7), still fed by simulator and live
-- [ ] 1.4 Test: rival price/contract change does not change the observation (visibility flags off)
+- [x] 1.1 `interface.py`: caps, versions, `Observation(flat, tokens, token_mask)`, `encode(engine, team_id, rival_memory)`
+- [x] 1.2 Entity token features per `design.md` table; flat vector built from the same values
+- [x] 1.3 `PublicMemory`: per-rival ring buffer of the last 8 events (D7), still fed by simulator and live
+- [x] 1.4 Test: rival price/contract change does not change the observation (visibility flags off)
 
 ## 2. Actions
 
-- [ ] 2.1 Heads, choices and masks per spec; `masks(engine, team_id)` for auction and playing
-- [ ] 2.2 `apply_auction(engine, team_id, action)` and `apply_playing(engine, team_id, store_id, action)` enforcing server rules only
-- [ ] 2.3 Tests: minimum raise 700 → 701; markup +3 on 20 → 23; masks with 2 stores owned or cash below minimum
+- [x] 2.1 Heads, choices and masks per spec; `masks(engine, team_id)` for auction and playing
+- [x] 2.2 `apply_auction(engine, team_id, action)` and `apply_playing(engine, team_id, store_id, action)` enforcing server rules only
+- [x] 2.3 Tests: minimum raise 700 → 701; markup +3 on 20 → 23; masks with 2 stores owned or cash below minimum
 
 ## 3. Recorder
 
-- [ ] 3.1 `record(engine, team_id, bot)`: intercept engine calls during the bot's decision, map to nearest action (D6), return (obs, action, mask, conversion_error)
-- [ ] 3.2 Test: replaying recorded actions for StrongBot, MultiSupplier and AdaptiveBot reproduces their net worth within 5% over 5 seeds
+- [x] 3.1 `record(engine, team_id, bot)`: intercept engine calls during the bot's decision, map to nearest action (D6), return (obs, action, mask, conversion_error)
+- [x] 3.2 Test: replaying recorded actions for StrongBot, MultiSupplier and AdaptiveBot reach at least 95% of the originals' mean net worth over 5 seeds, conversion error below 5%
 
 ## 4. Rival memory and versions
 
-- [ ] 4.1 Cross-game JSON save/load keyed by `teamName` (D8); synthetic history sampler for training
+- [x] 4.1 Cross-game JSON save/load keyed by `teamName` (D8)
+- [ ] 4.1b Synthetic history sampler for training (moved to `train-moe-league`)
 - [ ] 4.2 `checkpoint.py`: store and check `observation_version` 6 / `action_version` 1; v5 path untouched
 - [ ] 4.3 `env.py`: `interface_version` switch, v6 default only for new configs
 

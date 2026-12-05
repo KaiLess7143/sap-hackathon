@@ -43,8 +43,9 @@ visible high bid ×1.05, ×1.10, ×1.25, ×1.50, ×2.00; cash ×0.02, ×0.05, ×
 non-pass bid SHALL be at least the minimum legal bid and at most the team's cash and `maxBid`.
 
 Playing heads, per owned store: `price` with 32 choices (reservation price − 1 − 2k, k = 0..31,
-at least 1); `contract` (none, sign, cancel oldest live); `supplier` (pointer); `markup` (+0..+5
-money units over list price); `quantity` (1/8 .. 8/8 of min(shelf, supplier capacity)); `duration`
+at least 1); `contract` (none, sign, cancel oldest live); `supplier` (pointer); `markup` (+0 to +5
+money units over list price); `quantity` (1/16 to 16/16 of min(shelf, the supplier's free capacity
+from public `usedCapacity`), rounded down); `duration`
 (0.2, 0.4, 0.6, 0.8, 1.0 of the maximum duration, at least 2 ticks).
 
 #### Scenario: Illegal choices are masked
@@ -73,7 +74,11 @@ sign or cancel) into the nearest legal interface action, and report the conversi
 
 #### Scenario: Rule bot trajectory becomes training data
 - **WHEN** a rule bot plays a full simulated game through the recorder
-- **THEN** every decision yields an (observation, action, mask) record, and the replayed actions reproduce the bot's net worth within 5%
+- **THEN** every decision yields an (observation, action, mask) record, the mean conversion error is below 5%, and the bot played through the interface reaches at least 95% of the original bot's mean net worth over 5 seeds
+
+#### Scenario: Recorded quantity never exceeds the bot's
+- **WHEN** a rule bot orders a quantity between two quantity choices
+- **THEN** the recorder picks the lower choice, so an order that fit the supplier for the bot still fits
 
 ### Requirement: Cross-game rival memory
 After each game the agent SHALL save public statistics per rival `teamName` (games seen, first-store

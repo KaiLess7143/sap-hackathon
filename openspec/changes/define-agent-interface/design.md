@@ -45,13 +45,22 @@ nearest choice (bids: nearest by amount among legal choices; price: nearest grid
 duration: nearest fraction). Calls with no counterpart (a second sign on the same store in one tick)
 keep the first and count the rest as conversion error.
 
-**D7. Rival events.** Per rival, a ring buffer of the last 8 public events, each
-`(type, tick_or_round, value/starting_balance)`. Types: became high bidder, won store, balance
-change, revenue change. Built by `PublicMemory`, so simulator and live share it.
+**D7. Rival events.** Per rival, a ring buffer of the last 8 public events `(kind, x, y)`:
+kind 1.0 = became high bidder (x = amount), kind 0.5 = tick (x = balance change, y = revenue
+change); money / starting balance. Stores won are read from public auction results instead.
+Built by `PublicMemory`, so simulator and live share it.
 
 **D8. Cross-game memory file.** JSON keyed by `teamName`, written at FINISHED and read at LOBBY.
 Path from `--rival-memory` (default `rival_memory.json` next to the run's logs). Teams are anonymous
 in the simulator, so training samples a synthetic history per rival style.
+
+**D9. Quantity fits the free supplier capacity.** Found while testing the recorder: a supplier
+activates QUEUED contracts whole, by offered price then arrival, so an order a few units over the
+free capacity stays QUEUED until it expires. Quantity choices are 16 fractions of min(shelf, free
+capacity) and the recorder rounds down. Measured over 5 seeds in a 20-bot lobby, rule bots played
+through the interface did better than the originals (StrongBot 10,970 to 45,557 mean net worth,
+AdaptiveBot 36,160 to 58,139, MultiSupplier 81,488 to 93,992), because the originals' fixed
+quantities got stuck in queues. So the replay test requires "not worse than 95%", not "within 5%".
 
 ## Entity token features
 
