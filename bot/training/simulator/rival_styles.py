@@ -340,7 +340,7 @@ class CatalogBot(StrongBot):
         top_k=8, monopoly_bonus=0.5, max_rivals=0.9,
         read_rivals=False,
         # pricing
-        price_offset=0, start_offset=None, ramp_ticks=20, shield=True,
+        price_offset=0, undercut=0, start_offset=None, ramp_ticks=20, shield=True,
         # supply
         premium=1, buffer=1.03, headroom=0.25, n_suppliers=1, max_duration=None, qty_frac=1.0,
         cycle=True, endgame=True,
@@ -420,8 +420,8 @@ class CatalogBot(StrongBot):
         if cfg["read_rivals"]:
             biggest = max((max(b, default=0) for i, b in engine.public_memory.bids.items()
                            if i != self.team_id), default=0)
-            if biggest > 0.35 * start:
-                secure_frac = min(0.95, secure_frac + 0.2)
+            if biggest > 0.15 * start:  # rivals pay up: secure with a higher ceiling
+                secure_frac = min(0.95, secure_frac + 0.3)
         secure = False
         if not owned or (cfg["secure2"] and len(owned) == 1):
             if cfg["secure_first"] and not owned:
@@ -506,11 +506,14 @@ class CatalogBot(StrongBot):
         if cfg["start_offset"] is not None:
             progress = min(1.0, engine.tick / max(1, cfg["ramp_ticks"]))
             offset = round(cfg["start_offset"] + (offset - cfg["start_offset"]) * progress)
+        if cfg["undercut"] and any(engine.store_owner[s] not in (-1, self.team_id)
+                                   for z in engine.map.stores[sid].zone_ids for s in engine.map.zones[z].store_ids):
+            offset -= cfg["undercut"]  # another seller shares a zone
         if cfg["read_rivals"]:
             mine = engine.store_rating[sid]
-            if any(engine.store_owner[s] not in (-1, self.team_id) and engine.store_rating[s] > mine + 0.5
+            if any(engine.store_owner[s] not in (-1, self.team_id) and engine.store_rating[s] >= mine - 0.5
                    for z in engine.map.stores[sid].zone_ids for s in engine.map.zones[z].store_ids):
-                offset -= 6  # a rival in my zone is winning the rating war
+                offset -= 6  # a rival in my zone is close in rating: fight for share
         return offset
 
     def act_playing(self, engine: Engine) -> None:
@@ -646,6 +649,91 @@ class Champion(CatalogBot):
     """All winning tactics S1-S13 with the settings from the ablation."""
 
 
+class DnqGuard(CatalogBot):
+    """Secures a store only against rivals that showed they pay; keeps more cash."""
+    CFG = dict(dnq="strong", secure_frac=0.85, reserve_frac=0.25, jump_when_securing=False)
+
+
+class SecureFirst(CatalogBot):
+    """Buys the first store as early as possible, answering every outbid."""
+    CFG = dict(timing="open", secure_first=True, patience=0.0, secure_frac=0.7)
+
+
+class Sniper(CatalogBot):
+    """Bids only near the deadline, with small raises."""
+    CFG = dict(patience=0.0, shade=0.65, step_frac=0.05, jump_when_securing=False)
+
+
+class BargainHunter(CatalogBot):
+    """Waits for uncontested stores and pays little."""
+    CFG = dict(shade=0.4, cheap_frac=0.03, secure_frac=0.6, jump_when_securing=False)
+
+
+class TwoStore(CatalogBot):
+    """Makes the second store a goal and secures it like the first."""
+    CFG = dict(secure2=True, secure_frac=0.6, reserve_frac=0.12)
+
+
+class MonopolyHunter(CatalogBot):
+    """Pays for zones with no expected rival and prices high there."""
+    CFG = dict(selection="monopoly", shade=0.75, patience=0.0, price_offset=6)
+
+
+class BigZoneFighter(CatalogBot):
+    """Fights for the biggest zones and undercuts on price."""
+    CFG = dict(selection="bigzone", top_k=8, max_bid_frac=0.4, patience=0.0, shade=0.85, reserve_frac=0.10, price_offset=-8)
+
+
+class MarginShield(CatalogBot):
+    """Sells above the demand-optimal price with a small supply buffer."""
+    CFG = dict(price_offset=8, buffer=0.95)
+
+
+class QueueJumper(CatalogBot):
+    """Pays more for supplier priority and keeps no capacity headroom."""
+    CFG = dict(premium=3, headroom=0.0, qty_frac=0.9)
+
+
+class LeanJit(CatalogBot):
+    """Short contracts spread over two suppliers."""
+    CFG = dict(max_duration=3, n_suppliers=2, buffer=1.0, cycle=False)
+
+
+class CashFortress(CatalogBot):
+    """One cheap store and a large cash reserve."""
+    CFG = dict(max_stores=1, max_bid_frac=0.25, reserve_frac=0.30)
+
+
+class RivalReader(CatalogBot):
+    """Raises its ceiling against big bidders and undercuts a rival close in rating."""
+    CFG = dict(read_rivals=True, secure_frac=0.6, jump_when_securing=False)
+
+
+class ValueBidderBot(CatalogBot):
+    """Research archetype: patient value bidding, no qualification safety."""
+    CFG = dict(timing="open", dnq="none", jump_when_securing=False, undercut=3, shield=False, cycle=False)
+
+
+class ValueAggressive(CatalogBot):
+    """Research archetype: pays most of the store value."""
+    CFG = dict(timing="open", dnq="none", shade=0.85, patience=0.5, reserve_frac=0.12, jump_when_securing=False, undercut=3, shield=False, cycle=False)
+
+
+class AdaptiveSnipe(CatalogBot):
+    """Research archetype: scarcity-aware sniper."""
+    CFG = dict(dnq="strong", secure_frac=0.85, jump_when_securing=False, undercut=3, shield=False, cycle=False)
+
+
+class AdaptiveIncremental(CatalogBot):
+    """Research archetype: scarcity-aware, answers every outbid."""
+    CFG = dict(timing="open", dnq="strong", secure_frac=0.85, jump_when_securing=False, undercut=3, shield=False, cycle=False)
+
+
+# Rule bots of the strategy catalog (openspec/changes/catalog-strategies).
+CATALOG = ("champion", "dnq_guard", "secure_first", "sniper", "bargain_hunter", "two_store",
+           "monopoly_hunter", "bigzone_fighter", "margin_shield", "queue_jumper", "lean_jit",
+           "cash_fortress", "rival_reader", "value", "value_aggr", "adaptive_snipe", "adaptive_inc")
+
 STYLES = {
     "strong": StrongBot,
     "adaptive": AdaptiveBot,
@@ -660,4 +748,20 @@ STYLES = {
     "conservative_investor": ConservativeInvestor,
     "zone_portfolio": ZonePortfolio,
     "champion": Champion,
+    "dnq_guard": DnqGuard,
+    "secure_first": SecureFirst,
+    "sniper": Sniper,
+    "bargain_hunter": BargainHunter,
+    "two_store": TwoStore,
+    "monopoly_hunter": MonopolyHunter,
+    "bigzone_fighter": BigZoneFighter,
+    "margin_shield": MarginShield,
+    "queue_jumper": QueueJumper,
+    "lean_jit": LeanJit,
+    "cash_fortress": CashFortress,
+    "rival_reader": RivalReader,
+    "value": ValueBidderBot,
+    "value_aggr": ValueAggressive,
+    "adaptive_snipe": AdaptiveSnipe,
+    "adaptive_inc": AdaptiveIncremental,
 }
