@@ -118,3 +118,4 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 21:02 EET | 20261205-2026-kayus-r4-champion-check | [spicerush-runner-0] cmd 0: python openspec/changes/catalog-strategies/champion_check.py --jobs $(nproc)
 21:05 EET | 20261205-2026-kayus-r4-champion-check | [spicerush-runner-0] still running (3 min)
 21:07 EET | 20261205-2026-kayus-r4-champion-check | [spicerush-runner-0] run end passed in 307s, CU 0.11
+21:07 EET | 20261205-2110-patrick-experts-bot | [spicerush-runner-0] run start commit=b50aed6 runtime=t4 timeout=1800s
