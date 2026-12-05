@@ -45,6 +45,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default=str(Path(__file__).parent / "configs" / "default.yaml"))
     parser.add_argument("--resume", default=None)
+    parser.add_argument("--init-policy", default=None,
+                        help="Initialize policy weights from a compatible checkpoint, with a fresh optimizer/run")
     args = parser.parse_args()
 
     with open(args.config) as f:
@@ -61,6 +63,14 @@ def main() -> None:
     sizes = ActionSpaceSizes(num_suppliers=len(game_map.suppliers))
     policy = SpiceRushPolicy(sizes).to(device)
     optimizer = torch.optim.Adam(policy.parameters(), lr=cfg["ppo"]["learning_rate"])
+
+    if args.resume and args.init_policy:
+        parser.error("--resume and --init-policy are mutually exclusive")
+    if args.init_policy:
+        state = torch.load(args.init_policy, map_location=device)
+        validate_checkpoint(state, sizes=sizes, game_map=game_map)
+        policy.load_state_dict(state["policy"])
+        print(f"Initialized policy weights from {args.init_policy}; optimizer starts fresh")
 
     start_update = 0
     if args.resume:

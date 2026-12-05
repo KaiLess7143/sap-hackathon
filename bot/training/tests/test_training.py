@@ -50,7 +50,7 @@ class TrainingTests(unittest.TestCase):
         run_episode(load_map(), game, 20261255,
                     [VARIED_CONFIGS[i % len(VARIED_CONFIGS)] for i in range(19)],
                     AdaptiveBot(0), rival_styles=['strong'] * 19, details=details)
-        self.assertGreaterEqual(details['rival_dnq'], 0)
+        self.assertEqual(details['rival_dnq'], 0)
         self.assertLessEqual(details['rival_dnq'], 19)
 
     def test_v4_policy_transfer_preserves_existing_predictions(self):
