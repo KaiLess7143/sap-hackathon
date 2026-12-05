@@ -1,0 +1,23 @@
+{
+ "bot": "bargain_hunter",
+ "tuned": true,
+ "settings": {
+  "shade": 0.3631,
+  "patience": 1.0212,
+  "secure_frac": 0.5937,
+  "margin_rounds": 2,
+  "reserve_frac": 0.1261,
+  "max_bid_frac": 0.6119,
+  "step_frac": 0.1061,
+  "cheap_frac": 0.0291,
+  "price_offset": -6,
+  "premium": 2,
+  "buffer": 1.2097,
+  "headroom": 0.1708,
+  "qty_frac": 0.9523
+ },
+ "games": 400,
+ "score": 0.8371,
+ "net_worth": 1416958,
+ "with_store": 1
+}

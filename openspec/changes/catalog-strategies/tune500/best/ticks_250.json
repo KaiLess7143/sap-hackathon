@@ -1,0 +1,23 @@
+{
+ "bot": "champion",
+ "tuned": true,
+ "settings": {
+  "shade": 0.2,
+  "patience": 1.1147,
+  "secure_frac": 0.4375,
+  "margin_rounds": 1,
+  "reserve_frac": 0.0986,
+  "max_bid_frac": 0.748,
+  "step_frac": 0.0912,
+  "cheap_frac": 0.0111,
+  "price_offset": -1,
+  "premium": 1,
+  "buffer": 1.1306,
+  "headroom": 0.1537,
+  "qty_frac": 0.9593
+ },
+ "games": 400,
+ "score": 0.9187,
+ "net_worth": 861545,
+ "with_store": 1
+}
