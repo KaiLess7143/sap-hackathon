@@ -56,3 +56,12 @@ Kayus then checks that none of his new bots duplicates a held-out style, so publ
   report. You read the results and analyze them, fix, and request again.
 - Run order and owners are in `RUNS.md` section 6. Live progress, leaderboards and charts every 20
   games are in `runs/JOURNAL.md`.
+
+## 2026-12-05 Patrick's laptop: optional game records in evaluate.py (journal)
+
+I added a minimal hook to `bot/training/evaluate.py`; nothing else of yours changed.
+- `--records <dir>` (default off). When set, every game writes `<dir>/<seed>-<lobby>-<comparison>.json` through
+  `bot/training/game_records.py`. The tournament runner has the same flag. Schema: docstring of `game_records.py`.
+- `play_one` takes an optional 9th task element (`*rest`) for the records dir, so old 8-tuples still work.
+- With the flag off, `Game.recorder` is `None` and play is unchanged (tested in `tests/test_game_records.py`).
+- On Colab use `--records games/<run id>`; the journal renderer (`python -m runs.journal.render`) reads that dir.

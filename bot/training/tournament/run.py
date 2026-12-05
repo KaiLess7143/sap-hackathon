@@ -22,6 +22,7 @@ from collections import defaultdict
 from multiprocessing import Pool
 from pathlib import Path
 
+from .. import game_records
 from .common import BACKGROUND_STYLES, TEAMS, Game, breakdown, filter_specs
 
 LOBBIES = ("rule_heavy", "expert_heavy", "mixed")
@@ -53,9 +54,10 @@ def layout(participants: list[str], lobby: str, seed: int) -> list[tuple[str, st
 
 
 def play_one(args) -> list[dict]:
-    participants, lobby, seed, ticks = args
+    participants, lobby, seed, ticks, records = args
     seats = layout(participants, lobby, seed)
     game = Game(seed, [s for s, _ in seats], playing_ticks=ticks)
+    game.recorder = game_records.make(records, f"{seed}-{lobby}", game.specs, seed, lobby)
     e = game.run()
     rows = []
     for b in breakdown(e):
@@ -143,6 +145,7 @@ def main(argv=None) -> None:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--reference", default=None, help="participant spec (default: first)")
     ap.add_argument("--ticks", type=int, default=200)
+    ap.add_argument("--records", default=None, help="dir for per-game JSON records (off by default)")
     a = ap.parse_args(argv)
     participants = filter_specs(a.participants.split(","))
     if not participants:
@@ -153,7 +156,7 @@ def main(argv=None) -> None:
     reference = a.reference or participants[0]
     if reference not in participants:
         ap.error(f"reference {reference} is not a usable participant")
-    tasks = [(participants, lob, s, a.ticks) for lob in lobbies for s in parse_seeds(a.seeds)]
+    tasks = [(participants, lob, s, a.ticks, a.records) for lob in lobbies for s in parse_seeds(a.seeds)]
     t0 = time.time()
     if a.workers > 1:
         with Pool(a.workers) as pool:

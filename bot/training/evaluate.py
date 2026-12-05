@@ -27,7 +27,7 @@ from pathlib import Path
 import torch
 import yaml
 
-from . import interface
+from . import game_records, interface
 from .checkpoint import validate_checkpoint
 from .compare import PolicyBot
 from .env import ActionSpaceSizes, apply_playing_action, bid_from_auction_action, encode_observation
@@ -217,12 +217,14 @@ def lobby_layout(participants: list[str], lobby: str, seed: int, seed_set: str,
 
 
 def play_one(task) -> list[dict]:
-    participants, comparison, reference, lobby, seed, seed_set, ticks, held_out_styles = task
+    participants, comparison, reference, lobby, seed, seed_set, ticks, held_out_styles, *rest = task
+    records = rest[0] if rest else None
     seats = lobby_layout(participants, lobby, seed, seed_set, held_out_styles, comparison, reference)
     # Game owns the calibrated loop; replace its rule placeholders with the selected adapters.
     game = Game(seed, ["rule:strong"] * 20, playing_ticks=ticks, auction_step_ms=500, auction_round_ms=10_000)
     game.specs = [spec for spec, _ in seats]
     game.bots = [load_candidate(spec, team, game.engine.map) for team, (spec, _) in enumerate(seats)]
+    game.recorder = game_records.make(records, f"{seed}-{lobby}-{comparison}", game.specs, seed, lobby)
     engine = game.run()
     result = []
     spend = {team: sum(r.winner[1] for r in engine.auction_rounds.values()
@@ -318,6 +320,7 @@ def main(argv=None) -> None:
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--ticks", type=int, default=50)
+    ap.add_argument("--records", default=None, help="dir for per-game JSON records (off by default)")
     args = ap.parse_args(argv)
     config = load_config()
     try:
@@ -346,7 +349,7 @@ def main(argv=None) -> None:
         ap.error(str(exc))
 
     tasks = [(participants, candidate, reference, lobby, seed, args.seed_set,
-              args.ticks, config["held_out_styles"])
+              args.ticks, config["held_out_styles"], args.records)
              for candidate in participants for lobby in lobbies for seed in seeds]
     started = time.time()
     if args.workers > 1:

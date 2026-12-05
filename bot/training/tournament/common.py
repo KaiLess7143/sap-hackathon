@@ -74,6 +74,7 @@ class Game:
         self.specs = list(specs)
         self.bots = [make_expert(s, i) for i, s in enumerate(specs)]
         self.auction_step_ms = auction_step_ms
+        self.recorder = None  # game_records.Recorder, set by the runner when records are on
 
     @property
     def done(self) -> bool:
@@ -95,7 +96,14 @@ class Game:
         else:
             for b in self.bots:
                 b.act_playing(e)
+            rec = self.recorder
+            if rec:
+                rec.pre_tick(e)
             e.step_tick()
+            if rec:
+                rec.post_tick(e)
+                if self.done:
+                    rec.finish(e)
 
     def run(self) -> Engine:
         while not self.done:
