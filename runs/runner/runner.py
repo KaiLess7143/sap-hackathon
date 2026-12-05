@@ -225,6 +225,16 @@ def balance():
     return float(m.group(1)) if m else None
 
 
+def scrub_history():
+    """colab logs exec code incl. --env values in its history; blank the tokens there."""
+    h = Path.home() / ".config/colab-cli/history" / f"{SESSION}.jsonl"
+    if h.exists():
+        s = h.read_text()
+        n = redact(s)
+        if n != s:
+            h.write_text(n)
+
+
 def remote(spec, env, timeout, on_line=None):
     """Run remote.py on the VM; return parsed events. on_line(raw) sees each non-event line."""
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
@@ -267,6 +277,7 @@ def remote(spec, env, timeout, on_line=None):
                 on_line(l)
     p.wait()
     os.unlink(f.name)
+    scrub_history()
     res["rc"] = p.returncode
     return res
 
