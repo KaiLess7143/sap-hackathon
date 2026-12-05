@@ -1,1 +1,368 @@
+requirements unchanged: skip pip install
++ exec
++ REPO=/content/repo
++ W=/tmp/real-check
++ mkdir -p /tmp/real-check
++ cd /tmp/real-check
+++ curl -fsS https://api.github.com/repos/adoptium/temurin25-binaries/releases/latest
+++ grep -o 'https://[^"]*jdk_x64_linux_hotspot[^"]*\.tar\.gz'
+++ head -1
++ URL=https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz
++ '[' -n https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz ']'
++ curl -fsSL https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz -o jdk.tgz
++ mkdir -p jdk
++ tar xzf jdk.tgz -C jdk --strip-components=1
++ curl -fsSL https://repo1.maven.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz -o mvn.tgz
++ mkdir -p mvn
++ tar xzf mvn.tgz -C mvn --strip-components=1
++ export JAVA_HOME=/tmp/real-check/jdk PATH=/tmp/real-check/jdk/bin:/tmp/real-check/mvn/bin:/content/bin:/content/bin:/content/bin:/content/bin:/content/bin:/opt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ JAVA_HOME=/tmp/real-check/jdk
++ PATH=/tmp/real-check/jdk/bin:/tmp/real-check/mvn/bin:/content/bin:/content/bin:/content/bin:/content/bin:/content/bin:/opt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin
++ java -version
+[0.001s][warning][os,container] Cgroup memory controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+[0.001s][warning][os,container] Cgroup cpu controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
++ mvn -version
+[0.000s][warning][os,container] Cgroup memory controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+[0.000s][warning][os,container] Cgroup cpu controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/tmp/real-check/mvn/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
+Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Maven home: /tmp/real-check/mvn
+Java version: 25.0.5.1, vendor: Eclipse Adoptium, runtime: /tmp/real-check/jdk
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.6.159+", arch: "amd64", family: "unix"
++ '[' -d SpiceRush ']'
++ cd SpiceRush/game-server
++ mvn -B -q -DskipTests package
++ ok=0
++ nohup java -jar SpiceRush/game-server/target/retail-sim-0.0.1-SNAPSHOT.jar --spring.profiles.active=local
+++ seq 1 90
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ for i in $(seq 1 90)
++ curl -sf http://localhost:8080/health
++ sleep 2
++ '[' 0 = 1 ']'
++ tail -50 /tmp/real-check/server.log
+20:48:06.600 [game= tick= team= request=] INFO  liquibase.lockservice - Successfully released change log lock
+20:48:06.606 [game= tick= team= request=] INFO  liquibase.command - Command execution complete
+20:48:07.603 [game= tick= team= request=] INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+20:48:07.701 [game= tick= team= request=] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.5.Final
+20:48:08.613 [game= tick= team= request=] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+20:48:08.708 [game= tick= team= request=] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+20:48:08.733 [game= tick= team= request=] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:retailsim]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: RETAILSIM/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+20:48:10.966 [game= tick= team= request=] INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+20:48:11.025 [game= tick= team= request=] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+20:48:11.312 [game= tick= team= request=] INFO  o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+20:48:17.041 [game= tick= team= request=] WARN  o.s.b.s.a.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 32afc91c-8f95-42f6-a3b3-6fe9631ae6df
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+20:48:17.056 [game= tick= team= request=] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+20:48:18.052 [game= tick= team= request=] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 2 endpoints beneath base path ''
+20:48:18.148 [game= tick= team= request=] WARN  o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+20:48:18.160 [game= tick= team= request=] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+20:48:18.164 [game= tick= team= request=] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+20:48:18.170 [game= tick= team= request=] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+20:48:18.200 [game= tick= team= request=] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+20:48:18.242 [game= tick= team= request=] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
++ exit 1
