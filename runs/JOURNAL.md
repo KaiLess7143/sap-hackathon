@@ -172,3 +172,4 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 21:35 EET | 20261205-2143-patrick-r5-datagen-queue_jumper | [spicerush-runner-0] cmd 0: python -m bot.training.experts.r5 datagen --experts queue_jumper --games 200 --workers 2
 21:35 EET | 20261205-2143-patrick-r5-datagen-queue_jumper | [spicerush-runner-0] cmd 0 FAILED rc=1 after 0.7s
 21:35 EET | 20261205-2143-patrick-r5-datagen-queue_jumper | [spicerush-runner-0] run end failed in 13s, CU 0.0
+21:35 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] run start commit=main runtime=t4 timeout=5400s
