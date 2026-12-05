@@ -1,12 +1,17 @@
 import unittest
 from unittest.mock import patch
 import torch
-from bot.training.env import SpiceRushEnv, OBS_DIM, encode_observation, validate_training_map, bid_from_auction_action
+from bot.training.env import SpiceRushEnv, OBS_DIM, MAX_RIVALS, RIVAL_FEATURES, encode_observation, validate_training_map, bid_from_auction_action
 from bot.training.policy import SpiceRushPolicy, ActionSpaceSizes, sample_action_batch, log_prob_of
 from bot.training.simulator.rules import GameRules
 from bot.training.checkpoint import validate_checkpoint
 from bot.training.simulator.heuristic_bot import HeuristicBot
 from bot.training.simulator.strong_bot import StrongBot
+from bot.training.simulator.rival_styles import STYLES
+from bot.training.simulator.map_loader import load_map
+from bot.training.simulator.heuristic_bot import VARIED_CONFIGS
+from bot.training.compare import run_episode
+from bot.training.expert import expert_action
 from bot.training.league import League
 from test_simulator import small_map, playing
 
@@ -28,7 +33,7 @@ class TrainingTests(unittest.TestCase):
     def test_public_rival_memory_features(self):
         e = playing()
         obs = encode_observation(e, 0)
-        rival = obs[-49:-43]
+        rival = obs[-(MAX_RIVALS * RIVAL_FEATURES + 7):][:RIVAL_FEATURES]
         self.assertAlmostEqual(rival[0], 1 / 20)  # one public winning bid
         self.assertAlmostEqual(rival[1], 1 / 100000)
         self.assertAlmostEqual(rival[2], 1 / 100000)
@@ -38,7 +43,14 @@ class TrainingTests(unittest.TestCase):
         e.step_tick()
         obs = encode_observation(e, 0)
         self.assertAlmostEqual(obs[-7], 0.1)  # public used capacity, 10 / 100
-        self.assertAlmostEqual(obs[-49 + 3], 99999 / 100000)
+        self.assertAlmostEqual(obs[-(MAX_RIVALS * RIVAL_FEATURES + 7) + 3], 99999 / 100000)
+
+    def test_expert_bids_for_single_zone_when_no_overlap_remains(self):
+        # The small map has only one-zone shops; passing every round would
+        # guarantee a DNS/DNQ outcome.
+        env = SpiceRushEnv(small_map(), [HeuristicBot(1)])
+        env.reset()
+        self.assertEqual(expert_action(env.engine)['participate'], 1)
 
     def test_playing_turn_order_is_not_fixed_to_learner_first(self):
         order = []
@@ -134,6 +146,28 @@ class TrainingTests(unittest.TestCase):
         league.add_snapshot(SpiceRushPolicy(ActionSpaceSizes(num_suppliers=1)))
         opponents = league.sample_opponents(3)
         self.assertTrue(all(isinstance(opp, StrongBot) for opp in opponents))
+
+    def test_rival_styles_finish_with_distinct_outcomes(self):
+        game = {'starting_balance': 100000, 'playing_ticks': 50,
+                'auction_decision_ms': 500,
+                'rules': {'auction_round_duration_ms': 1000}}
+        game_map = load_map()
+        configs = [VARIED_CONFIGS[i % len(VARIED_CONFIGS)] for i in range(9)]
+        scores = []
+        for name, style in STYLES.items():
+            worth, rank, qualified = run_episode(game_map, game, 20261250,
+                                                 configs, style(0))
+            self.assertGreater(worth, 0, name)
+            self.assertTrue(1 <= rank <= 10, name)
+            self.assertTrue(qualified, name)
+            scores.append(round(worth))
+        self.assertGreaterEqual(len(set(scores)), 4)
+        # A finalist must also work from the last seat in a ten-player lobby.
+        worth, rank, qualified = run_episode(game_map, game, 20261251,
+                                             configs, StrongBot(0), learner_seat=9)
+        self.assertGreater(worth, 0)
+        self.assertTrue(1 <= rank <= 10)
+        self.assertTrue(qualified)
 
     def test_unsupported_policy_capacity_rejected(self):
         with self.assertRaisesRegex(ValueError, '2 owned stores'):

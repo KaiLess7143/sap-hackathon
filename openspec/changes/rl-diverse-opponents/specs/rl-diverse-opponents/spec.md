@@ -25,11 +25,15 @@ The policy observation SHALL expose stable, padded summaries of public rival bid
 - **THEN** the corresponding rival or supplier summary changes
 
 ### Requirement: Diverse holdout tournament
-The evaluation SHALL compare candidate policies and distinct legal opponent styles on fixed seeds, reporting net worth, rank and qualification.
+The evaluation SHALL compare candidate policies and distinct legal opponent styles on fixed seeds with at least ten player teams, reporting net worth, rank and qualification.
 
 #### Scenario: Finalist comparison
 - **WHEN** finalists are evaluated on a specified holdout seed set
 - **THEN** each result reports the seed set, opponents, mean net worth, mean rank and qualified episodes
+
+#### Scenario: Undersized lobby
+- **WHEN** an evaluation requests fewer than ten player teams
+- **THEN** the evaluator rejects that request before running episodes
 
 ### Requirement: Versioned model input
 An observation change SHALL reject incompatible checkpoints and require a new model trained for that input.
