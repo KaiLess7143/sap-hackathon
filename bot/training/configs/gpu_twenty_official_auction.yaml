@@ -30,10 +30,14 @@ game:
     auction_round_duration_ms: 10000
 league:
   heuristic_weight: 0.0
-  strong_weight: 0.10
-  adaptive_weight: 0.10
-  multi_supplier_weight: 0.10
-  self_play_weight: 0.70
+  strong_weight: 0.05
+  adaptive_weight: 0.05
+  multi_supplier_weight: 0.05
+  dynamic_economist_weight: 0.075
+  fast_adaptive_weight: 0.075
+  conservative_weight: 0.075
+  zone_portfolio_weight: 0.075
+  self_play_weight: 0.55
   random_weight: 0.0
   max_snapshots: null
   snapshot_every_n_updates: 10

@@ -95,6 +95,10 @@ def main() -> None:
         strong_weight=cfg["league"].get("strong_weight", 0.0),
         adaptive_weight=cfg["league"].get("adaptive_weight", 0.0),
         multi_supplier_weight=cfg["league"].get("multi_supplier_weight", 0.0),
+        dynamic_economist_weight=cfg["league"].get("dynamic_economist_weight", 0.0),
+        fast_adaptive_weight=cfg["league"].get("fast_adaptive_weight", 0.0),
+        conservative_weight=cfg["league"].get("conservative_weight", 0.0),
+        zone_portfolio_weight=cfg["league"].get("zone_portfolio_weight", 0.0),
         max_snapshots=cfg["league"]["max_snapshots"],
         device=cfg["league"].get("device", device),
     )

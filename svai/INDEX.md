@@ -1,5 +1,6 @@
 # Updateuri datate — branch `sv_commits`
 
+- [2026-12-05, 18:20 EET — antrenare 100/100, cash final și compoziția averii](2026-12-05_18-20_update.md)
 - [2026-12-05, 17:50 EET — updateuri PPO-heavy și variație de personalități](2026-12-05_17-46_update.md)
 - [2026-12-05, 17:34 EET — net worth și aliniere la server](2026-12-05_17-34_update.md)
 - [2026-12-05, 16:20 EET — magazin obligatoriu pentru fiecare bot, rezultate până la 16:55](2026-12-05_16-20_update.md)

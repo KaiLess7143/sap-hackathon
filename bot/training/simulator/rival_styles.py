@@ -155,6 +155,146 @@ class SloppyBidder(HighBidder):
         super().act_playing(engine)
 
 
+def _store_profit_estimate(engine: Engine, team_id: int, store_id: int) -> float:
+    """Estimate incremental operating profit using only map/public market data."""
+    store = engine.map.stores[store_id]
+    supplier_cost = min(s.price_per_unit for s in engine.map.suppliers)
+    average_cost = sum(s.price_per_unit for s in engine.map.suppliers) / len(engine.map.suppliers)
+    reservation = average_cost * engine.rules.demand_elasticity_k
+    target_price = (reservation + average_cost) / 2
+    expected_units = 0.0
+    for zone_id in store.zone_ids:
+        zone = engine.map.zones[zone_id]
+        existing_rating = sum(engine.store_rating[sid] for sid in zone.store_ids
+                              if engine.store_owner[sid] not in (-1, team_id))
+        own_rating = sum(engine.store_rating[sid] for sid in zone.store_ids
+                         if engine.store_owner[sid] == team_id)
+        share = engine.rules.initial_rating / max(
+            engine.rules.initial_rating, existing_rating + own_rating + engine.rules.initial_rating)
+        customers = zone.population * share
+        willing_fraction = max(0.0, 1.0 - target_price / reservation)
+        expected_units += customers * engine.rules.demand_per_customer * willing_fraction
+    expected_units = min(expected_units, store.shelf_capacity,
+                         sum(s.capacity_per_tick for s in engine.map.suppliers))
+    per_tick_margin = max(0.0, target_price - supplier_cost) * expected_units
+    remaining_ticks = max(0, engine.playing_ticks - engine.tick)
+    return per_tick_margin * remaining_ticks
+
+
+class DynamicEconomist(StrongBot):
+    """Values stores by incremental demand, shelf capacity, and operating margin."""
+
+    bid_fraction = 0.46
+    reserve_fraction = 0.24
+    urgent_fraction = 0.55
+
+    def decide_auction(self, engine: Engine) -> tuple[int, int | None]:
+        team = engine.teams[self.team_id]
+        candidates = [a for a in engine.open_rounds
+                      if not (a.high_bid and a.high_bid.team_id == self.team_id)]
+        if not candidates or len(team.owned_stores) >= engine.max_stores_per_team:
+            return (candidates[0].store_id if candidates else 0), None
+        unowned = sum(owner == -1 for owner in engine.store_owner)
+        unqualified = sum(not t.owned_stores for t in engine.teams.values())
+        urgent = not team.owned_stores and unowned <= unqualified + 4
+        scored = sorted(((
+            _store_profit_estimate(engine, self.team_id, a.store_id), a
+        ) for a in candidates), key=lambda x: (x[0], len(engine.map.stores[x[1].store_id].zone_ids)), reverse=True)
+        reserve = int(engine.starting_balance * self.reserve_fraction)
+        available = min(engine.rules.auction_max_bid, team.balance - reserve)
+        for value, auction in scored:
+            minimum = max(engine.rules.auction_min_bid,
+                          auction.high_bid.amount + 1 if auction.high_bid else 1)
+            cap = int(value * self.bid_fraction)
+            if urgent:
+                cap = max(cap, int(engine.starting_balance * self.urgent_fraction))
+            cap = min(cap, available)
+            if minimum <= cap:
+                amount = max(minimum, min(cap, int(value * self.bid_fraction)))
+                if urgent:
+                    amount = max(minimum, min(cap, int(engine.starting_balance * self.urgent_fraction)))
+                return auction.store_id, amount
+        return scored[0][1].store_id, None
+
+    def act_playing(self, engine: Engine) -> None:
+        team = engine.teams[self.team_id]
+        duration = engine.max_duration_ticks()
+        suppliers = sorted(engine.map.suppliers, key=lambda s: (s.price_per_unit, -s.capacity_per_tick))
+        for sid in sorted(team.owned_stores):
+            store = engine.map.stores[sid]
+            supplier = suppliers[0]
+            reservation = sum(s.price_per_unit for s in suppliers) / len(suppliers) * engine.rules.demand_elasticity_k
+            target_price = max(1, int((reservation + supplier.price_per_unit) / 2))
+            rating = engine.store_rating[sid]
+            if rating < engine.rules.initial_rating:
+                target_price = max(1, int(target_price * 0.94))
+            elif rating > engine.rules.initial_rating + 0.7:
+                target_price = int(target_price * 1.04)
+            engine.set_price(self.team_id, sid, target_price)
+            if duration < 2 or engine.tick >= engine.playing_ticks - 2:
+                continue
+            live = [c for c in team.contracts.values()
+                    if c.store_id == sid and c.status in ("QUEUED", "ACTIVE")]
+            if any(c.end_tick > engine.tick + 1 for c in live):
+                continue
+            target_qty = min(store.shelf_capacity // 2, supplier.capacity_per_tick,
+                             max(1, team.balance // max(1, supplier.price_per_unit * duration)))
+            if target_qty > 0:
+                engine.sign_contract(self.team_id, sid, supplier.id, target_qty,
+                                     supplier.price_per_unit, duration)
+
+
+class FastAdaptiveInvestor(DynamicEconomist):
+    """Reacts aggressively to changing bids and qualification risk."""
+    bid_fraction = 0.72
+    reserve_fraction = 0.16
+    urgent_fraction = 0.70
+
+
+class ConservativeInvestor(DynamicEconomist):
+    """Protects operating cash and requires stronger expected incremental return."""
+    bid_fraction = 0.30
+    reserve_fraction = 0.36
+    urgent_fraction = 0.42
+
+
+class ZonePortfolio(DynamicEconomist):
+    """Targets unique population coverage when expanding beyond the first store."""
+
+    def decide_auction(self, engine: Engine) -> tuple[int, int | None]:
+        team = engine.teams[self.team_id]
+        if not team.owned_stores:
+            return super().decide_auction(engine)
+        candidates = [a for a in engine.open_rounds
+                      if not (a.high_bid and a.high_bid.team_id == self.team_id)]
+        if not candidates or len(team.owned_stores) >= engine.max_stores_per_team:
+            return (candidates[0].store_id if candidates else 0), None
+        covered = {zid for sid in team.owned_stores for zid in engine.map.stores[sid].zone_ids}
+        unowned = sum(owner == -1 for owner in engine.store_owner)
+        unqualified = sum(not t.owned_stores for t in engine.teams.values())
+        scored = []
+        for auction in candidates:
+            store = engine.map.stores[auction.store_id]
+            new_population = sum(engine.map.zones[zid].population for zid in store.zone_ids
+                                 if zid not in covered)
+            if new_population == 0:
+                continue
+            profit = _store_profit_estimate(engine, self.team_id, store.id)
+            score = profit * (0.55 + 0.45 * new_population /
+                              max(1, sum(engine.map.zones[z].population for z in store.zone_ids)))
+            scored.append((score, auction))
+        if not scored:
+            return candidates[0].store_id, None
+        score, auction = max(scored, key=lambda x: x[0])
+        if unowned <= unqualified + 2:
+            return auction.store_id, None
+        minimum = max(engine.rules.auction_min_bid,
+                      auction.high_bid.amount + 1 if auction.high_bid else 1)
+        cap = min(int(score * 0.35), team.balance - int(engine.starting_balance * 0.30),
+                  engine.rules.auction_max_bid)
+        return (auction.store_id, max(minimum, min(cap, int(score * 0.35)))) if minimum <= cap else (auction.store_id, None)
+
+
 STYLES = {
     "strong": StrongBot,
     "adaptive": AdaptiveBot,
@@ -164,4 +304,8 @@ STYLES = {
     "multi_supplier": MultiSupplier,
     "style_switcher": StyleSwitcher,
     "sloppy": SloppyBidder,
+    "dynamic_economist": DynamicEconomist,
+    "fast_adaptive": FastAdaptiveInvestor,
+    "conservative_investor": ConservativeInvestor,
+    "zone_portfolio": ZonePortfolio,
 }

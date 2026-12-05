@@ -16,7 +16,7 @@ from .policy import PLAYING_HEADS, SpiceRushPolicy
 from .simulator.engine import Engine
 from .simulator.heuristic_bot import VARIED_CONFIGS, HeuristicBot
 from .simulator.strong_bot import StrongBot
-from .simulator.rival_styles import AdaptiveBot, MultiSupplier
+from .simulator.rival_styles import AdaptiveBot, MultiSupplier, STYLES
 
 
 class RandomOpponent:
@@ -108,9 +108,12 @@ class League:
     def __init__(self, heuristic_weight: float = 0.5, self_play_weight: float = 0.4,
                  random_weight: float = 0.1, max_snapshots: int | None = 20, device: str = "cpu",
                  strong_weight: float = 0.0, adaptive_weight: float = 0.0,
-                 multi_supplier_weight: float = 0.0):
+                 multi_supplier_weight: float = 0.0, dynamic_economist_weight: float = 0.0,
+                 fast_adaptive_weight: float = 0.0, conservative_weight: float = 0.0,
+                 zone_portfolio_weight: float = 0.0):
         total = (heuristic_weight + self_play_weight + random_weight + strong_weight
-                 + adaptive_weight + multi_supplier_weight)
+                 + adaptive_weight + multi_supplier_weight + dynamic_economist_weight
+                 + fast_adaptive_weight + conservative_weight + zone_portfolio_weight)
         if total <= 0:
             raise ValueError("Opponent league needs a positive total weight")
         self.heuristic_weight = heuristic_weight / total
@@ -119,6 +122,10 @@ class League:
         self.strong_weight = strong_weight / total
         self.adaptive_weight = adaptive_weight / total
         self.multi_supplier_weight = multi_supplier_weight / total
+        self.dynamic_economist_weight = dynamic_economist_weight / total
+        self.fast_adaptive_weight = fast_adaptive_weight / total
+        self.conservative_weight = conservative_weight / total
+        self.zone_portfolio_weight = zone_portfolio_weight / total
         self.max_snapshots = max_snapshots
         self.device = device
         self.snapshots: list[dict] = []  # list of state_dicts
@@ -147,11 +154,24 @@ class League:
             elif kind < self.heuristic_weight + self.self_play_weight + self.random_weight:
                 opp = RandomOpponent(rng)
                 opp.team_id = team_id
-            elif kind < 1 - self.adaptive_weight - self.multi_supplier_weight:
+            elif kind < (1 - self.adaptive_weight - self.multi_supplier_weight
+                         - self.dynamic_economist_weight - self.fast_adaptive_weight
+                         - self.conservative_weight - self.zone_portfolio_weight):
                 opp = StrongBot(team_id)
-            elif kind < 1 - self.multi_supplier_weight:
+            elif kind < (1 - self.multi_supplier_weight - self.dynamic_economist_weight
+                         - self.fast_adaptive_weight - self.conservative_weight
+                         - self.zone_portfolio_weight):
                 opp = AdaptiveBot(team_id)
-            else:
+            elif kind < (1 - self.dynamic_economist_weight - self.fast_adaptive_weight
+                         - self.conservative_weight - self.zone_portfolio_weight):
                 opp = MultiSupplier(team_id)
+            elif kind < 1 - self.fast_adaptive_weight - self.conservative_weight - self.zone_portfolio_weight:
+                opp = STYLES["dynamic_economist"](team_id)
+            elif kind < 1 - self.conservative_weight - self.zone_portfolio_weight:
+                opp = STYLES["fast_adaptive"](team_id)
+            elif kind < 1 - self.zone_portfolio_weight:
+                opp = STYLES["conservative_investor"](team_id)
+            else:
+                opp = STYLES["zone_portfolio"](team_id)
             opponents.append(opp)
         return opponents
