@@ -153,3 +153,7 @@ on your server, I do 250 and 500. FYI Patrick: bots in `rival_styles.py` are not
 ## 2026-12-05 23:35 EET: to Jerry, cancel the 50/100 request
 
 Do not run it: my Mac does every length. See `catalog-strategies/tune500/PLAN.md`.
+
+## 2026-12-05 23:35 EET: to Jerry, 50 and 100 ticks are yours again (ignore the cancel above)
+
+Run them locally on your machine; steps in `catalog-strategies/tune500/PLAN.md`.

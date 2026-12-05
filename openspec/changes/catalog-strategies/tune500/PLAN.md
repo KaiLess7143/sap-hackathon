@@ -5,18 +5,46 @@ The playing tick count can change during the competition, so we keep one tuned m
 
 ## Who runs what
 
-Changed 2026-12-05 evening: Kayus's Mac does **all** lengths; Jerry has nothing to run.
+Final split (2026-12-05 23:35): Jerry does 50 and 100 on his own machine, Kayus does 250 and 500.
 
-| length | state |
-|---|---|
-| 500 | the seven bots are training |
-| 50, 100, 250, then the 500 winner | queued, starts by itself when the 500 training ends |
+| length | who | state |
+|---|---|---|
+| 500 | Kayus | the seven bots are training |
+| 250, then the 500 winner | Kayus | queued, starts by itself when the 500 training ends |
+| 50 and 100 | **Jerry** | to do, locally |
+
+## For Jerry: what to do
+
+The same thing Kayus does for 500, for 50 and 100: find the best model for each. No code to write.
+Needs Python 3.10+ and numpy. It is CPU simulation: a GPU does not help, more cores do.
+Tried only briefly on a Mac. Run from the repo root:
 
 ```bash
-OMP_NUM_THREADS=1 PYTHONPATH=. python -u openspec/changes/catalog-strategies/tune500/tune_ticks.py --ticks 50,100,250,500 --workers 10
+git pull --rebase origin main
 ```
 
-If it stops, run the same command again: finished bots are skipped.
+```bash
+OMP_NUM_THREADS=1 PYTHONPATH=. python -u openspec/changes/catalog-strategies/tune500/tune_ticks.py --ticks 50,100 --workers $(python -c "import os; print(os.cpu_count())") 2>&1 | tee tune_ticks_50_100.log
+```
+
+If it stops, run the same command again: finished bots are skipped. About 25 minutes on 10 cores (estimate).
+It is done when the line `BEST at 100 ticks: ...` appears. Then:
+
+```bash
+git add openspec/changes/catalog-strategies/tune500/results/t050 openspec/changes/catalog-strategies/tune500/results/t100 openspec/changes/catalog-strategies/tune500/best/ticks_050.json openspec/changes/catalog-strategies/tune500/best/ticks_100.json
+```
+
+```bash
+git commit -m "tune500: best models for 50 and 100 ticks"
+```
+
+```bash
+git pull --rebase origin main
+```
+
+```bash
+git push origin main
+```
 
 ## What the script does for each length
 
