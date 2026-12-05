@@ -96,6 +96,9 @@ class LiveEngineTests(unittest.TestCase):
         bot.prepare(e)
         self.assertIsNone(bot.fallback_reason)
         self.assertIs(bot.active, bot.primary)
+        self.assertEqual(bot.primary.cfg["buffer"], 1.15)  # live supply sizing
+        from bot.training.simulator.rival_styles import STYLES
+        self.assertEqual(STYLES["champion"](0).cfg["buffer"], 1.03)  # simulator default unchanged
         with self.assertRaises(interface.InterfaceCapacityError):
             interface.check_caps(e)
 

@@ -24,6 +24,7 @@ from .simulator.rival_styles import STYLES
 
 MIN_DELTA_MS = 40
 MARGIN_MS = 100  # extra gap between the last regular bid's cooldown and the snipe
+LIVE_SUPPLY_BUFFER = 1.15  # supply / estimated demand for rule bots on the real server
 DEFAULT_FALLBACK = "champion" if "champion" in STYLES else "multi_supplier"
 
 
@@ -189,7 +190,10 @@ class LiveV6Bot:
     # --------------------------------------------------------------- start-up
 
     def prepare(self, engine, client=None) -> None:
-        """Capacity check and RTT calibration; call once before the first auction round."""
+        """Capacity check, live supply sizing and RTT calibration; call once before the first auction round."""
+        for a in (self.primary, self.fallback):  # game 1: 3% buffer left ~85% of demand supplied, rating fell
+            if hasattr(a, "cfg"):
+                a.cfg["buffer"] = max(a.cfg["buffer"], LIVE_SUPPLY_BUFFER)
         try:
             if isinstance(self.primary, V6Agent):  # rule bots do not use the fixed-size tensors
                 interface.check_caps(engine)
