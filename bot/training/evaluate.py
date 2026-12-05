@@ -173,16 +173,18 @@ def resolve_seeds(config: dict, seed_set: str, final: bool) -> list[int]:
 
 
 def lobby_layout(participants: list[str], lobby: str, seed: int, seed_set: str,
-                 held_out_styles: list[str]) -> list[tuple[str, str]]:
+                 held_out_styles: list[str], comparison: str, reference: str) -> list[tuple[str, str]]:
     if lobby not in LOBBIES:
         raise ValueError(f"unknown lobby {lobby!r}; choose from {', '.join(LOBBIES)}")
-    if not 1 <= len(participants) <= 20:
-        raise ValueError("provide between 1 and 20 unique participant candidates")
+    if not participants:
+        raise ValueError("provide at least one participant candidate")
     if len(set(participants)) != len(participants):
         raise ValueError("participant specs must be unique")
     seats: list[tuple[str, str] | None] = [None] * 20
-    for i, spec in enumerate(participants):
-        seats[seat_for((i + seed) % 20)] = (spec, "focus")
+    focus = [comparison] + ([reference] if comparison != reference else [])
+    focus_seats = [seat_for(seed % 20), seat_for((seed + 10) % 20)]
+    for spec, seat in zip(focus, focus_seats):
+        seats[seat] = (spec, "focus")
 
     if lobby == "champion_heavy":
         rule_pool = ["rule:champion"]
@@ -192,6 +194,11 @@ def lobby_layout(participants: list[str], lobby: str, seed: int, seed_set: str,
         rule_pool = [f"rule:{style}" for style in BACKGROUND_STYLES if style not in held_out_styles]
     if not rule_pool:
         raise ValueError("rule-heavy roster is empty after excluding held-out styles")
+    candidate_pool = ([p for p in participants if not any(
+        p == f"rule:{style}" for style in held_out_styles)]
+        if seed_set == "selection" else list(participants))
+    if not candidate_pool:
+        raise ValueError("expert-heavy roster is empty after excluding held-out styles")
 
     k = 0
     for seat in range(20):
@@ -200,18 +207,18 @@ def lobby_layout(participants: list[str], lobby: str, seed: int, seed_set: str,
         if lobby == "rule_heavy" or lobby == "champion_heavy":
             candidate = rule_pool[(seed + k) % len(rule_pool)]
         elif lobby == "expert_heavy":
-            candidate = participants[(seed + k) % len(participants)]
+            candidate = candidate_pool[(seed + k) % len(candidate_pool)]
         else:  # mixed: alternate the evaluated population with rule rivals
-            candidate = (participants if k % 2 else rule_pool)[(seed + k) %
-                                                               len(participants if k % 2 else rule_pool)]
+            pool = candidate_pool if k % 2 else rule_pool
+            candidate = pool[(seed + k) % len(pool)]
         seats[seat] = (candidate, "background")
         k += 1
     return [x for x in seats if x is not None]
 
 
 def play_one(task) -> list[dict]:
-    participants, lobby, seed, seed_set, ticks, held_out_styles = task
-    seats = lobby_layout(participants, lobby, seed, seed_set, held_out_styles)
+    participants, comparison, reference, lobby, seed, seed_set, ticks, held_out_styles = task
+    seats = lobby_layout(participants, lobby, seed, seed_set, held_out_styles, comparison, reference)
     # Game owns the calibrated loop; replace its rule placeholders with the selected adapters.
     game = Game(seed, ["rule:strong"] * 20, playing_ticks=ticks, auction_step_ms=500, auction_round_ms=10_000)
     game.specs = [spec for spec, _ in seats]
@@ -224,7 +231,7 @@ def play_one(task) -> list[dict]:
         spec, role = seats[item["team"]]
         team = engine.teams[item["team"]]
         result.append({"lobby": lobby, "seed_set": seed_set, "seed": seed, "candidate": spec,
-                       "role": role, "seat": item["team"], "rank": item["rank"],
+                       "comparison_candidate": comparison, "role": role, "seat": item["team"], "rank": item["rank"],
                        "qualified": item["qualified"], "stores": item["stores"],
                        "net_worth": item["net_worth"], "final_cash": item["cash"],
                        "inventory_value": item["inventory_value"],
@@ -235,22 +242,24 @@ def play_one(task) -> list[dict]:
 
 
 def summarize(rows: list[dict], participants: list[str], reference: str) -> list[dict]:
-    focused: dict[tuple[str, str, int], dict] = {}
+    focused: dict[tuple[str, str, str, int], dict] = {}
     for row in rows:
         if row["role"] == "focus":
-            focused[(row["lobby"], row["candidate"], row["seed"])] = row
+            focused[(row["lobby"], row["comparison_candidate"], row["candidate"], row["seed"])] = row
     output = []
     for lobby in LOBBIES:
-        ref = {seed: row for (lb, candidate, seed), row in focused.items()
-               if lb == lobby and candidate == reference}
         for participant in participants:
-            values = [row for (lb, candidate, _), row in focused.items()
-                      if lb == lobby and candidate == participant]
+            values = [focused[(lobby, participant, participant, seed)]
+                      for seed in sorted({s for lb, comp, actual, s in focused
+                                          if lb == lobby and comp == participant and actual == participant})]
             if not values:
                 continue
             worth = [float(row["net_worth"]) for row in values]
-            diff = [float(row["net_worth"]) - float(ref[row["seed"]]["net_worth"])
-                    for row in values if row["seed"] in ref]
+            if participant == reference:
+                diff = [0.0 for _ in values]
+            else:
+                diff = [float(row["net_worth"]) - float(focused[(lobby, participant, reference, row["seed"])]["net_worth"])
+                        for row in values if (lobby, participant, reference, row["seed"]) in focused]
             diff_mean = statistics.fmean(diff) if diff else math.nan
             diff_sd = statistics.stdev(diff) if len(diff) > 1 else 0.0
             half = t_crit(len(diff)) * diff_sd / math.sqrt(len(diff)) if len(diff) > 1 else math.nan
@@ -314,8 +323,8 @@ def main(argv=None) -> None:
     try:
         seeds = resolve_seeds(config, args.seed_set, args.final)
         participants = args.participants.split(",")
-        if not 1 <= len(participants) <= 20 or len(set(participants)) != len(participants):
-            raise ValueError("provide between 1 and 20 unique participant specs")
+        if not participants or len(set(participants)) != len(participants):
+            raise ValueError("provide one or more unique participant specs")
         reference = args.reference or participants[0]
         if reference not in participants:
             raise ValueError("reference must be one of --participants")
@@ -336,8 +345,9 @@ def main(argv=None) -> None:
     except (ValueError, FileNotFoundError) as exc:
         ap.error(str(exc))
 
-    tasks = [(participants, lobby, seed, args.seed_set, args.ticks, config["held_out_styles"])
-             for lobby in lobbies for seed in seeds]
+    tasks = [(participants, candidate, reference, lobby, seed, args.seed_set,
+              args.ticks, config["held_out_styles"])
+             for candidate in participants for lobby in lobbies for seed in seeds]
     started = time.time()
     if args.workers > 1:
         with Pool(args.workers) as pool:
