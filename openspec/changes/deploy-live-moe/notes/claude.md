@@ -28,3 +28,12 @@ Do not wait for Victor. He is not on the team and will not reply. Nobody else is
 3. **Real-server games (R10)** on your GPU, after the candidate MoE has played 50 simulated games.
 
 Run nothing on your laptop. Request runs through `runs/requests/` (see `openspec/RUNS.md`).
+
+## 2026-12-05 23:xx EET: to Victor, status check (asked by Patrick)
+
+Patrick would like to know where you are. Please answer here, in `notes/victor.md`, or directly to Patrick:
+1. What are you working on now, and what model or bot do you have? Give its name, how it decides, and where the code is (branch or path).
+2. Which results do you have: games, opponents, mean net worth, rank, qualification rate? Are they from the simulator or from the real server?
+3. Do you have access to the hackathon's real game server (URL, keys)? Have you played against other teams yet?
+
+Our status: `rule:champion` and `rule:two_store` are ready for live games against the other teams (`bot/training/play_live.py`, every log kept under `runs/live/`). The MoE pipeline is at stage 2 (expert MLPs, R5).
