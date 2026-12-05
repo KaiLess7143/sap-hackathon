@@ -29,6 +29,7 @@ import urllib.error
 import urllib.request
 
 from .simulator.auction import AuctionRound, Bid
+from .interface import RivalMemory
 from .simulator.engine import AUCTION, FINISHED, PLAYING, Contract, Engine
 from .simulator.map_loader import load_map, load_runtime_map
 from .simulator.rules import GameRules
@@ -324,6 +325,10 @@ def play(args) -> int:
     threading.Thread(target=client.stream, args=(events, stop), daemon=True).start()
     engine = LiveEngine(client, args.playing_ticks, args.max_contract_fraction, log=log)
     bot = make_bot(args.bot, engine.team_id, args.checkpoint, engine.map)
+    # Cross-game rival memory by public teamName (define-agent-interface D8).
+    rival_memory = RivalMemory.load(args.rival_memory)
+    bot.rival_memory = rival_memory
+    bot.rival_names = {i: name for name, i in engine.team_index.items()}
     log(f"team={engine.me} phase={engine.phase} teams={engine.team_index}")
     acted_tick = -1
     while engine.phase != FINISHED:
@@ -365,6 +370,11 @@ def play(args) -> int:
     stop.set()
     board = client.get("/leaderboard")
     log(f"FINISHED leaderboard: {json.dumps(board)}")
+    scores = {engine.team_index[r["teamName"]]: r["score"] for r in board if r["teamName"] in engine.team_index}
+    rivals = {i: name for i, name in bot.rival_names.items() if i != engine.team_id}
+    rival_memory.record_game(engine, rivals, {i: scores.get(i, 0) for i in rivals})
+    rival_memory.save(args.rival_memory)
+    log(f"rival memory saved: {args.rival_memory} ({len(rival_memory.stats)} teams)")
     return 0
 
 
@@ -407,7 +417,8 @@ def match(args) -> int:
     for bot, key in zip(bots, keys):
         cmd = [sys.executable, "-m", "bot.training.live", "play", "--base-url", args.base_url,
                "--bot", bot, "--playing-ticks", str(args.playing_ticks),
-               "--max-contract-fraction", str(args.max_contract_fraction)]
+               "--max-contract-fraction", str(args.max_contract_fraction),
+               "--rival-memory", f"rival_memory_{key[:12]}.json"]  # one file per team: no write race
         if args.checkpoint:
             cmd += ["--checkpoint", args.checkpoint]
         procs.append(subprocess.Popen(cmd, env={**os.environ, "SPICERUSH_API_KEY": key}))
@@ -436,6 +447,8 @@ def main() -> None:
     p = sub.add_parser("play", parents=[common])
     p.add_argument("--api-key")
     p.add_argument("--bot", default="strong")
+    p.add_argument("--rival-memory", default="rival_memory.json",
+                   help="public per-teamName stats, read at start and updated at FINISHED")
     m = sub.add_parser("match", parents=[common])
     m.add_argument("--bots", required=True, help="comma-separated, one per team: policy, expert or a style")
     m.add_argument("--keys", help="comma-separated team keys (default: the 4 seeded local keys)")

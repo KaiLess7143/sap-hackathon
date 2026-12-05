@@ -138,5 +138,13 @@ class RecorderTests(unittest.TestCase):
             self.assertLess(sum(errors) / len(errors), 0.05, ROSTER[seat])
 
 
+class VersionTests(unittest.TestCase):
+    def test_v5_checkpoint_rejected_with_both_versions(self):
+        from bot.training.checkpoint import v6_payload, validate_v6
+        validate_v6(v6_payload({}, {}, 0, {}, "expert"))
+        with self.assertRaisesRegex(ValueError, r"\(5, None\).*\(6, 1\)"):
+            validate_v6({"observation_version": 5})
+
+
 if __name__ == "__main__":
     unittest.main()

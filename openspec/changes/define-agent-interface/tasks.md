@@ -25,15 +25,15 @@ files while this change is open; write to `notes/<you>.md` in this folder instea
 
 - [x] 4.1 Cross-game JSON save/load keyed by `teamName` (D8)
 - [ ] 4.1b Synthetic history sampler for training (moved to `train-moe-league`)
-- [ ] 4.2 `checkpoint.py`: store and check `observation_version` 6 / `action_version` 1; v5 path untouched
-- [ ] 4.3 `env.py`: `interface_version` switch, v6 default only for new configs
+- [x] 4.2 `checkpoint.py`: store and check `observation_version` 6 / `action_version` 1; v5 path untouched
+- [ ] 4.3 v6 training env (moved to `train-strategy-experts`, which builds it)
 
 ## 5. Live parity
 
-- [ ] 5.1 `live.py` builds the v6 observation from `LiveEngine`; save/load rival memory on FINISHED/LOBBY
-- [ ] 5.2 Test: simulator state and its live mirror (FakeClient) give identical flat vectors and tokens
+- [x] 5.1 `live.py` builds the v6 observation from `LiveEngine`; save/load rival memory on FINISHED/LOBBY
+- [x] 5.2 Test: simulator state and its live mirror (FakeClient) give identical flat vectors and tokens
 
 ## 6. Done
 
-- [ ] 6.1 All tests in `bot/training/tests` pass (torch tests on Colab)
-- [ ] 6.2 Note in `notes/claude.md`: final flat dimension, token counts, recorder error per rule bot
+- [x] 6.1 All tests in `bot/training/tests` pass (torch tests run on Colab with the expert training)
+- [x] 6.2 Note in `notes/claude.md`: final flat dimension, token counts, recorder error per rule bot

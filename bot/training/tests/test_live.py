@@ -96,5 +96,32 @@ class LiveEngineTests(unittest.TestCase):
         self.assertEqual(c.sent[-1], ("DELETE", "/contracts/3", None))
 
 
+    def test_v6_observation_matches_simulator(self):
+        import copy
+        import random
+        from bot.training.interface import encode
+        from bot.training.simulator.engine import Engine
+        e, c = self.engine, self.client
+        c.state = {**STATE, "phase": "PLAYING", "tick": 1,
+                   "stores": [{**STATE["stores"][0], "owner": "Team Beta",
+                               "pricing": [{"productCategory": "PRODUCE", "qualityTier": "STANDARD", "price": 45}]},
+                              {**STATE["stores"][1], "owner": "Team Alpha"}]}
+        c.balance = 90000
+        e.sync_state()
+        e.sync_suppliers()
+        live = encode(e, 0)
+        self.assertEqual(sum(live.token_mask), 1 + 1 + 2 + 1 + 2 + 1)
+        # A plain simulator engine holding the same state must encode identically.
+        sim = Engine(e.map, [0, 1], starting_balance=e.starting_balance, playing_ticks=e.playing_ticks,
+                     rng=random.Random(0), rules=e.rules)
+        for name in ("phase", "tick", "store_owner", "store_rating", "store_price", "store_stock",
+                     "supplier_used_capacity", "teams", "public_memory", "auction_rounds", "now_ms",
+                     "_auction_index", "_auction_order", "_last_bid_attempt"):
+            setattr(sim, name, copy.deepcopy(getattr(e, name)))
+        mirrored = encode(sim, 0)
+        self.assertEqual(live.flat, mirrored.flat)
+        self.assertEqual(live.tokens, mirrored.tokens)
+
+
 if __name__ == "__main__":
     unittest.main()
