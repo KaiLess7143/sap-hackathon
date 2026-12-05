@@ -1,0 +1,81 @@
+{
+ "hw": {
+  "gpu": "Tesla T4, 15360 MiB",
+  "vcpus": 2,
+  "ram_mb": 12975,
+  "ram_avail_mb": 11866
+ },
+ "tournament_games": [
+  {
+   "workers": 1,
+   "games": 2,
+   "wall_s": 0.6,
+   "games_per_s": 3.575,
+   "peak_rss_mb_per_worker": 20
+  },
+  {
+   "workers": 2,
+   "games": 8,
+   "wall_s": 2.2,
+   "games_per_s": 3.627,
+   "peak_rss_mb_per_worker": 18
+  }
+ ],
+ "datagen": [
+  {
+   "workers": 1,
+   "games": 2,
+   "wall_s": 2.5,
+   "games_per_s": 0.815,
+   "decisions_per_s": 590.2,
+   "peak_rss_mb_per_worker": 35
+  },
+  {
+   "workers": 2,
+   "games": 8,
+   "wall_s": 5.1,
+   "games_per_s": 1.577,
+   "decisions_per_s": 1141.7,
+   "peak_rss_mb_per_worker": 43
+  }
+ ],
+ "models": {
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "bc": [
+   {
+    "batch": 256,
+    "samples_per_s": 53518,
+    "step_ms": 4.78,
+    "gpu_peak_mb": 36
+   },
+   {
+    "batch": 1024,
+    "samples_per_s": 222452,
+    "step_ms": 4.6,
+    "gpu_peak_mb": 61
+   }
+  ],
+  "moe_k8": [
+   {
+    "batch": 256,
+    "samples_per_s": 5501,
+    "step_ms": 46.54,
+    "gpu_peak_mb": 524
+   },
+   {
+    "batch": 1024,
+    "samples_per_s": 6127,
+    "step_ms": 167.14,
+    "gpu_peak_mb": 1731
+   }
+  ],
+  "ppo_update": {
+   "samples": 16384,
+   "epochs": 4,
+   "minibatch": 1024,
+   "seconds": 0.83
+  }
+ },
+ "total_s": 30
+}
