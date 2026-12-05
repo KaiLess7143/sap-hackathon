@@ -35,6 +35,7 @@ class NormalisationTests(unittest.TestCase):
         # raw input == manually normalised input through an identity-normalised copy
         ident = ExpertPolicy(16).eval()
         ident.load_state_dict(q.state_dict())
+        ident.set_normalisation(torch.zeros_like(q.flat_mean), torch.ones_like(q.flat_std))  # the load copied the stats too
         c = ident((flat - q.flat_mean) / q.flat_std, slot)
         self.assertTrue(all(torch.allclose(a[k], c[k], atol=1e-5) for k in a))
 
