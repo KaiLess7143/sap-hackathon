@@ -1,0 +1,48 @@
+
+#### price 33 (everyone), rivals' supplier order = ladder
+HOLD+split+prem1        vs baseline                  dNW    +37554 (min   +10642)  NW    185752  sold  12512
+CANCEL+split            vs baseline                  dNW    +22337 (min   -40087)  NW    170535  sold   9731
+CANCEL+split+prem1      vs baseline                  dNW    +72129 (min   +35425)  NW    220327  sold  12578
+CANCEL+split+prem1      vs HOLD+split+prem1 rivals   dNW    -22647 (min   -91539)  NW     93127  sold   6700
+CANCEL+split+prem1      vs CANCEL+split rivals       dNW    +72186 (min   +30077)  NW    212885  sold  12743
+CANCEL+split+prem2      vs CANCEL+split+prem1 rivals dNW    +69716 (min   +28705)  NW    198275  sold  12743
+HOLD+split+prem1        vs CANCEL+split+prem1 rivals dNW    -37640 (min   -89616)  NW     90919  sold   8819
+CANCEL+split, avoid 18/19 (nocheap)                  dNW    +29098 (min    +1019)  NW    177296  sold  11614
+HOLD, avoid 18/19 (nocheap)                          dNW     -1323 (min   -30806)  NW    146875  sold  11998
+(baseline vs baseline: absolute NW)                                              NW    148198  sold  10670
+
+#### price 33 (everyone), rivals' supplier order = idorder
+HOLD+split+prem1        vs baseline                  dNW     +8246 (min    -7187)  NW    199139  sold  12490
+CANCEL+split            vs baseline                  dNW    +30296 (min    +8276)  NW    221190  sold  11337
+CANCEL+split+prem1      vs baseline                  dNW    +37431 (min   +14914)  NW    228324  sold  12506
+(baseline vs baseline: absolute NW)                                              NW    190893  sold  11758
+
+#### price 33 (everyone), rivals' supplier order = random
+HOLD+split+prem1        vs baseline                  dNW     +1154 (min    -6650)  NW    204804  sold  12325
+CANCEL+split            vs baseline                  dNW    +34851 (min   +12465)  NW    238501  sold  11856
+CANCEL+split+prem1      vs baseline                  dNW    +28503 (min   +10009)  NW    232153  sold  12319
+(baseline vs baseline: absolute NW)                                              NW    203650  sold  11800
+
+#### price 44 (everyone), rivals' supplier order = ladder
+HOLD+split+prem1        vs baseline                  dNW    +28059 (min    +8458)  NW    254888  sold   8230
+CANCEL+split            vs baseline                  dNW     +8878 (min   -10877)  NW    235706  sold   6666
+CANCEL+split+prem1      vs baseline                  dNW    +49568 (min   +20496)  NW    276397  sold   8277
+CANCEL+split+prem1      vs HOLD+split+prem1 rivals   dNW    -32510 (min   -87526)  NW    160838  sold   4530
+CANCEL+split+prem1      vs CANCEL+split rivals       dNW    +69582 (min   +22510)  NW    274067  sold   8361
+CANCEL+split+prem2      vs CANCEL+split+prem1 rivals dNW    +67876 (min   +21990)  NW    264469  sold   8361
+HOLD+split+prem1        vs CANCEL+split+prem1 rivals dNW    -16289 (min   -52461)  NW    180304  sold   6255
+CANCEL+split, avoid 18/19 (nocheap)                  dNW    +24526 (min    +4565)  NW    251355  sold   8118
+HOLD, avoid 18/19 (nocheap)                          dNW     +3799 (min   -24190)  NW    230628  sold   8172
+(baseline vs baseline: absolute NW)                                              NW    226829  sold   7266
+
+#### price 44 (everyone), rivals' supplier order = idorder
+HOLD+split+prem1        vs baseline                  dNW     -1665 (min   -12287)  NW    260954  sold   8214
+CANCEL+split            vs baseline                  dNW     +8581 (min   -12100)  NW    271200  sold   7668
+CANCEL+split+prem1      vs baseline                  dNW    +16652 (min    +4217)  NW    279271  sold   8232
+(baseline vs baseline: absolute NW)                                              NW    262619  sold   7993
+
+#### price 44 (everyone), rivals' supplier order = random
+HOLD+split+prem1        vs baseline                  dNW     +2561 (min   -12740)  NW    261325  sold   8114
+CANCEL+split            vs baseline                  dNW    +24441 (min    +9696)  NW    283205  sold   7932
+CANCEL+split+prem1      vs baseline                  dNW    +20406 (min    +4308)  NW    279170  sold   8116
+(baseline vs baseline: absolute NW)                                              NW    258764  sold   7815

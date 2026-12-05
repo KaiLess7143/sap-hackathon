@@ -1,0 +1,62 @@
+monopoly reference (pop 400, p=44): NW 232,460
+
+## rival @44 oracle (normal)
+  us const 44           NW   114,484  sold  4851  our rating t10 3.00 final 3.16  rival 3.16
+  us const 40           NW   114,542  sold  5844  our rating t10 3.02 final 3.26  rival 3.03
+  us const 33           NW    97,348  sold  7726  our rating t10 3.05 final 3.43  rival 2.70
+  us const 25           NW    47,191  sold 10259  our rating t10 3.09 final 3.60  rival 2.08
+  us shield 66 always   NW         0  sold     0  our rating t10 3.00 final 3.00  rival 3.16
+
+## rival @0, 50/tick
+  us const 44           NW    93,716  sold  3971  our rating t10 2.76 final 1.61  rival 3.80
+  us const 40           NW    95,138  sold  4854  our rating t10 2.80 final 1.90  rival 3.81
+  us const 33           NW    80,413  sold  6382  our rating t10 2.84 final 2.21  rival 3.81
+  us const 25           NW    37,237  sold  8095  our rating t10 2.87 final 2.41  rival 3.82
+  us shield 66 always   NW         0  sold     0  our rating t10 3.00 final 3.00  rival 1.49
+
+## rival @0, 100/tick
+  us const 44           NW    65,891  sold  2792  our rating t10 2.51 final 0.50  rival 4.05
+  us const 40           NW    71,285  sold  3637  our rating t10 2.59 final 0.50  rival 4.07
+  us const 33           NW    66,830  sold  5304  our rating t10 2.68 final 0.69  rival 4.10
+  us const 25           NW    32,766  sold  7123  our rating t10 2.75 final 1.41  rival 4.13
+  us shield 66 always   NW         0  sold     0  our rating t10 3.00 final 3.00  rival 1.92
+
+## rival @0, 150/tick (live game C)
+  us const 44           NW    53,053  sold  2248  our rating t10 2.25 final 0.50  rival 4.28
+  us const 40           NW    56,291  sold  2872  our rating t10 2.38 final 0.50  rival 4.30
+  us const 33           NW    51,660  sold  4100  our rating t10 2.52 final 0.50  rival 4.34
+  us const 25           NW    26,381  sold  5735  our rating t10 2.61 final 0.50  rival 4.37
+  us shield 66 always   NW         0  sold     0  our rating t10 3.00 final 3.00  rival 2.31
+
+## rival @0, oracle (sells whole pool)
+  us const 44           NW    36,934  sold  1565  our rating t10 0.92 final 0.50  rival 5.00
+  us const 40           NW    38,142  sold  1946  our rating t10 1.38 final 0.50  rival 5.00
+  us const 33           NW    33,617  sold  2668  our rating t10 1.83 final 0.50  rival 5.00
+  us const 25           NW    16,477  sold  3582  our rating t10 2.10 final 0.50  rival 5.00
+  us shield 66 always   NW         0  sold     0  our rating t10 3.00 final 3.00  rival 3.16
+
+## rival @21 oracle (naive 1.2x18)
+  us const 44           NW    93,527  sold  3963  our rating t10 2.74 final 1.58  rival 3.68
+  us const 40           NW    96,060  sold  4901  our rating t10 2.80 final 1.93  rival 3.68
+  us const 33           NW    83,614  sold  6636  our rating t10 2.87 final 2.44  rival 3.59
+  us const 25           NW    40,443  sold  8792  our rating t10 2.95 final 2.92  rival 3.35
+  us shield 66 always   NW         0  sold     0  our rating t10 3.00 final 3.00  rival 3.16
+
+## rival @28, 60/tick (naive_retry)
+  us const 44           NW   116,820  sold  4950  our rating t10 2.92 final 2.77  rival 2.52
+  us const 40           NW   117,051  sold  5972  our rating t10 2.95 final 2.89  rival 2.44
+  us const 33           NW    99,149  sold  7869  our rating t10 2.98 final 3.05  rival 2.21
+  us const 25           NW    47,674  sold 10364  our rating t10 3.01 final 3.22  rival 1.78
+  us shield 66 always   NW         0  sold     0  our rating t10 3.00 final 3.00  rival 1.96
+
+## rival dead (owned, no stock)
+  us const 44           NW   139,688  sold  5919  our rating t10 3.00 final 3.16  rival 1.00
+  us const 40           NW   137,631  sold  7022  our rating t10 3.00 final 3.16  rival 1.00
+  us const 33           NW   112,682  sold  8943  our rating t10 3.00 final 3.16  rival 1.00
+  us const 25           NW    51,253  sold 11142  our rating t10 3.00 final 3.16  rival 1.00
+  us shield 66 always   NW         0  sold     0  our rating t10 3.00 final 3.00  rival 1.00
+
+identity check: rival free sells f, we sell u at any p>0 -> price term = -0.05*f/u
+  f=150 u=90: -0.0833/tick
+  f=150 u=50: -0.1500/tick
+  f=50 u=90: -0.0278/tick

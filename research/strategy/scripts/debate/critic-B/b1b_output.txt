@@ -1,0 +1,32 @@
+#### price 33
+  rivals HOLD+split+prem1: conformist NW 115774 sold 9646
+    me CANCEL+split+prem1 ladder    dNW    -22647 (min   -91539) NW     93127 sold   6700
+    me HOLD+split+prem1 ladder      dNW        +0 (min       +0) NW    115774 sold   9646
+    me CANCEL+split nocheap         dNW    +32582 (min    +6636) NW    148357 sold  10485
+    me HOLD nocheap                 dNW    +15064 (min   -15147) NW    130838 sold  11302
+  rivals CANCEL+split+prem1: conformist NW 128558 sold 8597
+    me CANCEL+split+prem1 ladder    dNW        +0 (min       +0) NW    128558 sold   8597
+    me HOLD+split+prem1 ladder      dNW    -37640 (min   -89616) NW     90919 sold   8819
+    me CANCEL+split nocheap         dNW    +33915 (min     +641) NW    162474 sold  10947
+    me HOLD nocheap                 dNW    +10804 (min   -19291) NW    139362 sold  11797
+  rivals CANCEL+split: conformist NW 140699 sold 8597
+    me CANCEL+split+prem1 ladder    dNW    +72186 (min   +30077) NW    212885 sold  12743
+    me HOLD+split+prem1 ladder      dNW    +40294 (min    +2710) NW    180993 sold  12783
+    me CANCEL+split nocheap         dNW    +28661 (min   -28437) NW    169360 sold  11235
+    me HOLD nocheap                 dNW     +6724 (min   -16465) NW    147423 sold  12197
+#### price 44
+  rivals HOLD+split+prem1: conformist NW 193348 sold 6552
+    me CANCEL+split+prem1 ladder    dNW    -32510 (min   -87526) NW    160838 sold   4530
+    me HOLD+split+prem1 ladder      dNW        +0 (min       +0) NW    193348 sold   6552
+    me CANCEL+split nocheap         dNW    +60947 (min   +24824) NW    254295 sold   8236
+    me HOLD nocheap                 dNW    +38341 (min    +9675) NW    231689 sold   8188
+  rivals CANCEL+split+prem1: conformist NW 196594 sold 5796
+    me CANCEL+split+prem1 ladder    dNW        +0 (min       +0) NW    196594 sold   5796
+    me HOLD+split+prem1 ladder      dNW    -16289 (min   -52461) NW    180304 sold   6255
+    me CANCEL+split nocheap         dNW    +55417 (min   +14261) NW    252010 sold   8173
+    me HOLD nocheap                 dNW    +32271 (min    -5697) NW    228864 sold   8083
+  rivals CANCEL+split: conformist NW 204485 sold 5796
+    me CANCEL+split+prem1 ladder    dNW    +69582 (min   +22510) NW    274067 sold   8361
+    me HOLD+split+prem1 ladder      dNW    +49034 (min   +11848) NW    253519 sold   8365
+    me CANCEL+split nocheap         dNW    +48542 (min    +9247) NW    253027 sold   8211
+    me HOLD nocheap                 dNW    +26638 (min    -8986) NW    231123 sold   8191
