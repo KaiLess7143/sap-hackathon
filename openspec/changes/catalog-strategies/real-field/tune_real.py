@@ -31,14 +31,14 @@ RIVALS = compare.FIELD + EXTRA
 
 SPACE = {  # name: (low, high, integer)
     "start_price": (0.45, 0.65, False), "under": (-0.2, 0.15, False), "over": (-0.05, 0.25, False),
-    "target_rating": (3.0, 4.95, False), "harvest": (0.0, 1.0, False), "buffer": (0.95, 1.4, False),
+    "target_rating": (3.0, 4.95, False), "harvest": (0.0, 1.0, False), "supply": (0.9, 1.2, False),
     "cushion": (0.2, 4.0, False), "premium": (0, 4, True), "headroom": (0.0, 0.2, False),
     "shade": (0.2, 0.9, False), "patience": (0.0, 2.0, False), "secure_frac": (0.3, 0.9, False),
-    "reserve_frac": (0.0, 0.3, False), "max_bid_frac": (0.3, 1.0, False), "step_frac": (0.03, 0.2, False),
+    "reserve_frac": (0.0, 0.3, False), "max_bid_frac": (0.3, 1.0, False), "step_frac": (0.03, 0.4, False),
     "cheap_frac": (0.005, 0.06, False),
 }
-WINNER_ONLY = {"anchor_top": (0.15, 0.8, False), "anchor_frac": (0.25, 0.8, False),
-               "second_frac": (0.03, 0.45, False), "late_rounds": (5, 36, True)}
+WINNER_ONLY = {"anchor_top": (0.08, 0.6, False), "anchor_frac": (0.25, 0.8, False),
+               "second_frac": (0.1, 0.65, False), "late_rounds": (10, 38, True)}
 
 
 def play(job: tuple) -> tuple[float, int, bool]:

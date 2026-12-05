@@ -28,8 +28,9 @@ class Climber(CatalogBot):
                over=0.06,          # price above it once the rating is at the target
                target_rating=4.8,
                window=8,           # ticks of rating history behind one reading of the zone average
-               buffer=1.15,
-               cushion=1.0,        # ticks of demand that may stay on the shelf before orders shrink
+               supply=1.0,         # committed units per tick as a share of demand (not "buffer": live_v6 raises
+                                   # that one to 1.15, which cost about a tenth of the net worth here)
+               cushion=0.6,        # ticks of demand that may stay on the shelf before orders shrink
                harvest=0.08,       # last share of the game: stop paying for rating
                premium=0, headroom=0.0, cycle=False)
 
@@ -130,7 +131,7 @@ class Climber(CatalogBot):
         if duration < 2 or demand <= 0:
             return
         shelf = engine.map.stores[sid].shelf_capacity
-        need = min(shelf, math.ceil(demand * cfg["buffer"]))
+        need = min(shelf, math.ceil(demand * cfg["supply"]))
         spare = max(0, engine.store_stock[sid] - cfg["cushion"] * need)
         need -= int(spare / 10)
         mine = [c for c in self._live(engine) if c.store_id == sid]
@@ -177,11 +178,11 @@ class Winner(Climber):
     """Climber that buys like the top teams: a two-zone anchor first, a second store late and cheap."""
 
     CFG = dict(Climber.CFG,
-               anchor_top=0.33,    # a first store worth waiting for: this top share of the map's stores
-               anchor_frac=0.55,   # most paid for it, as a share of the starting cash
-               second_frac=0.20,   # second store worth anchor_value or more
-               late_rounds=20,     # stores left when the second store is bought in earnest
-               timing="snipe", step_frac=0.08)
+               anchor_top=0.2,     # a first store worth waiting for: this top share of the map's stores
+               anchor_frac=0.65,   # most paid for it, as a share of the starting cash
+               second_frac=0.45,   # second store worth anchor_value or more
+               late_rounds=30,     # stores left when the second store is bought in earnest
+               timing="snipe", step_frac=0.25)   # larger raises won the contested stores
 
     @staticmethod
     def _worth(engine: Engine, sid: int) -> float:
