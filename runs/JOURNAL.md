@@ -273,3 +273,4 @@ rule:conservative_investor is last (mean 4,694, mean rank 17.9); 2 bots had seat
 
 22:09 EET | 20261205-2200-patrick-r5-datagen-two_store | [spicerush-runner-0] journal batch 002 (games 1-20)
 22:10 EET | 20261205-2200-patrick-r5-datagen-two_store | [spicerush-runner-0] run end passed in 216s, CU 0.0
+22:11 EET | 20261205-2201-patrick-r5-bc-two_store | [spicerush-runner-0] run start commit=7a38ef8 runtime=t4 timeout=1800s
