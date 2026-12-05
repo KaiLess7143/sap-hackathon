@@ -11,7 +11,9 @@ SESSION = "spicerush-runner"
 REPO_SLUG = "KaiLess7143/sap-hackathon"
 GPU = {"t4": "T4", "l4": "L4", "a100": "A100"}  # never H100
 MIN_GPU_MB, MIN_RAM_MB = 8000, 8000
-TERMINAL = {"passed", "failed", "timeout"}
+TERMINAL = {"passed", "failed", "timeout", "unavailable"}
+ALLOC_TIMEOUT = 180
+CHILDREN = set()  # live child processes, killed on SIGTERM
 IDLE_STOP = 300
 POLL = 30
 EET = timezone(timedelta(hours=2))
@@ -35,8 +37,38 @@ def say(rid, msg):
     print(redact(f"RUNNER {rid} {msg}"), flush=True)
 
 
+class Unavailable(RuntimeError):
+    pass
+
+
+def clean_err(s):
+    return "\n".join(l for l in s.splitlines() if "keyring" not in l.lower() and l.strip())
+
+
+def kill_group(p):
+    try:
+        os.killpg(p.pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        p.kill()
+
+
+def kill_children():
+    for p in list(CHILDREN):
+        kill_group(p)
+
+
 def run(cmd, timeout=None, check=False):
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    CHILDREN.add(p)
+    try:
+        o, e = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        kill_group(p)
+        p.communicate()
+        raise
+    finally:
+        CHILDREN.discard(p)
+    r = subprocess.CompletedProcess(cmd, p.returncode, o, clean_err(e))
     if check and r.returncode:
         raise RuntimeError(redact(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed: {r.stderr[-300:]}"))
     return r
@@ -194,9 +226,15 @@ class Session:
 
     def start(self, runtime):
         self.cu0 = balance()
-        r = colab("new", "-s", SESSION, "--gpu", GPU[runtime], timeout=600)
-        if r.returncode:
-            raise RuntimeError(f"colab new failed: {r.stderr[-300:]}")
+        print(f"RUNNER alloc {GPU[runtime]} (timeout {ALLOC_TIMEOUT}s)", flush=True)
+        try:
+            r = colab("new", "-s", SESSION, "--gpu", GPU[runtime], timeout=ALLOC_TIMEOUT)
+            err = f"colab new failed: {r.stderr[-300:]}" if r.returncode else ""
+        except subprocess.TimeoutExpired:
+            err = f"allocation of {GPU[runtime]} timed out after {ALLOC_TIMEOUT}s (503/no capacity?)"
+        if err:
+            colab("stop", "-s", SESSION, timeout=60)  # no half-created session
+            raise Unavailable(err)
         self.runtime, self.since = runtime, time.time()
         self.hw = None
         try:
@@ -246,7 +284,8 @@ def remote(spec, env, timeout, on_line=None):
     args = ["colab", "exec", "-s", SESSION, "-f", f.name, "--timeout", "0", "--env", "RUN_SPEC=" + json.dumps(spec)]
     for k, v in env.items():
         args += ["--env", f"{k}={v}"]
-    p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, start_new_session=True)
+    CHILDREN.add(p)
     q = queue.Queue()
     threading.Thread(target=lambda: ([q.put(l) for l in p.stdout], q.put(None)), daemon=True).start()
     res = {"events": [], "lines": []}
@@ -280,6 +319,7 @@ def remote(spec, env, timeout, on_line=None):
             if on_line:
                 on_line(l)
     p.wait()
+    CHILDREN.discard(p)
     os.unlink(f.name)
     scrub_history()
     res["rc"] = p.returncode
@@ -322,6 +362,8 @@ def write_results(req, state, info, lines, secs, cu, extra=""):
     tr = test_report(lines)
     if tr:
         body += "\n## Test report\n" + tr + "\n"
+    if req.get("note"):
+        body += f"\n{req['note']}\n"
     body += extra
     (d / "status.md").write_text(redact(f"# {req['id']}\n\n{fm}{body}"))
     log = lines[-500:]
@@ -448,8 +490,13 @@ def main():
     global ONLY
     ONLY = a.only
     sess, tok = Session(), tokens()
-    signal.signal(signal.SIGTERM, lambda *_: stop_flag.set())
-    signal.signal(signal.SIGINT, lambda *_: stop_flag.set())
+    def on_signal(*_):
+        stop_flag.set()
+        kill_children()
+
+    signal.signal(signal.SIGTERM, on_signal)
+    signal.signal(signal.SIGINT, on_signal)
+    last_idle = 0
     idle_since = time.time()
     try:
         while not stop_flag.is_set():
@@ -460,6 +507,9 @@ def main():
                         sess.stop("idle" if not a.once else "queue empty")
                     if a.once:
                         break
+                if time.time() - last_idle > 600:
+                    print("RUNNER idle", flush=True)
+                    last_idle = time.time()
                 stop_flag.wait(POLL)
                 continue
             req = q[0]
@@ -468,14 +518,25 @@ def main():
                 if sess.alive and sess.runtime != rt:
                     sess.stop("runtime change")
                 if not sess.alive:
-                    sess.start(rt)
+                    try:
+                        sess.start(rt)
+                    except Unavailable as e:
+                        if rt == "t4" or "bench" in req["id"] or stop_flag.is_set():
+                            raise
+                        req["note"] = f"Requested {rt} unavailable ({e}); fell back to t4."
+                        J.line(req["id"], req["note"])
+                        say(req["id"], f"{rt} unavailable, falling back to t4")
+                        sess.start("t4")
                 execute(req, sess, tok)
             except Exception as e:
+                if stop_flag.is_set():
+                    break
                 msg = redact(f"{type(e).__name__}: {e}")
-                say(req["id"], f"failed: {msg}")
-                J.line(req["id"], f"failed before run: {msg}")
-                d = write_results(req, "failed", {}, [msg], 0, "?", f"\nRunner error: {msg}\n")
-                sync(f"runs: {req['id']} failed", [d, J.path])
+                state = "unavailable" if isinstance(e, Unavailable) else "failed"
+                say(req["id"], f"{state}: {msg}")
+                J.line(req["id"], f"{state} before run: {msg}")
+                d = write_results(req, state, {}, [msg], 0, "?", f"\nRunner error: {msg}\n")
+                sync(f"runs: {req['id']} {state}", [d, J.path])
             idle_since = time.time()
     finally:
         sess.stop("exit")
