@@ -134,3 +134,6 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 21:12 EET | 20261205-2115-patrick-experts-bot-fix | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_v6_expert_bot bot.training.tests.test_tournament bot.trai
 21:13 EET | 20261205-2115-patrick-experts-bot-fix | [spicerush-runner-0] run end passed in 71s, CU 0.0
 21:13 EET | 20261205-2112-patrick-moe-league-resume | [spicerush-runner-0] run start commit=ffefa4b110e4497b54729b60e9729c21e8b1de02 runtime=t4 timeout=1200s
+21:13 EET | 20261205-2112-patrick-moe-league-resume | [spicerush-runner-0] cmd 0: python -m unittest bot.training.tests.test_moe_train bot.training.tests.test_moe -v
+21:15 EET | 20261205-2112-patrick-moe-league-resume | [spicerush-runner-0] cmd 1: python -m bot.training.moe.train --smoke /content/moe_smoke --workers 2
+21:15 EET | 20261205-2112-patrick-moe-league-resume | [spicerush-runner-0] still running (2 min)
