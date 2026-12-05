@@ -2,6 +2,14 @@
 
 Actualizat: 2026-12-05, ora locală Europe/Bucharest. Ramura de lucru și jurnal: `sv_commits`.
 
+## Actualizare 15:37 — fișiere datate și calificarea 50/50
+
+La cererea utilizatorului, fiecare update nou primește un fișier separat cu
+data și ora în nume. Indexul este `svai/INDEX.md`; detaliile, diagnosticul
+seedului fără magazin, turneul 50/50 și noul run PPO sunt în
+`svai/2026-12-05_15-37_update.md`. Fișierele sunt comise și publicate pe
+branchul `sv_commits`, cu link direct transmis după push.
+
 ## Actualizare 15:29 — magazin obligatoriu și răspunsul lui Patrick
 
 Utilizatorul a precizat regula de selecție: **fără magazin, agentul nu poate
