@@ -227,7 +227,7 @@ class Winner(Climber):
             elif better == 0 or len(remaining) <= max(10, 1.2 * storeless):
                 frac = cfg["anchor_frac"] * min(1.0, worth / good)
             else:
-                frac = 0.03
+                frac = 0.0  # no cheap weak first store: it fills a slot the good ones need
             return int(min(team.balance, frac * start)), False
         if len(remaining) <= sum(not t.owned_stores for t in engine.teams.values()):
             return 0, False  # leave the last stores to teams that have none

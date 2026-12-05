@@ -30,6 +30,14 @@ class LiveStylesTest(unittest.TestCase):
                 self.assertGreaterEqual(team.balance, 0)
                 self.assertGreater(team.total_revenue, 0, name)
 
+    def test_winner_leaves_a_weak_first_store(self):
+        engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
+                        starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
+        bot = STYLES["winner"](0)
+        stores = sorted((s.id for s in engine.map.stores if s.zone_ids), key=lambda s: bot._worth(engine, s))
+        auction = type("Round", (), {"store_id": stores[0]})  # the weakest store, most still to come
+        self.assertEqual(bot._cap(engine, auction, set(), set(stores[1:])), (0, False))
+
 
 if __name__ == "__main__":
     unittest.main()

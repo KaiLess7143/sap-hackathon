@@ -221,3 +221,11 @@ depends on the field; it is not something we can promise. Nothing was run on the
 
 Patrick: `winner` sizes supply with its own `supply` setting (1.0), so the live `buffer` >= 1.15 override
 does not change it; at 1.15 it earned about a tenth less in the simulator.
+
+## 2026-12-06 01:55 — winner: no cheap weak first store
+
+Real game (runs/live 20261205T234911Z): winner took two weak stores (value 87 and 101) for 351 and 249,
+because `Winner._cap` let it bid up to 3% of the cash on any store while it had none. Nobody else bid,
+so both slots filled and it could not buy a good one (99,400 unused). Now the cap there is 0; the late and
+forced buys are unchanged. 200 simulated games (real_bidders, FAST): before 1.386 M mean, after 1.391 M,
+i.e. no difference in that field, where rivals bid on every store, so the failure almost never happens there.
