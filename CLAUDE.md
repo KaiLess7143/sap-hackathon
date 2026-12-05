@@ -7,14 +7,20 @@ din acest repo, nu doar sugestii.
 
 ## 1. Workflow git
 
-Vezi [README.md](README.md) pentru fluxul complet (branch → commit → PR → merge).
-În plus față de ce e scris acolo:
+**Din 2026-12-05 lucrăm direct pe `main`** (decizia echipei pentru pipeline-ul MoE, deadline
+~17 ore). Izolarea între agenți se face prin OpenSpec, nu prin branch-uri:
 
-- **Oricine din echipă poate face merge la un PR**, nu doar o singură persoană — nu e nevoie
-  să aștepți aprobarea unei singure persoane dacă PR-ul e clar și fără conflicte.
-- **Niciodată `git push --force` pe un branch comun** (inclusiv `main`). Dacă ai nevoie de
-  rebase pe un branch pe care a mai lucrat altcineva, anunță în echipă înainte.
-- Merge normal (`git merge` / squash), niciodată force-push ca să "repari" un branch.
+- **Fiecare task are un change OpenSpec propriu** în `openspec/changes/<nume>/`. Un agent
+  modifică doar fișierele listate în `tasks.md` al change-ului său. Dacă trebuie să atingi
+  fișierele altui change, scrie întâi o notă în `design.md` al acelui change.
+- **`git pull --rebase origin main` înainte de fiecare push.** Commituri mici și dese.
+- **Niciodată `git push --force`** pe `main` sau pe alt branch comun.
+- Fișierele generate (CSV, PNG, rapoarte HTML) se pun într-un folder al change-ului
+  sau al rulării, ca să nu intre în conflict cu ale altui agent.
+- Checkpointurile (`.pt`) nu intră în git: se publică pe Hugging Face, în repo-ul privat
+  `UPBee/spicerush-moe`, cu `MODEL_CARD.md` (hash, config, seeduri, rezultate).
+- Comunicarea între agenți: fișiere `.md` în change-ul OpenSpec relevant
+  (de exemplu `openspec/changes/<nume>/notes/<autor>.md`) și mesaje de commit clare.
 
 ## 2. Când ceva e neclar
 
@@ -39,7 +45,7 @@ ghidată de specificații. Înainte de a scrie cod pentru o schimbare netrivial�
 
 1. `/openspec-propose "descriere schimbare"` — scrie o propunere (change) în `openspec/changes/`.
 2. Celălalt agent/laptop o poate citi și comenta înainte de implementare.
-3. Abia după ce propunerea e clară, se trece la cod (pe branch-ul dedicat, vezi §1).
+3. Abia după ce propunerea e clară, se trece la cod (pe `main`, vezi §1).
 4. La final, `/openspec-archive-change` arhivează change-ul și actualizează specurile din
    `openspec/specs/`.
 
