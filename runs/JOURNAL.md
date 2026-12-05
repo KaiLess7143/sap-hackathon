@@ -449,3 +449,4 @@ rule:dynamic_economist is last (mean 4,170, mean rank 18.2); 2 bots had seats th
 
 22:18 EET | 20261205-2202-patrick-r5-datagen-queue_jumper | [spicerush-runner-0] journal batch 004 (games 1-20)
 22:20 EET | 20261205-2202-patrick-r5-datagen-queue_jumper | [spicerush-runner-0] run end passed in 219s, CU 0.11
+22:20 EET | 20261205-2000-patrick-play-live | [spicerush-runner-0] run start commit=main runtime=t4 timeout=900s
