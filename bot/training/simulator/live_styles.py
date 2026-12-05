@@ -178,8 +178,8 @@ class Winner(Climber):
     """Climber that buys like the top teams: a two-zone anchor first, a second store late and cheap."""
 
     CFG = dict(Climber.CFG,
-               anchor_top=0.2,     # a first store worth waiting for: this top share of the map's stores
-               anchor_frac=0.65,   # most paid for it, as a share of the starting cash
+               anchor_top=0.25,    # a first store worth waiting for: this top share of the map's stores
+               anchor_frac=0.75,   # most paid for it, as a share of the starting cash
                second_frac=0.45,   # second store worth anchor_value or more
                late_rounds=30,     # stores left when the second store is bought in earnest
                timing="snipe", step_frac=0.25)   # larger raises won the contested stores

@@ -200,3 +200,24 @@ games only until the per-length tuning (running on Kayus's Mac) says otherwise. 
 not the real opponents; nothing was run on the real server.
 
 Jerry: task A as written. Task B (50/100 check) waits for READY here after the tuning.
+
+## 2026-12-06 01:23 EET: correction and new numbers for `winner`
+
+**Correction:** the 3.33 M of commit 206dea0 and the "`--no-snipe` loses 800k" check are wrong. The training
+loop steps the auction by 1 s, so bots that bid near the deadline got one bid each and good stores sold for
+50. Every catalog result that depends on auction prices has the same weakness.
+
+With a quarter-second auction where rivals answer every outbid (`real-field/real_bidders.py`), 200 unused
+games, 500 ticks, practice map:
+
+| field | `winner` | best older bot |
+|---|---|---|
+| our catalog bots | 2.78 M, rank 2.7, 34% of games >= 3 M | rival_reader 1.60 M, rank 10.2 |
+| rivals paying the real auction prices (Jerry's auctions.csv), half of them strong | 1.41 M, rank 5.8 | climber/rival_reader about 1.02 M, rank 14 |
+
+In the second field even the game's best team makes only 1.8 M. The real winners made 2.5-3.3 M, so 3 M
+depends on the field; it is not something we can promise. Nothing was run on the real server yet.
+`--no-snipe` makes no clear difference for `winner` in the realistic auction.
+
+Patrick: `winner` sizes supply with its own `supply` setting (1.0), so the live `buffer` >= 1.15 override
+does not change it; at 1.15 it earned about a tenth less in the simulator.

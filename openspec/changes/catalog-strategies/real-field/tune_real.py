@@ -1,10 +1,12 @@
-"""Cross-entropy search over the settings of the live-log bots, on the practice map and on random maps.
+"""Cross-entropy search over the settings of the live-log bots.
 
-    PYTHONPATH=. python tune_real.py --bot winner --ticks 500 --workers 6
+    PYTHONPATH=. python tune_real.py --bot winner --ticks 500 --workers 8
 
-One candidate sits in a 20-team game with compare.FIELD plus other bots. Score: share of rivals
-beaten, -1 without a store. Every candidate of a generation plays the same games; the result is
-compared with the untuned bot on games never used in the search. Writes tuned/<bot>_<ticks>.json."""
+One candidate in a 20-team game, with the realistic auction of real_bidders.play. Even seeds: rivals
+paying the real auction prices (practice map). Odd seeds: our catalog bots answering every outbid, a
+quarter of those games on random maps. Score: net worth / 3 million, -1 without a store. Every
+candidate of a generation plays the same games; the result is compared with the untuned bot on games
+never used in the search. Writes tuned/<bot>_<ticks>.json."""
 from __future__ import annotations
 
 import argparse
@@ -17,12 +19,12 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import compare
+import real_bidders as rb
 from bot.training.simulator.engine import Engine
 from bot.training.simulator.map_gen import random_map
 from bot.training.simulator.map_loader import load_runtime_map
 from bot.training.simulator.rival_styles import STYLES
 from bot.training.simulator.rules import GameRules
-from bot.training.tune_es import _play
 
 HERE = Path(__file__).parent
 TEAMS = compare.TEAMS
@@ -50,17 +52,25 @@ def play(job: tuple) -> tuple[float, int, bool]:
     order = [None] * TEAMS
     for name, seat in zip(names, seats):
         order[seat] = name
-    game_map = (random_map(random.Random(f"tune-real-{seed}"), TEAMS) if seed % 4 == 0
+    paying = seed % 2 == 0
+    game_map = (random_map(random.Random(f"tune-real-{seed}"), TEAMS) if seed % 8 == 1
                 else load_runtime_map(json.loads((HERE / "map.json").read_text())))
     engine = Engine(game_map, list(range(TEAMS)), starting_balance=100_000, playing_ticks=ticks,
                     rng=random.Random(rng.getrandbits(32)), rules=GameRules(auction_round_duration_ms=10_000))
-    bots = [STYLES[n](i) for i, n in enumerate(order)]
     me = seats[0]
+    if paying:
+        bots = [STYLES[bot_name](i) if i == me else (rb.STRONG if i % 2 else rb.WEAKER)(i, seed) for i in range(TEAMS)]
+    else:
+        bots = [STYLES[n](i) for i, n in enumerate(order)]
+        for i, bot in enumerate(bots):
+            if i != me and hasattr(bot, "cfg"):
+                bot.cfg.update(timing="open", jump_when_securing=False)
+    bots[me].cfg.update(timing="open", jump_when_securing=False)
     bots[me].cfg.update(settings)
-    _play(engine, bots)
+    rb.play(engine, bots)
     worth = [engine.net_worth(i) for i in range(TEAMS)]
     store = bool(engine.teams[me].owned_stores)
-    return (sum(w < worth[me] for w in worth) / (TEAMS - 1) if store else -1.0), worth[me], store
+    return (worth[me] / 3e6 if store else -1.0), worth[me], store
 
 
 def decode(unit: dict, space: dict) -> dict:
