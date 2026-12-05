@@ -1,1 +1,20 @@
+requirements unchanged: skip pip install
 
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:01,  1.78it/s]
+Fetching 3 files:  67%|██████▋   | 2/3 [00:14<00:08,  8.29s/it]
+Fetching 3 files: 100%|██████████| 3/3 [00:20<00:00,  7.28s/it]
+Fetching 3 files: 100%|██████████| 3/3 [00:20<00:00,  6.78s/it]
++ /content/bin/python -m bot.training.experts.bc --teacher two_store --data r5_work/data/two_store --out r5_work/bc/two_store/bc.pt --metrics r5_work/bc/two_store/metrics.json
+epoch 1/10 train_loss 5.9885
+epoch 2/10 train_loss 4.9438
+epoch 3/10 train_loss 4.5030
+epoch 4/10 train_loss 4.1537
+epoch 5/10 train_loss 3.8765
+epoch 6/10 train_loss 3.6493
+epoch 7/10 train_loss 3.4494
+epoch 8/10 train_loss 3.2768
+epoch 9/10 train_loss 3.1263
+epoch 10/10 train_loss 2.9986
+{"train_loss": 2.653896352538548, "val_loss": 4.861154452067563, "heldout_accuracy": {"store": 1.0, "bid": 0.9900641025641026, "price": 0.5009302325581395, "contract": 0.7297674418604652, "supplier": 0.6412284783620289, "markup": 0.8023255813953488, "quantity": 0.7748837209302326, "duration": 0.7595348837209303}, "teacher_conversion_error_mean": 0.046282362192869186}
+[bc] two_store: teacher=two_store epochs=10 device=cuda train_loss=2.654 val_loss=4.861
