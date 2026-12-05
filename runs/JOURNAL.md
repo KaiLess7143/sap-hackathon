@@ -188,3 +188,5 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 22:03 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] still running (13 min)
 22:06 EET | 20261205-2029-kayus-tune-round1 | [spicerush-runner-0] run end queued in 939s, CU 0.33
 22:06 EET | - | [spicerush-runner-0] session stop (exit), 15.8 min, CU spent ~0.33
+22:07 EET | - | [spicerush-runner-0] session start t4 Tesla T4 15360MB vram, 2 vCPU, 12975MB RAM
+22:07 EET | 20261205-2200-patrick-r5-datagen-two_store | [spicerush-runner-0] run start commit=73ed522 runtime=t4 timeout=2400s
