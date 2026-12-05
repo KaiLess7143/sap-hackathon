@@ -18,7 +18,7 @@ from bot.training.simulator.heuristic_bot import VARIED_CONFIGS
 from bot.training.compare import run_episode, paired_difference, competitive_score
 from bot.training.expert import expert_action
 from bot.training.league import League
-from test_simulator import small_map, playing
+from bot.training.tests.test_simulator import small_map, playing
 
 
 class TrainingTests(unittest.TestCase):

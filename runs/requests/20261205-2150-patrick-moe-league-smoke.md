@@ -4,7 +4,7 @@ runtime:  t4
 timeout:  45m
 priority: critical
 commands:
-  - python -m unittest bot.training.tests.test_v6_expert_bot bot.training.tests.test_tournament bot.training.tests.test_experts bot.training.tests.test_live_v6 bot.training.tests.test_moe bot.training.tests.test_env_v6 bot.training.tests.test_moe_train -v
+  - python -m unittest bot.training.tests.test_v6_expert_bot bot.training.tests.test_tournament bot.training.tests.test_experts bot.training.tests.test_live_v6 bot.training.tests.test_moe bot.training.tests.test_env_v6 bot.training.tests.test_moe_train bot.training.tests.test_training -v
   - python -m bot.training.moe.train --smoke /content/moe_smoke --workers 2
 collect:
   - /content/moe_smoke/run/metrics.jsonl
