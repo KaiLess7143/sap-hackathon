@@ -555,3 +555,4 @@ rule:high_bidder is last (mean 2,170, mean rank 19.7); 0 bots had seats that end
 22:59 EET | 20261205-2003-patrick-sim-speed-final | [spicerush-runner-0] cmd 1: python -m bot.training.sim_bench --games 20
 22:59 EET | 20261205-2003-patrick-sim-speed-final | [spicerush-runner-0] cmd 2: python -m bot.training.sim_bench --games 20 --profile 2>&1 | head -22
 22:59 EET | 20261205-2003-patrick-sim-speed-final | [spicerush-runner-0] run end passed in 26s, CU 0.0
+22:59 EET | 20261205-2203-patrick-r5-datagen-value | [spicerush-runner-0] run start commit=7a38ef8 runtime=t4 timeout=2400s
