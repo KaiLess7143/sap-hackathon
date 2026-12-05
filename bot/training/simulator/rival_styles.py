@@ -341,6 +341,7 @@ class CatalogBot(StrongBot):
     CFG = dict(
         # auction
         timing="snipe",        # snipe: only near the deadline | open: answer every outbid
+        open_boost=True,       # open timing: raise faster than the step so the cap is reached in time
         snipe_ms=1100,         # must exceed the 1000 ms decision step of the training loop
         step_frac=0.08,        # raise over the high bid
         jump_when_securing=True,
@@ -364,6 +365,7 @@ class CatalogBot(StrongBot):
         if unknown:
             raise TypeError(f"unknown settings {sorted(unknown)}")
         self.cfg = {**CatalogBot.CFG, **type(self).CFG, **over}
+        self.avoid_teams: set[int] = set()  # never outbid a round led by one of these teams
         self._bad_suppliers: dict[int, int] = {}
 
     # ------------------------------------------------------------ auction
@@ -479,7 +481,7 @@ class CatalogBot(StrongBot):
         for auction in rounds:
             high = auction.high_bid
             left = auction.ends_at_ms - engine.now_ms
-            if left <= 0 or (high and high.team_id == self.team_id):
+            if left <= 0 or (high and (high.team_id == self.team_id or high.team_id in self.avoid_teams)):
                 continue
             if cfg["timing"] == "snipe" and left > cfg["snipe_ms"]:
                 continue
@@ -491,7 +493,7 @@ class CatalogBot(StrongBot):
             if cap < minimum:
                 continue
             step = max(1, int(current * cfg["step_frac"]) + 50)
-            if cfg["timing"] == "open":  # rounds never extend: raise fast enough to reach the cap
+            if cfg["timing"] == "open" and cfg["open_boost"]:  # rounds never extend: raise fast enough to reach the cap
                 step = max(step, int((cap - current) / max(1.0, (left - 300) / 700)))
             amount = min(cap, current + step)
             if secure and cfg["jump_when_securing"]:

@@ -138,6 +138,8 @@ class LiveV6Bot:
         self.latency: dict[str, list[float]] = {"auction": [], "playing": []}
         self._late = 0
         self._sniped: set[int] = set()
+        self.no_snipe = False
+        self._seen: dict[int, tuple] = {}  # no_snipe: round id -> (leader, amount) already answered
         self._rival_memory, self._rival_names = None, {}
 
     # play() assigns these after construction; both agents need them for the encoder.
@@ -170,6 +172,15 @@ class LiveV6Bot:
             self.fallback_reason = reason
             self.log(f"fallback: {self.fallback_name} ({reason})")
 
+    def set_open_bidding(self, no_snipe: bool = False, avoid_teams=()) -> None:
+        """no_snipe: bid as soon as a round opens and answer every outbid, never above the bot's own cap."""
+        self.no_snipe = no_snipe
+        for a in (self.primary, self.fallback):
+            if hasattr(a, "avoid_teams"):
+                a.avoid_teams = set(avoid_teams)
+            if no_snipe and hasattr(a, "cfg"):
+                a.cfg.update(timing="open", open_boost=False, jump_when_securing=False)
+
     # --------------------------------------------------------------- start-up
 
     def prepare(self, engine, client=None) -> None:
@@ -196,8 +207,16 @@ class LiveV6Bot:
     def _snipe_at(self, r) -> float:
         return r.ends_at_ms - self.delta_ms - self._lead_ms()
 
+    def _state(self, r):
+        return (r.high_bid.team_id, r.high_bid.amount) if r.high_bid else None
+
     def auction_due(self, engine) -> bool:
         now = engine.now_ms
+        if self.no_snipe:  # act on every new high bid / newly opened round, once our cooldown is over
+            last = engine._last_bid_attempt.get(self.team_id, 0)  # noqa: SLF001
+            return now - last >= engine.rules.auction_bid_cooldown_ms and any(
+                now < r.ends_at_ms - 2 and self._seen.get(r.id, "new") != self._state(r)
+                and not (r.high_bid and r.high_bid.team_id == self.team_id) for r in engine.open_rounds)
         rounds = [r for r in engine.open_rounds if now < r.ends_at_ms - 2]
         if any(r.id not in self._sniped and now >= self._snipe_at(r) for r in rounds):
             return True
@@ -210,6 +229,8 @@ class LiveV6Bot:
     def wake_in(self, engine) -> float:
         """Seconds until the loop must look at the auction again (capped at the 0.2 s poll)."""
         if engine.phase != "AUCTION":
+            return 0.2
+        if self.no_snipe:
             return 0.2
         waits = [self._snipe_at(r) - engine.now_ms for r in engine.open_rounds if r.id not in self._sniped]
         return min(0.2, max(0.001, min(waits) / 1000)) if waits else 0.2
@@ -241,7 +262,10 @@ class LiveV6Bot:
             if self._snipe_at(r) <= engine.now_ms:
                 self._sniped.add(r.id)
         result = self._run("auction", lambda a: a.decide_auction(engine), self.auction_budget_ms)
-        return result if result is not None else (None, None)
+        result = result if result is not None else (None, None)
+        if self.no_snipe and result[1] is None:  # nothing to bid: do not re-decide until a round changes
+            self._seen = {r.id: self._state(r) for r in engine.open_rounds}
+        return result
 
     def act_playing(self, engine) -> None:
         self._run("playing", lambda a: a.act_playing(engine) or True, self.playing_budget_ms)

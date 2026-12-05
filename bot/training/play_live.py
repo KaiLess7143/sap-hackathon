@@ -218,6 +218,10 @@ def run(args, client_cls=LoggingClient) -> int:
         memory = RivalMemory.load(os.path.join(args.log_dir, "rival_memory.json"))
         bot.rival_memory = memory
         bot.rival_names = {i: n for n, i in engine.team_index.items()}
+        if args.no_snipe or args.avoid_teams:
+            avoid = {engine.team_index[n] for n in args.avoid_teams.split(",") if n in engine.team_index} - {engine.team_id}
+            bot.set_open_bidding(args.no_snipe, avoid)
+            logs.say(f"open bidding no_snipe={args.no_snipe} avoid={sorted(avoid)}")
         logs.say(f"team={engine.me} phase={engine.phase} teams={engine.team_index}")
 
         def decide(kind, fn):
@@ -330,6 +334,9 @@ def main(argv=None) -> None:
     p.add_argument("--playing-ticks", type=int, required=True, help="the organizer's playingTicks")
     p.add_argument("--max-contract-fraction", type=float, default=0.1)
     p.add_argument("--fallback", default=None, help="v6 bots: fallback agent (default champion)")
+    p.add_argument("--no-snipe", action="store_true",
+                   help="rule bots: bid openly from the round start, answer every outbid, never above their own cap")
+    p.add_argument("--avoid-teams", default="", help="comma-separated team names; never outbid a round they lead")
     p.add_argument("--log-dir", help="default runs/live/<UTC timestamp>-<bot>")
     args = p.parse_args(argv)
     args.log_dir = args.log_dir or os.path.join(
