@@ -1,0 +1,153 @@
+"""Search better constant settings for catalog bots at 500 ticks, 20 teams.
+
+    PYTHONPATH=. python openspec/changes/catalog-strategies/tune500/tune500.py --workers 10
+
+Cross-entropy search over the numeric settings of `CatalogBot.cfg` (the bot keeps
+its rules). Half of the games use the default map, half a random legal map. Rivals
+are the other catalog bots plus three old styles; in half of the games some of them
+are replaced by untuned copies of the bot itself (crowding). A game scores the
+fraction of rivals beaten, or -1 without a store. The bots in rival_styles.py are
+not changed: results are written next to this file, in results/<bot>.json.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import statistics as st
+import time
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+from bot.training.param_mlp import Param, param_space
+from bot.training.simulator.engine import Engine
+from bot.training.simulator.map_gen import random_map
+from bot.training.simulator.map_loader import load_map
+from bot.training.simulator.rival_styles import CATALOG, STYLES
+from bot.training.simulator.rules import GameRules
+from bot.training.tune_es import _play
+
+TOP7 = "sniper,queue_jumper,rival_reader,bargain_hunter,champion,adaptive_snipe,lean_jit"
+POOL = [*CATALOG, "strong", "adaptive", "multi_supplier"]  # no held-out styles
+TEAMS, TICKS = 20, 500
+OUT = Path(__file__).parent / "results"
+_DEFAULT_MAP = None
+
+
+def space_for(name: str) -> list[Param]:
+    space = param_space(name)
+    cfg = STYLES[name](0).cfg
+    if cfg["max_duration"]:  # lean_jit: its own contract settings are tunable too
+        space += [Param("max_duration", 2, 10, cfg["max_duration"], True),
+                  Param("n_suppliers", 1, 4, cfg["n_suppliers"], True)]
+    return space
+
+
+def decode(space: list[Param], x) -> dict:
+    """x = 0 gives the untuned settings; one unit is the whole allowed range."""
+    out = {}
+    for p, z in zip(space, x):
+        value = min(p.high, max(p.low, p.default + float(z) * (p.high - p.low)))
+        out[p.name] = int(round(value)) if p.integer else round(value, 4)
+    return out
+
+
+def play(job: tuple) -> tuple:
+    """job = (bot, settings, seed). Returns (score, net worth, has store, default map)."""
+    global _DEFAULT_MAP
+    name, settings, seed = job
+    if _DEFAULT_MAP is None:
+        _DEFAULT_MAP = load_map()
+    rng = random.Random(seed)
+    default = seed % 2 == 0
+    game_map = _DEFAULT_MAP if default else random_map(rng, TEAMS)
+    others = rng.sample([n for n in POOL if n != name], TEAMS - 1)
+    copies = rng.choice((0, 0, 4, 9))
+    others[:copies] = [name] * copies
+    seats = [*others, "me"]
+    rng.shuffle(seats)
+    mine = seats.index("me")
+    engine = Engine(game_map, list(range(TEAMS)), starting_balance=100_000, playing_ticks=TICKS,
+                    rng=random.Random(rng.getrandbits(32)), rules=GameRules(auction_round_duration_ms=10_000))
+    bots = [STYLES[name if i == mine else seat](i) for i, seat in enumerate(seats)]
+    bots[mine].cfg.update(settings)
+    _play(engine, bots)
+    worth = engine.net_worth(mine)
+    has_store = bool(engine.teams[mine].owned_stores)
+    score = sum(engine.net_worth(i) < worth for i in range(TEAMS) if i != mine) / (TEAMS - 1) if has_store else -1.0
+    return score, worth, has_store, default
+
+
+def summary(rows: list[tuple]) -> dict:
+    return {"games": len(rows), "score": round(st.mean(r[0] for r in rows), 4),
+            "net_worth": round(st.mean(r[1] for r in rows)),
+            "with_store": round(st.mean(r[2] for r in rows), 4)}
+
+
+def tune(pool, name: str, args) -> None:
+    target = OUT / f"{name}.json"
+    if target.exists():
+        print(f"{name}: done before, skipped", flush=True)
+        return
+    started = time.time()
+    space = space_for(name)
+    rng = np.random.default_rng(len(name))
+    mean, std = np.zeros(len(space)), np.full(len(space), 0.2)
+    history = []
+    for g in range(args.generations):
+        candidates = [mean] + [mean + std * rng.standard_normal(len(space)) for _ in range(args.population - 1)]
+        seeds = range(g * args.games, (g + 1) * args.games)  # same games for every candidate
+        jobs = [(name, decode(space, x), s) for x in candidates for s in seeds]
+        rows = pool.map(play, jobs, chunksize=2)
+        fitness = [st.mean(r[0] for r in rows[i * args.games:(i + 1) * args.games]) for i in range(len(candidates))]
+        elite = np.array([candidates[i] for i in np.argsort(fitness)[::-1][:max(2, args.population // 4)]])
+        mean = elite.mean(axis=0)
+        std = np.maximum(0.04, 0.4 * std + 0.6 * elite.std(axis=0))
+        history.append({"generation": g + 1, "best": round(max(fitness), 4), "current": round(fitness[0], 4)})
+        print(f"{name} {g + 1}/{args.generations} best={max(fitness):.3f} current={fitness[0]:.3f}", flush=True)
+
+    # validation on unused games, untuned against tuned, paired by seed
+    seeds = range(100_000, 100_000 + args.validation)
+    tuned = decode(space, mean)
+    before = pool.map(play, [(name, {}, s) for s in seeds], chunksize=2)
+    after = pool.map(play, [(name, tuned, s) for s in seeds], chunksize=2)
+
+    def paired(index: int, keep) -> list:
+        diff = [a[index] - b[index] for a, b in zip(after, before) if keep(b)]
+        return [round(st.mean(diff), 4), round(1.96 * st.stdev(diff) / math.sqrt(len(diff)), 4)]
+
+    report = {"bot": name, "minutes": round((time.time() - started) / 60, 1),
+              "untuned_settings": {p.name: p.default for p in space}, "tuned_settings": tuned,
+              "untuned": summary(before), "tuned": summary(after),
+              "score_diff_ci95": paired(0, lambda r: True), "net_worth_diff_ci95": paired(1, lambda r: True),
+              "score_diff_default_map": paired(0, lambda r: r[3]), "score_diff_random_maps": paired(0, lambda r: not r[3]),
+              "history": history}
+    report["better"] = report["score_diff_ci95"][0] > report["score_diff_ci95"][1]
+    target.write_text(json.dumps(report, indent=1))
+    print(f"{name}: score {report['untuned']['score']:.3f} -> {report['tuned']['score']:.3f} "
+          f"diff {report['score_diff_ci95']} better={report['better']} ({report['minutes']} min)", flush=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--bots", default=TOP7)
+    parser.add_argument("--generations", type=int, default=8)
+    parser.add_argument("--population", type=int, default=16)
+    parser.add_argument("--games", type=int, default=30, help="per candidate and generation")
+    parser.add_argument("--validation", type=int, default=400)
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--out", help="results folder; default: results/ next to this file")
+    args = parser.parse_args()
+    global OUT
+    OUT = Path(args.out) if args.out else OUT
+    OUT.mkdir(parents=True, exist_ok=True)
+    with Pool(args.workers) as pool:
+        for name in args.bots.split(","):
+            tune(pool, name, args)
+
+
+if __name__ == "__main__":
+    main()
