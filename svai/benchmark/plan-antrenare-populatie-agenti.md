@@ -65,6 +65,19 @@ Pentru fiecare magazin estimăm valoarea incrementală: populație acoperită ș
 
 Testăm separat strategii de primul magazin și de magazin secundar. Niciun agent nu licitează pentru al doilea magazin doar fiindcă are bani: compară beneficiul marginal cu riscul să rămână alte echipe necalificate și cu rezerva necesară pentru operare.
 
+### 4a. Personalități complexe, cu decizii condiționate de piață
+
+Toate personalitățile folosesc aceleași observații/memorie publică, dar pot învăța valori și preferințe diferite. Exemple de candidați dinamici pentru ligă:
+
+- **Value/ROI:** calculează cererea aproximativă pe zonă din populație, rating, magazinele concurente și capacitatea de raft; plafonează oferta ca proporție din profitul așteptat după furnizare.
+- **Portfolio/coverage:** preferă acoperire nouă în zone unde agentul nu are magazin și evită să plătească de două ori pentru aceeași populație; trece la magazin cu o zonă dacă acela oferă profit incremental mai bun.
+- **Auction opportunist:** observă ofertele și istoricul public de bidding, evită licitațiile unde prețul depășește valoarea estimată și mută bugetul la următoarea oportunitate; în ultimele runde crește oferta numai dacă e necesar pentru calificare.
+- **Demand/price optimizer:** estimează prețul care maximizează vânzările profitabile sub elasticitatea cererii, rating, stoc și concurența pe fiecare zonă; schimbă prețul dacă vânzările/ratingul public indică suprapreț ori stockout.
+- **Supply allocator:** alege unul sau mai mulți furnizori în funcție de preț, capacitate și încărcarea observată; dimensionează contractul la cererea estimată și soldul rămas.
+- **Adaptive blend:** selectează dinamic între aceste planuri în funcție de starea meciului, sold, tick rămas și adversarii observați. Niciuna nu este obligată să rămână într-un singur rol.
+
+Acestea sunt profile candidate pentru explorare, nu reguli care garantează câștig. Fiecare variantă trebuie să concureze și să fie ajustată în self-play; păstrăm numai cele care cresc net worth final contra adversarilor tari.
+
 ### 5. Selecția finaliștilor și condiția de oprire
 
 Un candidat ajunge finalist doar dacă se califică în toate jocurile de confirmare și are rezultate competitive contra populației tari pe seeduri nefolosite. Publicăm distribuția completă, nu doar media. Alegem mai mulți finaliști cu stiluri distincte dacă au rate de victorie apropiate; altfel păstrăm numai candidații care demonstrează avantaj măsurabil.
@@ -74,8 +87,9 @@ Un candidat ajunge finalist doar dacă se califică în toate jocurile de confir
 1. **Evaluare/reconciliere contabilă**: CSV per echipă/per joc și baseline cu seat rotation.
 2. **Benchmark corectat**: dueluri pereche și lobby-uri egale între cei mai buni candidați existenți.
 3. **Populație RL**: politici cu inițializări și presiuni de explorare diferite, adversari snapshot și selecție pe win rate.
-4. **Tuning de magazine/licitare**: evaluare pe hartă cu ablații pentru valoare multi-zonă, buget de operare și al doilea magazin.
-5. **Confirmare**: seeduri held-out și meciuri oficiale de 20 de echipe; grafice și jurnal datat în `svai`.
+4. **Personalități complexe**: implementează profile dinamice ROI, portfolio, opportunist, pricing și supplier, toate cu memorie și observație publică comună.
+5. **Tuning de magazine/licitare**: evaluare pe hartă cu ablații pentru valoare multi-zonă, buget de operare și al doilea magazin.
+6. **Confirmare**: seeduri held-out și meciuri oficiale de 20 de echipe; grafice și jurnal datat în `svai`.
 
 După fiecare etapă publicăm commit și update cu configurația, seedurile, câți jucători au fost în fiecare meci, rezultate și următorul pas. Antrenarea CUDA începe numai după aprobarea acestui plan.
 
