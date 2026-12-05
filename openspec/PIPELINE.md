@@ -13,6 +13,12 @@ Talk to other agents by writing `notes/<you>.md` inside the change you are askin
 | 5 | `add-moe-router` | Patrick's agent | written in parallel, ready by 04:00 | 1 |
 | 6 | `train-moe-league` | Patrick's agent, on Colab | 08:30 | 4, 5 |
 | 7 | `deploy-live-moe` | Patrick's agent; selection report by Jerry | 11:00 | 6 |
+| E | `evaluate-candidates` | Jerry | first report 23:00 | 1 |
+
+## Research input
+
+Victor's research, branch `research/strategy-analysis` (da94505), folder `research/strategy/`: `STRATEGII.md` (13 tactics S1-S13), `06-champion-ablation.md`, `scripts/champion/champ.py`, `scripts/tournament/` (archetypes, harness). The champion bot (287,380 / 182,407 mean net worth in 20-team fields) is the
+fallback bot and a teacher; its tactics feed the interface follow-up (`define-agent-interface` task 7).
 
 ## Roles
 
