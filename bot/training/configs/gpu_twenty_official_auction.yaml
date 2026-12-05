@@ -3,7 +3,8 @@ game:
   num_opponents: 19
   starting_balance: 100000
   playing_ticks: 50
-  auction_decision_ms: 500
+  # 1 s decision cadence preserves ten reactions per official 10 s round.
+  auction_decision_ms: 1000
   shuffle_demonstration_rivals: true
   demonstration_rivals:
     - strong
