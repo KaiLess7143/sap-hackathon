@@ -1,0 +1,21 @@
+Ranking of untuned bots at 100 ticks, 200 games
+   1. two_store        score +0.826  net worth     271,384
+   2. champion         score +0.760  net worth     240,667
+   3. queue_jumper     score +0.752  net worth     244,080
+   4. secure_first     score +0.670  net worth     205,956
+   5. monopoly_hunter  score +0.634  net worth     204,110
+   6. margin_shield    score +0.607  net worth     200,717
+   7. rival_reader     score +0.497  net worth     201,859
+   8. dnq_guard        score +0.461  net worth     199,239
+   9. bigzone_fighter  score +0.387  net worth     140,329
+  10. lean_jit         score +0.372  net worth     142,674
+  11. value_aggr       score +0.358  net worth     149,292
+  12. cash_fortress    score +0.353  net worth     118,244
+  13. adaptive_snipe   score +0.333  net worth     187,760
+  14. adaptive_inc     score +0.299  net worth     170,680
+  15. bargain_hunter   score +0.154  net worth     189,732
+  16. sniper           score +0.092  net worth     151,450
+  17. value            score +0.034  net worth     159,551
+  18. strong           score +0.021  net worth      23,698
+  19. multi_supplier   score -0.005  net worth      34,020
+  20. adaptive         score -0.007  net worth      25,383

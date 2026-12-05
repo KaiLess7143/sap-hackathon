@@ -1,0 +1,23 @@
+{
+ "bot": "two_store",
+ "tuned": true,
+ "settings": {
+  "shade": 0.4231,
+  "patience": 1.3606,
+  "secure_frac": 0.6031,
+  "margin_rounds": 2,
+  "reserve_frac": 0.02,
+  "max_bid_frac": 1.0,
+  "step_frac": 0.0928,
+  "cheap_frac": 0.0256,
+  "price_offset": -1,
+  "premium": 1,
+  "buffer": 0.9966,
+  "headroom": 0.0645,
+  "qty_frac": 0.7977
+ },
+ "games": 400,
+ "score": 0.928,
+ "net_worth": 338118,
+ "with_store": 0.9975
+}

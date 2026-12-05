@@ -1,0 +1,25 @@
+{
+ "bot": "monopoly_hunter",
+ "tuned": true,
+ "settings": {
+  "shade": 0.7955,
+  "patience": 0.042,
+  "secure_frac": 0.6782,
+  "margin_rounds": 2,
+  "reserve_frac": 0.0856,
+  "max_bid_frac": 1.0,
+  "step_frac": 0.1213,
+  "cheap_frac": 0.0109,
+  "price_offset": 0,
+  "premium": 2,
+  "buffer": 1.0561,
+  "headroom": 0.0006,
+  "qty_frac": 1.0,
+  "monopoly_bonus": 0.5185,
+  "max_rivals": 0.909
+ },
+ "games": 400,
+ "score": 0.9036,
+ "net_worth": 169707,
+ "with_store": 0.9925
+}
