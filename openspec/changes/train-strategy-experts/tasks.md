@@ -9,13 +9,13 @@ Owner: Patrick's agent (code by Sonnet subagents). Files: `bot/training/env_v6.p
 - [x] 2.1 `experts/datagen.py`: multiprocessing games, `InterfaceBot` recording, shards (`.pt`) with seeds
 - [ ] 2.2 `experts/bc.py`: masked CE training, held-out accuracy per head, checkpoint via `v6_payload`
 - [ ] 2.3 Acceptance run: BC expert vs teacher, 50 paired seeds (deferred until real teachers from `catalog-strategies` exist)
-- [ ] 2.4 Input normalisation: `flat_mean` / `flat_std` computed on the training shards, stored in the checkpoint (`state_dict` buffers, so MoE checkpoints keep them) and applied in `ExpertPolicy` before the first layer (see design D6)
+- [x] 2.4 Input normalisation: `flat_mean` / `flat_std` computed on the training shards, stored in the checkpoint (`state_dict` buffers, so MoE checkpoints keep them) and applied in `ExpertPolicy` before the first layer (see design D6) (run 20261205-2115-patrick-experts-bot-fix)
 
 ## 2b. Tournament adapter
-- [ ] 2.5 `experts/bot.py`: `V6ExpertBot` wraps an expert checkpoint (`validate_v6`, normalisation from 2.4, greedy or sampled heads, `InterfaceBot`-style v1 actions) so `tournament/common.py` `load_expert` can run `expert:<checkpoint>` participants (see design D7)
+- [x] 2.5 `experts/bot.py`: `V6ExpertBot` wraps an expert checkpoint (`validate_v6`, normalisation from 2.4, greedy or sampled heads, `InterfaceBot`-style v1 actions) so `tournament/common.py` `load_expert` can run `expert:<checkpoint>` participants (see design D7) (run 20261205-2115-patrick-experts-bot-fix)
 
 ## 3. PPO with KL
-- [ ] 3.1 `experts/ppo_kl.py`: PPO on `env_v6`, KL to frozen BC expert, per-phase advantage normalization
+- [x] 3.1 `experts/ppo_kl.py`: PPO on `env_v6`, KL to frozen BC expert, per-phase advantage normalization (run 20261205-2140-patrick-r5-ppotests)
 - [ ] 3.2 Acceptance run: fine-tuned vs BC, 50 paired seeds; agreement matrix vs all teachers (deferred until real teachers exist)
 
 ## 4. Publish
