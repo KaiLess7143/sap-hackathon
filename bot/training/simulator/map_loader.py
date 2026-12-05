@@ -10,15 +10,9 @@ from pathlib import Path
 
 import yaml
 
-# Default: ../../../../SpiceRush/game-server/.../config relative to this
-# file (sap-hackathon/bot/training/simulator/map_loader.py -> the shared
-# parent of both repo checkouts -> SpiceRush/...). Override with the
-# SPICERUSH_CONFIG_DIR env var on a machine with a different layout (e.g.
-# the training server, where only this repo may be checked out).
-_DEFAULT_CONFIG_DIR = (
-    Path(__file__).resolve().parents[4]
-    / "SpiceRush" / "game-server" / "src" / "main" / "resources" / "config"
-)
+# Bundled copy of the official default map. An explicit path or environment
+# override selects the organizer's map when it differs from the default.
+_DEFAULT_CONFIG_DIR = Path(__file__).resolve().parents[1] / "maps" / "default"
 
 
 @dataclass
