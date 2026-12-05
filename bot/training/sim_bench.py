@@ -37,5 +37,7 @@ if __name__ == "__main__":
     else:
         res = run(seeds)
     print(f"{a.games} games {time.time() - t:.2f}s")
+    import hashlib
+    print("DIGEST", hashlib.sha256(json.dumps(res, sort_keys=True).encode()).hexdigest()[:16])
     if a.out:
         json.dump(res, open(a.out, "w"))

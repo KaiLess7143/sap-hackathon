@@ -331,6 +331,17 @@ def apply_auction(engine: Engine, team_id: int, store_id: int, bid_choice: int) 
     return engine.submit_bid(team_id, engine.round_for_store(store_id).id, amount)
 
 
+_PRICE_TABLES: dict = {}
+
+
+def _price_table(R: float) -> list[int]:
+    t = _PRICE_TABLES.get(R)
+    if t is None:
+        top = math.ceil(R) - 1
+        t = _PRICE_TABLES[R] = [max(1, top - 2 * i) for i in range(SHIELD)]
+    return t
+
+
 def price_for(engine: Engine, choice: int) -> int:
     if choice == SHIELD:
         return math.ceil(reservation_price(engine))
@@ -459,7 +470,7 @@ def capture_playing(engine: Engine, team_id: int, bot) -> tuple[dict[int, dict],
     with _Capture(engine, team_id) as cap:
         bot.act_playing(engine)
     team = engine.teams[team_id]
-    prices = [price_for(engine, i) for i in range(SHIELD)]
+    prices = _price_table(reservation_price(engine))
     reservation = reservation_price(engine)
     actions, errors, calls = {}, 0.0, 0
     for sid in sorted(team.owned_stores):

@@ -319,8 +319,16 @@ def _customers(engine: Engine, team_id: int, sid: int) -> list[int]:
 
 
 def _best_price(engine: Engine, customers: list[int], unit_cost: float, cap: int) -> int:
-    return max(range(1, int(engine._reservation_price) + 1),
-               key=lambda p: (p - unit_cost) * min(_willing(engine, customers, p), cap))
+    # Same arithmetic as max(range, key=(p-c)*min(_willing(p), cap)), with the per-customer rounding hoisted.
+    base = [java_round(c * engine.rules.demand_per_customer) for c in customers]
+    R, floor = engine._reservation_price, math.floor
+    best, best_key = 1, None
+    for p in range(1, int(R) + 1):
+        frac = max(0.0, 1 - p / R)
+        key = (p - unit_cost) * min(sum(floor(b * frac + 0.5) for b in base), cap)
+        if best_key is None or key > best_key:
+            best, best_key = p, key
+    return best
 
 
 class CatalogBot(StrongBot):
