@@ -15,6 +15,7 @@ from .env import CONTRACT_NONE, MARKUP_BUCKETS, QTY_BUCKETS, apply_playing_actio
 from .policy import PLAYING_HEADS, SpiceRushPolicy
 from .simulator.engine import Engine
 from .simulator.heuristic_bot import VARIED_CONFIGS, HeuristicBot
+from .simulator.strong_bot import StrongBot
 
 
 class RandomOpponent:
@@ -104,11 +105,13 @@ class PolicySnapshotOpponent:
 
 class League:
     def __init__(self, heuristic_weight: float = 0.5, self_play_weight: float = 0.4,
-                 random_weight: float = 0.1, max_snapshots: int = 20, device: str = "cpu"):
-        total = heuristic_weight + self_play_weight + random_weight
+                 random_weight: float = 0.1, max_snapshots: int = 20, device: str = "cpu",
+                 strong_weight: float = 0.0):
+        total = heuristic_weight + self_play_weight + random_weight + strong_weight
         self.heuristic_weight = heuristic_weight / total
         self.self_play_weight = self_play_weight / total
         self.random_weight = random_weight / total
+        self.strong_weight = strong_weight / total
         self.max_snapshots = max_snapshots
         self.device = device
         self.snapshots: list[dict] = []  # list of state_dicts
@@ -134,8 +137,10 @@ class League:
                 policy.eval()
                 opp = PolicySnapshotOpponent(policy, device=self.device)
                 opp.team_id = team_id
-            else:
+            elif kind < self.heuristic_weight + self.self_play_weight + self.random_weight:
                 opp = RandomOpponent(rng)
                 opp.team_id = team_id
+            else:
+                opp = StrongBot(team_id)
             opponents.append(opp)
         return opponents

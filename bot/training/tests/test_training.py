@@ -5,6 +5,8 @@ from bot.training.policy import SpiceRushPolicy, ActionSpaceSizes, sample_action
 from bot.training.simulator.rules import GameRules
 from bot.training.checkpoint import validate_checkpoint
 from bot.training.simulator.heuristic_bot import HeuristicBot
+from bot.training.simulator.strong_bot import StrongBot
+from bot.training.league import League
 from test_simulator import small_map, playing
 
 
@@ -79,6 +81,13 @@ class TrainingTests(unittest.TestCase):
     def test_legacy_checkpoint_rejected(self):
         with self.assertRaisesRegex(ValueError, 'Retrain'):
             validate_checkpoint({'policy': {}})
+
+    def test_strong_opponent_pool(self):
+        league = League(heuristic_weight=0, self_play_weight=0,
+                        random_weight=0, strong_weight=1)
+        league.add_snapshot(SpiceRushPolicy(ActionSpaceSizes(num_suppliers=1)))
+        opponents = league.sample_opponents(3)
+        self.assertTrue(all(isinstance(opp, StrongBot) for opp in opponents))
 
     def test_unsupported_policy_capacity_rejected(self):
         with self.assertRaisesRegex(ValueError, '2 owned stores'):

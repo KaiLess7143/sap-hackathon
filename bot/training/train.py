@@ -74,8 +74,9 @@ def main() -> None:
         heuristic_weight=cfg["league"]["heuristic_weight"],
         self_play_weight=cfg["league"]["self_play_weight"],
         random_weight=cfg["league"]["random_weight"],
+        strong_weight=cfg["league"].get("strong_weight", 0.0),
         max_snapshots=cfg["league"]["max_snapshots"],
-        device=device,
+        device=cfg["league"].get("device", device),
     )
     league.add_snapshot(policy)  # seed self-play with the untrained policy
 

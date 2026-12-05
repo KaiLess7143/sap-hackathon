@@ -86,7 +86,10 @@ class SpiceRushPolicy(nn.Module):
         logits["markup_bucket"] = torch.stack(markup_logits, dim=1)
         logits["duration_bucket"] = torch.stack(duration_logits, dim=1)
 
-        value = self.head_value(h).squeeze(-1)
+        # An untrained critic has very large regression targets after expert
+        # imitation. Keep its gradient out of the shared actor encoder so it
+        # cannot erase the profitable action representation during PPO.
+        value = self.head_value(h.detach()).squeeze(-1)
         return PolicyOutput(logits=logits, value=value)
 
 

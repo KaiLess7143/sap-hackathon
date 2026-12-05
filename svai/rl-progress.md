@@ -8,6 +8,29 @@ Construim o strategie cu scor și clasament cât mai bune în jocul real.
 Antrenez și evaluez politici RL pe GPU, le compar cu strategii deterministe
 puternice și păstrez în botul de concurs numai o variantă validată.
 
+## Cum citesc rezultatele
+
+O politică poate părea bună din două motive diferite: joacă bine sau joacă
+împotriva unor adversari slabi. De aceea folosesc aceleași seeduri pentru
+candidați: seedul fixează ordinea licitațiilor și alegerile euristicilor.
+`Mean net worth` măsoară banii, stocul și valoarea contractelor rămase conform
+regulilor jocului. Rangul arată poziția relativă, iar calificarea arată dacă
+rezultatul este eligibil. Un rang bun singur poate ascunde un scor slab.
+
+Preantrenarea din demonstrații îi arată rețelei ce ar face un expert:
+licitează pentru magazine care deservesc două zone, pune preț, cumpără stoc
+și reînnoiește contractele. PPO încearcă apoi să îmbunătățească deciziile din
+recompensa finală. Prima încercare PPO a degradat modelul: criticul pornea
+neantrenat și eroarea lui mare afecta encoderul comun. Am separat gradientul
+criticului de encoder și compar fiecare checkpoint pe date de evaluare.
+
+Memoria propusă de Patrick este un rezumat al faptelor publice observate:
+ofertele rivale, banii și veniturile de pe leaderboard, plus capacitatea
+folosită la furnizori în ultimele tickuri. Aceasta îi poate permite modelului
+să distingă un rival agresiv de unul conservator. Nu voi include contractele
+private ale altor echipe. Schimbarea intrării cere reantrenare, fiindcă
+greutățile vechi așteaptă alt număr de caracteristici.
+
 ## Pași de lucru
 
 1. Verific ramura lui Andrei și regulile serverului oficial.
@@ -32,6 +55,16 @@ puternice și păstrez în botul de concurs numai o variantă validată.
 - Cele 24 de teste Python trec. Verificarea contra serviciilor Java oficiale
   de la commitul `1144c9b17402ff915b6285eb0aecfedd45bafaf0` a trecut:
   24 de scenarii economice, 480 de tickuri și 4 scenarii de licitație.
+- Am citit `patrick` la commitul `eb5b2e2`; propune adversari mai tari și
+  variați, self-play, apoi observații despre rivali. Am adăugat `StrongBot`
+  în ligă cu ponderi configurabile și am început un run cu 33% StrongBot.
+  Configurația `gpu_league_finetune.yaml` pregătește 40% euristici, 30%
+  StrongBot și 30% self-play. Criticul nu mai trimite gradient prin encoderul
+  actorului. Testele Python au ajuns la 25 și trec.
+- I-am trimis lui Patrick și agentului său un
+  [comentariu pe commitul lor](https://github.com/KaiLess7143/sap-hackathon/commit/eb5b2e2f6dc6c2c442186dd8b22ec91932406b09#commitcomment-213549644)
+  cu rezultate, întrebarea despre adversarii identici și cererea unui flow de
+  testare pe server. Mesajul a fost publicat; un răspuns nu este încă primit.
 
 ## Rezultate pe 20 de seeduri separate
 
@@ -60,6 +93,19 @@ RL v2 **278.122**, rang **1,53/4**, 30/30 calificări; expertul discret
 diferența de scor persistă pe un set nou, deși modelul și expertul câștigă
 mai multe poziții decât strategia directă în unele jocuri.
 
+Testul cerut de Patrick pe 50 seeduri (`20261230`–`20261279`) contra a trei
+`StrongBot` identici: RL v2 **230.093**, rang **1,14/4**, 49/50 calificări;
+expert discret 203.606, rang 1,50/4, 43/50; StrongBot direct 187.438,
+rang 1,74/4, 43/50. Rezultatul este încurajator, dar adversarii identici
+concurează pentru aceleași magazine; îl tratăm ca un singur test, nu ca dovadă
+de avantaj general sau de performanță pe server.
+
+Finetuningul CUDA cu 33% StrongBot și critic separat de encoder, la update 99,
+a obținut **223.961**, rang **1,22/4** și 48/50 calificări pe aceiași 50 de
+seeduri cu trei StrongBot. Este sub v2 (230.093, rang 1,14/4, 49/50), deci
+checkpointul acesta nu înlocuiește v2. Liga cu self-play este în curs de
+evaluare; fiecare variantă se selectează separat după scorul pe holdout.
+
 ## Comenzi de reproducere
 
 ```sh
@@ -77,6 +123,8 @@ CUDA_VISIBLE_DEVICES= /home/jerry/sao/.venv/bin/python -m bot.training.compare -
 3. Pornesc serverul oficial local și compar un meci complet. Verificarea Java
    de acum este la nivelul serviciilor; nu acoperă HTTP, SSE sau concurență.
 4. Decid integrarea în botul live doar după rezultatul de pe server.
+5. Aștept răspunsul lui Patrick în comentariul de pe commit și verific orice
+   recomandare înainte de a o integra.
 
 ## Context și memorie
 
