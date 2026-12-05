@@ -3,7 +3,7 @@ import unittest
 
 from bot.training.interface import (BID_MIN, BID_PASS, CONTRACT_CANCEL, CONTRACT_SIGN, FLAT_DIM, N_PRICE, SHIELD, TOKEN_COUNT, TOKEN_DIM,
                                     InterfaceBot, InterfaceCapacityError, RivalMemory, apply_auction,
-                                    apply_playing, bid_amounts, bid_mask, encode, price_for)
+                                    apply_playing, auction_action_from_bid, bid_amounts, bid_mask, encode, price_for)
 from bot.training.simulator.engine import AUCTION, PLAYING, Engine
 from bot.training.simulator.map_loader import load_map
 from bot.training.simulator.rival_styles import STYLES
@@ -95,6 +95,20 @@ class ActionTests(unittest.TestCase):
         self.assertEqual(bid_amounts(e, 0, r.store_id)[BID_MIN], 701)
         apply_auction(e, 0, r.store_id, BID_MIN)
         self.assertEqual((r.high_bid.team_id, r.high_bid.amount), (0, 701))
+
+    def test_teacher_bid_maps_to_grid_point_not_below(self):
+        e = new_engine()
+        r = e.open_rounds[0]
+        e.submit_bid(1, r.id, 3000)
+        e.advance_auction(600)
+        amounts = bid_amounts(e, 0, r.store_id)
+        for want in (3001, 3330, 5000, 12345, 80000):
+            action, err = auction_action_from_bid(e, 0, r.store_id, want)
+            got = amounts[action["bid"]]
+            self.assertGreaterEqual(got, want)
+            self.assertLess(got, want * 2.0)
+        action, _ = auction_action_from_bid(e, 0, r.store_id, 10 ** 6)  # above every grid point: the highest legal one
+        self.assertEqual(amounts[action["bid"]], max(a for a in amounts if a is not None))
 
     def test_masks_when_store_cap_reached(self):
         e = new_engine()

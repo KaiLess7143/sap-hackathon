@@ -18,14 +18,18 @@ from .simulator.engine import AUCTION, FINISHED, LOBBY, PLAYING, Engine
 from .simulator.rules import java_round
 
 OBSERVATION_VERSION = 7
-ACTION_VERSION = 1
+ACTION_VERSION = 2  # 2: bid grid changed (same size)
 MAX_STORES, MAX_ZONES, MAX_SUPPLIERS, MAX_RIVALS = 32, 12, 10, 31
 MAX_SLOTS = 2  # owned-store slots decided per tick; the server cap is 2
 RIVAL_EVENTS = 8
 
-# Auction bid head: 0 pass, 1 minimum raise, 2-6 visible high bid x factor, 7-11 cash x fraction.
-BID_RAISES = (1.05, 1.10, 1.25, 1.50, 2.00)
-BID_CASH = (0.02, 0.05, 0.10, 0.20, 0.35)
+# Auction bid head: 0 pass, 1 minimum raise, 2-5 visible high bid x factor, 6-11 cash x fraction.
+# Rule bots bid once, near the end of a round (snipe), often a jump to a cash-sized cap: a bid below
+# the bot's own amount loses the store. The grid therefore reaches 95% of cash, and a rule bot's amount is
+# mapped to the smallest grid point >= it (auction_action_from_bid), never to a lower one.
+BID_RAISES = (1.10, 1.25, 1.50, 2.00)
+BID_REF_FLOOR = 50  # reference for the raise factors when nobody has bid yet (rule bots open at ~50)
+BID_CASH = (0.05, 0.10, 0.20, 0.35, 0.60, 0.95)
 BID_PASS, BID_MIN = 0, 1
 N_BID = 2 + len(BID_RAISES) + len(BID_CASH)
 # Playing heads.
@@ -302,7 +306,7 @@ def bid_amounts(engine: Engine, team_id: int, store_id: int) -> list[Optional[in
         return out
     low = _min_legal_bid(engine, auction)
     cap = min(team.balance, engine.rules.auction_max_bid)
-    ref = auction.high_bid.amount if auction.high_bid else low
+    ref = auction.high_bid.amount if auction.high_bid else max(low, BID_REF_FLOOR)
     wanted = [low] + [math.ceil(ref * f) for f in BID_RAISES] + [int(team.balance * f) for f in BID_CASH]
     for i, w in enumerate(wanted, start=1):
         amount = max(low, w)
@@ -410,14 +414,16 @@ def _nearest(values, target) -> int:
 
 
 def auction_action_from_bid(engine: Engine, team_id: int, store_id: Optional[int], amount: Optional[int]):
-    """Nearest interface auction action for a rule bot's (store, amount). Returns (action, error)."""
+    """Interface auction action for a rule bot's (store, amount): the cheapest legal grid point >= amount
+    (a lower bid would lose the snipe), else the highest legal one. Returns (action, error)."""
     if store_id is None or amount is None:
         return {"store": 0, "bid": BID_PASS}, 0.0
     amounts = bid_amounts(engine, team_id, store_id)
     legal = [(i, a) for i, a in enumerate(amounts) if a is not None]
     if not legal:
         return {"store": store_id, "bid": BID_PASS}, 1.0
-    i, a = min(legal, key=lambda x: (abs(x[1] - amount), x[0]))
+    above = [x for x in legal if x[1] >= amount]
+    i, a = min(above, key=lambda x: (x[1], x[0])) if above else max(legal, key=lambda x: (x[1], -x[0]))
     return {"store": store_id, "bid": i}, abs(a - amount) / max(1, amount)
 
 
