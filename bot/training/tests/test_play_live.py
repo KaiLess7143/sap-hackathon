@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 
 from bot.training import play_live
@@ -49,6 +50,15 @@ class FakeServer(play_live.LoggingClient):
     def _open(self):
         self.opens += 1
         return self._script() if self.opens == 1 else iter([])
+
+    def _decisions(self):
+        return os.path.getsize(os.path.join(self.logs.dir, "decisions.jsonl"))
+
+    def _wait_decision(self, size0):  # the stream thread runs ahead of the loop: let the loop catch up
+        for _ in range(100):
+            if self._decisions() > size0:
+                return
+            time.sleep(0.05)
 
     def _script(self):
         auction = {"roundId": 9, "storeName": "North", "currentHighBid": None, "currentLeader": None,
