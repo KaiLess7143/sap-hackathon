@@ -17,7 +17,7 @@ from typing import Optional
 from .simulator.engine import AUCTION, FINISHED, LOBBY, PLAYING, Engine
 from .simulator.rules import java_round
 
-OBSERVATION_VERSION = 6
+OBSERVATION_VERSION = 7
 ACTION_VERSION = 1
 MAX_STORES, MAX_ZONES, MAX_SUPPLIERS, MAX_RIVALS = 32, 12, 10, 31
 MAX_SLOTS = 2  # owned-store slots decided per tick; the server cap is 2
@@ -129,6 +129,8 @@ def _global(engine: Engine) -> list[float]:
     time_left = max((max(0, r.ends_at_ms - engine.now_ms) for r in open_rounds), default=0)
     return [float(engine.phase == p) for p in (LOBBY, AUCTION, PLAYING, FINISHED)] + [
         engine.tick / engine.playing_ticks,
+        1.0 - engine.tick / engine.playing_ticks,  # remaining / T
+        math.log(engine.playing_ticks) / math.log(1000),  # horizon T, log-normalised (official length unknown)
         engine._auction_index / max(1, len(engine._auction_order)),  # noqa: SLF001
         unsold / max(1, without_store),
         without_store / len(engine.teams),
@@ -206,7 +208,7 @@ def _rival(engine: Engine, r: int, memory: RivalMemory, names: dict[int, str]) -
     return _rival_summary(engine, r) + flat_events + memory.features(names.get(r), engine.starting_balance)
 
 
-GLOBAL_DIM, SELF_DIM = 11, 5 + 3 * MAX_SLOTS
+GLOBAL_DIM, SELF_DIM = 13, 5 + 3 * MAX_SLOTS
 STORE_DIM, SUPPLIER_DIM, ZONE_DIM = MAX_ZONES + 12, 6, 5
 RIVAL_SUMMARY_DIM = 7
 RIVAL_DIM = RIVAL_SUMMARY_DIM + 3 * RIVAL_EVENTS + len(RIVAL_STAT_FIELDS) + 1
