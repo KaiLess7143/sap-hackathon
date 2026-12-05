@@ -1,5 +1,38 @@
 # RL handoff — 2026-12-05
 
+## CUDA update (2026-12-05, `sv_commits`)
+
+CUDA is available on the NVIDIA GTX 1050 Ti. The calibrated simulator from
+`fix/real-game-simulator` is merged. A Java 25 service-level parity run against
+upstream commit `1144c9b17402ff915b6285eb0aecfedd45bafaf0` passed 24
+economic traces (480 ticks) and 4 auction traces. The Python suite has 24
+passing tests. This is not an HTTP/SSE or full-match parity result.
+
+The paired-seed evaluator is `python -m bot.training.compare --checkpoint
+<path> --episodes 20 --seed 20261206 [--strong-rivals 1]`. It compares net
+worth, rank and qualification against the same three opponent configurations.
+Against three weak varied heuristic bots, the expert-pretrained policy scored
+367,498 mean net worth, rank 1.00/4 and qualified 20/20. The discrete expert
+scored 435,256 and the direct two-store baseline 445,572 (both 20/20). With one
+direct strong rival and two heuristics, these scored 222,097, 275,216 and
+297,682 respectively; their mean ranks were 1.85, 1.70 and 1.40.
+
+PPO from scratch collapsed toward cash preservation. Standard PPO after
+expert imitation peaked at update 20 (374,375 on 20 weak-opponent seeds) and
+fell to 123,308 with only 3/20 qualified at update 199. A second PPO run with
+value coefficient 0.001 improved the one-strong-rival result to 235,325 at
+update 20 and 238,977 at update 99, both 20/20 qualified, still below the
+expert. Keep the expert and checkpoints; select by held-out score, not by last
+training update. A 500-game, 50-epoch expert imitation run completed; results
+are recorded below and in `svai/rl-progress.md`.
+
+The official local server is not running on port 8080. No learned weights have
+been ported to the live Go bot. The earlier access blockers below are historical.
+See `svai/rl-progress.md` for the latest experiment table, commands and next
+steps. The 500-game/50-epoch expert imitation run finished and scored 387,380
+against weak rivals, 268,340 with one strong rival on 20 seeds, and 278,122
+with one strong rival on a separate 30-seed set.
+
 Branch: `feat/rl-calibration` (based on local `main` at `a094a17`). The official default map is bundled in `maps/default/`; `SPICERUSH_CONFIG_DIR` can override it. The environment is `/home/jerry/sao/.venv/bin/python` (PyTorch 2.14.1+cu126, NumPy 2.5.5, PyYAML 6.0.4).
 
 ## Current experiment
