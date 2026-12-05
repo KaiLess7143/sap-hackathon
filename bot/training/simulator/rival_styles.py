@@ -5,7 +5,10 @@ means more when the opponent does not follow the expert's own rules.
 """
 from __future__ import annotations
 
+import math
+
 from .engine import Engine
+from .rules import java_round
 from .strong_bot import StrongBot
 
 
@@ -295,6 +298,354 @@ class ZonePortfolio(DynamicEconomist):
         return (auction.store_id, max(minimum, min(cap, int(score * 0.35)))) if minimum <= cap else (auction.store_id, None)
 
 
+# ---------------------------------------------------------------- research catalog
+# Port of research/strategy/scripts/champion/champ.py (and the tournament archetypes) onto
+# this Engine. Only public data and the bot's own state are read. Money settings are
+# fractions of the starting balance so they hold on other maps and settings.
+
+def _willing(engine: Engine, customers: list[int], price: float) -> int:
+    frac = max(0.0, 1 - price / engine._reservation_price) if price > 0 else 1.0
+    return sum(java_round(java_round(c * engine.rules.demand_per_customer) * frac) for c in customers)
+
+
+def _customers(engine: Engine, team_id: int, sid: int) -> list[int]:
+    out = []
+    for zid in engine.map.stores[sid].zone_ids:
+        zone = engine.map.zones[zid]
+        total = sum(engine.store_rating[s] for s in zone.store_ids
+                    if s == sid or engine.store_owner[s] != -1)
+        out.append(java_round(zone.population * engine.store_rating[sid] / total) if total > 0 else 0)
+    return out
+
+
+def _best_price(engine: Engine, customers: list[int], unit_cost: float, cap: int) -> int:
+    return max(range(1, int(engine._reservation_price) + 1),
+               key=lambda p: (p - unit_cost) * min(_willing(engine, customers, p), cap))
+
+
+class CatalogBot(StrongBot):
+    """Configurable bot; every catalog strategy is a subclass that changes CFG."""
+
+    CFG = dict(
+        # auction
+        timing="snipe",        # snipe: only near the deadline | open: answer every outbid
+        snipe_ms=1100,         # must exceed the 1000 ms decision step of the training loop
+        step_frac=0.08,        # raise over the high bid
+        jump_when_securing=True,
+        dnq="all",             # scarcity basis: all storeless rivals | strong bidders | none
+        secure_first=False, secure_frac=0.65, secure2=False, margin_rounds=2,
+        patience=1.0,          # discount for what could still be bought later
+        shade=0.6, reserve_frac=0.15, cheap_frac=0.025, max_bid_frac=1.0, max_stores=2,
+        selection="marginal",  # marginal | monopoly | bigzone
+        top_k=8, monopoly_bonus=0.5, max_rivals=0.9,
+        read_rivals=False,
+        # pricing
+        price_offset=0, start_offset=None, ramp_ticks=20, shield=True,
+        # supply
+        premium=1, buffer=1.03, headroom=0.25, n_suppliers=1, max_duration=None, qty_frac=1.0,
+        cycle=True, endgame=True,
+    )
+
+    def __init__(self, team_id: int, **over):
+        super().__init__(team_id)
+        unknown = set(over) - set(self.CFG)
+        if unknown:
+            raise TypeError(f"unknown settings {sorted(unknown)}")
+        self.cfg = {**CatalogBot.CFG, **type(self).CFG, **over}
+        self._bad_suppliers: dict[int, int] = {}
+
+    # ------------------------------------------------------------ auction
+
+    def _value(self, engine: Engine, sid: int, owned: set[int], remaining: set[int]) -> float:
+        """Expected operating profit of the store for the whole game."""
+        cfg, m = self.cfg, engine.map
+        c = engine._min_supplier_price
+        R = engine._reservation_price
+        price = (R + c) / 2
+        per_customer = engine.rules.demand_per_customer * max(0.0, 1 - price / R)
+        # 0.62: calibration of the research valuation against realised profit
+        profit = 0.62 * per_customer * (price - c)
+        if cfg["selection"] == "bigzone":
+            customers = 0.5 * sum(m.zones[z].population for z in m.stores[sid].zone_ids)
+            return profit * customers * engine.playing_ticks * 0.96
+        slots = sum(max(0, engine.max_stores_per_team - len(t.owned_stores)) for t in engine.teams.values())
+        unsold = sum(o == -1 for o in engine.store_owner)
+        p_own = min(1.0, slots / max(1, unsold))
+        customers, worst = 0.0, 0.0
+        for zid in m.stores[sid].zone_ids:
+            mine, rivals = 0, 0.0
+            for s in m.zones[zid].store_ids:
+                if s == sid:
+                    continue
+                if s in owned:
+                    mine += 1
+                elif engine.store_owner[s] != -1:
+                    rivals += 1
+                elif s in remaining or engine.round_for_store(s):
+                    rivals += p_own
+            before = mine + rivals
+            share_before = mine / before if before > 0 else 0.0
+            customers += m.zones[zid].population * ((mine + 1) / (before + 1) - share_before)
+            worst = max(worst, rivals)
+        customers = min(customers, m.stores[sid].shelf_capacity / max(0.05, per_customer))
+        value = profit * customers * engine.playing_ticks * 0.96
+        if cfg["selection"] == "monopoly":
+            value *= 1 + cfg["monopoly_bonus"] if worst <= cfg["max_rivals"] else 0.85
+        return value
+
+    def _cap(self, engine: Engine, auction, owned: set[int], remaining: set[int]) -> tuple[int, bool]:
+        """(highest amount worth paying for this round, whether it secures a needed store)."""
+        cfg, team = self.cfg, engine.teams[self.team_id]
+        start = engine.starting_balance
+        slots = min(cfg["max_stores"], engine.max_stores_per_team) - len(owned)
+        if slots <= 0:
+            return 0, False
+        value = self._value(engine, auction.store_id, owned, remaining)
+        reserve = int(cfg["reserve_frac"] * start)
+        budget = team.balance - reserve * slots
+        rivals = [t for i, t in engine.teams.items() if i != self.team_id]
+        rival_slots = sum(max(0, engine.max_stores_per_team - len(t.owned_stores)) for t in rivals)
+        alternative = 0.0
+        if cfg["patience"] > 0 and len(remaining) - rival_slots >= slots:
+            later = sorted((self._value(engine, s, owned, remaining) for s in remaining), reverse=True)
+            if later:
+                alternative = later[min(len(later) - 1, rival_slots + slots - 1)]
+        cap = cfg["shade"] * (value - cfg["patience"] * alternative)
+        cheap = cfg["cheap_frac"] * start
+        if cap < cheap and value > 0:
+            cap = min(cheap, cfg["shade"] * value)
+        cap = max(0.0, min(cap, budget, cfg["max_bid_frac"] * start))
+
+        secure_frac = cfg["secure_frac"]
+        if cfg["read_rivals"]:
+            biggest = max((max(b, default=0) for i, b in engine.public_memory.bids.items()
+                           if i != self.team_id), default=0)
+            if biggest > 0.35 * start:
+                secure_frac = min(0.95, secure_frac + 0.2)
+        secure = False
+        if not owned or (cfg["secure2"] and len(owned) == 1):
+            if cfg["secure_first"] and not owned:
+                secure = True
+            elif cfg["dnq"] != "none":
+                if cfg["dnq"] == "all" and not owned:
+                    demand = sum(not t.owned_stores for t in rivals)
+                else:
+                    threshold = max(0.02 * start, 0.5 * cap)
+                    demand = sum(max(0, engine.max_stores_per_team - len(t.owned_stores))
+                                 for i, t in engine.teams.items() if i != self.team_id
+                                 and max(engine.public_memory.bids.get(i, ()), default=0) >= threshold)
+                secure = len(remaining) < max(demand + cfg["margin_rounds"], cfg["margin_rounds"])
+            if secure:
+                limit = budget + reserve if not owned else budget
+                cap = max(cap, min(limit, secure_frac * value))
+                if not owned and len(remaining) <= 1:  # last chance: a store is required to be ranked
+                    cap = max(cap, team.balance - 0.05 * start)
+        richest = max((t.balance for t in rivals if len(t.owned_stores) < engine.max_stores_per_team),
+                      default=0)
+        return int(max(0, min(cap, richest + 1, team.balance, engine.rules.auction_max_bid))), secure
+
+    def decide_auction(self, engine: Engine) -> tuple[int, int | None]:
+        cfg, team = self.cfg, engine.teams[self.team_id]
+        rounds = engine.open_rounds
+        if not rounds:
+            return 0, None
+        passed = (rounds[0].store_id, None)
+        owned = set(team.owned_stores)
+        if len(owned) >= min(cfg["max_stores"], engine.max_stores_per_team):
+            return passed
+        last = engine._last_bid_attempt.get(self.team_id)
+        if last is not None and engine.now_ms - last < engine.rules.auction_bid_cooldown_ms:
+            return passed
+        auctioned = {r.store_id for r in engine.auction_rounds.values()}
+        remaining = {s for z in engine.map.zones for s in z.store_ids} - auctioned
+        top = None
+        if cfg["selection"] == "bigzone":
+            population = {s.id: sum(engine.map.zones[z].population for z in s.zone_ids)
+                          for s in engine.map.stores}
+            top = set(sorted(population, key=lambda s: -population[s])[:int(cfg["top_k"])])
+        best = None
+        for auction in rounds:
+            high = auction.high_bid
+            left = auction.ends_at_ms - engine.now_ms
+            if left <= 0 or (high and high.team_id == self.team_id):
+                continue
+            if cfg["timing"] == "snipe" and left > cfg["snipe_ms"]:
+                continue
+            if top is not None and auction.store_id not in top and (owned or len(remaining) > 6):
+                continue
+            current = high.amount if high else 0
+            cap, secure = self._cap(engine, auction, owned, remaining)
+            minimum = max(engine.rules.auction_min_bid, current + 1)
+            if cap < minimum:
+                continue
+            step = max(1, int(current * cfg["step_frac"]) + 50)
+            if cfg["timing"] == "open":  # rounds never extend: raise fast enough to reach the cap
+                step = max(step, int((cap - current) / max(1.0, (left - 300) / 700)))
+            amount = min(cap, current + step)
+            if secure and cfg["jump_when_securing"]:
+                amount = cap
+            amount = max(minimum, int(amount))
+            if best is None or cap - current > best[0]:
+                best = (cap - current, auction.store_id, amount)
+        return (best[1], best[2]) if best else passed
+
+    # ------------------------------------------------------------ playing
+
+    def _last_delivery(self, contract, ticks: int) -> int:
+        if self.cfg["cycle"] and contract.end_tick <= ticks - 1:
+            return contract.end_tick - 1  # cancelled after tick end_tick - 1
+        return contract.end_tick
+
+    def _live(self, engine: Engine):
+        return [c for c in engine.teams[self.team_id].contracts.values()
+                if c.status in ("QUEUED", "ACTIVE")]
+
+    def _price_offset(self, engine: Engine, sid: int) -> int:
+        cfg = self.cfg
+        offset = cfg["price_offset"]
+        if cfg["start_offset"] is not None:
+            progress = min(1.0, engine.tick / max(1, cfg["ramp_ticks"]))
+            offset = round(cfg["start_offset"] + (offset - cfg["start_offset"]) * progress)
+        if cfg["read_rivals"]:
+            mine = engine.store_rating[sid]
+            if any(engine.store_owner[s] not in (-1, self.team_id) and engine.store_rating[s] > mine + 0.5
+                   for z in engine.map.stores[sid].zone_ids for s in engine.map.zones[z].store_ids):
+                offset -= 6  # a rival in my zone is winning the rating war
+        return offset
+
+    def act_playing(self, engine: Engine) -> None:
+        cfg, team = self.cfg, engine.teams[self.team_id]
+        t, ticks = engine.tick, engine.playing_ticks
+        penalty = engine.rules.contract_cancel_penalty_percent / 100
+        R = engine._reservation_price
+        for c in self._live(engine):
+            if c.status == "QUEUED" and t > c.submitted_tick:
+                engine.cancel_contract(self.team_id, c.id)
+                self._bad_suppliers[c.supplier_id] = t + 2
+            elif cfg["cycle"] and c.status == "ACTIVE" and c.end_tick - 1 == t and c.end_tick <= ticks - 1:
+                engine.cancel_contract(self.team_id, c.id)
+        live = self._live(engine)
+        reserved = [0] * len(engine.map.suppliers)
+        for c in live:
+            if c.status == "QUEUED":
+                reserved[c.supplier_id] += c.quantity_per_tick
+        duration = engine.max_duration_ticks()
+        list_price = engine._min_supplier_price + cfg["premium"]
+        if cfg["cycle"] and duration >= 3:
+            unit_cost = list_price * (duration - 2 * (1 - penalty)) / (duration - 2)
+        else:
+            unit_cost = list_price * duration / max(1, duration - 1)
+
+        for sid in sorted(team.owned_stores):
+            customers = _customers(engine, self.team_id, sid)
+            shelf = engine.map.stores[sid].shelf_capacity
+            stock = engine.store_stock[sid]
+            arriving = sum(c.quantity_per_tick for c in live
+                           if c.store_id == sid and c.status == "ACTIVE" and c.start_tick is not None
+                           and c.start_tick + 1 <= t + 1 <= self._last_delivery(c, ticks))
+            if cfg["endgame"] and t >= ticks - 1:
+                price = _best_price(engine, customers, engine._min_supplier_price, max(1, stock + arriving))
+                engine.set_price(self.team_id, sid, max(1, price))
+                continue
+            normal = max(1, _best_price(engine, customers, unit_cost, shelf) + self._price_offset(engine, sid))
+            demand = _willing(engine, customers, normal)
+            price = normal
+            if cfg["shield"]:
+                available = stock + arriving
+                if available <= 0:
+                    price = math.ceil(R)  # nobody wants to buy: no stock-out rating penalty
+                elif available < demand:
+                    while price < R and _willing(engine, customers, price) > available:
+                        price += 1
+            if price != engine.store_price[sid]:
+                engine.set_price(self.team_id, sid, int(price))
+            self._supply(engine, sid, demand, normal, reserved)
+
+    def _supply(self, engine: Engine, sid: int, demand: int, price: int, reserved: list[int]) -> None:
+        cfg, team = self.cfg, engine.teams[self.team_id]
+        t, ticks = engine.tick, engine.playing_ticks
+        longest = engine.max_duration_ticks()
+        if cfg["max_duration"]:
+            longest = min(longest, max(2, int(cfg["max_duration"])))
+        if longest < 2 or t + 2 > ticks or demand <= 0:
+            return
+        shelf = engine.map.stores[sid].shelf_capacity
+        target = min(shelf, math.ceil(demand * cfg["buffer"]))
+        horizon = min(ticks, t + longest) if cfg["endgame"] else t + longest
+        delivered = {}
+        for c in self._live(engine):
+            if c.store_id != sid:
+                continue
+            first = c.start_tick + 1 if c.status == "ACTIVE" else t + 2
+            for k in range(max(first, t + 1), self._last_delivery(c, ticks) + 1):
+                delivered[k] = delivered.get(k, 0) + c.quantity_per_tick
+        carry, gaps = engine.store_stock[sid], {}
+        for k in range(t + 1, horizon + 1):
+            available = carry + delivered.get(k, 0)
+            if k >= t + 2:
+                gaps[k] = max(0, target - available)
+            on_shelf = min(shelf, available)
+            carry = on_shelf - min(demand, on_shelf)
+        first_gap = gaps.get(t + 2, 0)
+        if first_gap < max(4, 0.05 * demand):
+            return
+        penalty = engine.rules.contract_cancel_penalty_percent / 100
+        options = []  # (cost per useful tick, duration, quantity, useful ticks, refunded ticks)
+        for d in range(2, longest + 1):
+            end = t + d
+            if cfg["endgame"] and end > ticks:
+                useful, refunded = range(t + 2, ticks + 1), d - (ticks - (t + 1))
+            elif cfg["cycle"] and end <= ticks - 1 and d >= 3:
+                useful, refunded = range(t + 2, end), 2
+            else:
+                useful, refunded = range(t + 2, end + 1), 0
+            if not useful or any(k not in gaps for k in useful):
+                continue
+            quantity = min(gaps[k] for k in useful)
+            if quantity < 0.6 * first_gap:
+                continue
+            cost = (d - (1 - penalty) * refunded) / len(useful)
+            options.append(((round(cost, 3), -d), d, quantity, len(useful), refunded))
+        if not options:
+            return
+        options.sort()
+        cheapest = engine._min_supplier_price + cfg["premium"]
+        _, d, quantity, useful, refunded = next(
+            (o for o in options if o[2] * cheapest * o[1] <= team.balance), options[0])
+        quantity = max(1, int(quantity * cfg["qty_frac"]))
+        per_supplier = math.ceil(quantity / max(1, int(cfg["n_suppliers"])))
+        prices = sorted({s.price_per_unit for s in engine.map.suppliers})
+        for s in sorted(engine.map.suppliers, key=lambda s: (
+                s.price_per_unit, engine.supplier_used_capacity[s.id] - s.capacity_per_tick)):
+            if quantity <= 0:
+                break
+            if self._bad_suppliers.get(s.id, -1) >= t:
+                continue
+            # never order more than the supplier's free capacity: the order would stay QUEUED
+            free = (s.capacity_per_tick - engine.supplier_used_capacity[s.id] - reserved[s.id]
+                    - int(cfg["headroom"] * s.capacity_per_tick))
+            if free < 4:
+                continue
+            take = min(quantity, per_supplier, free)
+            offered = s.price_per_unit + int(cfg["premium"])
+            higher = [p for p in prices if p > s.price_per_unit]
+            if higher:
+                offered = min(offered, higher[0])
+            if (offered * take * d - offered * take * refunded * (1 - penalty)) / max(1, take * useful) >= price:
+                continue
+            if offered * take * d > team.balance:
+                take = team.balance // (offered * d)
+                if take < 4:
+                    return
+            if engine.sign_contract(self.team_id, sid, s.id, int(take), int(offered), d) is not None:
+                reserved[s.id] += take
+                quantity -= take
+
+
+class Champion(CatalogBot):
+    """All winning tactics S1-S13 with the settings from the ablation."""
+
+
 STYLES = {
     "strong": StrongBot,
     "adaptive": AdaptiveBot,
@@ -308,4 +659,5 @@ STYLES = {
     "fast_adaptive": FastAdaptiveInvestor,
     "conservative_investor": ConservativeInvestor,
     "zone_portfolio": ZonePortfolio,
+    "champion": Champion,
 }
