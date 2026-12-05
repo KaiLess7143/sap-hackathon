@@ -1,1 +1,50 @@
+requirements unchanged: skip pip install
+test_java_half_rounding_affects_sales (bot.training.tests.test_simulator.EconomicTests.test_java_half_rounding_affects_sales) ... ok
+test_limits_and_invalid_requests_do_not_charge (bot.training.tests.test_simulator.EconomicTests.test_limits_and_invalid_requests_do_not_charge) ... ok
+test_manual_rating_example (bot.training.tests.test_simulator.EconomicTests.test_manual_rating_example) ... ok
+test_overflow_is_lost_and_cancellation_score_neutral (bot.training.tests.test_simulator.EconomicTests.test_overflow_is_lost_and_cancellation_score_neutral) ... ok
+test_queue_activation_delivery_expiry_order (bot.training.tests.test_simulator.EconomicTests.test_queue_activation_delivery_expiry_order) ... ok
+test_refund_uses_activation_and_integer_floor (bot.training.tests.test_simulator.EconomicTests.test_refund_uses_activation_and_integer_floor) ... ok
+test_runtime_map_non_contiguous_ids (bot.training.tests.test_simulator.EconomicTests.test_runtime_map_non_contiguous_ids) ... ok
+test_masks_when_cash_below_minimum (bot.training.tests.test_interface.ActionTests.test_masks_when_cash_below_minimum) ... ok
+test_masks_when_store_cap_reached (bot.training.tests.test_interface.ActionTests.test_masks_when_store_cap_reached) ... ok
+test_minimum_raise (bot.training.tests.test_interface.ActionTests.test_minimum_raise) ... ok
+test_whole_unit_markup (bot.training.tests.test_interface.ActionTests.test_whole_unit_markup) ... ok
+test_rival_memory_round_trip (bot.training.tests.test_interface.ObservationTests.test_rival_memory_round_trip) ... ok
+test_rival_private_state_is_hidden (bot.training.tests.test_interface.ObservationTests.test_rival_private_state_is_hidden) ... ok
+test_shapes_and_padding (bot.training.tests.test_interface.ObservationTests.test_shapes_and_padding) ... ok
+test_too_many_teams (bot.training.tests.test_interface.ObservationTests.test_too_many_teams) ... ok
+test_wrapped_rule_bots_are_not_worse (bot.training.tests.test_interface.RecorderTests.test_wrapped_rule_bots_are_not_worse) ... ok
+test_cancel_targets_contract_closest_to_end (bot.training.tests.test_interface.ShieldAndCancelTests.test_cancel_targets_contract_closest_to_end) ... ok
+test_recorder_maps_high_price_to_shield (bot.training.tests.test_interface.ShieldAndCancelTests.test_recorder_maps_high_price_to_shield) ... ok
+test_shield_price (bot.training.tests.test_interface.ShieldAndCancelTests.test_shield_price) ... ok
+test_v5_checkpoint_rejected_with_both_versions (bot.training.tests.test_interface.VersionTests.test_v5_checkpoint_rejected_with_both_versions) ... ok
 
+----------------------------------------------------------------------
+Ran 32 tests in 3.660s
+
+OK
+20 games 3.68s
+DIGEST 62c20377481ebd11
+         17515368 function calls (17505989 primitive calls) in 12.066 seconds
+
+   Ordered by: internal time
+   List reduced from 348 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   442422    1.018    0.000    2.472    0.000 {built-in method builtins.sum}
+   961777    0.607    0.000    1.187    0.000 {built-in method builtins.min}
+    14651    0.597    0.000    1.145    0.000 /content/repo/bot/training/simulator/rival_styles.py:579(_supply)
+    20000    0.561    0.000    4.389    0.000 /content/repo/bot/training/interface.py:464(capture_playing)
+2078611/2069567    0.537    0.000    0.711    0.000 {built-in method builtins.max}
+    60960    0.522    0.000    2.257    0.000 /content/repo/bot/training/simulator/rival_styles.py:459(decide_auction)
+     1000    0.426    0.000    1.143    0.001 /content/repo/bot/training/simulator/engine.py:174(step_tick)
+   123697    0.351    0.000    0.798    0.000 {built-in method builtins.sorted}
+   237486    0.340    0.000    0.400    0.000 /content/repo/bot/training/simulator/auction.py:78(open_rounds)
+    26286    0.334    0.000    0.611    0.000 /content/repo/bot/training/interface.py:287(bid_amounts)
+   824160    0.329    0.000    0.458    0.000 /content/repo/bot/training/interface.py:407(<lambda>)
+  1438334    0.273    0.000    0.273    0.000 {built-in method builtins.len}
+    96000    0.241    0.000    4.760    0.000 /content/repo/bot/training/interface.py:523(decide_auction)
+    12700    0.225    0.000    2.114    0.000 /content/repo/bot/training/simulator/rival_styles.py:531(act_playing)
+   211255    0.221    0.000    0.351    0.000 /content/repo/bot/training/simulator/engine.py:120(max_duration_ticks)
+   122286    0.206    0.000    0.535    0.000 /content/repo/bot/training/simulator/auction.py:86(round_for_store)
