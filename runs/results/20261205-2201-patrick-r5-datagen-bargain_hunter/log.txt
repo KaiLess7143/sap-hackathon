@@ -1,1 +1,4 @@
-
+requirements unchanged: skip pip install
++ /content/bin/python -m bot.training.experts.datagen --teacher bargain_hunter --games 200 --out r5_work/data/bargain_hunter --workers 2 --seed 21000 --records games/20261205-2201-patrick-r5-datagen-bargain_hunter --records-games 20
+200 games, 140350 records, 160.1s, 1.25 games/s, 702 records/game; shards: ['r5_work/data/bargain_hunter/shard_00.pt', 'r5_work/data/bargain_hunter/shard_01.pt']
+[datagen] bargain_hunter: uploaded -> r5/data/bargain_hunter
