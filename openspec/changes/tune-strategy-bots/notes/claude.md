@@ -41,7 +41,9 @@ parameter MLP, ES tuning and random maps. The only true duplicate is the bot lis
    It is the highest-value bot to land first.
 5. **Bot count.** 15 bots is above the 8-12 candidate target; fine if the independence report merges them.
 
-### Suggested resolution
+### Resolution (decided by Patrick, 2026-12-05)
+
+Adopted as written below; Kayus follows it. `champion` is ported by Victor, not Kayus (see `catalog-strategies/notes/claude.md`).
 
 1. **One bot list.** Keep `catalog-strategies` as the owner of bots, specs and the independence report.
    Treat `tune-strategy-bots` D1 as the candidate list for catalog 1.2/2.2 (15 candidates is fine).
@@ -56,3 +58,7 @@ parameter MLP, ES tuning and random maps. The only true duplicate is the bot lis
    tune-strategy-bots tasks 1.1-1.3, 3.1, 4.x after. `map_gen.py` (2.3) is optional for the experts.
 5. **Reuse, do not duplicate:** one `test_strategies.py` smoke test; `strategy_independence.py` only in
    `catalog-strategies`; hold-out and ranking of tuned bots through Jerry's `evaluate-candidates`.
+
+Summary of the decision: `catalog-strategies` owns the bots, specs and independence report and uses the
+15-bot D1 list as candidates; tuning comes second; experts imitate the untuned bots; the existing style
+names `adaptive`, `dynamic_economist` and `zone_portfolio` stay (add new keys only).
