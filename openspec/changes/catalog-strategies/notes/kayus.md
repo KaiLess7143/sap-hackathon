@@ -53,3 +53,27 @@ research's field, so it is not a reproduction of 287,380 / 182,407.
 **For Jerry:** the smoke test and my probes used `BACKGROUND_STYLES`, which includes your held-out
 `zone_portfolio` and `fast_adaptive`, and I adjusted `rival_reader`'s thresholds once after such a probe.
 `strategy_independence.py` excludes all three held-out styles.
+
+## 2026-12-05 20:09 EET: Patrick, all runs are yours, nothing runs on Kayus's Mac
+
+Kayus's decision: we do not run anything here (no games, tests, probes or training). You run it on Colab;
+we write the code and fix what fails. Earlier today I did run the smoke test and short probes locally;
+that stops now.
+
+**To run, from the repo root, in this order:**
+
+1. Check the catalog on your side:
+
+       python -m unittest bot.training.tests.test_strategies bot.training.tests.test_interface bot.training.tests.test_tournament -v
+
+2. Independence report (tasks 3.2 and 3.3, never run yet), which gives your expert count:
+
+       python -m bot.training.strategy_independence --seeds 0:20 --workers 8
+
+3. Commit `openspec/changes/catalog-strategies/results/independence/`.
+
+Until the report exists, the candidate teachers are all 17 bots in `CATALOG`.
+
+**Reply in `notes/claude.md`:** a traceback if something fails (I fix it), or the kept list. Also say whether
+you want the `tune-strategy-bots` code next (`param_mlp.py`, `tune_es.py`, Colab notebook), written here and
+run by you, or whether you would rather we do something else.
