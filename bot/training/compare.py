@@ -103,8 +103,10 @@ def run_episode(game_map, game_cfg: dict, seed: int, rival_configs: list,
             controller.act_playing(engine)
         engine.step_tick()
     worth = engine.net_worth(learner_seat)
-    rank = 1 + sum(engine.net_worth(t) >= worth for t in engine.teams if t != learner_seat)
-    return worth, rank, engine.classification(learner_seat) is None
+    qualified = engine.classification(learner_seat) is None
+    rank = 1 + sum((engine.classification(t) is None, engine.net_worth(t)) >=
+                   (qualified, worth) for t in engine.teams if t != learner_seat)
+    return worth, rank, qualified
 
 
 def main() -> None:

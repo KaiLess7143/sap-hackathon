@@ -93,7 +93,7 @@ class SupplierHoarder(StrongBot):
                                      offered, duration)
 
 
-class MultiSupplier(StrongBot):
+class MultiSupplier(AdaptiveBot):
     """Spreads smaller deliveries over three suppliers per owned store."""
 
     def act_playing(self, engine: Engine) -> None:
@@ -110,7 +110,7 @@ class MultiSupplier(StrongBot):
                         and c.status in ("QUEUED", "ACTIVE")]
                 if any(c.status == "QUEUED" or c.end_tick > engine.tick + 1 for c in live):
                     continue
-                qty = min(75, supplier.capacity_per_tick,
+                qty = min(35, supplier.capacity_per_tick,
                           team.balance // (supplier.price_per_unit * duration))
                 if qty > 0:
                     engine.sign_contract(self.team_id, sid, supplier.id, qty,

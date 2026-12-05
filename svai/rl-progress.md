@@ -2,6 +2,35 @@
 
 Actualizat: 2026-12-05, ora locală Europe/Bucharest. Ramura de lucru și jurnal: `sv_commits`.
 
+## Actualizare 15:29 — magazin obligatoriu și răspunsul lui Patrick
+
+Utilizatorul a precizat regula de selecție: **fără magazin, agentul nu poate
+juca runda**. Simulatorul marca deja lipsa magazinului `DNQ`/`DNS`, însă
+recompensa PPO era doar variația valorii contului; un agent pasiv putea păstra
+100.000 și părea acceptabil. Am adăugat o penalizare de `3,0` unități de
+recompensă la ieșirea din licitație fără magazin (echivalentul a 300.000 în
+scara scorului) și clasamentul din evaluator ordonează întâi calificarea,
+apoi net worth. Scorul brut și numărul calificărilor se raportează în continuare
+separat. Testul nou verifică penalizarea; toate cele 30 de teste Python trec.
+Runul PPO deja pornit înainte de modificare folosește vechea recompensă;
+checkpointurile lui vor fi comparate separat, iar următorul run folosește
+recompensa nouă.
+
+Am modificat `MultiSupplier`: la licitație folosește fallbackul lui
+`AdaptiveBot` și la joc comandă câte maximum 35 unități de la trei furnizori
+per magazin. În turneul preliminar de 20 seeduri (`20261500`–`20261519`),
+zece jucători și rotația locului, `AdaptiveBot` a obținut **212.421**,
+rang **1,55/10**, 20/20 calificări, iar `MultiSupplier` **212.056**,
+rang **1,55/10**, 20/20. Acesta e un candidat cu stil distinct; urmează
+50 de seeduri noi și verificarea pe serverul real.
+
+Patrick a publicat commitul
+[`33149fd`](https://github.com/KaiLess7143/sap-hackathon/commit/33149fd752ac09b83e46cfd443c10d760b212b80)
+cu adaptor HTTP/SSE și teste pentru boții de simulare pe serverul oficial.
+Am integrat adaptorul și cele două teste ale lui Patrick în `sv_commits`;
+toate cele **32** de teste Python trec. Testele folosesc un client fals și
+verifică maparea ID-urilor și cererile HTTP; nu sunt încă un meci real.
+
 ## Actualizare 15:09 — memorie și corecția evaluării
 
 Am dezvoltat observația v3 pe `feat/rl-rival-memory` și am integrat-o în

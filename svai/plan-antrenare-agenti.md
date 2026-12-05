@@ -18,6 +18,13 @@ adversari). Testele unitare mici pentru reguli rămân scenarii tehnice, nu
 rezultate de performanță. Rezultatele vechi cu patru jucători rămân în jurnal
 ca istoric și nu sunt comparate direct cu rezultatele noi.
 
+**Calificarea este obligatorie:** fără cel puțin un magazin câștigat la
+licitație, agentul nu poate vinde în runda de joc. Măsurăm separat numărul de
+calificări și punem orice echipă calificată înaintea uneia fără magazin în
+clasamentul experimentelor. Antrenarea penalizează imediat tranziția din
+licitație fără magazin. Un finalist trebuie să se califice în toate meciurile
+de validare; o medie mare a banilor păstrați fără magazin nu îl salvează.
+
 „Personalitate” în acest plan înseamnă o politică de decizie diferită:
 licitație agresivă sau conservatoare, preț mic pentru rating, aprovizionare
 cu premium ca să câștige capacitatea, ori echilibru între profit și risc.
@@ -65,7 +72,8 @@ din ligă și recompensă; pentru boții de reguli vine din parametri expliciți
 | RL cu self-play | întâlnește politici mai vechi ale sale | PPO din v2, ligă 40/30/30 | checkpointuri de evaluat |
 | RL v3 cu memorie | vede tipare publice ale rivalilor | 500 demonstrații, 50 epoci în lobby de 4 | sub v2 pe holdoutul vechi; checkpoint păstrat |
 | RL v5 cu 10 jucători | imită expertul discret nou într-un lobby aglomerat | 700 demonstrații, 60 epoci | 168.951, 50/50 pe holdout de 10 jucători |
-| Boți de stres | licitație all-in, preț mic, hoarding, multi-supplier, sloppy | reguli separate | de construit pentru holdout |
+| MultiSupplier | cumpără 1–2 magazine, împarte aprovizionarea pe trei furnizori | reguli separate | 212.056, 20/20 în testul preliminar cu 10 jucători |
+| Boți de stres | licitație all-in, preț mic, hoarding, sloppy | reguli separate | construiți; nu îi selectăm fără calificare constantă |
 
 Nu voi antrena exclusiv contra tuturor boților de stres: o parte rămân
 *holdout*, adică adversari pe care modelul nu i-a văzut, pentru a testa
@@ -90,8 +98,8 @@ price cutter și botul de referință oficial ca adversari de holdout.
    Fiecare variantă primește un nume, config și rezultate separate.
 5. **Turneu:** finaliștii joacă pe minimum 50 seeduri noi cu cel puțin zece
    jucători, cu rotația locului
-   în meci și ordinea acțiunilor amestecată. Rulez atât 1 rival puternic + 2
-   alți rivali, cât și adversari puternici și un grup eterogen. Raportez mean
+   în meci și ordinea acțiunilor amestecată. Rulez adversari puternici și un
+   grup eterogen, de fiecare dată cu minimum nouă rivali. Raportez mean
    net worth, rangul mediu, numărul de calificări și variația scorului.
 6. **Server real:** Patrick pregătește adaptorul HTTP/SSE; eu îl rulez cu
    aceeași configurație pentru model și StrongBot. Dacă modelul nu are un
@@ -104,9 +112,9 @@ rețelei. Timpul este folosit unde scorul pe holdout indică progres.
 ## Criteriul de alegere
 
 Un model neural devine candidat pentru portare numai dacă depășește
-`StrongBot` la mean net worth pe cel puțin 50 de seeduri fixe contra a trei
-StrongBot, rămâne competitiv contra unui pool eterogen, se califică în
-majoritatea jocurilor și apoi demonstrează avantaj într-un meci pe serverul
+`StrongBot` la mean net worth pe cel puțin 50 de seeduri fixe contra a nouă
+rivali, rămâne competitiv contra unui pool eterogen, se califică în
+toate jocurile de validare și apoi demonstrează avantaj într-un meci pe serverul
 oficial. În caz contrar, strategia directă rămâne candidat pentru botul live.
 Niciun rezultat doar din simulator nu justifică portarea automată.
 

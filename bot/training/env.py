@@ -84,6 +84,11 @@ def bid_from_auction_action(engine: Engine, team_id: int, participate: int, bid_
     return min(amount, available)
 
 
+# A team without a shop cannot trade in the playing phase. The auction outcome
+# must dominate the starting cash that a passive policy would otherwise keep.
+NO_STORE_PENALTY = 3.0
+
+
 def apply_playing_action(engine: Engine, team_id: int, store_id: int, action: dict) -> None:
     """Applies one store-slot's PLAYING sub-action (price + contract)."""
     reservation = engine._reservation_price  # noqa: SLF001 — same module family
@@ -241,6 +246,7 @@ class SpiceRushEnv:
     def step(self, action: dict) -> tuple[list[float], float, bool, dict]:
         engine = self.engine
         assert engine is not None, "call reset() first"
+        was_auction = engine.phase == AUCTION
 
         if engine.phase == AUCTION:
             requests = []
@@ -281,6 +287,8 @@ class SpiceRushEnv:
 
         net_worth = engine.net_worth(self.learner_id)
         reward = (net_worth - self._prev_net_worth) / REWARD_SCALE
+        if was_auction and engine.phase != AUCTION and not engine.teams[self.learner_id].owned_stores:
+            reward -= NO_STORE_PENALTY
         self._prev_net_worth = net_worth
         done = engine.phase == FINISHED
         obs = encode_observation(engine, self.learner_id) if not done else [0.0] * OBS_DIM

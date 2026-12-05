@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 import torch
-from bot.training.env import SpiceRushEnv, OBS_DIM, MAX_RIVALS, RIVAL_FEATURES, encode_observation, validate_training_map, bid_from_auction_action
+from bot.training.env import SpiceRushEnv, OBS_DIM, MAX_RIVALS, RIVAL_FEATURES, NO_STORE_PENALTY, encode_observation, validate_training_map, bid_from_auction_action
 from bot.training.policy import SpiceRushPolicy, ActionSpaceSizes, sample_action_batch, log_prob_of
 from bot.training.simulator.rules import GameRules
 from bot.training.checkpoint import validate_checkpoint
@@ -17,6 +17,17 @@ from test_simulator import small_map, playing
 
 
 class TrainingTests(unittest.TestCase):
+    def test_no_store_is_penalized_at_auction_end(self):
+        env = SpiceRushEnv(small_map(), [], playing_ticks=1)
+        env.reset()
+        total_reward = 0.0
+        while env.engine.phase == 'AUCTION':
+            _, reward, _, _ = env.step({'auction_store': env.engine.current_auction_store,
+                                         'participate': 0, 'bid_bucket': 0})
+            total_reward += reward
+        self.assertEqual(env.engine.classification(0), 'DNQ')
+        self.assertAlmostEqual(total_reward, -NO_STORE_PENALTY)
+
     def test_supply_observation_and_privacy(self):
         e = playing()
         original = encode_observation(e, 0)
