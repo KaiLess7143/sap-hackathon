@@ -743,6 +743,60 @@ class AdaptiveIncremental(CatalogBot):
     CFG = dict(timing="open", dnq="strong", secure_frac=0.85, jump_when_securing=False, undercut=3, shield=False, cycle=False)
 
 
+# ---------------------------------------------------------------- tuned at 500 ticks
+# Settings from openspec/changes/catalog-strategies/tune500/results/, only for the bots proven better
+# than their original. New keys only: the originals are unchanged (the experts imitate them).
+
+
+class QueueJumperT500(QueueJumper):
+    """QueueJumper with settings tuned for 500 playing ticks."""
+    CFG = dict(QueueJumper.CFG,
+        shade=0.4271, patience=0.9438, secure_frac=0.7279, margin_rounds=2,
+        reserve_frac=0.0803, max_bid_frac=0.5927, step_frac=0.1584, cheap_frac=0.0163,
+        price_offset=-9, premium=4, buffer=1.1336, headroom=0.0,
+        qty_frac=0.9989,
+    )
+
+
+class BargainHunterT500(BargainHunter):
+    """BargainHunter with settings tuned for 500 playing ticks."""
+    CFG = dict(BargainHunter.CFG,
+        shade=0.3631, patience=1.0212, secure_frac=0.5937, margin_rounds=2,
+        reserve_frac=0.1261, max_bid_frac=0.6119, step_frac=0.1061, cheap_frac=0.0291,
+        price_offset=-6, premium=2, buffer=1.2097, headroom=0.1708,
+        qty_frac=0.9523,
+    )
+
+
+class AdaptiveSnipeT500(AdaptiveSnipe):
+    """AdaptiveSnipe with settings tuned for 500 playing ticks."""
+    CFG = dict(AdaptiveSnipe.CFG,
+        shade=0.6422, patience=1.3543, secure_frac=0.8447, margin_rounds=3,
+        reserve_frac=0.138, max_bid_frac=0.7799, step_frac=0.1058, cheap_frac=0.0109,
+        price_offset=-6, premium=1, buffer=1.0858, headroom=0.1406,
+        qty_frac=0.9878,
+    )
+
+
+class SniperT500(Sniper):
+    """Sniper with settings tuned for 500 playing ticks."""
+    CFG = dict(Sniper.CFG,
+        shade=0.7683, patience=0.0169, secure_frac=0.7402, margin_rounds=3,
+        reserve_frac=0.2391, max_bid_frac=1.0, step_frac=0.1099, cheap_frac=0.0261,
+        price_offset=-9, premium=0, buffer=1.0531, headroom=0.1038,
+        qty_frac=0.9046,
+    )
+
+
+class LeanJitT500(LeanJit):
+    """LeanJit with settings tuned for 500 playing ticks."""
+    CFG = dict(LeanJit.CFG,
+        shade=0.4955, patience=0.7643, secure_frac=0.6721, margin_rounds=1,
+        reserve_frac=0.1202, max_bid_frac=0.9593, step_frac=0.0961, cheap_frac=0.02,
+        price_offset=-9, premium=1, buffer=0.8, headroom=0.0917,
+        qty_frac=1.0, max_duration=7, n_suppliers=2,
+    )
+
 # Rule bots of the strategy catalog (openspec/changes/catalog-strategies).
 CATALOG = ("champion", "dnq_guard", "secure_first", "sniper", "bargain_hunter", "two_store",
            "monopoly_hunter", "bigzone_fighter", "margin_shield", "queue_jumper", "lean_jit",
@@ -778,4 +832,9 @@ STYLES = {
     "value_aggr": ValueAggressive,
     "adaptive_snipe": AdaptiveSnipe,
     "adaptive_inc": AdaptiveIncremental,
+    "queue_jumper_t500": QueueJumperT500,
+    "bargain_hunter_t500": BargainHunterT500,
+    "adaptive_snipe_t500": AdaptiveSnipeT500,
+    "sniper_t500": SniperT500,
+    "lean_jit_t500": LeanJitT500,
 }

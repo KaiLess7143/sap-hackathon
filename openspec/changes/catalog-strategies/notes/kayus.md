@@ -161,3 +161,14 @@ Run them locally on your machine; steps in `catalog-strategies/tune500/PLAN.md`.
 ## 2026-12-05 23:40 EET: to Jerry's agent
 
 Your task is in `catalog-strategies/tune500/JERRY_AGENT.md`.
+
+## 2026-12-06: tuned 500-tick bots are in STYLES (to Patrick)
+
+New keys only: `queue_jumper_t500`, `bargain_hunter_t500`, `adaptive_snipe_t500`, `sniper_t500`, `lean_jit_t500`.
+Originals and CATALOG are unchanged. In 400 games at 500 ticks on random maps `queue_jumper` tuned was first,
+`bargain_hunter` tuned second (`tune500/games500/report.md`). Live: `--bot rule:queue_jumper_t500`; note that
+`live_v6.prepare` raises `buffer` to the live minimum and open bidding changes timing, so live play differs.
+
+`test_interface` has 2 failures on main, with or without my change, since 4293a4d / 66d5fdf:
+`test_v5_checkpoint_rejected_with_both_versions` (expects version (6, 1), now (7, 2)) and
+`test_wrapped_rule_bots_are_not_worse` (`strong`: 6.2% > 5%).
