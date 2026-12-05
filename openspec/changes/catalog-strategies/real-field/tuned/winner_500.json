@@ -1,0 +1,41 @@
+{
+  "bot": "winner",
+  "ticks": 500,
+  "tuned_settings": {
+    "start_price": 0.5127,
+    "under": 0.0614,
+    "over": 0.0558,
+    "target_rating": 4.5828,
+    "harvest": 0.1121,
+    "supply": 0.9821,
+    "cushion": 0.5404,
+    "premium": 0,
+    "headroom": 0.0332,
+    "shade": 0.7402,
+    "patience": 1.2353,
+    "secure_frac": 0.6788,
+    "reserve_frac": 0.0655,
+    "max_bid_frac": 0.9503,
+    "step_frac": 0.2578,
+    "cheap_frac": 0.0205,
+    "anchor_top": 0.2006,
+    "anchor_frac": 0.7374,
+    "second_frac": 0.3535,
+    "late_rounds": 33
+  },
+  "untuned": {
+    "score": 0.6296,
+    "net_worth": 1888677,
+    "median": 1600815,
+    "with_store": 1
+  },
+  "tuned": {
+    "score": 0.704,
+    "net_worth": 2111902,
+    "median": 1634714,
+    "with_store": 1
+  },
+  "score_diff": 0.0744,
+  "score_diff_ci95": 0.02,
+  "better": true
+}

@@ -182,7 +182,29 @@ class Winner(Climber):
                anchor_frac=0.75,   # most paid for it, as a share of the starting cash
                second_frac=0.45,   # second store worth anchor_value or more
                late_rounds=30,     # stores left when the second store is bought in earnest
-               timing="snipe", step_frac=0.25)   # larger raises won the contested stores
+               timing="snipe")
+    # search on the realistic-auction test (tuned/winner_500.json): net worth 1.89 M -> 2.11 M there
+    CFG.update(
+               start_price=0.5127,
+               under=0.0614,
+               over=0.0558,
+               target_rating=4.5828,
+               harvest=0.1121,
+               supply=0.9821,
+               cushion=0.5404,
+               premium=0,
+               headroom=0.0332,
+               shade=0.7402,
+               patience=1.2353,
+               secure_frac=0.6788,
+               reserve_frac=0.0655,
+               max_bid_frac=0.9503,
+               step_frac=0.2578,
+               cheap_frac=0.0205,
+               anchor_top=0.2006,
+               anchor_frac=0.7374,
+               second_frac=0.3535,
+               late_rounds=33)
 
     @staticmethod
     def _worth(engine: Engine, sid: int) -> float:
