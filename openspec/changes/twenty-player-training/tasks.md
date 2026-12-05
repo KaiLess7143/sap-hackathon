@@ -10,6 +10,7 @@
 - [x] 2.1 Add a separate 19-opponent config and make strategic evaluation reject smaller rosters; verify a smoke episode has 20 teams and reports store qualification.
 - [x] 2.2 Transfer the best V4 actor, train a V5 imitation or PPO candidate, and record commands, seeds, and checkpoint paths in a dated `svai/` update.
 - [x] 2.3 Compare direct and learned candidates on at least 50 held-out seeds with seat rotation; verify score deviation, rank, and store qualification are reported.
+- [ ] 2.4 Make every rule opponent pursue a first store, penalize every unqualified candidate in tournament scoring, and retest crowded 20-player qualification.
 
 ## 3. Official-server integration
 

@@ -91,6 +91,7 @@ def main() -> None:
         value_coef=cfg["ppo"]["value_coef"], entropy_coef=cfg["ppo"]["entropy_coef"],
         epochs_per_update=cfg["ppo"]["epochs_per_update"], minibatch_size=cfg["ppo"]["minibatch_size"],
         max_grad_norm=cfg["ppo"]["max_grad_norm"], device=device,
+        advantage_normalization=cfg["ppo"].get("advantage_normalization", "global"),
     )
 
     checkpoint_dir = Path(cfg["train"]["checkpoint_dir"])

@@ -54,6 +54,10 @@ class AdaptiveBot(StrongBot):
         allow_single = remaining_multi < max(2, len(engine.teams) // 3)
         if len(team.owned_stores) >= engine.max_stores_per_team:
             return candidates[0].store_id, None
+        remaining = sum(owner == -1 for owner in engine.store_owner)
+        unqualified = sum(not contender.owned_stores for contender in engine.teams.values())
+        if team.owned_stores and remaining <= unqualified + 2:
+            return candidates[0].store_id, None
         for auction in candidates:
             store = engine.map.stores[auction.store_id]
             if len(store.zone_ids) < 2 and not allow_single:
@@ -63,15 +67,17 @@ class AdaptiveBot(StrongBot):
             minimum = max(engine.rules.auction_min_bid,
                           auction.high_bid.amount + 1 if auction.high_bid else 1)
             cap = self.max_bid if len(store.zone_ids) >= 2 else self.single_bid_cap
-            urgent = not team.owned_stores and remaining_multi <= 4
+            urgent = not team.owned_stores and (remaining_multi <= 4 or
+                                                (len(engine.teams) >= 10 and
+                                                 remaining <= unqualified + 4))
             if urgent:
                 # Qualification is worth more than a cheap auction win. On
                 # the final fallback shops, bid competitively or miss PLAYING.
-                cap = max(cap, 35_000)
+                cap = max(cap, 70_000)
             available = min(cap, engine.rules.auction_max_bid,
                             team.balance - int(engine.starting_balance * 0.20))
             if minimum <= available:
-                return auction.store_id, min(available, max(31_000 if urgent else 1_000, minimum))
+                return auction.store_id, min(available, max(40_000 if urgent else 1_000, minimum))
         return candidates[0].store_id, None
 
 

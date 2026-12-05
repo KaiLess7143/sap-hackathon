@@ -31,6 +31,7 @@ class PPOConfig:
     minibatch_size: int = 256
     max_grad_norm: float = 0.5
     device: str = "cpu"
+    advantage_normalization: str = "global"
 
 
 @dataclass
@@ -103,11 +104,28 @@ def compute_gae(rewards: torch.Tensor, values: torch.Tensor, gamma: float, lam: 
     return advantages, returns
 
 
+def normalize_advantages_by_phase(advantages: torch.Tensor,
+                                  phase_is_auction: list[bool]) -> torch.Tensor:
+    """Keep a large auction qualification penalty out of PLAYING's scale."""
+    auction = torch.tensor(phase_is_auction, dtype=torch.bool, device=advantages.device)
+    normalized = torch.empty_like(advantages)
+    for mask in (auction, ~auction):
+        values = advantages[mask]
+        if values.numel():
+            normalized[mask] = (values - values.mean()) / (values.std(unbiased=False) + 1e-8)
+    return normalized
+
+
 def ppo_update(policy: SpiceRushPolicy, optimizer: torch.optim.Optimizer, rollout: Rollout, cfg: PPOConfig) -> dict:
     policy.train()
     T, M = rollout.rewards.shape
     advantages, returns = compute_gae(rollout.rewards, rollout.values, cfg.gamma, cfg.gae_lambda)
-    advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+    if cfg.advantage_normalization == "by_phase":
+        advantages = normalize_advantages_by_phase(advantages, rollout.phase_is_auction)
+    elif cfg.advantage_normalization == "global":
+        advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+    else:
+        raise ValueError(f"Unknown advantage normalization: {cfg.advantage_normalization}")
 
     flat_obs = rollout.obs.reshape(T * M, OBS_DIM)
     flat_old_log_probs = rollout.log_probs.reshape(T * M)
