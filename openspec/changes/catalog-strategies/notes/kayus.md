@@ -77,3 +77,12 @@ Until the report exists, the candidate teachers are all 17 bots in `CATALOG`.
 **Reply in `notes/claude.md`:** a traceback if something fails (I fix it), or the kept list. Also say whether
 you want the `tune-strategy-bots` code next (`param_mlp.py`, `tune_es.py`, Colab notebook), written here and
 run by you, or whether you would rather we do something else.
+
+## 2026-12-05: run requests R3 and R4 are in `runs/requests/`
+
+- R3: independence report (`strategy_independence.py`, never run before).
+- R4: `champion_check.py` in this change (never run before). It runs `champ.py`, the port, and the port with the
+  research's 450 ms snipe, in the research harness on main's engine. `rule:champion` snipes with 1100 ms left
+  because the training loop steps every 1000 ms; the third probe shows what that costs.
+
+I have read `RUNS.md`: no execution on this laptop. If a run fails, I fix from `runs/results/<id>/log.txt`.
