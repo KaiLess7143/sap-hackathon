@@ -105,3 +105,6 @@ rule:high_bidder is last (mean 667, mean rank 17.9); 0 bots had seats that ended
 20:52 EET | 20261205-2105-patrick-r2b-bench-a100 | cmd 0: python -m bot.training.bench_compute --out runs/results/r2b-bench-a100.json
 20:55 EET | 20261205-2105-patrick-r2b-bench-a100 | run end passed in 211s, CU 0.0
 20:55 EET | - | session stop (exit), 3.7 min, CU spent 0.06
+20:55 EET | - | [spicerush-runner-1] max sessions = 2 (colab new failed: [colab] Allocation refused (precondition failed). This can mean too many active sessions, or a temporary usage or capacity limit for the requested runtime. Run `colab stop` to free up a session, wait and retry, or try a different accelerator.)
+20:55 EET | - | [spicerush-runner-0] session start t4 Tesla T4 15360MB vram, 2 vCPU, 12975MB RAM
+20:55 EET | 20261205-2105-patrick-r2b-bench-t4 | [spicerush-runner-0] run start commit=main runtime=t4 timeout=1200s
