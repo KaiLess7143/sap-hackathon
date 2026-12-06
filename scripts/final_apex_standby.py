@@ -69,6 +69,10 @@ def existing_client(server, token, proc=Path('/proc')):
 
 def verify_identity(client, expected):
     status, me = client.request('GET', '/teams/me')
+    while status == 429:
+        print('Authentication rate limited; waiting 300 seconds before retry', flush=True)
+        time.sleep(300)
+        status, me = client.request('GET', '/teams/me')
     if status != 200 or not isinstance(me, dict) or me.get('teamName') != expected:
         raise RuntimeError('Account identity verification failed')
 
@@ -99,7 +103,7 @@ def wait_for_auction(client):
                 if phase != shown:
                     print(f'Waiting for auction; phase={phase}', flush=True)
                     shown = phase
-                next_poll = time.monotonic() + 5
+                next_poll = time.monotonic() + (300 if status == 429 else 5)
             try:
                 name, data = events.get(timeout=max(0.01, next_poll - time.monotonic()))
             except queue.Empty:

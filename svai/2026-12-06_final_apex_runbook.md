@@ -28,3 +28,5 @@ Fișierele pregătite sunt `scripts/play_final_apex.sh`, `scripts/final_apex_sta
 Proba nouă pe practice a primit HTTP 401 fără autentificare și HTTP 429 după autentificare. Setul nu oferă o măsurătoare validă a latenței unei cereri de joc acceptate. Scriptul de probă oprește acum seria la 401, 403 sau 429. Datele brute sunt păstrate în `svai/20261206_apex_paired/`.
 
 Clientul are o opțiune experimentală `SPICERUSH_REUSE_HTTP=1`, care reutilizează conexiunea REST și păstrează streamul SSE separat. Conexiunea folosește validarea TLS standard. Testul local verifică reutilizarea socketului, răspunsul HTTP 400, reconectarea și lipsa retrimiterii unui POST cu rezultat incert. Opțiunea este implicit dezactivată până la măsurarea cu succes pe infrastructura finală. Finala necesită încă URL-ul confirmat, cheia și numele echipei.
+
+La 10:21 EET, răspunsul 429 preciza blocarea pentru chei invalide, cu `Retry-After: 300`. Proba inițială fără autentificare poate să fi contribuit. Clientul practice a fost mutat pe lansatorul final cu pauză de 300 de secunde înainte de reverificarea identității. Probele fără cheie nu trebuie rulate pe endpointurile autentificate.
