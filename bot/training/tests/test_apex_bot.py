@@ -156,6 +156,15 @@ class ApexBotUnitTests(unittest.TestCase):
         _, amount_last_late = bot.decide_auction(engine2)
         self.assertEqual(amount_last_late, 95_000)
 
+    def test_no_last_chance_in_first_rounds(self):
+        bot = ApexBot(0)
+        bot.set_open_bidding(True)
+        engine = Engine(_make_synthetic_map(), [0, 1, 2, 3, 4, 5], starting_balance=100_000, playing_ticks=500,
+                        auction_order=[2, 3, 4, 5, 0, 1])
+        engine.now_ms = engine.open_rounds[0].ends_at_ms - 2000
+        _, amount = bot.decide_auction(engine)  # rem_total 6 <= storeless 6 but nothing closed yet
+        self.assertLess(amount or 0, 95_000)
+
     def test_horizon_scaling_and_scarcity_slot2_1z_uncapped(self):
         gmap = _make_synthetic_map()
         bot = ApexBot(0)

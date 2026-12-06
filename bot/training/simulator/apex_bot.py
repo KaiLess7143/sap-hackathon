@@ -257,7 +257,7 @@ class ApexBot(StrongBot):
 
         if not owned:
             dnq_danger = rem_total <= storeless + 3
-            last_chance = rem_total <= storeless
+            last_chance = rem_total <= storeless and progress >= 0.25  # never in the first rounds
 
             def _apply_dnq_floors(cap_val: int) -> int:
                 if dnq_danger:
