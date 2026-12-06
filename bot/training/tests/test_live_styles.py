@@ -102,6 +102,7 @@ class LiveStylesTest(unittest.TestCase):
         engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
                         starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
         bot = STYLES["winner"](0)
+        bot.cfg.update(first_max=0.72, keep=10_000)  # off live since 04:14 UTC; the rule itself still works
         stores = sorted((s.id for s in engine.map.stores if s.zone_ids), key=lambda s: -bot._worth(engine, s))
         self.assertEqual(bot._cap(engine, type("Round", (), {"store_id": stores[0]}), set(), set(stores[1:]))[0],
                          72_000)

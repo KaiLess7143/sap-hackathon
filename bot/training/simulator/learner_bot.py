@@ -317,4 +317,3 @@ class LearnerLive(LearnerBot):
 from bot.training.simulator.rival_styles import STYLES  # noqa: E402
 
 STYLES["learner"] = LearnerLive
-STYLES["climber"] = LearnerLive  # climber's key plays the learner (Kayus, 2026-12-06)

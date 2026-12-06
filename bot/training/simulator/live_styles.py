@@ -215,7 +215,7 @@ class Winner(Climber):
                late_rounds=30,     # stores left when the second store is bought in earnest
                timing="snipe")
     # search on the realistic-auction test (tuned/winner_500.json): net worth 1.89 M -> 2.11 M there
-    CFG.update(first_max=0.72, keep=10_000)
+    CFG.update(first_max=1.0, keep=0)  # 72k/10k lost every good store at 04:14 UTC (they sold for 77-95k): off
     CFG.update(
                start_price=0.5127,  # 0.60 started over the zone average: rating slope 0.0006/tick at t25-100
                under=0.0614,      # back: with under=0 the real rating climbed at 0.0036/tick, 0.005-0.0064 before
@@ -689,10 +689,10 @@ STYLES.update(LIVE_STYLES)
 # counter_bot subclasses Winner; when this module is imported before rival_styles it is loaded here.
 from bot.training.simulator import counter_bot  # noqa: E402,F401
 
-# Climber's key plays the trained learner from now on (Kayus, 2026-12-06); the old climber stays as climber_old.
+# Climber's key plays the old climber again: at 04:14 UTC the learner paid 87.9k for a 1-zone store.
 STYLES["climber_old"] = Climber
 try:
     from bot.training.simulator.learner_bot import LearnerLive  # noqa: E402
-    STYLES["climber"] = LearnerLive
+    STYLES["learner"] = LearnerLive
 except ImportError:  # learner_bot is being imported first: it sets STYLES["climber"] itself at its end
     pass
