@@ -1,0 +1,58 @@
+{
+  "created_at": "2026-12-06T08:19:05+00:00",
+  "runs": [
+    {
+      "run": "20261206T070642Z-apex-Q_Jumper",
+      "http_rows": 1156,
+      "auction_decisions": 86,
+      "bid_http": {
+        "n": 11,
+        "min": 86.3,
+        "p50": 96.7,
+        "p95": 116.1,
+        "p99": 116.1,
+        "max": 116.1,
+        "mean": 97.67272727272727
+      },
+      "decision_total_ms": {
+        "n": 86,
+        "min": 0.1,
+        "p50": 0.5,
+        "p95": 99.9,
+        "p99": 119.0,
+        "max": 119.0,
+        "mean": 13.290697674418604
+      },
+      "decision_compute_ms": {
+        "n": 86,
+        "min": 0.1,
+        "p50": 0.5,
+        "p95": 2.5,
+        "p99": 5.0,
+        "max": 5.0,
+        "mean": 0.7953488372093024
+      },
+      "deadline_margin_ms": {
+        "n": 11,
+        "min": 108.0,
+        "p50": 1178.0,
+        "p95": 1194.0,
+        "p99": 1194.0,
+        "max": 1194.0,
+        "mean": 887.4545454545455
+      },
+      "sent_requests": 11,
+      "bid_http_rejects": 2,
+      "reject_statuses": {
+        "400": 2
+      },
+      "observable_nonpositive_deadline_margins": 0,
+      "clock_skew_measured": false,
+      "unobservable": [
+        "server receipt time",
+        "client/server clock offset",
+        "whether an unsent bid would have won"
+      ]
+    }
+  ]
+}

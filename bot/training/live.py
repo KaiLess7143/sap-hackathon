@@ -46,6 +46,10 @@ def now_ms() -> int:
 class Client:
     def __init__(self, base_url: str, api_key: str | None = None, admin_secret: str | None = None):
         self.base = base_url.rstrip("/")
+        self._rest = None
+        if os.environ.get("SPICERUSH_REUSE_HTTP") == "1":
+            from .http_transport import PersistentRest
+            self._rest = PersistentRest(self.base)
         # Cloudflare in front of the hackathon server rejects the default Python-urllib agent (403, error 1010).
         self.headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) spicerush-bot/1.0", "Accept": "*/*"}
         if api_key:
@@ -54,6 +58,8 @@ class Client:
             self.headers["X-Admin-Secret"] = admin_secret
 
     def request(self, method: str, path: str, body=None) -> tuple[int, object]:
+        if self._rest is not None:
+            return self._rest.request(method, path, body, {**self.headers, "Content-Type": "application/json"})
         data = json.dumps(body).encode() if body is not None else None
         req = urllib.request.Request(self.base + path, data=data, method=method,
                                      headers={**self.headers, "Content-Type": "application/json"})

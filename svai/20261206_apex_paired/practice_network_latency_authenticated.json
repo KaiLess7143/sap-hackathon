@@ -1,0 +1,183 @@
+{
+  "server": "https://sap-hackathon-2026.durlea.com",
+  "endpoint": "/game/state",
+  "authenticated": true,
+  "summary": {
+    "fresh": {
+      "n": 0
+    },
+    "reuse": {
+      "n": 0
+    }
+  },
+  "rows": [
+    {
+      "mode": "fresh",
+      "sample": 0,
+      "status": 429,
+      "ms": 26.935472997138277,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 0,
+      "status": 429,
+      "ms": 38.97213100572117,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 1,
+      "status": 429,
+      "ms": 14.619605004554614,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 1,
+      "status": 429,
+      "ms": 32.55102300317958,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 2,
+      "status": 429,
+      "ms": 38.71751199767459,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 2,
+      "status": 429,
+      "ms": 19.541820001904853,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 3,
+      "status": 429,
+      "ms": 18.631665996508673,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 3,
+      "status": 429,
+      "ms": 22.758391991374083,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 4,
+      "status": 429,
+      "ms": 29.70328500668984,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 4,
+      "status": 429,
+      "ms": 14.65214800555259,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 5,
+      "status": 429,
+      "ms": 19.07398299954366,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 5,
+      "status": 429,
+      "ms": 46.862148999935016,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 6,
+      "status": 429,
+      "ms": 38.52637599629816,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 6,
+      "status": 429,
+      "ms": 17.385988001478836,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 7,
+      "status": 429,
+      "ms": 24.894389003748074,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 7,
+      "status": 429,
+      "ms": 41.00214700156357,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 8,
+      "status": 429,
+      "ms": 40.62305099796504,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 8,
+      "status": 429,
+      "ms": 15.281015992513858,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 9,
+      "status": 429,
+      "ms": 16.348122007912025,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 9,
+      "status": 429,
+      "ms": 36.12251298909541,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 10,
+      "status": 429,
+      "ms": 40.35737900994718,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 10,
+      "status": 429,
+      "ms": 17.34718900115695,
+      "persistent_socket": true
+    },
+    {
+      "mode": "reuse",
+      "sample": 11,
+      "status": 429,
+      "ms": 18.75751599436626,
+      "persistent_socket": true
+    },
+    {
+      "mode": "fresh",
+      "sample": 11,
+      "status": 429,
+      "ms": 45.16130698902998,
+      "persistent_socket": true
+    }
+  ]
+}
