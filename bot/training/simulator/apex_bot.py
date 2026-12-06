@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import json
 import math
+from pathlib import Path
 import statistics
 from typing import Iterable
 
@@ -11,6 +13,20 @@ import numpy as np
 from .engine import AUCTION, Engine
 from .rules import java_round
 from .strong_bot import StrongBot
+
+_TEAM_PROFILES: dict | None = None
+
+
+def _load_team_profiles() -> dict:
+    """Load cached team bid profiles from team_profiles.json next to this file."""
+    global _TEAM_PROFILES
+    if _TEAM_PROFILES is None:
+        try:
+            data = json.loads(Path(__file__).with_name("team_profiles.json").read_text())
+            _TEAM_PROFILES = data["teams"]
+        except (OSError, ValueError, KeyError):
+            _TEAM_PROFILES = {}
+    return _TEAM_PROFILES
 
 
 def _customers_for_rating(engine: Engine, sid: int, rating_override: float | None = None) -> list[int]:
@@ -133,11 +149,34 @@ class ApexBot(StrongBot):
             return "fallback"
         if left <= 0:
             return None
-        if left <= 380:
+        if left <= 240:
             return "last"
-        if 940 <= left <= 1550:
+        if 820 <= left <= 1300:
             return "step"
         return None
+
+    def _rival_threat(self, engine: Engine) -> int:
+        """Max remaining bid capacity across non-disqualified rival teams."""
+        names = getattr(self, "rival_names", None) or {}
+        profiles = _load_team_profiles()
+        own_names = ("Echipa 13", "Echipa 14", "Sniper", "Q Jumper", "Rival Leader")
+        top = 0
+        for tid, tm in engine.teams.items():
+            if (
+                tid == self.team_id
+                or tm.disqualified
+                or len(tm.owned_stores) >= engine.max_stores_per_team
+                or tid in self.avoid_teams
+                or names.get(tid) in own_names
+            ):
+                continue
+            limit = int(tm.balance)
+            known = profiles.get(names.get(tid))
+            if known and known.get("games", 0) >= 3:
+                cap = int(known["max_bid"]) if known.get("fixed") else int(known["max_bid"] * 1.03)
+                limit = min(limit, cap)
+            top = max(top, limit)
+        return top
 
     def auction_due(self, engine: Engine) -> bool:
         """True when cooldown is clear and a live-auction stage has an unseen high-bid state."""
@@ -428,8 +467,12 @@ class ApexBot(StrongBot):
         working_cap = max(8_000, int(self.cfg["working_cash_fraction"] * engine.starting_balance))
         is_open = self.open_bidding or self.cfg.get("timing") == "open"
         balance = team.balance
+        fine_clock = (not self.live_auction) and (not is_open) and (self._est_step_ms <= 100)
         if not self.live_auction and not is_open:
-            snipe_ms = min(int(self.cfg["snipe_ms"]), max(350, int(self._est_step_ms * 1.15)))
+            if fine_clock:
+                snipe_ms = min(int(self.cfg["snipe_ms"]), max(150, int(self._est_step_ms * 2.5)))
+            else:
+                snipe_ms = min(int(self.cfg["snipe_ms"]), max(350, int(self._est_step_ms * 1.15)))
         else:
             snipe_ms = int(self.cfg["snipe_ms"])
 
@@ -491,19 +534,26 @@ class ApexBot(StrongBot):
             if cap < min_bid:
                 continue
 
+            is_top3_anchor = (not owned) and (store_vals.get(sid, 0.0) >= top3_v)
             seal_bid = is_priority or rem_total <= 3 or last_chance
             if stage == "step":
-                if seal_bid:
+                if is_top3_anchor or last_chance:
                     continue
-                bid = min(cap, min_bid if current_bid == 0 else current_bid + 1200)
+                bid = min(cap, max(min_bid, current_bid + 1200) if current_bid > 0 else min_bid)
             elif stage == "last":
-                if seal_bid:
+                if last_chance or rem_total <= 2:
                     bid = cap
+                elif is_top3_anchor:
+                    bid = min(cap, max(min_bid, current_bid + 2500, self._rival_threat(engine) + 1))
                 else:
-                    step = max(1, int(current_bid * 0.08) + 50)
-                    bid = min(cap, max(min_bid, current_bid + step))
+                    bid = min(cap, max(min_bid, current_bid + 2500, int(current_bid * 1.08) + 300))
             elif not is_open:
-                if seal_bid:
+                if fine_clock:
+                    if last_chance:
+                        bid = cap
+                    else:
+                        bid = min(cap, max(min_bid, current_bid + 1500, int(current_bid * 1.05) + 100))
+                elif seal_bid:
                     bid = cap
                 else:
                     step = max(1, int(current_bid * 0.08) + 50)
