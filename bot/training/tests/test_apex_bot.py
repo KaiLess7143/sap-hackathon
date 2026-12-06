@@ -409,7 +409,8 @@ class ApexBotUnitTests(unittest.TestCase):
         eng.now_ms = r.ends_at_ms - 1200
         self.assertTrue(bot.auction_due(eng))
         _, bid_weak = bot.decide_auction(eng)
-        self.assertIsNone(bid_weak)
+        # v3.2: step stage now probes non-anchor stores at min bid (cheap uncontested grab); old test expected a skip.
+        self.assertEqual(bid_weak, 1)
 
         # Advance to Mega6z round: priority store stays silent in "step", then fires rival-capped cap in "last"
         for _ in range(8):
@@ -520,8 +521,27 @@ class ApexBotUnitTests(unittest.TestCase):
         bot_custom = ApexBot(0, snipe_ms=200)
         eng.now_ms = eng.open_rounds[0].ends_at_ms - 250
         self.assertIsNone(bot_custom.decide_auction(eng)[1])
-        eng.now_ms = eng.open_rounds[0].ends_at_ms - 180
+        # fine-clock (est step 70ms) caps snipe window at max(150, 2.5*70)=175ms, so probe at 150ms
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 150
         self.assertIsNotNone(bot_custom.decide_auction(eng)[1])
+
+    def test_cash_safety_keeps_working_capital_and_unknown_rival_uses_balance(self):
+        gmap = _make_synthetic_map()
+        for bal in (20_000, 60_000, 100_000):
+            eng = Engine(gmap, [0, 1], starting_balance=100_000, playing_ticks=500,
+                         auction_order=[0, 1, 2, 3, 4, 5],
+                         rules=GameRules(auction_round_duration_ms=10_000))
+            eng.teams[0].balance = bal
+            bot = ApexBot(0)
+            bot.rival_names = {1: "Never Seen Team"}  # not in team_profiles.json
+            eng.teams[1].balance = 77_000
+            self.assertEqual(bot._rival_threat(eng), 77_000)
+            for _ in range(5):
+                eng.now_ms = eng.open_rounds[0].ends_at_ms - 100
+                _, b = bot.decide_auction(eng)
+                if b is not None:
+                    self.assertGreaterEqual(bal - b, 5_000)
+                eng.step_auction_round({})
 
     def test_multi_store_budget_split_and_endgame_cutoff(self):
         gmap = _make_synthetic_map()

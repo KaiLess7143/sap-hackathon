@@ -280,30 +280,38 @@ def run(args, client_cls=LoggingClient) -> int:
                 event, data = events.get(timeout=bot.wake_in(engine) if hasattr(bot, "wake_in") else 0.2)
             except queue.Empty:
                 event, data = None, None
-            try:
-                if event == "_connected":
-                    engine.sync_state()
-                    engine.ensure_shield_prices()
-                elif event == "_disconnected":
-                    logs.say(f"stream lost: {data}")
-                elif event == "auction":
-                    if engine.on_auction(data):
+            batch = [(event, data)]
+            while engine.phase == AUCTION:  # freshest high bid: apply every queued SSE event before deciding
+                try:
+                    batch.append(events.get_nowait())
+                except queue.Empty:
+                    break
+            saw_contracts = any(e == "contracts" for e, _ in batch)
+            for event, data in batch:
+                try:
+                    if event == "_connected":
                         engine.sync_state()
                         engine.ensure_shield_prices()
-                elif event == "tick":
-                    engine.on_tick(data)
-                    if engine.phase == PLAYING and acted_tick < 0:
-                        engine.sync_state()
-                        engine.ensure_shield_prices()
-                elif event == "zone-stats":
-                    engine.on_zone_stats(data)
-                elif event == "market":
-                    engine.on_market(data)
-                elif event == "contracts":
-                    engine.on_contracts(data)
-            except Exception as exc:  # noqa: BLE001
-                counts["errors"] += 1
-                logs.error(f"event {event}", exc)
+                    elif event == "_disconnected":
+                        logs.say(f"stream lost: {data}")
+                    elif event == "auction":
+                        if engine.on_auction(data):
+                            engine.sync_state()
+                            engine.ensure_shield_prices()
+                    elif event == "tick":
+                        engine.on_tick(data)
+                        if engine.phase == PLAYING and acted_tick < 0:
+                            engine.sync_state()
+                            engine.ensure_shield_prices()
+                    elif event == "zone-stats":
+                        engine.on_zone_stats(data)
+                    elif event == "market":
+                        engine.on_market(data)
+                    elif event == "contracts":
+                        engine.on_contracts(data)
+                except Exception as exc:  # noqa: BLE001
+                    counts["errors"] += 1
+                    logs.error(f"event {event}", exc)
             engine.now_ms = now_ms()
             if engine.phase == AUCTION and engine.open_rounds:
                 last = engine._last_bid_attempt.get(engine.team_id, 0)  # noqa: SLF001
@@ -311,7 +319,7 @@ def run(args, client_cls=LoggingClient) -> int:
                         else engine.now_ms - last >= engine.rules.auction_bid_cooldown_ms):
                     decide("auction", auction_step)
             # `contracts` is the last event of a tick: the mirror is complete.
-            elif engine.phase == PLAYING and event == "contracts" and engine.tick > acted_tick:
+            elif engine.phase == PLAYING and saw_contracts and engine.tick > acted_tick:
                 acted_tick = engine.tick
                 decide("playing", playing_step)
         outcome = "finished" if engine.phase == FINISHED else "interrupted by signal"

@@ -16,6 +16,7 @@ the organizer's values (manual: "obtain other game settings from the organizers"
 """
 from __future__ import annotations
 
+import re
 import argparse
 from dataclasses import asdict
 import json
@@ -284,6 +285,12 @@ class LiveEngine(Engine):
         self.log(f"bid round={round_id} amount={amount} -> {status} {body or ''}")
         if status == 200 and round_id in self.auction_rounds:  # the confirming SSE event can lag one poll
             self.auction_rounds[round_id].bids.append(Bid(team_id, int(amount), now_ms()))
+        if status == 400 and isinstance(body, dict) and round_id in self.auction_rounds:
+            # "Bid must exceed current high bid of N": learn the true high bid from the reply, not stale SSE
+            m = re.search(r"current high bid of (\d+)", str(body.get("error", "")))
+            r = self.auction_rounds[round_id]
+            if m and (not r.bids or int(m.group(1)) > r.bids[-1].amount):
+                r.bids.append(Bid(-1, int(m.group(1)), now_ms()))
         if status == 429 and isinstance(body, dict) and body.get("retryAfterMs"):
             self._last_bid_attempt[team_id] = now_ms() + int(body["retryAfterMs"]) - self.rules.auction_bid_cooldown_ms
         return status == 200
