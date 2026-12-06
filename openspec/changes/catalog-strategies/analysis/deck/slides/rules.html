@@ -1,10 +1,10 @@
-<section id="rules" class="dark">
+<section id="rules" class="loops">
 <p class="eyebrow">Idea 2 · deterministic</p>
-<h2>Rules we can read, test and fix between games</h2>
-<div class="stats">
-<div class="stat"><p class="num">&lt; 1 ms</p><p>per decision, so every auction snipe lands on time</p></div>
-<div class="stat"><p class="num">3 bots</p><p>on the real server at once, one per team key</p></div>
-<div class="stat"><p class="num">100%</p><p>of decisions logged: what the bot saw, chose and sent</p></div>
+<h2>Why we went deterministic</h2>
+<div class="cols">
+<div class="card"><p class="tag yes">Fast</p><h3>Under 1 ms a decision</h3><p>A snipe in the last second of an auction only works if the bot answers at once. Rules do; a network on our hardware was too slow to trust.</p></div>
+<div class="card"><p class="tag yes">Readable</p><h3>Every choice is logged</h3><p>We can see what the bot saw, chose and sent. A bad live game became a fix within the hour.</p></div>
+<div class="card"><p class="tag yes">Ready</p><h3>No training needed</h3><p>The learned road needed GPU time and days of games we did not have. Rules could be tuned in our simulator in minutes.</p></div>
 </div>
-<aside>The deterministic road: one rule bot per team key, each decision logged, so a mistake in a live game becomes a fix before the next one.</aside>
+<aside>Deterministic was not the plan for its own sake: it was the road we could prove and fix inside the hackathon.</aside>
 </section>

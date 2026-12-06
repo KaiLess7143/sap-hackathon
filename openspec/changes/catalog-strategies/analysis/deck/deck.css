@@ -122,3 +122,10 @@ table.vs td.a { color: #1D2430; }
 .legend { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
 .legend p { font-size: 24px; display: flex; align-items: center; gap: 12px; }
 .dot { width: 22px; height: 22px; border-radius: 11px; display: inline-block; }
+.bot.final { background: #FFF3D6; border-color: #9A6512; }
+.top5 { display: flex; flex-direction: column; gap: 8px; }
+.top5 .row { display: flex; align-items: baseline; gap: 32px; padding: 18px 0; border-top: 2px solid #E2DED3; }
+.top5 .n { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 56px; color: #E0A22B; width: 56px; flex: none; }
+.top5 h3 { font-size: 36px; width: 440px; flex: none; }
+.top5 .r { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 36px; color: #16181D; width: 140px; flex: none; }
+.top5 p { font-size: 28px; }
