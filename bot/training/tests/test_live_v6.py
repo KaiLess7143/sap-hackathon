@@ -159,6 +159,27 @@ class TimingTests(unittest.TestCase):
         e.now_ms = r.ends_at_ms - 5000
         self.assertEqual(bot.wake_in(e), 0.2)
 
+    def test_winner_times_its_own_bids_even_with_no_snipe(self):
+        game_map = load_map()
+        best = max((s for s in game_map.stores if s.zone_ids),
+                   key=lambda s: sum(game_map.zones[z].population / len(game_map.zones[z].store_ids) for z in s.zone_ids))
+        order = [best.id] + [s.id for s in game_map.stores if s.id != best.id]
+        e = Engine(game_map, list(range(4)), starting_balance=100000, playing_ticks=6,
+                   rng=random.Random(1), rules=GameRules(auction_round_duration_ms=10000), auction_order=order)
+        r = e.open_rounds[0]
+        bot = build_bot("rule:winner", 0, log=lambda m: None)
+        bot.set_open_bidding(True)
+        e.now_ms = r.ends_at_ms - 5000
+        self.assertFalse(bot.auction_due(e))  # nothing before the window
+        self.assertEqual(bot.wake_in(e), 0.03)
+        e.now_ms = r.ends_at_ms - 1500
+        self.assertTrue(bot.auction_due(e))
+        sid, amount = bot.decide_auction(e)
+        self.assertEqual((sid, amount), (r.store_id, 1500))  # a step, not the cap
+        self.assertFalse(bot.auction_due(e))  # one decision per state
+        e.now_ms = r.ends_at_ms - 350
+        self.assertTrue(bot.auction_due(e))  # a second look in the same round
+
 
 class GameTests(unittest.TestCase):
     def test_moe_plays_a_whole_simulated_game(self):

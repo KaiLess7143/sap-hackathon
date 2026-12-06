@@ -3,6 +3,7 @@ import json
 import random
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from bot.training.simulator.engine import Engine
 from bot.training.simulator.live_styles import LIVE_STYLES
@@ -49,10 +50,60 @@ class LiveStylesTest(unittest.TestCase):
         auction = type("Round", (), {"store_id": last})
         self.assertGreater(bot._cap(engine, auction, {first}, set())[0], 10_000)
 
-    def test_winner_snipes_in_a_live_game_even_with_no_snipe(self):
+    def _live_round(self, high=None):
+        """A live winner and the best store of the map on sale; set engine.now_ms to ends_at_ms - left."""
+        engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
+                        starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
         bot = STYLES["winner"](0)
         bot.configure_open_bidding(True, {3})
-        self.assertEqual((bot.cfg["timing"], bot.cfg["snipe_ms"], bot.avoid_teams), ("snipe", 700, {3}))
+        best = max((s.id for s in engine.map.stores if s.zone_ids), key=lambda s: bot._worth(engine, s))
+        bid = None if high is None else SimpleNamespace(team_id=high[0], amount=high[1])
+        auction = SimpleNamespace(id=1, store_id=best, ends_at_ms=100_000, high_bid=bid, status="OPEN")
+        engine.auction_rounds = {1: auction}
+        engine.phase = "AUCTION"
+        return engine, bot, auction
+
+    def _bid_at(self, engine, bot, left):
+        engine.now_ms = 100_000 - left
+        return bot.decide_auction(engine)[1]
+
+    def test_winner_raises_in_small_steps_not_to_the_cap(self):
+        engine, bot, _ = self._live_round(high=(5, 90_000))
+        self.assertEqual((bot.cfg["timing"], bot.avoid_teams), ("snipe", {3}))
+        self.assertIsNone(self._bid_at(engine, bot, 3000))  # too early
+        self.assertEqual(self._bid_at(engine, bot, 1500), 91_500)
+        self.assertIsNone(self._bid_at(engine, bot, 600))  # waiting for the last answer
+        self.assertEqual(self._bid_at(engine, bot, 350), 93_000)
+
+    def test_winner_stops_at_the_cap_and_when_it_leads(self):
+        engine, bot, auction = self._live_round(high=(5, 94_000))
+        self.assertEqual(self._bid_at(engine, bot, 350), 95_000)
+        auction.high_bid = SimpleNamespace(team_id=5, amount=95_000)
+        self.assertIsNone(self._bid_at(engine, bot, 300))
+        auction.high_bid = SimpleNamespace(team_id=0, amount=1500)
+        self.assertIsNone(self._bid_at(engine, bot, 300))
+
+    def test_winner_takes_a_second_store_nobody_wants(self):
+        engine, bot, auction = self._live_round()
+        mine = next(s.id for s in engine.map.stores
+                    if s.zone_ids and not set(s.zone_ids) & set(engine.map.stores[auction.store_id].zone_ids))
+        engine.teams[0].owned_stores = {mine}
+        engine.teams[0].balance = 5000
+        engine.store_owner[mine] = 0
+        self.assertEqual(self._bid_at(engine, bot, 1500), 1500)
+
+    def test_winner_looks_again_after_being_outbid(self):
+        engine, bot, auction = self._live_round(high=(5, 1000))
+        engine.now_ms = 100_000 - 5000
+        self.assertEqual(bot.wake_in(engine), 0.03)
+        self.assertFalse(bot.auction_due(engine))
+        engine.now_ms = 100_000 - 1400
+        self.assertTrue(bot.auction_due(engine))
+        self.assertFalse(bot.auction_due(engine))  # one decision per state
+        auction.high_bid = SimpleNamespace(team_id=5, amount=3000)
+        self.assertTrue(bot.auction_due(engine))  # outbid: look again
+        auction.status = "CLOSED"
+        self.assertEqual(bot.wake_in(engine), 0.2)
 
 
 if __name__ == "__main__":

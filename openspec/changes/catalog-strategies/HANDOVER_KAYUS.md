@@ -70,7 +70,7 @@ Apoi:
 Cheia o scrie Kayus (sau cine pornește) la promptul ascuns. **Înainte**, winner de pe laptopul lui Kayus trebuie
 oprit: aceeași cheie nu joacă de pe două mașini. Agentul lui Kayus nu are voie să intre pe svpc (blocat).
 
-## 2026-12-06 03:50: winner licitează în pași mici (necomis)
+## 2026-12-06 03:50: winner licitează în pași mici (comis)
 - Jocul 03:38: winner a dat 95.000 când liderul avea 90.000 și n-a luat al doilea magazin, deși 7 n-au avut
   nicio ofertă. **Cauza:** cu `--no-snipe`, `LiveV6Bot` întreba botul doar la deschiderea rundei și la o ofertă
   nouă. (Explicația anterioară cu „timere încetinite de macOS” a fost greșită.)
@@ -78,5 +78,5 @@ oprit: aceeași cheie nu joacă de pe două mașini. Agentul lui Kayus nu are vo
   cu aceleași plafoane. `LiveV6Bot` îi lasă lui `auction_due` / `wake_in` (`live_auction`). Diana neschimbată.
 - 36 de teste trec; verificat pe bucla `play_live` cu server simulat. **Neverificat pe serverul real.**
 - Risc: o ofertă în ultimele 0,3 s nu mai poate primi răspuns.
-- **Necomis:** `live_v6.py`, `live_styles.py` și testele lor conțin și munca altui agent (Diana, fereastra de
-  snipe în `LiveV6Bot`). Boții de pe laptop încarcă fișierele de pe disc la fiecare joc.
+- Același commit conține și botul Diana și fereastra de snipe din `LiveV6Bot` (alt agent; comis la cererea lui
+  Kayus). Diana nu e verificată pe serverul real.

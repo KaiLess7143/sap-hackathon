@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import math
 
-from bot.training.simulator.engine import Engine
+from bot.training.simulator.engine import AUCTION, Engine
 from bot.training.simulator.rival_styles import (STYLES, BargainHunterT500, CatalogBot, QueueJumperT500, RivalReader,
                                                  _best_price, _customers, _willing)
 
@@ -210,15 +210,87 @@ class Winner(Climber):
                elite_frac=0.95,   # and worth almost all the cash: a cheap second one is found later
                open_share=1.0,    # the one late bid on it is the whole cap
                second_open=0.5,   # same, in the last rounds (second store, or still without one)
-               live_snipe_ms=700)  # real snipers win with 0.2-0.6 s left; our send takes 0.05-0.2 s
+               live_window_ms=1500,  # live: start answering this long before the end
+               live_step=1500,       # raise over the leader, not the whole cap
+               live_last_ms=350,     # the last answer: real snipers win with 0.2-0.6 s left, we send in 0.05-0.15 s
+               live_last_step=3000)  # nobody can be answered after it, so a bigger step
+
+    live_auction = False  # set by the live client; the simulators keep the old behaviour
 
     def configure_open_bidding(self, no_snipe: bool, avoid_teams=()) -> None:
-        """Called by the live client only. Winner always bids at the end of the round: --no-snipe is
-        ignored. The live client looks every 0.2 s; the simulators step 1 s, hence the wider default."""
+        """Called by the live client only. Winner always bids at the end of the round, in small steps:
+        --no-snipe is ignored."""
         self.avoid_teams = set(avoid_teams)
-        self.cfg["snipe_ms"] = self.cfg["live_snipe_ms"]
+        if "live_snipe_ms" in self.cfg:  # subclasses with one late bid of their own (Diana)
+            self.cfg["snipe_ms"] = self.cfg["live_snipe_ms"]
+            return
+        self.live_auction = True
+        self.cfg["snipe_ms"] = self.cfg["live_window_ms"]
+        self._looked: set = set()  # (round, stage, high bid) already decided on
+
+    # LiveV6Bot hands these two to a bot with live_auction set: it has to be asked several times a round.
+
+    def wake_in(self, engine: Engine) -> float:
+        return 0.03 if self.live_auction and engine.phase == AUCTION and engine.open_rounds else 0.2
+
+    def auction_due(self, engine: Engine) -> bool:
+        last = engine._last_bid_attempt.get(self.team_id)  # noqa: SLF001
+        if last is not None and engine.now_ms - last < engine.rules.auction_bid_cooldown_ms:
+            return False
+        if not self.live_auction:
+            return True
+        due = False
+        for r in engine.open_rounds:
+            stage = self._stage(engine, r)
+            if stage is None or (r.high_bid and r.high_bid.team_id == self.team_id):
+                continue
+            key = (r.id, stage, r.high_bid.amount if r.high_bid else 0)
+            if key not in self._looked:  # once per state: the loop spins and logs every decision
+                self._looked.add(key)
+                due = True
+        return due
+
+    def _stage(self, engine: Engine, r) -> str | None:
+        """"step" or "last" when a bid may go out now. Between them nothing is sent, so that the
+        500 ms cooldown is over when the last answer is due."""
+        cfg, left = self.cfg, r.ends_at_ms - engine.now_ms
+        if left <= 0 or left > cfg["live_window_ms"]:
+            return None
+        if left <= cfg["live_last_ms"]:
+            return "last"
+        free_again = cfg["live_last_ms"] + engine.rules.auction_bid_cooldown_ms + 20
+        return "step" if left >= free_again else None
+
+    def _live_bid(self, engine: Engine) -> tuple[int, int | None]:
+        cfg, team = self.cfg, engine.teams[self.team_id]
+        rounds = engine.open_rounds
+        if not rounds:
+            return 0, None
+        owned = set(team.owned_stores)
+        last = engine._last_bid_attempt.get(self.team_id)  # noqa: SLF001
+        if len(owned) >= min(cfg["max_stores"], engine.max_stores_per_team) or (
+                last is not None and engine.now_ms - last < engine.rules.auction_bid_cooldown_ms):
+            return rounds[0].store_id, None
+        remaining = {s for z in engine.map.zones for s in z.store_ids} - {
+            r.store_id for r in engine.auction_rounds.values()}
+        for auction in rounds:
+            high, stage = auction.high_bid, self._stage(engine, auction)
+            if stage is None or (high and (high.team_id == self.team_id or high.team_id in self.avoid_teams)):
+                continue
+            current = high.amount if high else 0
+            cap, secure = self._cap(engine, auction, owned, remaining)
+            minimum = max(engine.rules.auction_min_bid, current + 1)
+            if cap < minimum:
+                continue
+            step = cfg["live_last_step" if stage == "last" else "live_step"]
+            # the last stores while we have none: all of it, without a store there is no rank
+            amount = cap if secure else max(minimum, min(cap, current + step))
+            return auction.store_id, int(amount)
+        return rounds[0].store_id, None
 
     def decide_auction(self, engine: Engine) -> tuple[int, int | None]:
+        if self.live_auction:
+            return self._live_bid(engine)
         sid, amount = super().decide_auction(engine)
         auction = engine.round_for_store(sid)
         if amount is None or auction is None:
@@ -315,9 +387,145 @@ class BargainHunterLive(Climber):
     CFG = dict(Climber.CFG, **_bids_like(BargainHunterT500))
 
 
+class Diana(Winner):
+    """Clone of the top Diana bots extracted from the 4 recorded practice games (games 12, 13, 17, 20):
+    snipe elite 2-zone stores up to ~88k (or grab one cheap 1-zone <= 9k and wait for an elite 2nd),
+    keep >= 12k cash for early stock, ramp price 0.437R -> 0.647R with stock-shielding and zero stockouts."""
+
+    CFG = dict(Winner.CFG,
+               anchor_top=0.20,
+               low_ratio=0.437,
+               high_ratio=0.647,
+               ramp_start=0.28,
+               ramp_end=0.96,
+               climb_rating=3.0,
+               bonus_rating=4.2,
+               rating_bonus=0.015,
+               supply=1.15,
+               cushion=0.45,
+               cheap_first_frac=0.09,
+               reserve_cash=12_000,
+               elite_frac=0.88,
+               good_frac=0.85,
+               second_open=0.5,
+               live_snipe_ms=650)
+
+    def _cap(self, engine: Engine, auction, owned: set[int], remaining: set[int]) -> tuple[int, bool]:
+        cfg, team = self.cfg, engine.teams[self.team_id]
+        sid, start = auction.store_id, engine.starting_balance
+        worth = self._worth(engine, sid)
+        values = sorted((self._worth(engine, s.id) for s in engine.map.stores if s.zone_ids), reverse=True)
+        good = values[int(cfg["anchor_top"] * (len(values) - 1))]
+        remaining = {s for s in remaining if engine.store_owner[s] == -1}
+        storeless = sum(not t.owned_stores for t in engine.teams.values())
+        last = len(remaining) <= 3
+
+        if not owned:
+            if last or len(remaining) < storeless:
+                return int(min(team.balance, 0.90 * start)), True
+            reserve = min(cfg["reserve_cash"], int(0.12 * start))
+            if worth >= good:
+                frac = cfg["elite_frac"] if worth >= 0.90 * values[0] else cfg["good_frac"]
+                return int(min(max(0, team.balance - reserve), frac * start)), False
+            better = sum(self._worth(engine, s) >= good for s in remaining)
+            if better == 0 or len(remaining) <= max(10, int(1.2 * storeless)):
+                frac = 0.75 * min(1.0, worth / good)
+                return int(min(max(0, team.balance - reserve), frac * start)), False
+            if worth >= 0.35 * values[0]:
+                # Cheap 1-zone backup while keeping ~91% cash for an elite 2-zone second store.
+                keep = int((1.0 - cfg["cheap_first_frac"]) * start)
+                return int(min(max(0, team.balance - keep), cfg["cheap_first_frac"] * start)), False
+            return 0, False
+
+        if len(remaining) < storeless:
+            return 0, False
+        zones = set(engine.map.stores[sid].zone_ids)
+        owned_zones = {z for s in owned for z in engine.map.stores[s].zone_ids}
+        overlap = bool(zones & owned_zones)
+        if overlap and not last:
+            return 0, False
+
+        first_good = max(self._worth(engine, s) for s in owned) >= good
+        if first_good:
+            if last:
+                frac = 0.35 * (0.5 if overlap else 1.0)
+            elif len(remaining) > 25:
+                frac = 0.05
+            elif worth >= good:
+                frac = 0.22
+            elif worth >= 0.6 * good:
+                frac = 0.12
+            else:
+                frac = 0.07
+        else:
+            if worth >= good:
+                frac = cfg["good_frac"]
+            elif last:
+                frac = 0.45 * (0.5 if overlap else 1.0)
+            else:
+                better_left = sum(
+                    self._worth(engine, s) >= good and not (set(engine.map.stores[s].zone_ids) & owned_zones)
+                    for s in remaining
+                )
+                if better_left == 0 or len(remaining) <= 10:
+                    frac = 0.50 * min(1.0, worth / good)
+                else:
+                    return 0, False
+
+        reserve = min(cfg["reserve_cash"], int(0.12 * start)) if not last else int(0.08 * start)
+        spare = max(0, team.balance - reserve)
+        if last:
+            spare = max(spare, int(0.5 * team.balance))
+        return int(min(frac * start, spare)), False
+
+    def decide_auction(self, engine: Engine) -> tuple[int, int | None]:
+        sid, amount = CatalogBot.decide_auction(self, engine)
+        auction = engine.round_for_store(sid)
+        if amount is None or auction is None:
+            return sid, amount
+        owned = set(engine.teams[self.team_id].owned_stores)
+        remaining = {s for z in engine.map.zones for s in z.store_ids} - {
+            r.store_id for r in engine.auction_rounds.values()}
+        rem_open = sum(engine.store_owner[s] == -1 for s in remaining)
+        if self._worth(engine, sid) >= self._good(engine):
+            share = 1.0
+        elif rem_open <= 3:
+            share = 1.0 if not owned else self.cfg["second_open"]
+        else:
+            return sid, amount
+        cap, _ = self._cap(engine, auction, owned, remaining)
+        return sid, max(amount, int(share * cap))
+
+    def _price(self, engine: Engine, sid: int, customers: list[int]) -> int:
+        cfg = self.cfg
+        cost = engine._min_supplier_price
+        R = engine._reservation_price
+        best = _best_price(engine, customers, cost, engine.map.stores[sid].shelf_capacity)
+        if not self._contested(engine, sid):
+            return best
+        rating = engine.store_rating[sid]
+        if rating < cfg["climb_rating"]:
+            ratio = cfg["low_ratio"]
+        else:
+            prog = engine.tick / max(1, engine.playing_ticks)
+            span = max(1e-6, cfg["ramp_end"] - cfg["ramp_start"])
+            ramp = max(0.0, min(1.0, (prog - cfg["ramp_start"]) / span))
+            ratio = cfg["low_ratio"] + (cfg["high_ratio"] - cfg["low_ratio"]) * ramp
+            if rating > cfg["bonus_rating"]:
+                ratio += cfg["rating_bonus"] * min(1.0, (rating - cfg["bonus_rating"]) / max(1e-6, 5.0 - cfg["bonus_rating"]))
+        return max(math.ceil(cost * 1.15), min(best, round(ratio * R)))
+
+    def _steady_supply(self, engine: Engine, sid: int, demand: int, price: int, reserved: list[int]) -> None:
+        if engine.store_rating[sid] < 2.5:
+            from .apex_bot import _customers_for_rating
+            demand = max(demand, _willing(engine, _customers_for_rating(engine, sid, rating_override=3.0), price))
+        super()._steady_supply(engine, sid, demand, price, reserved)
+
+
 LIVE_STYLES = {
     "climber": Climber,
     "winner": Winner,
+    "diana": Diana,
     "rival_reader_live": RivalReaderLive,
     "queue_jumper_live": QueueJumperLive,
     "bargain_hunter_live": BargainHunterLive,
