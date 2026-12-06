@@ -1,0 +1,12 @@
+LIVE 07:15:15 start bot=rule:counter team=Q Jumper server=https://sap-hackathon-2026.durlea.com game=practice fixed dir=runs/live/20261206T051515Z-counter-Q_Jumper
+LIVE 07:15:17 parameters revision=main-baseline overrides={}
+LIVE 07:15:19 rtt ms: median=69.0 p99=153.7 -> snipe delta=174 ms
+LIVE 07:15:19 model load 0 ms; agent=Counter
+LIVE 07:15:19 open bidding no_snipe=True avoid=[9, 10, 11]
+LIVE 07:15:19 team=Q Jumper phase=LOBBY teams={'Q Jumper': 0, 'Byte M3 Pro': 1, 'Byte M3 Pro 2': 2, 'Byte M3 Pro 3': 3, 'Distilled Diana 1': 4, 'Distilled Erikobot 2': 5, 'Distilled Stefan 1': 6, 'Durlea-1': 7, 'Durlea-2': 8, 'Echipa 13': 9, 'Echipa 14': 10, 'Rival Leader': 11, 'g3': 12, 'g4': 13, 'g4a': 14, 'g5': 15, 'αζ': 16, 'λ': 17}
+LIVE 07:28:28 auction tick=0 action={'store': 22, 'amount': None, 'round': 881, 'sent': False} sent=0 4 ms
+LIVE 07:28:29 auction tick=0 action={'store': 22, 'amount': None, 'round': 881, 'sent': False} sent=0 1 ms
+LIVE 07:28:38 auction tick=0 action={'store': 7, 'amount': None, 'round': 882, 'sent': False} sent=0 1 ms
+LIVE 07:28:38 auction tick=0 action={'store': 7, 'amount': None, 'round': 882, 'sent': False} sent=0 0 ms
+LIVE 07:28:39 auction tick=0 action={'store': 7, 'amount': None, 'round': 882, 'sent': False} sent=0 1 ms
+LIVE 07:28:44 done outcome=finished decisions=5 errors=0 summary=runs/live/20261206T051515Z-counter-Q_Jumper/summary.md
