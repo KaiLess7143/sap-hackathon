@@ -1,0 +1,154 @@
+{
+ "Andrei": {
+  "final_score": 1967968,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 88029,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Bot 1": {
+  "final_score": 1229364,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 4374,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Bot 2": {
+  "final_score": 1401414,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 35750,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Bot 3": {
+  "final_score": 773512,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 70000,
+  "qualified": 1,
+  "stores_won": 1
+ },
+ "Bot 4": {
+  "final_score": 967758,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 65000,
+  "qualified": 1,
+  "stores_won": 1
+ },
+ "Bot 5": {
+  "final_score": 1006007,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 76000,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Bot 6": {
+  "final_score": 72262,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 55000,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Bot 7": {
+  "final_score": 19463,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 38457,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Bot 8": {
+  "final_score": 960007,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 45173,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Byte M3 Pro": {
+  "final_score": 1024010,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 6826,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Byte M3 Pro 2": {
+  "final_score": 1001544,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 69737,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Diana 1": {
+  "final_score": 2532588,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 88039,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Diana 2": {
+  "final_score": 2322022,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 6617,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Diana 3": {
+  "final_score": 1942699,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 91358,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Echipa 14": {
+  "final_score": 1097828,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 59450,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Erikobot-1": {
+  "final_score": 827359,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 77000,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Erikobot-2": {
+  "final_score": 1358551,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 54066,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Stefan 1": {
+  "final_score": 1529364,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 77827,
+  "qualified": 1,
+  "stores_won": 1
+ },
+ "Stefan 2": {
+  "final_score": 1395370,
+  "first_store_bid": 0,
+  "games": 1,
+  "max_bid": 81067,
+  "qualified": 1,
+  "stores_won": 1
+ }
+}

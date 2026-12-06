@@ -1,0 +1,5 @@
+bot       |      clones     |      game17     |    other_maps   |    top_heavy    |    calibrated   |       bots      |      game13     |       rich      |       poor      | trained | unseen
+learner   | 2.95M r  1.1 | 2.94M r  1.4 | 2.13M r  3.7 | 2.40M r  1.2 | 2.32M r  1.5 | 2.40M r  1.5 | 3.43M r  1.1 | 2.52M r  1.3 | 2.47M r  1.2 |   1.949 |  2.386
+apex      | 2.15M r  3.3 | 2.19M r  3.4 | 1.82M r  3.7 | 1.82M r  3.0 | 1.66M r  4.7 | 1.78M r  4.6 | 2.23M r  2.3 | 1.83M r  3.3 | 1.74M r  4.7 |   1.500 |  1.651
+winner    | 1.78M r  6.7 | 1.93M r  5.2 | 1.50M r  6.1 | 1.63M r  5.0 | 1.72M r  3.8 | 1.61M r  6.9 | 1.84M r  4.3 | 1.90M r  2.8 | 1.75M r  4.3 |   1.313 |  1.550
+climber   | 1.45M r 10.6 | 1.52M r 10.4 | 1.30M r  8.0 | 1.33M r  9.8 | 1.28M r 10.0 | 1.22M r 12.8 | 1.18M r 11.5 | 1.20M r  9.1 | 1.39M r  9.1 |   1.065 |  1.083

@@ -500,27 +500,25 @@ class BargainHunterLive(Climber):
 
 
 class Diana(Winner):
-    """Clone of the top Diana bots extracted from the 4 recorded practice games (games 12, 13, 17, 20):
-    snipe elite 2-zone stores up to ~88k (or grab one cheap 1-zone <= 9k and wait for an elite 2nd),
-    keep >= 12k cash for early stock, ramp price 0.437R -> 0.647R with stock-shielding and zero stockouts."""
+    """Diana-inspired strategy distilled from games 12, 13, 17, 20:
+    snipes elite 2-zone stores up to ~88k (or takes one cheap <= 9k 1-zone backup and saves ~91k
+    for an elite 2nd), preserves >= 12k early working cash, and pairs ApexBot's adaptive
+    zone-average pricing + carry-exact multi-store supply with Diana's aggressive rating-climb floor."""
 
     CFG = dict(Winner.CFG,
                anchor_top=0.20,
-               low_ratio=0.437,
-               high_ratio=0.647,
-               ramp_start=0.28,
-               ramp_end=0.96,
-               climb_rating=3.0,
-               bonus_rating=4.2,
-               rating_bonus=0.015,
-               supply=1.15,
-               cushion=0.45,
                cheap_first_frac=0.09,
                reserve_cash=12_000,
                elite_frac=0.88,
                good_frac=0.85,
                second_open=0.5,
+               apex_buffer=1.12,
                live_snipe_ms=650)
+
+    def __init__(self, team_id: int, **over):
+        super().__init__(team_id, **over)
+        from .apex_bot import ApexBot
+        self._apex = ApexBot(team_id, buffer=self.cfg["apex_buffer"])
 
     def _cap(self, engine: Engine, auction, owned: set[int], remaining: set[int]) -> tuple[int, bool]:
         cfg, team = self.cfg, engine.teams[self.team_id]
@@ -593,7 +591,7 @@ class Diana(Winner):
     def decide_auction(self, engine: Engine) -> tuple[int, int | None]:
         sid, amount = CatalogBot.decide_auction(self, engine)
         auction = engine.round_for_store(sid)
-        if amount is None or auction is None:
+        if amount is None or auction is None or self.cfg["timing"] != "snipe":
             return sid, amount
         owned = set(engine.teams[self.team_id].owned_stores)
         remaining = {s for z in engine.map.zones for s in z.store_ids} - {
@@ -608,35 +606,82 @@ class Diana(Winner):
         cap, _ = self._cap(engine, auction, owned, remaining)
         return sid, max(amount, int(share * cap))
 
-    def _price(self, engine: Engine, sid: int, customers: list[int]) -> int:
-        cfg = self.cfg
-        cost = engine._min_supplier_price
-        R = engine._reservation_price
-        best = _best_price(engine, customers, cost, engine.map.stores[sid].shelf_capacity)
-        if not self._contested(engine, sid):
-            return best
-        rating = engine.store_rating[sid]
-        if rating < cfg["climb_rating"]:
-            ratio = cfg["low_ratio"]
-        else:
-            prog = engine.tick / max(1, engine.playing_ticks)
-            span = max(1e-6, cfg["ramp_end"] - cfg["ramp_start"])
-            ramp = max(0.0, min(1.0, (prog - cfg["ramp_start"]) / span))
-            ratio = cfg["low_ratio"] + (cfg["high_ratio"] - cfg["low_ratio"]) * ramp
-            if rating > cfg["bonus_rating"]:
-                ratio += cfg["rating_bonus"] * min(1.0, (rating - cfg["bonus_rating"]) / max(1e-6, 5.0 - cfg["bonus_rating"]))
-        return max(math.ceil(cost * 1.15), min(best, round(ratio * R)))
+    def act_playing(self, engine: Engine) -> None:
+        from .apex_bot import _customers_for_rating, _willing as apex_willing
+        team, apex = engine.teams[self.team_id], self._apex
+        if not team.owned_stores:
+            return
+        t, T, R = engine.tick, engine.playing_ticks, engine._reservation_price
+        for c in list(team.contracts.values()):
+            if c.status == "QUEUED" and t > c.submitted_tick + 1:
+                if engine.cancel_contract(self.team_id, c.id) is not None:
+                    apex._bad_suppliers[c.supplier_id] = t + 5
+            elif (c.status == "ACTIVE" and c.duration_ticks >= 10 and c.end_tick - 1 == t
+                  and c.end_tick <= T - 1):
+                engine.cancel_contract(self.team_id, c.id)
+        live = [c for c in team.contracts.values() if c.status in ("QUEUED", "ACTIVE")]
+        reserved = [0] * len(engine.map.suppliers)
+        for c in live:
+            if c.status == "QUEUED":
+                reserved[c.supplier_id] += c.quantity_per_tick
 
-    def _steady_supply(self, engine: Engine, sid: int, demand: int, price: int, reserved: list[int]) -> None:
-        if engine.store_rating[sid] < 2.5:
-            from .apex_bot import _customers_for_rating
-            demand = max(demand, _willing(engine, _customers_for_rating(engine, sid, rating_override=3.0), price))
-        super()._steady_supply(engine, sid, demand, price, reserved)
+        tiers = sorted({s.price_per_unit for s in engine.map.suppliers})
+        est_unit = float(apex._offered_price(engine, min(engine.map.suppliers, key=lambda s: s.price_per_unit),
+                                             reserved, tiers))
+        targets = []
+        for sid in sorted(team.owned_stores):
+            customers = _customers_for_rating(engine, sid)
+            rating = engine.store_rating[sid]
+            arriving = sum(c.quantity_per_tick for c in live
+                           if c.store_id == sid and c.status == "ACTIVE" and c.start_tick is not None
+                           and c.start_tick < t + 1 <= c.end_tick)
+            available = engine.store_stock[sid] + arriving
+            price, base_target = apex._choose_price(engine, sid, customers, est_unit, available)
+            # Diana rating-climb boost: when rating is still below 3.6 in a contested zone, allow matching
+            # low-pricing rivals down to 0.44R so rating climbs without sacrificing late-game margin.
+            if (rating < 3.6 and T - t > 120 and not apex._is_monopoly(engine, sid)
+                    and apex._zone_avg_est.get(sid, R) < 0.54 * R):
+                low_floor = max(math.ceil(engine._min_supplier_price * 1.15), round(0.44 * R))
+                alt = max(low_floor, int(math.floor(apex._zone_avg_est[sid] - 1)))
+                if alt < base_target:
+                    base_target = alt
+                    if available <= 0:
+                        price = math.ceil(R)
+                    elif available < 0.75 * apex_willing(engine, customers, base_target):
+                        p = base_target
+                        while p < math.ceil(R) and apex_willing(engine, customers, p) > available:
+                            p += 1
+                        price = p
+                    else:
+                        price = base_target
+            if price != engine.store_price[sid]:
+                engine.set_price(self.team_id, sid, int(price))
+            apex._prev_rating[sid], apex._prev_price[sid] = rating, int(price)
+            apex._prev_shielded[sid] = price >= R
+            supplied = customers if rating >= 2.3 else _customers_for_rating(engine, sid, rating_override=3.0)
+            targets.append((sid, base_target, supplied))
+        apex._decide_supply(engine, targets, live, reserved)
+
+
+class WinnerLean(Winner):
+    """Winner with Sniper's money rules (game of 03:43 UTC: winner paid 92.5k for a crowded store and kept 4k,
+    its shelves ran empty and it ended 13th; Sniper paid at most 72k + 54k, kept 10k and ended 3rd).
+    First store at most first_max of the starting cash; always keep `keep` unless it is the last chance."""
+    CFG = dict(Winner.CFG, first_max=0.72, keep=10_000)
+
+    def _cap(self, engine: Engine, auction, owned: set[int], remaining: set[int]) -> tuple[int, bool]:
+        cap, secure = super()._cap(engine, auction, owned, remaining)
+        balance, start = engine.teams[self.team_id].balance, engine.starting_balance
+        if not owned:
+            cap = min(cap, int(self.cfg["first_max"] * start))
+        keep = 5_000 if secure else self.cfg["keep"]
+        return max(0, min(cap, balance - keep)), secure
 
 
 LIVE_STYLES = {
     "climber": Climber,
     "winner": Winner,
+    "winner_lean": WinnerLean,
     "diana": Diana,
     "rival_reader_live": RivalReaderLive,
     "queue_jumper_live": QueueJumperLive,

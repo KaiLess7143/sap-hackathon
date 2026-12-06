@@ -1,0 +1,12 @@
+02:30:17 engine init attempt 1
+Traceback (most recent call last):
+  File "/Users/vic/Documents/hackathon sap/sap-hackathon/bot/training/play_live.py", line 204, in run
+    engine = LiveEngine(client, args.playing_ticks, args.max_contract_fraction,
+                        log=lambda m: logs.say(m))
+  File "/Users/vic/Documents/hackathon sap/sap-hackathon/bot/training/live.py", line 111, in __init__
+    "stores": [client.get(f"/stores/{s['id']}") for s in state["stores"]]}
+               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vic/Documents/hackathon sap/sap-hackathon/bot/training/live.py", line 73, in get
+    raise RuntimeError(f"GET {path} -> {status}: {body}")
+RuntimeError: GET /stores/189 -> 404: {'error': 'Store not found in the selected game map: 189'}
+

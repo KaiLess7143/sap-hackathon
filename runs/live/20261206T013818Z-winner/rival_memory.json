@@ -1,0 +1,146 @@
+{
+ "Distilled Diana 1": {
+  "final_score": 1179564,
+  "first_store_bid": 77126,
+  "games": 1,
+  "max_bid": 77126,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Distilled Diana 2": {
+  "final_score": 1779554,
+  "first_store_bid": 79695,
+  "games": 1,
+  "max_bid": 79695,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Distilled Diana 3": {
+  "final_score": 1529560,
+  "first_store_bid": 73749,
+  "games": 1,
+  "max_bid": 73749,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Distilled Stefan 1": {
+  "final_score": 1462730,
+  "first_store_bid": 90000,
+  "games": 1,
+  "max_bid": 90000,
+  "qualified": 1,
+  "stores_won": 1
+ },
+ "Distilled Stefan 2": {
+  "final_score": 2471397,
+  "first_store_bid": 90000,
+  "games": 1,
+  "max_bid": 90000,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Distilled Stefan 3": {
+  "final_score": 1857836,
+  "first_store_bid": 90000,
+  "games": 1,
+  "max_bid": 90000,
+  "qualified": 1,
+  "stores_won": 1
+ },
+ "Echipa 14": {
+  "final_score": 1599519,
+  "first_store_bid": 8480,
+  "games": 1,
+  "max_bid": 76520,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Erikobot-1": {
+  "final_score": 2051883,
+  "first_store_bid": 92000,
+  "games": 1,
+  "max_bid": 92000,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Erikobot-2": {
+  "final_score": 1148225,
+  "first_store_bid": 2,
+  "games": 1,
+  "max_bid": 2,
+  "qualified": 1,
+  "stores_won": 1
+ },
+ "Sniper": {
+  "final_score": 1641446,
+  "first_store_bid": 12000,
+  "games": 1,
+  "max_bid": 67620,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "Wildcard2": {
+  "final_score": 1183490,
+  "first_store_bid": 35773,
+  "games": 1,
+  "max_bid": 54227,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "\u03b1Z": {
+  "final_score": 1770423,
+  "first_store_bid": 34693,
+  "games": 1,
+  "max_bid": 87225,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "\u03b3": {
+  "final_score": 793584,
+  "first_store_bid": 50000,
+  "games": 1,
+  "max_bid": 50000,
+  "qualified": 1,
+  "stores_won": 1
+ },
+ "\u03ba": {
+  "final_score": 2780060,
+  "first_store_bid": 81824,
+  "games": 1,
+  "max_bid": 82256,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "\u03bb": {
+  "final_score": 1607919,
+  "first_store_bid": 4153,
+  "games": 1,
+  "max_bid": 17674,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "\u03be": {
+  "final_score": 1611606,
+  "first_store_bid": 59925,
+  "games": 1,
+  "max_bid": 59925,
+  "qualified": 1,
+  "stores_won": 2
+ },
+ "\u03c0": {
+  "final_score": 1009416,
+  "first_store_bid": 50000,
+  "games": 1,
+  "max_bid": 50000,
+  "qualified": 1,
+  "stores_won": 1
+ },
+ "\u03c6": {
+  "final_score": 931477,
+  "first_store_bid": 76000,
+  "games": 1,
+  "max_bid": 76000,
+  "qualified": 1,
+  "stores_won": 1
+ }
+}
