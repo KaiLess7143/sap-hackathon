@@ -190,9 +190,10 @@ class GameWatch:
         elif self.seen_playing and (phase in ("LOBBY", AUCTION) or auction_open) and phase != FINISHED:
             return f"phase {phase} after PLAYING"
         if tick is not None:
-            if tick < self.max_tick:
+            # A reconnect can replay a slightly older tick; only a big drop means a new game.
+            if tick < self.max_tick - 20:
                 return f"tick went backwards {self.max_tick} -> {tick}"
-            self.max_tick = tick
+            self.max_tick = max(self.max_tick, tick)
         return None
 
 

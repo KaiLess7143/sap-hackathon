@@ -255,7 +255,8 @@ class GameWatchTests(unittest.TestCase):
     def test_new_game_detection(self):
         w = play_live.GameWatch({"gameName": "g1", "mapId": 13})
         self.assertIsNone(w.check("AUCTION", 0))
-        self.assertIsNone(w.check("PLAYING", 5))
+        self.assertIsNone(w.check("PLAYING", 465))
+        self.assertIsNone(w.check("PLAYING", 464))  # reconnect replays an older tick: not a new game
         self.assertIn("tick", w.check("PLAYING", 2))
         self.assertIn("identity", play_live.GameWatch({"gameName": "g1", "mapId": 13}).check(
             "AUCTION", 0, {"gameName": "g2", "mapId": 13}))
