@@ -849,3 +849,4 @@ try:
     from bot.training.simulator import counter_bot  # noqa: E402,F401  (adds counter, playbot_* to STYLES)
 except ImportError:  # live_styles was imported first and is not finished: it loads counter_bot at its end
     pass
+from bot.training.simulator import learner_bot  # noqa: E402,F401  (adds "learner" to STYLES)

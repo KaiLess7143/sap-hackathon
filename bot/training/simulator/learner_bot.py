@@ -288,3 +288,24 @@ class LearnerBot(CatalogBot):
         else:
             for sid, target, supplied in targets:
                 self._cover_supply(engine, sid, _willing(engine, supplied, target), target, reserved)
+
+
+class LearnerLive(LearnerBot):
+    """The trained learner (real-field/clones/results/learner.json) for the live server, on climber's key.
+    Price: ApexBot's rule, the one already proven on the real server (the learned price trees were checked
+    against a game they had seen). Auction: the learned caps and the learned open bidding; a late snipe with
+    these caps took no store at all in the simulator (10 of 10 games), open bidding took one every game.
+    Run with --avoid-teams "Echipa 13,Sniper" so it never outbids our own bots."""
+
+    FILE = (__import__("pathlib").Path(__file__).parents[3]
+            / "openspec/changes/catalog-strategies/real-field/clones/results/learner.json")
+
+    def __init__(self, team_id: int, **over):
+        import json
+        genes = json.loads(self.FILE.read_text())["genes"]
+        super().__init__(team_id, genes={**genes, "price_mode": "apex", "bid_mode": "open"}, **over)
+
+
+from bot.training.simulator.rival_styles import STYLES  # noqa: E402
+
+STYLES["learner"] = LearnerLive
