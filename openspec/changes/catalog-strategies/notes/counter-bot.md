@@ -62,3 +62,6 @@ Apex wins the 8-team field (stores are plentiful there); counter wins everywhere
 | anchor_top 0.12 | +0.18 +-0.46 | -8k |
 | timing=open | +0.08 +-0.44 | +16k |
 | snipe_ms 2100 | 0.00 +-0.46 | +30k |
+| c15 | anchor_top 0.3 (re-test) | +0.46 +-0.35 | -124k (c14 gain was noise; default 0.2006 kept) |
+| c15 | anchor_top 0.4 / 0.5 | +1.80 / +2.46 | -475k / -615k |
+| c15 | anchor_top 0.4 + anchor_frac 0.6 | +1.58 +-0.37 | -433k |
