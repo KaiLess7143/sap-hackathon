@@ -353,6 +353,8 @@ def run(args, client_cls=LoggingClient) -> int:
                     counts["errors"] += 1
                     logs.error(f"event {event}", exc)
             engine.now_ms = now_ms()
+            if getattr(engine, "map_mismatch", False) and not restart:
+                restart.append("stores not on the loaded map (map changed)")
             why = watch.check(engine.phase, engine.tick) if not restart else restart[0]
             if why:
                 logs.say(f"NEW GAME detected ({why}): exiting for a fresh process")

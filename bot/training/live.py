@@ -173,6 +173,7 @@ class LiveEngine(Engine):
                     self.store_price[sid] = int(p["price"])
         if unknown_stores and self.phase != FINISHED:
             self.log(f"warning: sync_state skipped unknown storeIds={unknown_stores}")
+            self.map_mismatch = True
         if self.phase in (AUCTION, PLAYING):
             self.teams[self.team_id].balance = int(self.client.get("/teams/me")["balance"])
 
@@ -195,6 +196,8 @@ class LiveEngine(Engine):
             if sid is None and ev.get("storeId") is None and ev.get("storeName") is not None:
                 sid = self.store_by_name.get(ev["storeName"])
             if sid is None:
+                # A round for a store the loaded map lacks: the game started on another map.
+                self.map_mismatch = True
                 return False
             r = self.auction_rounds[rid] = AuctionRound(rid, sid, int(ev["endsAtEpochMs"]))
         leader = ev.get("currentLeader")
