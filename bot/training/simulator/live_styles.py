@@ -223,7 +223,8 @@ class Winner(Climber):
                 return int(min(team.balance, 0.9 * start)), True
             better = sum(self._worth(engine, s) >= good for s in remaining)
             if worth >= good:
-                frac = cfg["anchor_frac"] * min(1.15, worth / (1.15 * good))
+                # never more than 93% of the cash: the rest pays for the first stock
+                frac = min(0.93, cfg["anchor_frac"] * min(1.15, worth / (1.15 * good)))
             elif better == 0 or len(remaining) <= max(10, 1.2 * storeless):
                 frac = cfg["anchor_frac"] * min(1.0, worth / good)
             else:
