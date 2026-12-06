@@ -225,10 +225,12 @@ def run(args, client_cls=LoggingClient) -> int:
         bot.rival_memory = memory
         bot.rival_names = {i: n for n, i in engine.team_index.items()}
         no_snipe, avoid_names = getattr(args, "no_snipe", False), getattr(args, "avoid_teams", "")
-        if no_snipe or avoid_names:
-            avoid = {engine.team_index[n.strip()] for n in avoid_names.split(",") if n.strip() in engine.team_index} - {engine.team_id}
-            configure_open_bidding(bot, no_snipe, avoid)
-            logs.say(f"open bidding no_snipe={no_snipe} avoid={sorted(avoid)}")
+        avoid = {engine.team_index[n.strip()] for n in avoid_names.split(",") if n.strip() in engine.team_index} - {engine.team_id}
+        # Always configure custom rule bots. Winner/Diana use this hook to
+        # activate their live auction windows even when no optional CLI flags
+        # were supplied. For ordinary bots, no_snipe=False is a no-op.
+        configure_open_bidding(bot, no_snipe, avoid)
+        logs.say(f"open bidding no_snipe={no_snipe} avoid={sorted(avoid)}")
         engine.ensure_shield_prices()
         logs.say(f"team={engine.me} phase={engine.phase} teams={engine.team_index}")
 
