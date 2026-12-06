@@ -70,11 +70,13 @@ Apoi:
 Cheia o scrie Kayus (sau cine pornește) la promptul ascuns. **Înainte**, winner de pe laptopul lui Kayus trebuie
 oprit: aceeași cheie nu joacă de pe două mașini. Agentul lui Kayus nu are voie să intre pe svpc (blocat).
 
-## 2026-12-06 03:45: problemă în jocul live (runs/live/20261206T013818Z-*)
-- winner a luat Outpost 425 (cel mai bun, valoare 339/339) cu 95.000; liderul avea 90.000. Nu e eroare:
-  `open_share=1.0` oferă tot plafonul. Posibilă schimbare, neaprobată: lider + pas mic, limitat la plafon.
-- Bucla botului se oprește până la 10 s (winner, climber și apex la fel: câte 21 de pauze >2 s), deși
-  așteaptă 0,2 s. Se trezește doar la evenimente, deci snipe-ul de 0,7 s ratează runde (404, 416).
-  Cauza probabilă, neverificată: macOS încetinește timerele proceselor din fundal (App Nap). Pe un
-  server Linux sau cu fereastra în față ar trebui să dispară. Reparație posibilă în `live_styles.py`
-  (`wake_in` = 0 în licitație + `auction_due`), neaprobată.
+## 2026-12-06 03:50: winner licitează în pași mici (necomis)
+- Jocul 03:38: winner a dat 95.000 când liderul avea 90.000 și n-a luat al doilea magazin, deși 7 n-au avut
+  nicio ofertă. **Cauza:** cu `--no-snipe`, `LiveV6Bot` întreba botul doar la deschiderea rundei și la o ofertă
+  nouă. (Explicația anterioară cu „timere încetinite de macOS” a fost greșită.)
+- Acum: winner oferă lider+1.500 de la 1,5 s (răspunde dacă e depășit până la 0,87 s) și lider+3.000 la 0,35 s,
+  cu aceleași plafoane. `LiveV6Bot` îi lasă lui `auction_due` / `wake_in` (`live_auction`). Diana neschimbată.
+- 36 de teste trec; verificat pe bucla `play_live` cu server simulat. **Neverificat pe serverul real.**
+- Risc: o ofertă în ultimele 0,3 s nu mai poate primi răspuns.
+- **Necomis:** `live_v6.py`, `live_styles.py` și testele lor conțin și munca altui agent (Diana, fereastra de
+  snipe în `LiveV6Bot`). Boții de pe laptop încarcă fișierele de pe disc la fiecare joc.

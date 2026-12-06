@@ -274,3 +274,8 @@ Changed in `live_styles.Winner`:
 Checked: 4 tests; 20 simulated games on the real maps (200 ms steps), 2 stores every time. There 95k
 did slightly worse than 89k (1.53M rank 6.5 against 1.57M rank 5.9); 95k is the team's choice.
 **Not checked on the real server:** that bids sent at 0.7 s arrive in time. Watch the next game.
+
+## 2026-12-06 03:50 (agentul lui Kayus): am atins fișiere cu modificări necomise ale altui agent
+`live_v6.py`: `auction_due` și `wake_in` deleagă botului care are `live_auction=True` (doar winner).
+`test_live_v6.py`: testul de snipe unic pentru winner descrie acum cele două ferestre (pași mici).
+`live_styles.py`: Diana păstrează un singur snipe la `live_snipe_ms`. Cine comite fișierele: să știe că sunt amestecate.
