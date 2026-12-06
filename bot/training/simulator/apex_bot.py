@@ -702,7 +702,7 @@ class ApexBot(StrongBot):
         # 1. Empty-store / critical-shortage shield (avoid frequent R spikes that crater rating).
         if available <= 0:
             chosen = r_ceil if engine.tick <= 3 else base_target
-        elif available < 0.50 * _willing(engine, customers, p_opt) and curr_rating >= 3.2:
+        elif available < _willing(engine, customers, base_target):
             p = base_target
             while p < r_ceil and _willing(engine, customers, p) > available:
                 p += 1

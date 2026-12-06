@@ -319,7 +319,10 @@ class ApexBotUnitTests(unittest.TestCase):
         engine.store_stock[2] = 200
         bot = ApexBot(0)
         bot.act_playing(engine)
-        demand = _willing(engine, _customers_for_rating(engine, 2), engine.store_price[2])
+        # supply is sized on demand at the base target; the live price is now raised on shortage
+        cust = _customers_for_rating(engine, 2)
+        base = bot._choose_price(engine, 2, cust, float(engine._min_supplier_price), 10**6)[1]
+        demand = _willing(engine, cust, base)
         signed = [c for c in engine.teams[0].contracts.values() if c.store_id == 2]
         self.assertTrue(signed)
         self.assertLessEqual(sum(c.quantity_per_tick for c in signed), math.ceil(demand * 1.06))
