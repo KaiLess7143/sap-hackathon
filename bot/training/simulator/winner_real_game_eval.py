@@ -7,6 +7,8 @@ Run through the Colab GPU runner (the simulation itself is CPU-bound):
 The field definitions, clone profiles, and replay engine come from
 ``real-field/clones/learn.py``. This is a counterfactual simulation against
 real-game-derived profiles, not an exact replay of the server's original bids.
+The field runner invokes Winner's 700ms snipe in 250ms virtual steps; it cannot
+validate real network latency or guarantee the server receives the bid in time.
 """
 from __future__ import annotations
 
@@ -73,9 +75,12 @@ def _game(job: tuple[str, str, int]) -> dict[str, Any]:
         def tracked_step():
             nonlocal empty_ticks, store_ticks
             if engine.phase == "PLAYING":
+                result = original_step()
+                # Count the actual post-delivery, post-sale end-of-tick shelf state.
                 owned = engine.teams[candidate_team].owned_stores
                 store_ticks += len(owned)
                 empty_ticks += sum(engine.store_stock[sid] == 0 for sid in owned)
+                return result
             return original_step()
 
         engine.step_tick = tracked_step
@@ -107,8 +112,14 @@ def _game(job: tuple[str, str, int]) -> dict[str, Any]:
         paid = int(winner[1]) if winner else 0
         spent += paid
         value = bot._worth(engine, sid)
+        round_ = next((auction for auction in engine.auction_rounds.values()
+                       if auction.store_id == sid and auction.winner and auction.winner[0] == candidate_team), None)
+        winning_bid = next((bid for bid in reversed(round_.bids)
+                            if bid.team_id == candidate_team and bid.amount == paid), None) if round_ else None
+        bid_left_ms = round_.ends_at_ms - winning_bid.timestamp_ms if winning_bid else None
         purchases.append({"store_id": sid, "value": value,
-                          "value_rank": 1 + store_values.index(value), "paid": paid})
+                          "value_rank": 1 + sum(other > value for other in store_values), "paid": paid,
+                          "winning_bid_ms_before_end": bid_left_ms})
     mean_field_worth = statistics.mean(engine.net_worth(tid) for tid in engine.teams)
     store_ticks = holder.get("store_ticks", 0)
     return {
@@ -151,7 +162,12 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "mean_store_value_rank": _mean(store_ranks),
         "mean_auction_spend": _mean([r["auction_spend"] for r in rows]),
         "mean_revenue": _mean([r["revenue"] for r in rows]),
-        "empty_shelf_tick_share": _mean(empty_shares),
+        "empty_end_tick_stock_share": _mean(empty_shares),
+        "median_winning_bid_ms_before_end": statistics.median(
+            [store["winning_bid_ms_before_end"] for row in rows for store in row["stores"]
+             if store["winning_bid_ms_before_end"] is not None]
+        ) if any(store["winning_bid_ms_before_end"] is not None
+                 for row in rows for store in row["stores"]) else None,
     }
 
 
@@ -196,7 +212,8 @@ def run(games: int = 20, workers: int = 2, first_seed: int = 980_000,
         "limits": [
             "game 12/13/17 profiles are real-game-derived opponent policies; they do not replay exact original actions",
             "simulator fields are for paired policy comparisons and did not predict an unseen game reliably",
-            "the open-bid simulation does not verify the live 700ms snipe timing",
+            "the 700ms snipe is approximated on a 250ms virtual clock; real network arrival timing remains unverified",
+            "empty end-of-tick stock is reported, not a reconstruction of every shelf's within-tick stockout time",
         ],
         "rows": rows,
     }

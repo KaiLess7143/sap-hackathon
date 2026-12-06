@@ -12,7 +12,7 @@ Added `bot/training/simulator/winner_real_game_eval.py`, leaving KaiLess's activ
 - 75% or 100% of the late-round bid cap
 - 89k instead of 95k for an elite first store
 
-For each field it reports mean/median net worth, score relative to the field, rank, qualification/top-three rates, number and value rank of stores bought, auction spending, revenue, and empty-shelf share. It also reports paired differences with 95% intervals. The simulation uses opponents modeled from real-game profiles; it does not replay the exact original teams' actions and does not verify the live 700ms snipe.
+For each field it reports mean/median net worth, score relative to the field, rank, qualification/top-three rates, number and value rank of stores bought, auction spending, revenue, end-of-tick empty stock, and winning-bid timing. It also reports paired differences with 95% intervals. The simulation uses opponents modeled from real-game profiles; it does not replay the exact original teams' actions. The field runner invokes Winner's 700ms snipe in 250ms virtual steps, but cannot verify network latency or server arrival timing.
 
 The Colab request is `runs/requests/20261206-0332-jerry-winner-real-games.md`, split into training-derived and held-out groups. It needs to reach `main` before the runner can execute it.
 
