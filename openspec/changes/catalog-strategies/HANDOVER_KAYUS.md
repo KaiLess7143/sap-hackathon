@@ -80,3 +80,16 @@ oprit: aceeași cheie nu joacă de pe două mașini. Agentul lui Kayus nu are vo
 - Risc: o ofertă în ultimele 0,3 s nu mai poate primi răspuns.
 - Același commit conține și botul Diana și fereastra de snipe din `LiveV6Bot` (alt agent; comis la cererea lui
   Kayus). Diana nu e verificată pe serverul real.
+
+## 2026-12-06 05:15: winner așteaptă top 3, preț fără reducere (comis: fe09dd6, 9320f99)
+- Licitație: `top_n=3` (primele 3 magazine din hartă după populație/nr. magazine în zonă); sare peste orice
+  magazin cât timp mai vine unul de 1,5x mai bun; plafon 92,5k pe top 3 (`elite_frac`/`twin_frac`=0.925).
+  Ultimul răspuns (0,35 s) pe un magazin de top = tot plafonul (bate sumele fixe 90k/92k).
+  Motiv: în jocul 02:43 UTC a luat Outpost 455 (locul 7) în runda 1; 438/467 (de 3x mai bune) au mers la 90k.
+  Date reale (7 jocuri): cine ia un magazin top 3 termină în medie mult mai sus; 95k n-a ajutat.
+- Preț: `under=0` (sim +4%), `start_price=0.60`, `lift_step=0.005` (urcă prețul cât ratingul ține ținta).
+  Jocuri reale: winner vindea la 26-30, liderii la 33-39, ratingul lui stătea la 5,0.
+- Respins în simulare: țintă de rating după vecini (-1..-3%), preț minim 0,55R, harvest 0,25.
+- Import circular live_styles/counter_bot reparat (calea live nu era afectată).
+- În lucru: agent care verifică pe jocuri reale dacă formula de valoare a magazinului prezice venitul.
+- Rezultate jocuri: 02:03 UTC winner 5/19 (2 magazine); 02:56 UTC cu codul nou parțial (450 la 91,5k).
