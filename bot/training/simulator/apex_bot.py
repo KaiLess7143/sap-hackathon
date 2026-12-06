@@ -74,6 +74,10 @@ def _best_price(engine: Engine, customers: list[int], unit_cost: float, cap: int
     )
 
 
+_V2 = True  # live-auction v2: bigger first-store cap on top 2-zone stores, firmer last-stage bids
+_CAPF = 0.70  # sim: 0.5/0.6/0.7 -> calibrated rank 3.75/3.67/3.33 (baseline 2.42)
+
+
 class ApexBot(StrongBot):
     """Competition bot with live timed sniping, kappa-ramp pricing, and zero-QUEUED supply."""
 
@@ -281,11 +285,17 @@ class ApexBot(StrongBot):
                 cap = min(int(first_max * start_bal * h_scale), int(v * 260 * h_scale), budget)
                 return _apply_dnq_floors(cap), dnq_danger, last_chance, True
 
+            late = progress >= 2 / 3 or rem_good_2z == 0
+            if _V2 and is_2z and sid in getattr(self, "_top2z", ()):
+                cap = min(budget, int(_CAPF * start_bal * h_scale), int(v * 330 * h_scale))
+                return _apply_dnq_floors(cap), dnq_danger, last_chance, True
             if v >= good_v or (is_2z and v >= 0.82 * median_2z_v):
                 # Skip-for-far-better: save Slot 1 for elite/multizone (6z/7z) anchors when safe.
                 if rem_total > storeless + 4 and any(
                     store_vals[rem_sid] >= 1.45 * v for rem_sid in unclosed_sids if rem_sid != sid
                 ):
+                    if _V2 and not late:
+                        return 0, dnq_danger, last_chance, False
                     has_mega_ahead = any(
                         store_vals[rem_sid] >= 1.60 * v for rem_sid in unclosed_sids if rem_sid != sid
                     )
@@ -314,7 +324,7 @@ class ApexBot(StrongBot):
                 return max(0, cap), dnq_danger, last_chance, False
             # Cheap Slot 1 backup: win an uncontested decent store for <= 8% cash, saving ~92k+ for Slot 2.
             backup_thresh = min(0.38 * max_v, 0.65 * good_v)
-            if v >= backup_thresh and rem_2z < storeless:
+            if v >= backup_thresh and rem_2z < storeless and (late or not _V2):
                 return min(budget, int(0.08 * start_bal * h_scale)), dnq_danger, last_chance, False
             if rem_2z >= 2:
                 return 0, dnq_danger, last_chance, False
@@ -391,6 +401,12 @@ class ApexBot(StrongBot):
         else:
             cap = min(budget, int(0.45 * start_bal * h_scale), int(mv * 240 * h_scale))
             is_prio = is_2z and v >= good_v and cap > 8_000
+            if _V2 and not is_2z and progress < 0.8:
+                zid = next(iter(zones))
+                strong = sum(1 for o in engine.map.zones[zid].store_ids if engine.store_owner[o] not in (-1, self.team_id))
+                if strong >= 3:
+                    cap = min(cap, int(0.06 * start_bal * h_scale))
+                    is_prio = False
 
         # g5 micro-bargain stealer: steal uncontested non-overlapping stores for <= $800 even if budget == 0.
         if balance >= 5_000:
@@ -483,6 +499,9 @@ class ApexBot(StrongBot):
         else:
             snipe_ms = int(self.cfg["snipe_ms"])
 
+        if _V2:
+            two_z = sorted((s.id for s in eligible if len(s.zone_ids) >= 2), key=lambda i: -store_vals[i])
+            self._top2z = set(two_z[:5])
         best = None
         for auction in rounds:
             time_left_ms = auction.ends_at_ms - engine.now_ms
@@ -550,6 +569,8 @@ class ApexBot(StrongBot):
             elif stage == "last":
                 if last_chance or rem_total <= 2:
                     bid = cap
+                elif _V2 and (is_priority or is_top3_anchor):
+                    bid = min(cap, max(min_bid, int(current_bid * 1.3), current_bid + 5000, self._rival_threat(engine) + 1))
                 elif is_top3_anchor:
                     bid = min(cap, max(min_bid, current_bid + 2500, self._rival_threat(engine) + 1))
                 else:

@@ -492,13 +492,13 @@ class ApexBotUnitTests(unittest.TestCase):
         bot.configure_open_bidding(no_snipe=False, avoid_teams=())
         eng.now_ms = eng.open_rounds[0].ends_at_ms - 1200  # "step" probes cheap backup
         _, backup_step = bot.decide_auction(eng)
-        self.assertEqual(backup_step, 1)
+        self.assertIsNone(backup_step)  # v2: no cheap backup early (first two thirds of rounds)
 
         # Simulator snipe mode also steps gently on cheap backup (<= 8_000), vs sealed-bid cap on good 2z
         bot_sim = ApexBot(0)
         eng.now_ms = eng.open_rounds[0].ends_at_ms - 500
         _, sim_backup = bot_sim.decide_auction(eng)
-        self.assertEqual(sim_backup, 50)
+        self.assertIsNone(sim_backup)  # v2: no early cheap backup
 
         # If Slot 1 won cheap backup (store 6 in zone 6), Slot 2 bids full anchor cap on non-overlapping good 2z
         eng.teams[0].owned_stores.add(6)
@@ -643,7 +643,8 @@ class ApexBotUnitTests(unittest.TestCase):
         self.assertEqual(ApexBot._live_stage(eng, r4), "last")
         _, last_4_bid = bot.decide_auction(eng)
         # Step-over-sniper on #4+: max(10001, 10000+2500, int(10000*1.08)+300) = 12_500 (not full cap!)
-        self.assertEqual(last_4_bid, 12_500)
+        # v2: store 3 is a top-5 2z store -> last-stage bid = max(1.3x, +5000, rival_threat+1), capped
+        self.assertEqual(last_4_bid, 57_155)
 
         # 2) Live mode on top3 anchor: silent in "step", bids _rival_threat + 1 in "last"
         eng.step_auction_round({})  # advances to store 0 (top3, rem_total=7 > 2)
