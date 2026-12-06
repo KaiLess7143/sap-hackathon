@@ -138,7 +138,7 @@ def _game(job: tuple[str, str, int]) -> dict[str, Any]:
         "store_value_rank_mean": statistics.mean(p["value_rank"] for p in purchases) if purchases else None,
         "auction_spend": spent,
         "revenue": engine.teams[candidate_team].total_revenue,
-        "empty_shelf_tick_share": holder.get("empty_ticks", 0) / store_ticks if store_ticks else None,
+        "empty_end_tick_stock_share": holder.get("empty_ticks", 0) / store_ticks if store_ticks else None,
     }
 
 
@@ -148,7 +148,8 @@ def _mean(values: list[float]) -> float | None:
 
 def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
     store_ranks = [r["store_value_rank_mean"] for r in rows if r["store_value_rank_mean"] is not None]
-    empty_shares = [r["empty_shelf_tick_share"] for r in rows if r["empty_shelf_tick_share"] is not None]
+    empty_shares = [r["empty_end_tick_stock_share"] for r in rows
+                    if r["empty_end_tick_stock_share"] is not None]
     worth = [r["net_worth"] for r in rows]
     return {
         "games": len(rows),
