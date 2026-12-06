@@ -66,7 +66,9 @@ class LiveSnapshot:
         for root in self.follow_dirs:
             if root.is_dir():
                 candidates.extend(path for path in root.iterdir() if path.is_dir() and (path / 'events.jsonl').is_file())
-        latest = max(candidates, key=lambda path: path.stat().st_mtime if path.exists() else -1)
+        # Worktree checkout rewrites directory mtimes for historical logs;
+        # the UTC timestamp in the run name is the reliable game order.
+        latest = max(candidates, key=lambda path: path.name)
         if latest == self.directory:
             return
         self.directory = latest
