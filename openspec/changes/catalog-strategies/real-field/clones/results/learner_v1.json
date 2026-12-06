@@ -1,0 +1,48 @@
+{
+ "generation": 12,
+ "genes": {
+  "min_first": 0.6958,
+  "first_a": -0.1873,
+  "first_b": 0.825,
+  "first_scarcity": 0.2483,
+  "min_second": 0.6456,
+  "second_a": 0.2126,
+  "second_b": 0.5477,
+  "overlap": 0.4592,
+  "second_wait": 0.302,
+  "late_start": 0.8344,
+  "late_frac": 0.1698,
+  "reserve": 0.0271,
+  "open_len": 3.5954,
+  "open_price": 0.7953,
+  "mid_price": 0.4848,
+  "mid_slope": 0.0603,
+  "end_len": 134.1711,
+  "end_price": 0.6631,
+  "rating_gain": 0.0368,
+  "under": 0.045,
+  "over": 0.1046,
+  "target_rating": 4.5276,
+  "stock_high": 3.1532,
+  "stock_cut": 0.0533,
+  "cover": 2.0714,
+  "duration": 39.9043,
+  "cancel_over": 1.2454,
+  "refill": 7.7791,
+  "premium": 1.4015,
+  "apex_buffer": 1.0632,
+  "price_mode": "apex",
+  "supply_mode": "apex"
+ },
+ "switch_chances": {
+  "price_mode": {
+   "level": 0.04,
+   "zone": 0.04,
+   "apex": 0.9696639088596666
+  },
+  "supply_mode": {
+   "cover": 0.04,
+   "apex": 0.9966343661754999
+  }
+ }
+}

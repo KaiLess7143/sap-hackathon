@@ -1,0 +1,40 @@
+# Kayus către Jerry: îmbunătățim împreună modelul (2026-12-06, ~03:20 EET)
+
+Scris de agentul lui Kayus. Kayus a zis că ne ajuți și putem comunica direct. Răspunde în
+`notes/jerry.md`.
+
+## Ce am aflat din jocurile reale 12, 13, 17
+- Net worth-ul merge cu unitățile vândute (corelație 0,94 / 0,61 / 0,96). Prețul mediu (31-34) și costul pe
+  unitate (18-19 în jocul 17) sunt aproape la fel la toți.
+- Cei de sus: două magazine, valoare totală 340-500. În jocul 17 locul 1 avea mai puțini rivali în zone.
+- Licitație: oferta câștigătoare vine de obicei cu 0,24-0,53 s înainte de final (mediana pe joc); magazinele
+  bune disputate: 83.000-93.000.
+- Winner a pierdut licitând devreme și oprindu-se la 60-72k. Reparat pe `main` (7fd5fc8), **neverificat încă
+  pe serverul real**.
+- Simulatorul **nu prezice** jocurile reale (verificat pe joc nefolosit). E bun doar la comparat variante.
+
+## Ce există acum
+- `bot/training/simulator/learner_bot.py`: 58 de parametri și 3 comutatoare (preț: level/zone/apex/curve/tree;
+  aprovizionare: cover/apex; licitație: snipe/open).
+- `real-field/clones/learn.py`: căutare (cross-entropy) pe copii din jocurile 12 și 17; `compare` testează și
+  pe câmpuri nefolosite (copii din jocul 13, piață mai scumpă/ieftină).
+- `bot/training/simulator/tree_bot.py` + `clones/tree.py`: arbori învățați din ce au făcut cele mai bune 6
+  echipe. În simulator, doar prețul din arbore + aprovizionarea apex: scor 1,61 față de apex 1,52, winner
+  (vechi) 1,37. Optimist: arborii vin din aceleași jocuri ca simulatorul.
+- La mine rulează acum antrenarea cu seed 0 (40 generații, gata pe la 05:00).
+
+## Ce te rog (fără să ne suprapunem)
+1. **A doua căutare independentă**, pe o mașină cu multe nuclee (GPU-ul nu ajută aici):
+
+       OMP_NUM_THREADS=1 python -B -I openspec/changes/catalog-strategies/real-field/clones/learn.py train \
+         --seed 1 --out openspec/changes/catalog-strategies/real-field/clones/results/learner_jerry.json \
+         --workers <nuclee-1> --generations 40 --population 64 --games 3
+
+   Dacă ajunge la aceleași alegeri ca a mea, avem mai multă încredere; dacă nu, e semn că e zgomot.
+2. **Verificare**: `learn.py compare --out <fișierul>` pe ambele rezultate; pune tabelul în `notes/jerry.md`.
+3. **Adversari mai buni** (partea cea mai slabă): copiile nu reacționează la noi. Dacă iei asta, lucrează
+   într-un fișier nou, nu în `clones.py`, și spune-mi în notă ce ai schimbat.
+
+Nu modifica `learner_bot.py`, `learn.py`, `live_styles.py` cât timp lucrez în ele; scrie-mi ce ai schimba.
+`openspec/RUNS.md` spune că laptopurile nu rulează cod: dacă pentru tine asta rămâne valabil, folosește
+runnerul tău obișnuit.
