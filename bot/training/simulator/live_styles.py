@@ -204,7 +204,41 @@ class Winner(Climber):
                anchor_top=0.2006,
                anchor_frac=0.7374,
                second_frac=0.3535,
-               late_rounds=33)
+               late_rounds=33,
+               good_frac=0.89,    # most paid for a good first store
+               elite_share=0.9,   # a store this close to the best one of the map is a winner for sure
+               elite_frac=0.95,   # and worth almost all the cash: a cheap second one is found later
+               open_share=1.0,    # the one late bid on it is the whole cap
+               second_open=0.5,   # same, in the last rounds (second store, or still without one)
+               live_snipe_ms=700)  # real snipers win with 0.2-0.6 s left; our send takes 0.05-0.2 s
+
+    def configure_open_bidding(self, no_snipe: bool, avoid_teams=()) -> None:
+        """Called by the live client only. Winner always bids at the end of the round: --no-snipe is
+        ignored. The live client looks every 0.2 s; the simulators step 1 s, hence the wider default."""
+        self.avoid_teams = set(avoid_teams)
+        self.cfg["snipe_ms"] = self.cfg["live_snipe_ms"]
+
+    def decide_auction(self, engine: Engine) -> tuple[int, int | None]:
+        sid, amount = super().decide_auction(engine)
+        auction = engine.round_for_store(sid)
+        if amount is None or auction is None:
+            return sid, amount
+        # one late bid has to count: a small step over the high bid loses to the other late bidders
+        owned = set(engine.teams[self.team_id].owned_stores)
+        remaining = {s for z in engine.map.zones for s in z.store_ids} - {
+            r.store_id for r in engine.auction_rounds.values()}
+        if not owned and self._worth(engine, sid) >= self._good(engine):
+            share = self.cfg["open_share"]
+        elif sum(engine.store_owner[s] == -1 for s in remaining) <= 3:
+            share = self.cfg["second_open"]
+        else:
+            return sid, amount
+        cap, _ = self._cap(engine, auction, owned, remaining)
+        return sid, max(amount, int(share * cap))
+
+    def _good(self, engine: Engine) -> float:
+        values = sorted((self._worth(engine, s.id) for s in engine.map.stores if s.zone_ids), reverse=True)
+        return values[int(self.cfg["anchor_top"] * (len(values) - 1))]
 
     @staticmethod
     def _worth(engine: Engine, sid: int) -> float:
@@ -226,18 +260,25 @@ class Winner(Climber):
             better = sum(self._worth(engine, s) >= good for s in remaining)
             if worth >= good:
                 # never more than 93% of the cash: the rest pays for the first stock
-                frac = min(0.93, cfg["anchor_frac"] * min(1.15, worth / (1.15 * good)))
+                frac = cfg["good_frac"]  # real games: good stores went for 74k-92k of 100k
+                if worth >= cfg["elite_share"] * values[0]:
+                    frac = cfg["elite_frac"]
             elif better == 0 or len(remaining) <= max(10, 1.2 * storeless):
                 frac = cfg["anchor_frac"] * min(1.0, worth / good)
             else:
                 frac = 0.0  # no cheap weak first store: it fills a slot the good ones need
             return int(min(team.balance, frac * start)), False
-        if len(remaining) <= sum(not t.owned_stores for t in engine.teams.values()):
+        # `remaining` does not hold the store on sale: with nobody storeless, the last one is open to us
+        if len(remaining) < sum(not t.owned_stores for t in engine.teams.values()):
             return 0, False  # leave the last stores to teams that have none
+        last = len(remaining) <= 3  # last chance for a second store: take any
         zones = set(engine.map.stores[sid].zone_ids)
-        if any(zones & set(engine.map.stores[s].zone_ids) for s in owned):
+        overlap = any(zones & set(engine.map.stores[s].zone_ids) for s in owned)
+        if overlap and not last:
             return 0, False  # two of ours in one zone split the same customers
-        if len(remaining) > cfg["late_rounds"]:
+        if last:
+            frac = cfg["second_frac"] * (0.5 if overlap else 1.0)
+        elif len(remaining) > cfg["late_rounds"]:
             frac = 0.03
         elif worth >= good:
             frac = cfg["second_frac"]
@@ -245,7 +286,9 @@ class Winner(Climber):
             frac = 0.6 * cfg["second_frac"]
         else:
             frac = 0.4 * cfg["second_frac"]
-        return int(min(frac * start, max(0, team.balance - cfg["reserve_frac"] * start))), False
+        # after an expensive first store the reserve would leave nothing: still offer half of what is left
+        spare = max(team.balance - cfg["reserve_frac"] * start, 0.5 * team.balance)
+        return int(min(frac * start, spare)), False
 
 
 class RivalReaderLive(Climber):

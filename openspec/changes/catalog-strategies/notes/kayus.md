@@ -256,3 +256,21 @@ Treat any setting tuned on these fields as unproven until it is tried in a real 
 2. Joining in the middle of the auction, winner counted already sold stores as still to come. Fixed in
    live_styles.Winner._cap; after the restart it bought a store of value 292 for 83,627.
 Also apex took a weak second store (2,400) with about 49k left, as winner did before 5f65f47.
+
+## 2026-12-06 ~03:30 — winner: bid late and higher
+
+From the real game that started 03:00: winner (run with `--no-snipe`) bid early and stopped at 60k-72k;
+the good stores went for 70k-92k. In games 12, 13 and 17 the winning bid usually came 0.24-0.53 s
+(median) before the end of the round.
+
+Changed in `live_styles.Winner`:
+- snipes 0.7 s before the end in a live game, one bid of the full cap; winner ignores `--no-snipe`;
+- good first store 89k; 95k for a store within 90% of the map's best;
+- bids for a second store on the last rounds too (before, it never bid on the very last store);
+- after an expensive first store it still offers half of the cash left.
+
+`real-field/wait_game.py`: the bot starts only when the auction opens, so a map replaced in the lobby is seen.
+
+Checked: 4 tests; 20 simulated games on the real maps (200 ms steps), 2 stores every time. There 95k
+did slightly worse than 89k (1.53M rank 6.5 against 1.57M rank 5.9); 95k is the team's choice.
+**Not checked on the real server:** that bids sent at 0.7 s arrive in time. Watch the next game.

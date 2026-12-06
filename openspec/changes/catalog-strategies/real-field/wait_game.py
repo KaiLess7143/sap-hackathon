@@ -1,5 +1,8 @@
-"""Sit in the lobby until the server has a game that is not over.
+"""Sit in the lobby until the auction starts (or a game is already being played).
 
+The bot reads the map once, when it starts. Organisers can replace the map while the game is in LOBBY,
+and a bot started there then ignores every new store and never bids. So the bot is started only once the
+auction is open: the map is final, and the server resends the open round to every new connection.
 Holds the event stream open while waiting: that is what makes the team show as connected on the
 server's page. The key comes from SPICERUSH_API_KEY and is never printed."""
 import os
@@ -28,21 +31,26 @@ while True:
     if status == 401:
         sys.exit(f"the server refused the key ({status}); run the command again and retype it")
     phase = body.get("phase") if status == 200 else f"no game state ({status})"
-    if status == 200 and phase not in ("FINISHED", "CANCELLED"):
+    if phase in ("AUCTION", "PLAYING"):
         print(f"{time.strftime('%H:%M:%S')} game is in {phase}: joining", flush=True)
         break
     if reader is None:
         reader = threading.Thread(target=client.stream, args=(events, stop), daemon=True)
         reader.start()
-    while not events.empty():
-        name, _ = events.get()
+    if phase != shown:
+        print(f"{time.strftime('%H:%M:%S')} {phase}: waiting for the auction (Ctrl-C to stop)", flush=True)
+        shown = phase
+    next_check = time.time() + 2
+    while time.time() < next_check:  # an opening auction round ends the wait at once
+        try:
+            name, data = events.get(timeout=max(0.05, next_check - time.time()))
+        except queue.Empty:
+            break
         if name == "_connected" and not connected:
             connected = True
             print(f"{time.strftime('%H:%M:%S')} connected to the lobby stream", flush=True)
         elif name == "_disconnected":
             connected = False
-    if phase != shown:
-        print(f"{time.strftime('%H:%M:%S')} {phase}: waiting for the next game (Ctrl-C to stop)", flush=True)
-        shown = phase
-    time.sleep(2)
+        elif name == "auction" and (data or {}).get("status") == "OPEN":
+            break
 stop.set()
