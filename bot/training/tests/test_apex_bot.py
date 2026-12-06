@@ -677,6 +677,25 @@ class ApexBotUnitTests(unittest.TestCase):
         self.assertEqual(fine_step_bid, 11_500)
 
 
+class StockMultTests(unittest.TestCase):
+    def test_stockouts_raise_and_surplus_lowers_multiplier(self):
+        from types import SimpleNamespace
+        bot = ApexBot(1)
+        eng = SimpleNamespace(store_stock={0: 0})
+        bot._prev_avail[0] = 50
+        bot._last_demand[0] = 40
+        for _ in range(10):
+            bot._update_stock_mult(eng, 0)
+        hi = bot._stock_mult[0]
+        self.assertGreater(hi, 1.0)
+        self.assertLessEqual(hi, bot.cfg["stock_mult_max"] + 1e-9)
+        eng.store_stock[0] = 200
+        for _ in range(10):
+            bot._update_stock_mult(eng, 0)
+        self.assertLess(bot._stock_mult[0], hi)
+        self.assertGreaterEqual(bot._stock_mult[0], 1.0)
+
+
 class ApexBotIntegrationTests(unittest.TestCase):
     def _run_checked_game(self, game_map: GameMap, playing_ticks: int, seed: int) -> tuple[Engine, int]:
         rng = random.Random(seed)

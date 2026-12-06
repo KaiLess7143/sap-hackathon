@@ -79,6 +79,9 @@ class ApexBot(StrongBot):
 
     CFG = dict(
         buffer=1.07,
+        # Sim sweeps: cap 2.0/x1.15 cost ~3 ranks; 1.25/x1.05 halves stockouts at rank parity.
+        stock_mult_max=1.25,
+        stock_mult_up=1.05,
         timing="snipe",
         snipe_ms=1200,
         max_stores=2,
@@ -111,6 +114,10 @@ class ApexBot(StrongBot):
         self._looked: set[tuple[int, str, int]] = set()
         self._last_seen_now_ms: int | None = None
         self._est_step_ms: int = 1000
+        self._stock_mult: dict[int, float] = {}
+        self._last_demand: dict[int, int] = {}
+        self._prev_avail: dict[int, int] = {}
+        self._surplus_run: dict[int, int] = {}
 
     def prepare(self, engine: Engine, client=None) -> None:
         """Enable 2-stage live timed sniping when invoked by the live client."""
@@ -742,6 +749,26 @@ class ApexBot(StrongBot):
         cap_tier = next_tier if next_tier == supplier.price_per_unit + 1 else next_tier - 1
         return min(supplier.price_per_unit + premium, cap_tier)
 
+    def _update_stock_mult(self, engine: Engine, sid: int) -> None:
+        """Self-correct the stock buffer: grow on observed shortages, decay on sustained surplus."""
+        stock = engine.store_stock[sid]
+        if sid not in self._prev_avail:
+            return
+        m = self._stock_mult.get(sid, 1.0)
+        last_d = self._last_demand.get(sid, 0)
+        shortage = stock <= 0 or (last_d > 0 and stock < 0.25 * last_d)
+
+        if shortage:
+            m = min(float(self.cfg["stock_mult_max"]), m * float(self.cfg["stock_mult_up"]))
+            self._surplus_run[sid] = 0
+        elif last_d > 0 and stock > 1.5 * last_d:
+            self._surplus_run[sid] = self._surplus_run.get(sid, 0) + 1
+            if self._surplus_run[sid] >= 3:
+                m = max(1.0, m * 0.95)
+        else:
+            self._surplus_run[sid] = 0
+        self._stock_mult[sid] = m
+
     def _last_delivery(self, contract, ticks: int) -> int:
         if self.cfg["cycle"] and contract.duration_ticks >= 10 and contract.end_tick <= ticks - 1:
             return contract.end_tick - 1
@@ -780,7 +807,9 @@ class ApexBot(StrongBot):
             if demand <= 0:
                 continue
             shelf = engine.map.stores[sid].shelf_capacity
-            target_stock = min(int(0.80 * shelf), math.ceil(demand * float(self.cfg["buffer"])))
+            self._last_demand[sid] = demand
+            mult = self._stock_mult.get(sid, 1.0)
+            target_stock = min(int(0.80 * shelf), math.ceil(demand * float(self.cfg["buffer"]) * mult))
 
             scheduled: dict[int, int] = {}
             for c in live:
@@ -950,6 +979,7 @@ class ApexBot(StrongBot):
         for sid in sorted(team.owned_stores):
             customers = _customers_for_rating(engine, sid)
             curr_rating = engine.store_rating[sid]
+            self._update_stock_mult(engine, sid)
             eff_rating = min(3.0, curr_rating * 1.25) if curr_rating < 2.0 else curr_rating
             customers_supply = customers if eff_rating == curr_rating else _customers_for_rating(
                 engine, sid, rating_override=eff_rating
@@ -980,6 +1010,7 @@ class ApexBot(StrongBot):
             if chosen != engine.store_price[sid]:
                 engine.set_price(self.team_id, sid, int(chosen))
 
+            self._prev_avail[sid] = int(available)
             self._prev_rating[sid] = curr_rating
             self._prev_price[sid] = int(chosen)
             self._prev_shielded[sid] = chosen >= R
