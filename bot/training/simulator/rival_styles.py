@@ -842,3 +842,6 @@ STYLES = {
 
 # Bots built from the practice-server logs; they add themselves to STYLES.
 from bot.training.simulator import live_styles  # noqa: E402,F401
+from bot.training.simulator.apex_bot import ApexBot  # noqa: E402
+
+STYLES["apex"] = ApexBot

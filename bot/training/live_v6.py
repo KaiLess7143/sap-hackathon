@@ -14,13 +14,14 @@ Specs for `build_bot`: `moe:<ckpt>`, `expert:<ckpt>`, `rule:<style>`; fallback i
 """
 from __future__ import annotations
 
+import inspect
 import statistics
 import time
 from typing import Callable, Optional
 
 from . import interface
 from .interface import BID_PASS, InterfaceCapacityError
-from .simulator.rival_styles import STYLES
+from .simulator.rival_styles import STYLES, CatalogBot
 
 MIN_DELTA_MS = 40
 MARGIN_MS = 100  # extra gap between the last regular bid's cooldown and the snipe
@@ -49,6 +50,55 @@ def measure_rtt(client, n: int = 20, path: str = "/game/state") -> list[float]:
 
 def snipe_delta_ms(rtts: list[float]) -> float:
     return max(float(MIN_DELTA_MS), percentile(rtts, 0.99) + 20.0)
+
+
+def call_prepare(agent, engine, client=None) -> None:
+    """Invoke agent.prepare with (engine, client), (engine), or () based on its signature."""
+    if not hasattr(agent, "prepare"):
+        return
+    try:
+        params = list(inspect.signature(agent.prepare).parameters.values())
+    except (TypeError, ValueError):
+        agent.prepare(engine, client)
+        return
+    has_varargs = any(p.kind in (inspect.Parameter.VAR_POSITIONAL, inspect.Parameter.VAR_KEYWORD) for p in params)
+    if has_varargs or len(params) >= 2:
+        agent.prepare(engine, client)
+    elif len(params) == 1:
+        agent.prepare(engine)
+    else:
+        agent.prepare()
+
+
+def configure_open_bidding(agent, no_snipe: bool = False, avoid_teams=()) -> None:
+    """Configure open-bidding and team avoidance without mutating custom non-CatalogBot attrs."""
+    avoid = set(avoid_teams)
+    if hasattr(agent, "set_open_bidding"):
+        try:
+            params = list(inspect.signature(agent.set_open_bidding).parameters.values())
+        except (TypeError, ValueError):
+            params = [None, None]
+        has_varargs = any(p.kind == inspect.Parameter.VAR_POSITIONAL for p in params)
+        if has_varargs or len(params) >= 2:
+            agent.set_open_bidding(no_snipe, avoid)
+        elif len(params) == 1:
+            agent.set_open_bidding(no_snipe)
+        elif no_snipe:
+            agent.set_open_bidding()
+        if hasattr(agent, "set_avoid_teams"):
+            agent.set_avoid_teams(avoid)
+        elif hasattr(agent, "avoid_teams") and not (has_varargs or len(params) >= 2):
+            agent.avoid_teams = avoid
+        return
+    if hasattr(agent, "configure_open_bidding"):
+        agent.configure_open_bidding(no_snipe, avoid)
+        return
+    if hasattr(agent, "set_avoid_teams"):
+        agent.set_avoid_teams(avoid)
+    elif hasattr(agent, "avoid_teams"):
+        agent.avoid_teams = avoid
+    if no_snipe and isinstance(agent, CatalogBot):
+        agent.cfg.update(timing="open", open_boost=False, jump_when_securing=False)
 
 
 # ----------------------------------------------------------------------- model
@@ -179,20 +229,18 @@ class LiveV6Bot:
     def set_open_bidding(self, no_snipe: bool = False, avoid_teams=()) -> None:
         """no_snipe: bid as soon as a round opens and answer every outbid, never above the bot's own cap."""
         self.no_snipe = no_snipe
+        avoid = set(avoid_teams)
         for a in (self.primary, self.fallback):
-            if hasattr(a, "configure_open_bidding"):
-                a.configure_open_bidding(no_snipe, avoid_teams)
-            elif hasattr(a, "avoid_teams"):
-                a.avoid_teams = set(avoid_teams)
-            if no_snipe and hasattr(a, "cfg") and not hasattr(a, "configure_open_bidding"):
-                a.cfg.update(timing="open", open_boost=False, jump_when_securing=False)
+            configure_open_bidding(a, no_snipe, avoid)
 
     # --------------------------------------------------------------- start-up
 
     def prepare(self, engine, client=None) -> None:
         """Capacity check, live supply sizing and RTT calibration; call once before the first auction round."""
         for a in (self.primary, self.fallback):  # game 1: 3% buffer left ~85% of demand supplied, rating fell
-            if hasattr(a, "cfg"):
+            if hasattr(a, "prepare"):
+                call_prepare(a, engine, client)
+            elif isinstance(a, CatalogBot) and "buffer" in a.cfg:
                 a.cfg["buffer"] = max(a.cfg["buffer"], LIVE_SUPPLY_BUFFER)
         try:
             if isinstance(self.primary, V6Agent):  # rule bots do not use the fixed-size tensors

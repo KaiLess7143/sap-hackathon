@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict
 import json
+import math
 import os
 import queue
 import subprocess
@@ -136,51 +137,86 @@ class LiveEngine(Engine):
 
     # ------------------------------------------------------------ server -> mirror
 
+    @staticmethod
+    def _lookup_id(index: dict[int, int], raw_id) -> int | None:
+        if raw_id is None:
+            return None
+        if raw_id in index:
+            return index[raw_id]
+        try:
+            return index.get(int(raw_id))
+        except (TypeError, ValueError):
+            return None
+
     def sync_state(self, state=None) -> None:
         state = state or self.client.get("/game/state")
         self.phase, self.tick = state["phase"], int(state["tick"])
         self.now_ms = now_ms()
         for team in self.teams.values():
             team.owned_stores = set()
-        for s in state["stores"]:
-            sid = self.store_index[s["id"]]
+        unknown_stores = []
+        for s in state.get("stores") or []:
+            raw_id = s.get("id")
+            sid = self._lookup_id(self.store_index, raw_id)
+            if sid is None:
+                unknown_stores.append(raw_id)
+                continue
             self.store_rating[sid] = float(s["rating"])
-            owner = self.team_index.get(s["owner"]) if s["owner"] else None
+            raw_owner = s.get("owner")
+            owner = self.team_index.get(raw_owner) if raw_owner else None
             self.store_owner[sid] = -1 if owner is None else owner
             if owner is not None:
                 self.teams[owner].owned_stores.add(sid)
             for p in s.get("pricing") or []:
                 if p["productCategory"] == "PRODUCE":
                     self.store_price[sid] = int(p["price"])
+        if unknown_stores and self.phase != FINISHED:
+            self.log(f"warning: sync_state skipped unknown storeIds={unknown_stores}")
         if self.phase in (AUCTION, PLAYING):
             self.teams[self.team_id].balance = int(self.client.get("/teams/me")["balance"])
 
     def sync_suppliers(self) -> None:
-        for s in self.client.get("/suppliers"):
-            self.supplier_used_capacity[self.supplier_index[s["id"]]] = int(s["usedCapacity"])
+        for s in self.client.get("/suppliers") or []:
+            sup_id = self._lookup_id(self.supplier_index, s.get("id"))
+            if sup_id is None:
+                continue
+            self.supplier_used_capacity[sup_id] = int(s["usedCapacity"])
 
     def on_auction(self, ev: dict) -> bool:
         """Returns True when a round closed (ownership changed)."""
+        if not ev:
+            return False
         self.now_ms = now_ms()
         rid = int(ev["roundId"])
         r = self.auction_rounds.get(rid)
         if r is None:
-            r = self.auction_rounds[rid] = AuctionRound(rid, self.store_by_name[ev["storeName"]],
-                                                       int(ev["endsAtEpochMs"]))
+            sid = self._lookup_id(self.store_index, ev.get("storeId"))
+            if sid is None and ev.get("storeId") is None and ev.get("storeName") is not None:
+                sid = self.store_by_name.get(ev["storeName"])
+            if sid is None:
+                return False
+            r = self.auction_rounds[rid] = AuctionRound(rid, sid, int(ev["endsAtEpochMs"]))
         leader = ev.get("currentLeader")
-        if leader and ev["currentHighBid"]:
+        if leader and ev.get("currentHighBid"):
             amount = int(ev["currentHighBid"])
             # a leader missing from the lobby roster (joined late, renamed) must not break the auction mirror
-            if leader in self.team_index and (not r.bids or r.bids[-1].amount != amount):
+            if leader in self.team_index and (not r.bids or amount > r.bids[-1].amount):
                 r.bids.append(Bid(self.team_index[leader], amount, self.now_ms))
-        if ev["status"] == "OPEN" and self.phase not in (AUCTION, PLAYING, FINISHED):
+        status = ev.get("status")
+        if status == "OPEN" and self.phase not in (AUCTION, PLAYING, FINISHED):
             self.phase = AUCTION  # lobby -> auction; no tick event marks it
-        closed = ev["status"] != "OPEN" and r.status == "OPEN"
-        if closed and leader and ev["currentHighBid"] and self.team_index.get(leader) not in (None, self.team_id):
-            self.teams[self.team_index[leader]].balance -= int(ev["currentHighBid"])  # no tick events during the auction
-        r.status = "OPEN" if ev["status"] == "OPEN" else "CLOSED"
-        self._auction_index = sum(x.status == "CLOSED" for x in self.auction_rounds.values())
         self.public_memory.observe_auction_poll(self.open_rounds)
+        closed = status != "OPEN" and r.status == "OPEN"
+        if closed:
+            if leader and ev.get("currentHighBid") and leader in self.team_index:
+                tid = self.team_index[leader]
+                win_amount = int(ev["currentHighBid"])
+                r.winner = (tid, win_amount)
+                if tid != self.team_id:
+                    self.teams[tid].balance -= win_amount  # tick events during auction don't update balances mid-round
+            r.win_outcome = ev.get("winOutcome")
+        r.status = "OPEN" if status == "OPEN" else "CLOSED"
+        self._auction_index = sum(x.status == "CLOSED" for x in self.auction_rounds.values())
         return closed
 
     def on_tick(self, ev: dict) -> None:
@@ -189,15 +225,35 @@ class LiveEngine(Engine):
             t = self.team_index.get(row["teamName"])
             if t is None:
                 continue
-            if self.phase in (PLAYING, FINISHED):  # the lobby board shows balance 0: keep the starting balance
+            if self.phase in (AUCTION, PLAYING, FINISHED):  # the lobby board shows balance 0: keep the starting balance
                 self.teams[t].balance = int(row["balance"])
             self.teams[t].total_revenue = int(row["totalRevenue"])
             self.scores[t] = int(row["score"])
             self.teams[t].disqualified = row.get("classificationStatus") == "DSQ"
 
+    def on_zone_stats(self, ev: dict) -> None:
+        for z in (ev or {}).get("zones") or []:
+            for s in z.get("stores") or []:
+                sid = self._lookup_id(self.store_index, s.get("storeId"))
+                if sid is None and s.get("storeId") is None and s.get("storeName") in self.store_by_name:
+                    sid = self.store_by_name[s["storeName"]]
+                if sid is not None and s.get("rating") is not None:
+                    self.store_rating[sid] = float(s["rating"])
+
+    def ensure_shield_prices(self) -> None:
+        """Set ceil(R) on owned empty unpriced stores before tick 1 runs."""
+        if self.phase not in (AUCTION, PLAYING):
+            return
+        shield = int(math.ceil(self._reservation_price))
+        for sid in sorted(self.teams[self.team_id].owned_stores):
+            if self.store_price[sid] == 0 and self.store_stock[sid] == 0:
+                self.set_price(self.team_id, sid, shield)
+
     def on_market(self, ev: dict) -> None:
-        for s in ev["stores"]:
-            sid = self.store_index[s["storeId"]]
+        for s in (ev or {}).get("stores") or []:
+            sid = self._lookup_id(self.store_index, s.get("storeId"))
+            if sid is None:
+                continue
             self.store_rating[sid] = float(s["rating"])
             self.store_stock[sid] = sum(int(i["quantity"]) for i in s.get("inventory") or []
                                         if i["productCategory"] == "PRODUCE")
@@ -205,10 +261,14 @@ class LiveEngine(Engine):
     def on_contracts(self, ev: dict) -> None:
         team = self.teams[self.team_id]
         team.contracts = {}
-        for c in ev["contracts"]:
+        for c in (ev or {}).get("contracts") or []:
+            sup_id = self._lookup_id(self.supplier_index, c.get("supplierId"))
+            store_id = self._lookup_id(self.store_index, c.get("storeId"))
+            if sup_id is None or store_id is None:
+                continue
             team.contracts[int(c["contractId"])] = Contract(
                 id=int(c["contractId"]), team_id=self.team_id,
-                supplier_id=self.supplier_index[c["supplierId"]], store_id=self.store_index[c["storeId"]],
+                supplier_id=sup_id, store_id=store_id,
                 quantity_per_tick=int(c["quantityPerTick"]), offered_price=int(c["offeredPrice"]),
                 duration_ticks=int(c["durationTicks"]),
                 submitted_tick=int(c["endTick"]) - int(c["durationTicks"]),
@@ -222,7 +282,7 @@ class LiveEngine(Engine):
         self._last_bid_attempt[team_id] = now_ms()
         status, body = self.client.request("POST", "/auction/bid", {"roundId": round_id, "amount": int(amount)})
         self.log(f"bid round={round_id} amount={amount} -> {status} {body or ''}")
-        if status == 200:  # the confirming SSE event can lag one poll
+        if status == 200 and round_id in self.auction_rounds:  # the confirming SSE event can lag one poll
             self.auction_rounds[round_id].bids.append(Bid(team_id, int(amount), now_ms()))
         if status == 429 and isinstance(body, dict) and body.get("retryAfterMs"):
             self._last_bid_attempt[team_id] = now_ms() + int(body["retryAfterMs"]) - self.rules.auction_bid_cooldown_ms
@@ -334,11 +394,13 @@ def play(args) -> int:
     engine = LiveEngine(client, args.playing_ticks, args.max_contract_fraction, log=log)
     bot = make_bot(args.bot, engine.team_id, args.checkpoint, engine.map, args.fallback, log=log)
     if hasattr(bot, "prepare"):  # v6 agents: capacity check and RTT calibration in the lobby
-        bot.prepare(engine, client)
+        from .live_v6 import call_prepare
+        call_prepare(bot, engine, client)
     # Cross-game rival memory by public teamName (define-agent-interface D8).
     rival_memory = RivalMemory.load(args.rival_memory)
     bot.rival_memory = rival_memory
     bot.rival_names = {i: name for name, i in engine.team_index.items()}
+    engine.ensure_shield_prices()
     log(f"team={engine.me} phase={engine.phase} teams={engine.team_index}")
     acted_tick = -1
     while engine.phase != FINISHED:
@@ -348,15 +410,20 @@ def play(args) -> int:
             event, data = None, None
         if event == "_connected":
             engine.sync_state()  # recover anything missed while disconnected
+            engine.ensure_shield_prices()
         elif event == "_disconnected":
             log(f"stream lost: {data}")
         elif event == "auction":
             if engine.on_auction(data):
                 engine.sync_state()
+                engine.ensure_shield_prices()
         elif event == "tick":
             engine.on_tick(data)
             if engine.phase == PLAYING and acted_tick < 0:
                 engine.sync_state()  # auction just ended
+                engine.ensure_shield_prices()
+        elif event == "zone-stats":
+            engine.on_zone_stats(data)
         elif event == "market":
             engine.on_market(data)
         elif event == "contracts":

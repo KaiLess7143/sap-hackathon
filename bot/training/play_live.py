@@ -161,7 +161,7 @@ def summarize(args, logs, client, bot, engine, counts, board, outcome, started) 
              f"- wall time: {time.time() - started:.0f} s",
              f"- final score: {score}  rank: {rank} of {len(board or [])}",
              f"- decisions: {counts['decisions']}  bids sent: {counts['bids']}  loop errors: {counts['errors']}",
-             f"- fallback: {(bot.fallback_reason if bot else None) or 'no'}",
+             f"- fallback: {(getattr(bot, 'fallback_reason', None) if bot else None) or 'no'}",
              f"- http requests: {client.n_req}, total {client.http_ms:.0f} ms; by status: {client.status_counts}"]
     if bot is not None and hasattr(bot, "summary"):
         lines.append(f"- timing: {bot.summary()}")
@@ -172,6 +172,7 @@ def summarize(args, logs, client, bot, engine, counts, board, outcome, started) 
 
 def run(args, client_cls=LoggingClient) -> int:
     from .live import make_bot  # lazy: keeps `import play_live` cheap; torch only for moe:/expert:
+    from .live_v6 import call_prepare, configure_open_bidding
     key = args.key or os.environ.get("SPICERUSH_API_KEY")
     if not key:
         raise SystemExit("pass --key or set SPICERUSH_API_KEY")
@@ -211,18 +212,20 @@ def run(args, client_cls=LoggingClient) -> int:
         if args.team and engine.me != args.team:
             logs.error(f"team mismatch: server says {engine.me!r}, --team is {args.team!r}")
         bot = make_bot(args.bot, engine.team_id, None, engine.map, args.fallback, log=lambda m: logs.say(m))
-        try:
-            bot.prepare(engine, client)
-        except Exception as exc:  # noqa: BLE001
-            logs.error("prepare (capacity/RTT)", exc)
+        if hasattr(bot, "prepare"):
+            try:
+                call_prepare(bot, engine, client)
+            except Exception as exc:  # noqa: BLE001
+                logs.error("prepare (capacity/RTT)", exc)
         memory = RivalMemory.load(os.path.join(args.log_dir, "rival_memory.json"))
         bot.rival_memory = memory
         bot.rival_names = {i: n for n, i in engine.team_index.items()}
         no_snipe, avoid_names = getattr(args, "no_snipe", False), getattr(args, "avoid_teams", "")
         if no_snipe or avoid_names:
-            avoid = {engine.team_index[n] for n in avoid_names.split(",") if n in engine.team_index} - {engine.team_id}
-            bot.set_open_bidding(no_snipe, avoid)
+            avoid = {engine.team_index[n.strip()] for n in avoid_names.split(",") if n.strip() in engine.team_index} - {engine.team_id}
+            configure_open_bidding(bot, no_snipe, avoid)
             logs.say(f"open bidding no_snipe={no_snipe} avoid={sorted(avoid)}")
+        engine.ensure_shield_prices()
         logs.say(f"team={engine.me} phase={engine.phase} teams={engine.team_index}")
 
         def decide(kind, fn):
@@ -268,15 +271,20 @@ def run(args, client_cls=LoggingClient) -> int:
             try:
                 if event == "_connected":
                     engine.sync_state()
+                    engine.ensure_shield_prices()
                 elif event == "_disconnected":
                     logs.say(f"stream lost: {data}")
                 elif event == "auction":
                     if engine.on_auction(data):
                         engine.sync_state()
+                        engine.ensure_shield_prices()
                 elif event == "tick":
                     engine.on_tick(data)
                     if engine.phase == PLAYING and acted_tick < 0:
                         engine.sync_state()
+                        engine.ensure_shield_prices()
+                elif event == "zone-stats":
+                    engine.on_zone_stats(data)
                 elif event == "market":
                     engine.on_market(data)
                 elif event == "contracts":
