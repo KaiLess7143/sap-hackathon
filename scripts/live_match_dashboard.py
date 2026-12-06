@@ -76,6 +76,27 @@ class LiveSnapshot:
         self.actions.clear()
         self.history.clear()
 
+    def _bot_alive(self):
+        if self.bot_pid and Path(f'/proc/{self.bot_pid}').exists():
+            return True
+        proc = Path('/proc')
+        if not proc.is_dir():
+            return False
+        for path in proc.iterdir():
+            if not path.name.isdigit():
+                continue
+            try:
+                args = (path / 'cmdline').read_bytes().decode().split('\0')
+            except (OSError, UnicodeError):
+                continue
+            if 'bot.training.play_live' not in args and not any(arg.endswith('final_apex_standby.py') for arg in args):
+                continue
+            for flag in ('--team', '--expected-team'):
+                if flag in args and args.index(flag) + 1 < len(args) and args[args.index(flag) + 1] == self.team:
+                    self.bot_pid = int(path.name)
+                    return True
+        return False
+
     def _lines(self, filename):
         path = self.directory / filename
         if not path.is_file():
@@ -135,7 +156,7 @@ class LiveSnapshot:
                     'phase': phase, 'tick': tick, 'playing_ticks': self.playing_ticks,
                     'cash': obs.get('balance'), 'worth': obs.get('net_worth'), 'contracts': obs.get('contracts'),
                     'stores': stores, 'rank': rank, 'board': self.board, 'history': list(self.history),
-                    'actions': list(self.actions), 'bot_alive': Path(f'/proc/{self.bot_pid}').exists()}
+                    'actions': list(self.actions), 'bot_alive': self._bot_alive()}
 
 
 def serve(directory: Path, team: str, bot_pid: int, playing_ticks: int, host: str, port: int, follow_dirs=()):
