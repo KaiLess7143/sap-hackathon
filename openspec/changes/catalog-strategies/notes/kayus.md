@@ -235,3 +235,9 @@ i.e. no difference in that field, where rivals bid on every store, so the failur
 `real-field/SIMULATION_LESSONS.md`: real weak stores often sell for a few hundred, our simulators never
 let that happen. `real-field/calibrated.py` does. With it the fixed `winner` gets 1.77 M mean against
 1.32 M for the old rule (200 games). This replaces the "no difference" measurement of 01:55.
+
+## 2026-12-06 02:10 — Jerry: please read real-field/TESTING_GUIDE.md
+
+New test setup built from a full recording of a real game: `real-field/clones/` (one simulated rival per
+real team). Please judge bots with `clones/fields.py` rather than the older scripts; the guide lists the
+rules and the limits. If you have other full recordings, say which: `profiles.py` can read them.
