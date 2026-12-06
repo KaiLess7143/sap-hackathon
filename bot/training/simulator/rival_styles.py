@@ -845,4 +845,7 @@ from bot.training.simulator import live_styles  # noqa: E402,F401
 from bot.training.simulator.apex_bot import ApexBot  # noqa: E402
 
 STYLES["apex"] = ApexBot
-from bot.training.simulator import counter_bot  # noqa: E402,F401  (adds counter, playbot_* to STYLES)
+try:
+    from bot.training.simulator import counter_bot  # noqa: E402,F401  (adds counter, playbot_* to STYLES)
+except ImportError:  # live_styles was imported first and is not finished: it loads counter_bot at its end
+    pass

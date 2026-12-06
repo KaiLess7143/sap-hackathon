@@ -315,8 +315,11 @@ class Winner(Climber):
             if cap < minimum:
                 continue
             step = cfg["live_last_step" if stage == "last" else "live_step"]
-            # the last stores while we have none: all of it, without a store there is no rank
-            amount = cap if secure else max(minimum, min(cap, current + step))
+            # the last stores while we have none: all of it, without a store there is no rank.
+            # The last answer on a top store is the whole cap: a sniper after it (0.2 s, fixed 90k/92k)
+            # cannot be answered any more, so leader + step would lose to anyone between the two.
+            top_last = stage == "last" and not owned and self._is_top(engine, auction.store_id)
+            amount = cap if secure or top_last else max(minimum, min(cap, current + step))
             return auction.store_id, int(amount)
         return rounds[0].store_id, None
 
@@ -339,6 +342,12 @@ class Winner(Climber):
             return sid, amount
         cap, _ = self._cap(engine, auction, owned, remaining)
         return sid, max(amount, int(share * cap))
+
+    def _is_top(self, engine: Engine, sid: int) -> bool:
+        if not self.cfg["top_n"]:
+            return False
+        values = sorted((self._worth(engine, s.id) for s in engine.map.stores if s.zone_ids), reverse=True)
+        return self._worth(engine, sid) >= values[min(self.cfg["top_n"], len(values)) - 1]
 
     def _good(self, engine: Engine) -> float:
         values = sorted((self._worth(engine, s.id) for s in engine.map.stores if s.zone_ids), reverse=True)
@@ -572,3 +581,6 @@ LIVE_STYLES = {
     "bargain_hunter_live": BargainHunterLive,
 }
 STYLES.update(LIVE_STYLES)
+
+# counter_bot subclasses Winner; when this module is imported before rival_styles it is loaded here.
+from bot.training.simulator import counter_bot  # noqa: E402,F401
