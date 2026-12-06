@@ -7,7 +7,7 @@ from pathlib import Path
 import random
 import unittest
 
-from bot.training.simulator.apex_bot import ApexBot, _best_price, _customers_for_rating, _willing
+from bot.training.simulator.apex_bot import ApexBot, must_win_amount, _best_price, _customers_for_rating, _willing
 from bot.training.simulator.engine import AUCTION, PLAYING, Engine
 from bot.training.simulator.map_gen import random_map
 from bot.training.simulator.map_loader import GameMap, Store, Supplier, Zone, load_map, load_runtime_map
@@ -155,6 +155,24 @@ class ApexBotUnitTests(unittest.TestCase):
         engine2.now_ms = engine2.open_rounds[0].ends_at_ms - 2000
         _, amount_last_late = bot.decide_auction(engine2)
         self.assertEqual(amount_last_late, 95_000)
+
+    def test_must_win_amount_and_storeless_endgame_bid(self):
+        self.assertEqual(must_win_amount(100_000, 0, False), 10_000)
+        self.assertEqual(must_win_amount(100_000, 40_000, False), 46_000)
+        self.assertEqual(must_win_amount(100_000, 2_000, False), 10_000)
+        self.assertEqual(must_win_amount(30_000, 40_000, False), 25_000)
+        self.assertEqual(must_win_amount(100_000, 1, True), 95_000)
+        bot = ApexBot(0)
+        bot.set_open_bidding(True)
+        engine = Engine(_make_synthetic_map(), [0, 1], starting_balance=100_000, playing_ticks=500,
+                        auction_order=[2, 3, 4, 5, 0, 1])
+        for _ in range(5):
+            engine.step_auction_round({})
+        self.assertEqual(len(engine.open_rounds), 1)
+        engine.now_ms = engine.open_rounds[0].ends_at_ms - 2000
+        sid, amount = bot.decide_auction(engine)  # last round, no store -> all in
+        self.assertEqual(sid, engine.open_rounds[0].store_id)
+        self.assertEqual(amount, 95_000)
 
     def test_no_last_chance_in_first_rounds(self):
         bot = ApexBot(0)
