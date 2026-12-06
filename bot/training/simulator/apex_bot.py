@@ -764,6 +764,9 @@ class ApexBot(StrongBot):
 
         team = engine.teams[self.team_id]
         tiers = sorted({s.price_per_unit for s in engine.map.suppliers})
+        # Suppliers where our own order sat QUEUED >=2 ticks are saturated (others fill the capacity): spill over.
+        stuck = {c.supplier_id for c in live
+                 if c.status == "QUEUED" and c.submitted_tick is not None and t >= c.submitted_tick + 2}
         d_limit = min(d_max, 35 if t < 100 else d_max)
         horizon = min(T, t + d_limit)
         penalty = engine.rules.contract_cancel_penalty_percent / 100.0
@@ -842,7 +845,7 @@ class ApexBot(StrongBot):
                 (
                     self._offered_price(engine, s, reserved, tiers)
                     for s in engine.map.suppliers
-                    if self._bad_suppliers.get(s.id, -1) < t
+                    if self._bad_suppliers.get(s.id, -1) < t and s.id not in stuck
                     and (s.capacity_per_tick - engine.supplier_used_capacity[s.id] - reserved[s.id]) >= 1
                 ),
                 default=engine._min_supplier_price + 1,
@@ -903,12 +906,12 @@ class ApexBot(StrongBot):
                             offered = s.price_per_unit
                         else:
                             continue
-                    candidates.append((offered, free_cap < remaining_qty, -free_cap, s.id, s, free_cap, d_eff))
+                    candidates.append((s.id in stuck, offered, free_cap < remaining_qty, -free_cap, s.id, s, free_cap, d_eff))
 
                 if not candidates:
                     break
                 candidates.sort()
-                offered, _, _, _, supplier, free_cap, d_eff = candidates[0]
+                _, offered, _, _, _, supplier, free_cap, d_eff = candidates[0]
                 take = min(remaining_qty, free_cap)
                 if offered * take * d_eff > team.balance:
                     take = team.balance // (offered * d_eff)

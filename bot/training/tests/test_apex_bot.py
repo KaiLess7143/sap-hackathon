@@ -391,6 +391,26 @@ class ApexBotUnitTests(unittest.TestCase):
         self.assertEqual(new_c[0].offered_price, 20)  # 18 + 2
         self.assertLessEqual(new_c[0].duration_ticks, 20)
 
+    def test_full_cheap_supplier_spills_to_next_supplier(self):
+        gmap = _make_synthetic_map()
+        engine = Engine(gmap, [0, 1], starting_balance=200_000, playing_ticks=500, auction_order=[0, 1, 2, 3, 4, 5])
+        engine.teams[0].owned_stores.add(0)
+        engine.store_owner[0] = 0
+        engine.teams[1].owned_stores.add(2)
+        engine.store_owner[2] = 1
+        _enter_playing(engine)
+        bot = ApexBot(0)
+        engine.tick = 1
+        bot.act_playing(engine)
+        engine.supplier_used_capacity[0] = 600  # cheapest full
+        engine.store_stock[0] = 0
+        engine.tick = 120
+        bot.act_playing(engine)
+        new_c = [c for c in engine.teams[0].contracts.values() if c.submitted_tick == 120]
+        self.assertTrue(new_c)
+        self.assertTrue(all(c.supplier_id != 0 for c in new_c))
+        self.assertTrue(all(c.offered_price <= 24 for c in new_c))
+
     def test_multizone_skip_rival_cash_cap_and_live_auction_timing(self):
         # Multizone 6z map: skip 1z/2z stores while 6z mega store remains unauctioned
         zones = [Zone(z, f"Z{z}", 500, []) for z in range(6)]
