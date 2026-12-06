@@ -74,3 +74,11 @@ class StandbyTests(unittest.TestCase):
             self.assertEqual(standby.existing_client('https://practice.test', 'secret', Path(directory)), 123)
             self.assertIsNone(standby.existing_client('https://final.test', 'secret', Path(directory)))
             self.assertIsNone(standby.existing_client('https://practice.test', 'other', Path(directory)))
+
+    def test_missing_proc_uses_final_launcher_lock(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.assertIsNone(standby.existing_client('https://final.test', 'secret', Path(directory) / 'proc'))
+            lock = standby.acquire_lock('https://final.test', 'team', directory)
+            with self.assertRaises(RuntimeError):
+                standby.acquire_lock('https://final.test', 'team', directory)
+            lock.close()

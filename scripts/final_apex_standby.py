@@ -41,6 +41,10 @@ def acquire_lock(server, team, directory=None):
 
 def existing_client(server, token, proc=Path('/proc')):
     """Find legacy launchers for this account without printing their environment."""
+    # macOS has no /proc; the per-account file lock still prevents duplicate
+    # final launchers on that host.
+    if not proc.is_dir():
+        return None
     for directory in proc.iterdir():
         if not directory.name.isdigit() or int(directory.name) == os.getpid():
             continue
