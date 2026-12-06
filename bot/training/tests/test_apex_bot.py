@@ -1,4 +1,4 @@
-"""Unit and integration tests for ApexBot v2."""
+"""Unit and integration tests for ApexBot v3."""
 from __future__ import annotations
 
 import json
@@ -63,10 +63,12 @@ class ApexBotUnitTests(unittest.TestCase):
         self.assertTrue(bot.open_bidding)
         self.assertEqual(bot.avoid_teams, {1, 2})
         bot.configure_open_bidding(no_snipe=False, avoid_teams=[3])
+        self.assertTrue(bot.live_auction)
         self.assertFalse(bot.open_bidding)
         self.assertEqual(bot.avoid_teams, {3})
         bot.reset()
         self.assertEqual(bot._prev_rating, {})
+        self.assertEqual(bot._looked, set())
 
     def test_avoid_teams_prevents_outbidding(self):
         gmap = _make_synthetic_map()
@@ -110,6 +112,8 @@ class ApexBotUnitTests(unittest.TestCase):
 
         bids_made = []
         for step in range(5):
+            if r2.high_bid and r2.high_bid.team_id == 0 and r2.high_bid.amount >= 68_000:
+                break
             _, amount = open_bot.decide_auction(engine2)
             self.assertIsNotNone(amount)
             bids_made.append(amount)
@@ -121,7 +125,7 @@ class ApexBotUnitTests(unittest.TestCase):
                 engine2.advance_auction(500)
 
         self.assertGreaterEqual(bids_made[0], 30_000)  # strong opening prevents cheap snipe
-        self.assertGreater(bids_made[-1], 55_000)
+        self.assertGreater(bids_made[-1], 68_000)
         self.assertLessEqual(len(bids_made), 5)
 
     def test_slot1_skips_1z_when_safe_then_bids_on_dnq_and_last_chance(self):
@@ -166,7 +170,7 @@ class ApexBotUnitTests(unittest.TestCase):
         self.assertIsNotNone(cap_500)
         self.assertIsNotNone(cap_100)
         self.assertLess(cap_100, cap_500)
-        self.assertLessEqual(cap_500, 72_000)
+        self.assertLessEqual(cap_500, 85_000)
 
         # Scarce lobby (4 teams, 6 stores => scarcity=1.5 < 1.75): Slot-2 non-overlapping 1z bids > 14_000 immediately
         eng_scarce = Engine(gmap, [0, 1, 2, 3], starting_balance=100_000, playing_ticks=500, auction_order=[4, 0, 1, 2, 3, 5])
@@ -196,9 +200,9 @@ class ApexBotUnitTests(unittest.TestCase):
         self.assertIsNotNone(bid_non_overlap)
         self.assertGreater(bid_non_overlap, bid_overlap or 0)
 
-    def test_short_horizon_uses_p_opt_and_climber_war_abort(self):
+    def test_short_horizon_and_kappa_ramp_climber_resistance(self):
         gmap = _make_synthetic_map()
-        # T <= 150 targets p_opt directly
+        # T <= 180 targets zone_avg_est floored at 0.53*R, then ramps to p_opt in final 20%
         eng_short = Engine(gmap, [0, 1], starting_balance=100_000, playing_ticks=100, auction_order=[0, 1, 2, 3, 4, 5])
         eng_short.teams[0].owned_stores.add(0)
         eng_short.store_owner[0] = 0
@@ -208,10 +212,15 @@ class ApexBotUnitTests(unittest.TestCase):
         eng_short.store_stock[0] = 400
         bot_short = ApexBot(0)
         bot_short.act_playing(eng_short)
+        R_short = eng_short._reservation_price
         expected_p_opt = _best_price(eng_short, _customers_for_rating(eng_short, 0), 18.0, 400)
+        self.assertGreaterEqual(eng_short.store_price[0], int(round(0.53 * R_short)))
+        self.assertLessEqual(eng_short.store_price[0], expected_p_opt)
+        eng_short.tick = 95
+        bot_short.act_playing(eng_short)
         self.assertEqual(eng_short.store_price[0], expected_p_opt)
 
-        # T > 150 climber price-war abort when zone_avg <= 0.48 * R and rating < 4.5
+        # T > 180 kappa-ramp holds floor >= p_ramp even against $27-29 climbers
         eng_long = Engine(gmap, [0, 1], starting_balance=100_000, playing_ticks=500, auction_order=[0, 1, 2, 3, 4, 5])
         eng_long.teams[0].owned_stores.add(0)
         eng_long.store_owner[0] = 0
@@ -223,8 +232,29 @@ class ApexBotUnitTests(unittest.TestCase):
         R = eng_long._reservation_price
         bot_long._zone_avg_est[0] = 0.44 * R
         eng_long.store_stock[0] = 400
+        eng_long.tick = 250
         bot_long.act_playing(eng_long)
-        self.assertGreaterEqual(eng_long.store_price[0], max(27, int(0.52 * R)))
+        p_ramp_mid = int(round(R * (0.50 + 0.075 * 0.5)))
+        self.assertGreaterEqual(eng_long.store_price[0], p_ramp_mid)
+
+        # Emergency rating recovery (<2.85 until >=3.05), high-rating harvest (4.65->5.0), and endgame ramp
+        eng_long.store_rating[0] = 2.75
+        bot_long._zone_avg_est[0] = 0.46 * R
+        bot_long.act_playing(eng_long)
+        self.assertLess(eng_long.store_price[0], p_ramp_mid)
+        eng_long.store_rating[0] = 4.65
+        bot_long._zone_avg_est[0] = 35.0
+        bot_long.act_playing(eng_long)
+        p_465 = eng_long.store_price[0]
+        eng_long.store_rating[0] = 5.0
+        bot_long._zone_avg_est[0] = 35.0
+        bot_long.act_playing(eng_long)
+        self.assertGreater(eng_long.store_price[0], p_465)
+
+        eng_long.tick = 475
+        bot_long.act_playing(eng_long)
+        p_opt_long = _best_price(eng_long, _customers_for_rating(eng_long, 0), 18.0, 400)
+        self.assertEqual(eng_long.store_price[0], p_opt_long)
 
     def test_closed_loop_zone_avg_inference_and_stockout_guard(self):
         gmap = _make_synthetic_map()
@@ -268,15 +298,15 @@ class ApexBotUnitTests(unittest.TestCase):
         bot._update_zone_avg(engine, 0, is_monopoly=False)
         self.assertEqual(bot._zone_avg_est[0], est_before)
 
-    def test_steady_state_supply_caps_overflow_and_1tick_queued_cancel(self):
+    def test_steady_state_supply_zero_overflow_and_4tick_queued_cancel(self):
         gmap = _make_synthetic_map()
         engine = Engine(gmap, [0, 1], starting_balance=500_000, playing_ticks=500, auction_order=[0, 1, 2, 3, 4, 5])
-        # Store 2 (1-zone Z0 pop=400, shelf=300): demand at p_opt is ~210 < shelf, stock=200 >= 0.40*shelf and >= 0.75*demand
+        # Store 2 (1-zone Z0 pop=400, shelf=300): stock=200 < 0.80*shelf, no incoming yet
         engine.teams[0].owned_stores.add(2)
         engine.store_owner[2] = 0
         _enter_playing(engine)
 
-        # Stock >= 0.40 * shelf => new order capped at <= ceil(demand * 1.06)
+        # Stock >= 0.40 * shelf => new order capped at <= ceil(demand * 1.06), min_d >= 10, <= 35 before t=100
         engine.store_stock[2] = 200
         bot = ApexBot(0)
         bot.act_playing(engine)
@@ -284,19 +314,208 @@ class ApexBotUnitTests(unittest.TestCase):
         signed = [c for c in engine.teams[0].contracts.values() if c.store_id == 2]
         self.assertTrue(signed)
         self.assertLessEqual(sum(c.quantity_per_tick for c in signed), math.ceil(demand * 1.06))
+        self.assertTrue(all(10 <= c.duration_ticks <= 35 for c in signed))
 
-        # 1-tick QUEUED cancel: t > submitted_tick cancels immediately on tick 1 and blacklists supplier
+        # Zero-overflow price clearance guard: stock + inc_active > shelf - 4 lowers price to clear stock
+        engine_clr = Engine(gmap, [0, 1], starting_balance=500_000, playing_ticks=500, auction_order=[0, 1, 2, 3, 4, 5])
+        engine_clr.teams[0].owned_stores.add(2)
+        engine_clr.store_owner[2] = 0
+        engine_clr.teams[1].owned_stores.add(0)
+        engine_clr.store_owner[0] = 1
+        _enter_playing(engine_clr)
+        engine_clr.tick = 10
+        cid_act = engine_clr.sign_contract(0, 2, 0, 150, 18, 20)
+        c_act = engine_clr.teams[0].contracts[cid_act]
+        c_act.status = "ACTIVE"
+        c_act.start_tick = 1
+        engine_clr.store_stock[2] = 240  # 240 + 150 = 390 > 300 - 4 => need_sell = 100
+        bot_clr = ApexBot(0)
+        bot_clr.act_playing(engine_clr)
+        customers_clr = _customers_for_rating(engine_clr, 2)
+        self.assertGreaterEqual(_willing(engine_clr, customers_clr, engine_clr.store_price[2]), 100)
+
+        # No 1-tick QUEUED cancel; only cancels when stuck >= 4 ticks AND stock < demand
         engine2 = Engine(gmap, [0, 1], starting_balance=200_000, playing_ticks=100, auction_order=[0, 1, 2, 3, 4, 5])
         engine2.teams[0].owned_stores.add(0)
         engine2.store_owner[0] = 0
         _enter_playing(engine2)
         cid = engine2.sign_contract(0, 0, 0, 120, 18, 10)
         self.assertIsNotNone(cid)
-        engine2.tick = 1
         bot2 = ApexBot(0)
+        engine2.tick = 1
+        bot2.act_playing(engine2)
+        self.assertEqual(engine2.teams[0].contracts[cid].status, "QUEUED")
+        engine2.tick = 4
         bot2.act_playing(engine2)
         self.assertEqual(engine2.teams[0].contracts[cid].status, "CANCELLED")
-        self.assertEqual(bot2._bad_suppliers[0], 3)
+        self.assertEqual(bot2._bad_suppliers[0], 6)
+
+    def test_empty_shield_only_early_and_congested_supplier_premium_and_cap(self):
+        gmap = _make_synthetic_map()
+        engine = Engine(gmap, [0, 1], starting_balance=200_000, playing_ticks=500, auction_order=[0, 1, 2, 3, 4, 5])
+        engine.teams[0].owned_stores.add(0)
+        engine.store_owner[0] = 0
+        engine.teams[1].owned_stores.add(2)
+        engine.store_owner[2] = 1
+        _enter_playing(engine)
+        bot = ApexBot(0)
+
+        # Tick 1 empty shelf shields at ceil(R); tick 10 empty shelf does NOT spike to ceil(R)
+        engine.tick = 1
+        bot.act_playing(engine)
+        self.assertEqual(engine.store_price[0], math.ceil(engine._reservation_price))
+        engine.tick = 10
+        engine.store_stock[0] = 0
+        bot.act_playing(engine)
+        self.assertLess(engine.store_price[0], math.ceil(engine._reservation_price))
+
+        # Congested cheapest supplier (util > 0.55) gets price bump AND duration capped at <= 20
+        engine.supplier_used_capacity[0] = 480  # 480/600 = 0.80 > 0.75
+        engine.tick = 120
+        bot.act_playing(engine)
+        new_c = [c for c in engine.teams[0].contracts.values() if c.submitted_tick == 120]
+        self.assertTrue(new_c)
+        self.assertEqual(new_c[0].supplier_id, 0)
+        self.assertEqual(new_c[0].offered_price, 20)  # 18 + 2
+        self.assertLessEqual(new_c[0].duration_ticks, 20)
+
+    def test_multizone_skip_rival_cash_cap_and_live_auction_timing(self):
+        # Multizone 6z map: skip 1z/2z stores while 6z mega store remains unauctioned
+        zones = [Zone(z, f"Z{z}", 500, []) for z in range(6)]
+        stores = [Store(0, "Mega6z", 1200, list(range(6)))]
+        for z in range(6):
+            zones[z].store_ids.append(0)
+        for s in range(1, 9):
+            zids = [s % 6, (s + 1) % 6]
+            stores.append(Store(s, f"S{s}", 400, zids))
+            for z in zids:
+                zones[z].store_ids.append(s)
+        mz_map = GameMap(zones=zones, stores=stores, suppliers=[Supplier(0, "Sup", 18, 2000)])
+        eng = Engine(
+            mz_map, [0, 1], starting_balance=100_000, playing_ticks=500,
+            auction_order=[1, 2, 3, 4, 5, 6, 7, 8, 0],
+            rules=GameRules(auction_round_duration_ms=10_000, auction_bid_cooldown_ms=500),
+        )
+        bot = ApexBot(0)
+        bot.configure_open_bidding(no_snipe=False, avoid_teams=())
+        self.assertEqual(bot.wake_in(eng), 0.03)
+        r = eng.open_rounds[0]
+
+        # Too early (>1550ms left): auction_due is False
+        eng.now_ms = r.ends_at_ms - 5000
+        self.assertFalse(bot.auction_due(eng))
+
+        # Step window [920, 1550] on weak 2z store while 6z remains -> skips (bid=None)
+        eng.now_ms = r.ends_at_ms - 1200
+        self.assertTrue(bot.auction_due(eng))
+        _, bid_weak = bot.decide_auction(eng)
+        self.assertIsNone(bid_weak)
+
+        # Advance to Mega6z round: priority store stays silent in "step", then fires rival-capped cap in "last"
+        for _ in range(8):
+            eng.step_auction_round({})
+        r_mega = eng.open_rounds[0]
+        self.assertEqual(r_mega.store_id, 0)
+        eng.submit_bid(1, r_mega.id, 40_000)
+        eng.teams[1].balance = 78_000  # rival-cash cap should cap us at <= 78_100
+
+        eng.now_ms = r_mega.ends_at_ms - 1200
+        self.assertTrue(bot.auction_due(eng))
+        sid_step, bid_step = bot.decide_auction(eng)
+        self.assertEqual((sid_step, bid_step), (0, None))
+
+        # Last window (<= 380ms): fires full rival-capped elite cap (78_100)
+        eng.now_ms = r_mega.ends_at_ms - 300
+        self.assertTrue(bot.auction_due(eng))
+        _, bid_last = bot.decide_auction(eng)
+        self.assertEqual(bid_last, 78_100)
+
+    def test_slot1_cheap_backup_slot2_upgrade_and_micro_bargain_stealer(self):
+        # 20-team 40-store real-field-like scarcity: Slot 1 takes cheap <=8k 1z backup,
+        # Slot 2 upgrades to >=good_v anchor; or after good Slot 1 with 0 budget, steals <=800 micro-bargain
+        zones = [Zone(z, f"Z{z}", 500, []) for z in range(10)]
+        stores = []
+        for s in range(6):  # 6 good 2z stores (v=400)
+            zids = [s % 10, (s + 1) % 10]
+            stores.append(Store(s, f"Good2z_{s}", 450, zids))
+            for z in zids:
+                zones[z].store_ids.append(s)
+        for s in range(6, 26):  # 20 1z stores (v ~ 166..250 >= 0.38*400=152)
+            z = s % 10
+            stores.append(Store(s, f"OneZ_{s}", 350, [z]))
+            zones[z].store_ids.append(s)
+        gmap = GameMap(zones=zones, stores=stores, suppliers=[Supplier(0, "Sup", 18, 2000)])
+
+        # Slot 1 on a decent 1z store (< good_v): stepped backup <= 8_000
+        eng = Engine(gmap, list(range(20)), starting_balance=100_000, playing_ticks=500,
+                     auction_order=[6] + list(range(6)) + list(range(7, 26)),
+                     rules=GameRules(auction_round_duration_ms=10_000, auction_bid_cooldown_ms=500))
+        bot = ApexBot(0)
+        bot.configure_open_bidding(no_snipe=False, avoid_teams=())
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 1200  # "step" probes cheap backup
+        _, backup_step = bot.decide_auction(eng)
+        self.assertEqual(backup_step, 1)
+
+        # Simulator snipe mode also steps gently on cheap backup (<= 8_000), vs sealed-bid cap on good 2z
+        bot_sim = ApexBot(0)
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 500
+        _, sim_backup = bot_sim.decide_auction(eng)
+        self.assertEqual(sim_backup, 50)
+
+        # If Slot 1 won cheap backup (store 6 in zone 6), Slot 2 bids full anchor cap on non-overlapping good 2z
+        eng.teams[0].owned_stores.add(6)
+        eng.store_owner[6] = 0
+        eng.teams[0].balance = 99_500
+        eng.step_auction_round({})  # now Store 0 (zones 0,1)
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 500
+        _, slot2_anchor = bot_sim.decide_auction(eng)
+        self.assertGreaterEqual(slot2_anchor, 80_000)
+
+        # If Slot 1 won a good 2z (store 0) leaving only $5,000 balance (budget=0),
+        # Slot 2 still steals an uncontested non-overlapping store via <= 800 micro-bargain!
+        eng2 = Engine(gmap, list(range(20)), starting_balance=100_000, playing_ticks=500,
+                      auction_order=[15] + [s for s in range(26) if s != 15],
+                      rules=GameRules(auction_round_duration_ms=10_000, auction_bid_cooldown_ms=500))
+        eng2.teams[0].owned_stores.add(0)
+        eng2.store_owner[0] = 0
+        eng2.teams[0].balance = 5_000
+        eng2.now_ms = eng2.open_rounds[0].ends_at_ms - 500
+        _, micro_bid = bot_sim.decide_auction(eng2)
+        self.assertEqual(micro_bid, 50)
+
+    def test_adaptive_snipe_ms_for_50ms_250ms_1000ms_clocks(self):
+        gmap = _make_synthetic_map()
+        # 50ms clock waits past 650ms (Diana's window) and fires at <= 350ms
+        eng = Engine(gmap, [0, 1], starting_balance=100_000, playing_ticks=500,
+                     auction_order=[0, 1, 2, 3, 4, 5],
+                     rules=GameRules(auction_round_duration_ms=10_000))
+        bot = ApexBot(0)
+        for t_ms in (0, 50, 100):
+            eng.now_ms = t_ms
+            _, b = bot.decide_auction(eng)
+            self.assertIsNone(b)
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 650
+        self.assertIsNone(bot.decide_auction(eng)[1])
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 350
+        self.assertIsNotNone(bot.decide_auction(eng)[1])
+
+        # 250ms clock fires at 250ms tick (<= 350ms)
+        bot250 = ApexBot(0)
+        eng.now_ms = 0
+        bot250.decide_auction(eng)
+        eng.now_ms = 250
+        bot250.decide_auction(eng)
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 500
+        self.assertIsNone(bot250.decide_auction(eng)[1])
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 250
+        self.assertIsNotNone(bot250.decide_auction(eng)[1])
+
+        # Custom snipe_ms < 350 is respected
+        bot_custom = ApexBot(0, snipe_ms=200)
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 250
+        self.assertIsNone(bot_custom.decide_auction(eng)[1])
+        eng.now_ms = eng.open_rounds[0].ends_at_ms - 180
+        self.assertIsNotNone(bot_custom.decide_auction(eng)[1])
 
     def test_multi_store_budget_split_and_endgame_cutoff(self):
         gmap = _make_synthetic_map()
