@@ -219,6 +219,7 @@ class Winner(Climber):
                start_price=0.5127,  # 0.60 started over the zone average: rating slope 0.0006/tick at t25-100
                under=0.0614,      # back: with under=0 the real rating climbed at 0.0036/tick, 0.005-0.0064 before
                shield_empty=False,
+               shield=False,      # real games: short stock pushed the price to 46-61 and the rating 3.0 -> 2.06 in 40 ticks
                over=0.0558,
                target_rating=4.5828,
                harvest=0.1121,
