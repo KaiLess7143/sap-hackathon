@@ -211,7 +211,11 @@ def run(args, client_cls=LoggingClient) -> int:
             raise RuntimeError("could not initialise the engine")
         if args.team and engine.me != args.team:
             logs.error(f"team mismatch: server says {engine.me!r}, --team is {args.team!r}")
-        bot = make_bot(args.bot, engine.team_id, None, engine.map, args.fallback, log=lambda m: logs.say(m))
+        if args.bot == "orchestrator":
+            from .orchestrator.bot import OrchestratorBot
+            bot = OrchestratorBot(engine.team_id, args.memory, args.mode)
+        else:
+            bot = make_bot(args.bot, engine.team_id, None, engine.map, args.fallback, log=lambda m: logs.say(m))
         if hasattr(bot, "prepare"):
             try:
                 call_prepare(bot, engine, client)
@@ -317,6 +321,8 @@ def run(args, client_cls=LoggingClient) -> int:
                 rivals = {i: n for i, n in bot.rival_names.items() if i != engine.team_id}
                 scores = {engine.team_index[r["teamName"]]: r["score"] for r in board if r["teamName"] in engine.team_index}
                 memory.record_game(engine, rivals, {i: scores.get(i, 0) for i in rivals})
+                if hasattr(bot, "on_game_end"):
+                    bot.on_game_end(engine, board, "live", args.game)
                 memory.save(os.path.join(args.log_dir, "rival_memory.json"))
         except Exception as exc:  # noqa: BLE001
             logs.error("final leaderboard", exc)
@@ -340,6 +346,8 @@ def main(argv=None) -> None:
     p.add_argument("--team", default="", help="team name; only checked against /teams/me")
     p.add_argument("--key", help="API key (or env SPICERUSH_API_KEY)")
     p.add_argument("--game", default="", help="game id; recorded in the logs only")
+    p.add_argument("--memory", default="runs/orchestrator_memory.json", help="orchestrator memory JSON")
+    p.add_argument("--mode", choices=("final", "practice"), default="final", help="orchestrator: exploit only, or explore")
     p.add_argument("--playing-ticks", type=int, required=True, help="the organizer's playingTicks")
     p.add_argument("--max-contract-fraction", type=float, default=0.1)
     p.add_argument("--fallback", default=None, help="v6 bots: fallback agent (default champion)")
