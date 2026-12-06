@@ -65,3 +65,17 @@ Apex wins the 8-team field (stores are plentiful there); counter wins everywhere
 | c15 | anchor_top 0.3 (re-test) | +0.46 +-0.35 | -124k (c14 gain was noise; default 0.2006 kept) |
 | c15 | anchor_top 0.4 / 0.5 | +1.80 / +2.46 | -475k / -615k |
 | c15 | anchor_top 0.4 + anchor_frac 0.6 | +1.58 +-0.37 | -433k |
+
+## Final table (150 games, 8 focus bots in one 20-team game, rest random from ALL STYLES)
+| bot | avg rank | DNQ% | mean NW |
+|---|---|---|---|
+| counter | 2.55 | 0 | 3.01M |
+| winner | 2.67 | 0 | 3.01M |
+| apex | 3.65 | 0 | 2.66M |
+| climber | 6.97 | 0 | 1.97M |
+| adaptive_snipe_t500 | 9.03 | 0 | 1.62M |
+| rival_reader | 9.58 | 0 | 1.56M |
+| bargain_hunter_t500 | 10.37 | 0 | 1.46M |
+| champion | 11.70 | 0 | 1.29M |
+With 3 strong bots in the field counter and winner tie (the step gain shrinks when many teams also bid hard); counter is clearly ahead when strong bots are fewer (see robustness table).
+Live: `python -m bot.training.play_live --bot rule:counter ...` (LiveV6Bot wraps it: snipe delta = max(40 ms, RTT p99+20), SSE reconnect with 1-5 s backoff already in live.py/play_live.py).
