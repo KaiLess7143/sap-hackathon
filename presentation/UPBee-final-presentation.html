@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>UPBee · SpiceRush — final presentation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+html,body { margin:0; padding:0; background:#888; }
+section { width:1920px; height:1080px; box-sizing:border-box; position:relative; overflow:hidden; page-break-after:always; break-after:page; margin:0 auto; }
+aside { display:none; }
+@media screen { section { margin: 0 auto 24px; } }
+* { animation: none !important; }
+section {
+  padding: 128px;
+  background: #F7F6F2;
+  color: #1D2430;
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: #16181D; color: #F3EFE6; }
+
+.eyebrow {
+  font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #9A6512; margin: 0 0 20px;
+}
+section.dark .eyebrow { color: #F2B33D; }
+
+h1 {
+  font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700;
+  font-size: 120px; line-height: 1.0; margin: 0; color: #F3EFE6;
+}
+h2 {
+  font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700;
+  font-size: 72px; line-height: 1.05; margin: 0 0 56px; color: #16181D;
+}
+section.dark h2 { color: #F3EFE6; }
+h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700;
+  font-size: 44px; line-height: 1.1; margin: 0; color: #16181D;
+}
+p { font-size: 32px; line-height: 1.35; margin: 0; color: #4A5260; }
+section.dark p { color: #C9C4B8; }
+
+.lede { font-size: 44px; line-height: 1.25; color: #C9C4B8; margin-top: 40px; width: 1300px; }
+.team { font-size: 32px; font-weight: 600; color: #F2B33D; margin-top: auto; }
+
+.cols { display: flex; gap: 48px; }
+.card {
+  flex: 1; padding: 56px; border-radius: 24px; background: #FDFCF9;
+  border: 2px solid #E2DED3; display: flex; flex-direction: column; gap: 20px;
+}
+.card.win { background: #FFF3D6; border-color: #E0A22B; }
+.tag { font-size: 24px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.tag.no { color: #6B7280; }
+.tag.yes { color: #9A6512; }
+.card .verdict { font-size: 28px; font-weight: 600; color: #1D2430; margin-top: 8px; }
+
+.flow { display: flex; align-items: stretch; gap: 20px; }
+.step {
+  flex: 1; padding: 36px; border-radius: 20px; background: #FDFCF9;
+  border: 2px solid #E2DED3; display: flex; flex-direction: column; gap: 12px;
+}
+.step .n { font-size: 24px; font-weight: 600; color: #9A6512; }
+.step h3 { font-size: 32px; }
+.step p { font-size: 24px; }
+.arrow { width: 40px; height: 40px; align-self: center; flex: none; }
+.stop { margin-top: 56px; display: flex; gap: 48px; }
+.stop div { flex: 1; }
+.stop .num { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 72px; line-height: 1.0; color: #16181D; }
+.stop p { font-size: 24px; margin-top: 8px; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.bot {
+  padding: 32px; border-radius: 20px; background: #FDFCF9; border: 2px solid #E2DED3;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.bot.live { border-color: #E0A22B; }
+.bot .who { font-size: 24px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A6512; }
+.bot .off { color: #6B7280; }
+.bot p { font-size: 24px; }
+.bot h3 { font-size: 32px; }
+
+.loops .card { padding: 48px; }
+.loops .card h3 { font-size: 36px; }
+.loops .card p { font-size: 28px; }
+.note { font-size: 28px; color: #4A5260; margin-top: 48px; }
+
+.stats { display: flex; gap: 48px; }
+.stat { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.stat .num { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 120px; line-height: 1.0; color: #F2B33D; }
+section.light .stat .num { color: #16181D; font-size: 96px; }
+.stat p { font-size: 28px; }
+
+.close { font-size: 44px; line-height: 1.25; color: #F3EFE6; width: 1400px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.card, .step, .bot, .stat { animation: rise 0.5s ease-out both; }
+.card:nth-child(2), .bot:nth-child(2), .stat:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3), .bot:nth-child(3), .stat:nth-child(3) { animation-delay: 0.24s; }
+.bot:nth-child(4), .stat:nth-child(4) { animation-delay: 0.36s; }
+.bot:nth-child(5) { animation-delay: 0.48s; }
+.bot:nth-child(6) { animation-delay: 0.6s; }
+
+.comb { position: absolute; right: 0; top: -20px; width: 720px; height: 1120px; }
+.coverText { width: 1060px; display: flex; flex-direction: column; flex: 1; justify-content: center; }
+.teamName { font-size: 200px; line-height: 0.95; color: #F2B33D; letter-spacing: -0.02em; }
+section.dark .lede { color: #F3EFE6; margin-top: 32px; width: 1060px; }
+.sub { font-size: 32px; color: #C9C4B8; margin-top: 24px; width: 960px; }
+@keyframes fadeIn { from { opacity: 0; } }
+.comb { animation: fadeIn 0.8s ease-out both; }
+
+.loopsRow { display: flex; gap: 40px; }
+.loopCol { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.loopCol .tag { margin-bottom: 4px; }
+.idea { padding: 20px 28px; border-radius: 16px; background: #FDFCF9; border: 2px solid #E2DED3; }
+.idea h3 { font-size: 32px; }
+.idea p { font-size: 24px; margin-top: 4px; }
+.idea.kept { background: #FFF3D6; border-color: #E0A22B; }
+
+table.vs { width: 100%; border-collapse: collapse; }
+table.vs th { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; text-align: left; padding: 0 24px 20px 0; color: #16181D; }
+table.vs th.apex { color: #9A6512; }
+table.vs td { font-size: 28px; line-height: 1.3; padding: 18px 24px 18px 0; border-top: 2px solid #E2DED3; color: #4A5260; vertical-align: top; }
+table.vs td.k { font-weight: 600; color: #1D2430; width: 260px; }
+table.vs td.a { color: #1D2430; }
+
+.chartRow { display: flex; gap: 64px; align-items: flex-start; }
+.chart { flex: none; }
+.chartNote { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.chartNote .big { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 72px; line-height: 1.0; color: #16181D; margin-top: 16px; }
+.chartNote p { font-size: 28px; }
+.chartNote .small { font-size: 24px; color: #6B7280; margin-top: 16px; }
+.legend { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+.legend p { font-size: 24px; display: flex; align-items: center; gap: 12px; }
+.dot { width: 22px; height: 22px; border-radius: 11px; display: inline-block; }
+.bot.final { background: #FFF3D6; border-color: #9A6512; }
+.top5 { display: flex; flex-direction: column; gap: 8px; }
+.top5 .row { display: flex; align-items: baseline; gap: 32px; padding: 18px 0; border-top: 2px solid #E2DED3; }
+.top5 .n { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 56px; color: #E0A22B; width: 56px; flex: none; }
+.top5 h3 { font-size: 36px; width: 440px; flex: none; }
+.top5 .r { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 36px; color: #16181D; width: 140px; flex: none; }
+.top5 p { font-size: 28px; }
+
+</style></head><body>
+<section id="cover" class="dark" data-transition="fade">
+<svg class="comb" viewBox="0 0 720 1120" aria-label="Honeycomb pattern"><polygon points="101,5 101,75 40,110 -21,75 -21,5 40,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="222,5 222,75 161,110 101,75 101,5 161,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="343,5 343,75 282,110 222,75 222,5 282,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="464,5 464,75 404,110 343,75 343,5 404,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="586,5 586,75 525,110 464,75 464,5 525,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="161,110 161,180 101,215 40,180 40,110 101,75" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="282,110 282,180 222,215 161,180 161,110 222,75" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="404,110 404,180 343,215 282,180 282,110 343,75" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="525,110 525,180 464,215 404,180 404,110 464,75" fill="#F2B33D" fill-opacity="0.85"/><polygon points="646,110 646,180 586,215 525,180 525,110 586,75" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="101,215 101,285 40,320 -21,285 -21,215 40,180" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="222,215 222,285 161,320 101,285 101,215 161,180" fill="#F2B33D" fill-opacity="0.85"/><polygon points="343,215 343,285 282,320 222,285 222,215 282,180" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="464,215 464,285 404,320 343,285 343,215 404,180" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="586,215 586,285 525,320 464,285 464,215 525,180" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="161,320 161,390 101,425 40,390 40,320 101,285" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="282,320 282,390 222,425 161,390 161,320 222,285" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="404,320 404,390 343,425 282,390 282,320 343,285" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="525,320 525,390 464,425 404,390 404,320 464,285" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="646,320 646,390 586,425 525,390 525,320 586,285" fill="#F2B33D" fill-opacity="0.85"/><polygon points="101,425 101,495 40,530 -21,495 -21,425 40,390" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="222,425 222,495 161,530 101,495 101,425 161,390" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="343,425 343,495 282,530 222,495 222,425 282,390" fill="#F2B33D" fill-opacity="0.85"/><polygon points="464,425 464,495 404,530 343,495 343,425 404,390" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="586,425 586,495 525,530 464,495 464,425 525,390" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="161,530 161,600 101,635 40,600 40,530 101,495" fill="#F2B33D" fill-opacity="0.85"/><polygon points="282,530 282,600 222,635 161,600 161,530 222,495" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="404,530 404,600 343,635 282,600 282,530 343,495" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="525,530 525,600 464,635 404,600 404,530 464,495" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="646,530 646,600 586,635 525,600 525,530 586,495" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="101,635 101,705 40,740 -21,705 -21,635 40,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="222,635 222,705 161,740 101,705 101,635 161,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="343,635 343,705 282,740 222,705 222,635 282,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="464,635 464,705 404,740 343,705 343,635 404,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="586,635 586,705 525,740 464,705 464,635 525,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="161,740 161,810 101,845 40,810 40,740 101,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="282,740 282,810 222,845 161,810 161,740 222,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="404,740 404,810 343,845 282,810 282,740 343,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="525,740 525,810 464,845 404,810 404,740 464,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="646,740 646,810 586,845 525,810 525,740 586,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/></svg>
+<div class="coverText">
+<p class="eyebrow">SAP Hackathon · HackItAll 2026</p>
+<h1 class="teamName">UPBee</h1>
+<p class="lede">SpiceRush: two ideas, one bot that shipped.</p>
+<p class="sub">A learned mixture of experts we had to park, and deterministic rules that played the real server.</p>
+</div>
+<aside>We are team UPBee. For the SpiceRush challenge we tried two roads: a learned mixture of experts and deterministic rules. One did not make it in time, the other played every live game.</aside>
+</section>
+
+<section id="brainstorm">
+<p class="eyebrow">Brainstorm · where we started</p>
+<h2>The ideas we raced, and what Apex kept</h2>
+<div class="loopsRow">
+<div class="loopCol">
+<p class="tag yes">Auction</p>
+<div class="idea kept"><h3>Sniper</h3><p>Bid only in the last second.</p></div>
+<div class="idea kept"><h3>Crowd avoider</h3><p>Pick zones with the fewest rivals.</p></div>
+<div class="idea"><h3>Big-zone fighter</h3><p>Biggest zones, then undercut.</p></div>
+<div class="idea"><h3>Bargain hunter</h3><p>Wait for uncontested stores.</p></div>
+</div>
+<div class="loopCol">
+<p class="tag yes">Supply and cash</p>
+<div class="idea kept"><h3>Queue jumper</h3><p>Pay a bit more, get stock first.</p></div>
+<div class="idea"><h3>Lean just-in-time</h3><p>Short contracts, many suppliers.</p></div>
+<div class="idea kept"><h3>Two stores</h3><p>Always aim for a second store.</p></div>
+<div class="idea kept"><h3>Cash reserve</h3><p>Always keep cash back for stock.</p></div>
+</div>
+<div class="loopCol">
+<p class="tag yes">Price and rivals</p>
+<div class="idea"><h3>Margin shield</h3><p>Sell above the optimal price.</p></div>
+<div class="idea"><h3>Price cutter</h3><p>Undercut the zone average.</p></div>
+<div class="idea kept"><h3>Rival reader</h3><p>React to each rival’s bids.</p></div>
+<div class="idea"><h3>Style switcher</h3><p>Change style mid-game.</p></div>
+</div>
+</div>
+<p class="note">Highlighted: the six ideas combined in the final Apex v3. It is a balanced bot, not only a sniper.</p>
+<aside>We wrote each idea as a small rule bot and raced them in our simulator. The final Apex keeps six of them: late bids, fewer rivals per zone, two stores, stock first in the queue, a cash reserve, and rival profiles that set its bid caps.</aside>
+</section>
+
+<section id="ideas">
+<p class="eyebrow">Two ideas</p>
+<h2>We started both roads at once</h2>
+<div class="cols">
+<div class="card">
+<p class="tag no">Idea 1 · advanced · parked</p>
+<h3>A mixture of experts over MLPs</h3>
+<p>Independent strategy bots as teachers, one small neural network per strategy, and a router that picks the right expert for each stretch of the game.</p>
+<p class="verdict">Did not make it: not enough GPU and time to train it well.</p>
+</div>
+<div class="card win">
+<p class="tag yes">Idea 2 · deterministic · shipped</p>
+<h3>Rule bots we can read</h3>
+<p>Explicit rules for auction, supply and price, tuned in simulation and fixed after every real game from the logs.</p>
+<p class="verdict">Played every live game on the real server.</p>
+</div>
+</div>
+<aside>Two tracks in parallel. The learned one could adapt better in theory, but only if it trains well. The deterministic one we could prove and fix in hours.</aside>
+</section>
+
+<section id="moe">
+<p class="eyebrow">Idea 1 · the mixture of experts</p>
+<h2>The plan, and where it stopped</h2>
+<div class="flow">
+<div class="step"><p class="n">1</p><h3>Strategy bots</h3><p>14 independent rule bots, each with its own auction, supply and price style.</p></div>
+<svg class="arrow" viewBox="0 0 40 40" aria-label="then"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="#9A6512" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="step"><p class="n">2</p><h3>MLP experts</h3><p>One small network per strategy, trained to imitate its bot on recorded games.</p></div>
+<svg class="arrow" viewBox="0 0 40 40" aria-label="then"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="#9A6512" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="step"><p class="n">3</p><h3>Router</h3><p>A gate that mixes the experts and picks one for each part of the game.</p></div>
+<svg class="arrow" viewBox="0 0 40 40" aria-label="then"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="#9A6512" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="step"><p class="n">4</p><h3>Reinforcement</h3><p>Fine-tune the whole mixture by playing against simulated rivals.</p></div>
+</div>
+<div class="stop">
+<div><p class="num">≤ 0.5×</p><p>what an imitation expert earned, next to the bot it copied</p></div>
+<div><p class="num">T4 only</p><p>no larger GPU could be allocated for training in time</p></div>
+<div><p class="num">~12 h</p><p>left before the freeze, too little to fix the experts</p></div>
+</div>
+<aside>The experts never reached their teachers, so a router over weak experts could not beat a single good rule bot. We parked it and moved everything to rules.</aside>
+</section>
+
+<section id="rules" class="loops">
+<p class="eyebrow">Idea 2 · deterministic</p>
+<h2>Why we went deterministic</h2>
+<div class="cols">
+<div class="card"><p class="tag yes">Fast</p><h3>Under 1 ms a decision</h3><p>A snipe in the last second of an auction only works if the bot answers at once. Rules do; a network on our hardware was too slow to trust.</p></div>
+<div class="card"><p class="tag yes">Readable</p><h3>Every choice is logged</h3><p>We can see what the bot saw, chose and sent. A bad live game became a fix within the hour.</p></div>
+<div class="card"><p class="tag yes">Ready</p><h3>No training needed</h3><p>The learned road needed GPU time and days of games we did not have. Rules could be tuned in our simulator in minutes.</p></div>
+</div>
+<aside>Deterministic was not the plan for its own sake: it was the road we could prove and fix inside the hackathon.</aside>
+</section>
+
+<section id="strategies">
+<p class="eyebrow">Strategies we built</p>
+<h2>Six rule bots, four played live</h2>
+<div class="grid">
+<div class="bot live final"><p class="who">Apex v3 · live · final</p><h3>Balanced Apex</h3><p>Late bids for both stores, margin ramp, no orders stuck in queue.</p></div>
+<div class="bot live"><p class="who">Apex v2 · live</p><h3>Reach, cash, rating</h3><p>Late bids for 2-zone stores, cash kept for stock, price fitted to the shelf.</p></div>
+<div class="bot live"><p class="who">Winner · live</p><h3>Snipe the top three</h3><p>Waits for a top-3 store, bids in the last 1.5 s, reads rivals’ past bids.</p></div>
+<div class="bot live"><p class="who">Climber · live</p><h3>Climb, then harvest</h3><p>Cheaper stores, spare cash; low price lifts the rating, margin rises late.</p></div>
+<div class="bot"><p class="who off">Counter · tested</p><h3>Learn the rivals</h3><p>Winner plus a rival model: bid just above a leader’s known cap.</p></div>
+<div class="bot"><p class="who off">Learner · tested</p><h3>58 settings, searched</h3><p>Evolution search over 58 settings: best in simulation, lost live.</p></div>
+</div>
+<aside>Apex v2, Winner and Climber played side by side in the night games. Apex v3 replaced them in the morning games. Counter and Learner each got a short live try and went back to simulation.</aside>
+</section>
+
+<section id="build" class="loops">
+<p class="eyebrow">How we implemented them</p>
+<h2>Three loops, every tick</h2>
+<div class="cols">
+<div class="card"><p class="tag yes">Auction</p><h3>Buy reach</h3><p>A store is worth the people it serves: population divided by the stores in each zone. Bid in the last second, keep cash for stock.</p></div>
+<div class="card"><p class="tag yes">Supply</p><h3>Never run dry</h3><p>Cheapest suppliers first, orders sized to their free capacity, and more after every shortage.</p></div>
+<div class="card"><p class="tag yes">Price</p><h3>Protect the rating</h3><p>Start under the zone average to lift the rating, then raise the margin as the game goes on.</p></div>
+</div>
+<p class="note">Built on a local copy of the game engine for simulation, a live client that logs every decision, and per-team rival profiles from past games.</p>
+<aside>Each bot is the same three loops with different settings. The simulator compares variants; the real games decide.</aside>
+</section>
+
+<section id="data" class="dark">
+<p class="eyebrow">What the real games showed</p>
+<h2>131 teams in 8 real games, three lessons</h2>
+<div class="stats">
+<div class="stat"><p class="num">3.6k</p><p>extra final score per point of store value, so reach beats a cheap store</p></div>
+<div class="stat"><p class="num">−0.04</p><p>rating lost per tick on an empty shelf: early stock matters most</p></div>
+<div class="stat"><p class="num">54k</p><p>what Apex paid for its main store to finish 3rd, while 92.5k for one crowded store left Winner 13th</p></div>
+</div>
+<p class="note">Where the numbers come from: the final leaderboards and auction results of 8 real-server games our bots joined (131 team results), the rating rule in the game manual, and our bots’ own decision logs.</p>
+
+
+<aside>Store value is population divided by the stores in each zone. The 3.6k is the regression slope on the next slides. The 54k and 92.5k are from the 03:43 UTC game, where Apex and Winner played the same map.</aside>
+</section>
+
+<section id="corr">
+<p class="eyebrow">Correlations · 131 real teams, 8 games</p>
+<h2>What moves the final score</h2>
+<div class="chartRow">
+<svg class="chart" width="797" height="608" viewBox="0 0 886 676" aria-label="Spearman correlation matrix of store value, best store value, 2-zone stores, money spent, cash after auction and final score, over 131 real teams"><text x="284" y="97.0" text-anchor="end" font-size="24" fill="#1D2430" font-family="Inter, Arial">Store value (points)</text><rect x="302" y="42" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="1.00"/><text x="348.0" y="97.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">1.00</text><rect x="398" y="42" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.79"/><text x="444.0" y="97.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">+0.76</text><rect x="494" y="42" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.76"/><text x="540.0" y="97.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">+0.73</text><rect x="590" y="42" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.60"/><text x="636.0" y="97.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.54</text><rect x="686" y="42" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.25"/><text x="732.0" y="97.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">-0.15</text><rect x="782" y="42" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.67"/><text x="828.0" y="97.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.62</text><text x="284" y="193.0" text-anchor="end" font-size="24" fill="#1D2430" font-family="Inter, Arial">Best store value</text><rect x="302" y="138" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.79"/><text x="348.0" y="193.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">+0.76</text><rect x="398" y="138" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="1.00"/><text x="444.0" y="193.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">1.00</text><rect x="494" y="138" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.85"/><text x="540.0" y="193.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">+0.83</text><rect x="590" y="138" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.63"/><text x="636.0" y="193.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.58</text><rect x="686" y="138" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.37"/><text x="732.0" y="193.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">-0.28</text><rect x="782" y="138" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.58"/><text x="828.0" y="193.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.52</text><text x="284" y="289.0" text-anchor="end" font-size="24" fill="#1D2430" font-family="Inter, Arial">2-zone stores</text><rect x="302" y="234" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.76"/><text x="348.0" y="289.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">+0.73</text><rect x="398" y="234" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.85"/><text x="444.0" y="289.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">+0.83</text><rect x="494" y="234" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="1.00"/><text x="540.0" y="289.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">1.00</text><rect x="590" y="234" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.58"/><text x="636.0" y="289.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.52</text><rect x="686" y="234" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.32"/><text x="732.0" y="289.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">-0.23</text><rect x="782" y="234" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.54"/><text x="828.0" y="289.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.48</text><text x="284" y="385.0" text-anchor="end" font-size="24" fill="#1D2430" font-family="Inter, Arial">Money spent</text><rect x="302" y="330" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.60"/><text x="348.0" y="385.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.54</text><rect x="398" y="330" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.63"/><text x="444.0" y="385.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.58</text><rect x="494" y="330" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.58"/><text x="540.0" y="385.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.52</text><rect x="590" y="330" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="1.00"/><text x="636.0" y="385.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">1.00</text><rect x="686" y="330" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.62"/><text x="732.0" y="385.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">-0.57</text><rect x="782" y="330" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.45"/><text x="828.0" y="385.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.38</text><text x="284" y="481.0" text-anchor="end" font-size="24" fill="#1D2430" font-family="Inter, Arial">Cash after auction</text><rect x="302" y="426" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.25"/><text x="348.0" y="481.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">-0.15</text><rect x="398" y="426" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.37"/><text x="444.0" y="481.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">-0.28</text><rect x="494" y="426" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.32"/><text x="540.0" y="481.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">-0.23</text><rect x="590" y="426" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.62"/><text x="636.0" y="481.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">-0.57</text><rect x="686" y="426" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="1.00"/><text x="732.0" y="481.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">1.00</text><rect x="782" y="426" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.28"/><text x="828.0" y="481.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">-0.18</text><text x="284" y="577.0" text-anchor="end" font-size="24" fill="#1D2430" font-family="Inter, Arial">Final score*</text><rect x="302" y="522" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.67"/><text x="348.0" y="577.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.62</text><rect x="398" y="522" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.58"/><text x="444.0" y="577.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.52</text><rect x="494" y="522" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.54"/><text x="540.0" y="577.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.48</text><rect x="590" y="522" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="0.45"/><text x="636.0" y="577.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">+0.38</text><rect x="686" y="522" width="92" height="92" rx="8" fill="#3B6FB6" fill-opacity="0.28"/><text x="732.0" y="577.0" text-anchor="middle" font-size="24" font-weight="600" fill="#16181D" font-family="Inter, Arial">-0.18</text><rect x="782" y="522" width="92" height="92" rx="8" fill="#E0A22B" fill-opacity="1.00"/><text x="828.0" y="577.0" text-anchor="middle" font-size="24" font-weight="600" fill="#FBFAF6" font-family="Inter, Arial">1.00</text><text x="348.0" y="652" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">Value</text><text x="444.0" y="652" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">Best</text><text x="540.0" y="652" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">2-zone</text><text x="636.0" y="652" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">Spent</text><text x="732.0" y="652" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">Cash</text><text x="828.0" y="652" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">Score*</text></svg>
+<div class="chartNote">
+<p class="big">+0.62</p><p>store value with final score: the strongest link we found</p>
+<p class="big">−0.57</p><p>money spent with cash left: every 1k paid is 1k less for stock</p>
+<p class="small">Spearman rank correlation. *Final score divided by the game’s median, so games compare.</p>
+</div>
+</div>
+<aside>Store value is population divided by the number of stores in each zone, summed over a team’s stores. Value, best store and 2-zone stores carry much the same signal; spending helps only through the value it buys.</aside>
+</section>
+
+<section id="regression">
+<p class="eyebrow">Regression · final score on store value</p>
+<h2>A store-value point is worth 3.6k</h2>
+<div class="chartRow">
+<svg class="chart" width="1100" height="640" viewBox="0 0 1100 640" aria-label="Scatter of final score against store value for 131 real teams, with a regression line: score rises about 3,600 per point; our three teams highlighted"><line x1="110" x2="1070" y1="560" y2="560" stroke="#E2DED3" stroke-width="2"/><text x="96" y="568" text-anchor="end" font-size="22" fill="#4A5260" font-family="Inter, Arial">0.0M</text><line x1="110" x2="1070" y1="478" y2="478" stroke="#E2DED3" stroke-width="2"/><text x="96" y="486" text-anchor="end" font-size="22" fill="#4A5260" font-family="Inter, Arial">0.5M</text><line x1="110" x2="1070" y1="396" y2="396" stroke="#E2DED3" stroke-width="2"/><text x="96" y="404" text-anchor="end" font-size="22" fill="#4A5260" font-family="Inter, Arial">1.0M</text><line x1="110" x2="1070" y1="315" y2="315" stroke="#E2DED3" stroke-width="2"/><text x="96" y="323" text-anchor="end" font-size="22" fill="#4A5260" font-family="Inter, Arial">1.5M</text><line x1="110" x2="1070" y1="233" y2="233" stroke="#E2DED3" stroke-width="2"/><text x="96" y="241" text-anchor="end" font-size="22" fill="#4A5260" font-family="Inter, Arial">2.0M</text><line x1="110" x2="1070" y1="151" y2="151" stroke="#E2DED3" stroke-width="2"/><text x="96" y="159" text-anchor="end" font-size="22" fill="#4A5260" font-family="Inter, Arial">2.5M</text><line x1="110" x2="1070" y1="69" y2="69" stroke="#E2DED3" stroke-width="2"/><text x="96" y="77" text-anchor="end" font-size="22" fill="#4A5260" font-family="Inter, Arial">3.0M</text><text x="110" y="596" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">100</text><text x="339" y="596" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">200</text><text x="567" y="596" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">300</text><text x="796" y="596" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">400</text><text x="1024" y="596" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">500</text><text x="590" y="628" text-anchor="middle" font-size="22" fill="#4A5260" font-family="Inter, Arial">Store value bought in the auction (points)</text><circle cx="974" cy="146" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="948" cy="180" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="745" cy="238" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="907" cy="242" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="523" cy="310" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="461" cy="331" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="559" cy="332" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="504" cy="338" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="423" cy="359" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="462" cy="392" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="661" cy="395" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="559" cy="396" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="387" cy="402" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="454" cy="403" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="657" cy="425" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="292" cy="433" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="650" cy="548" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="959" cy="557" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="260" cy="148" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="396" cy="176" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="378" cy="375" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="892" cy="254" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="756" cy="268" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="803" cy="278" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="789" cy="279" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="704" cy="281" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="803" cy="283" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="865" cy="310" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="593" cy="327" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="525" cy="327" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="388" cy="342" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="577" cy="356" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="436" cy="359" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="677" cy="379" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="542" cy="384" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="705" cy="404" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="217" cy="457" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="821" cy="105" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="933" cy="156" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="1044" cy="224" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="473" cy="256" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="540" cy="269" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="551" cy="270" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="640" cy="296" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="465" cy="297" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="624" cy="310" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="531" cy="321" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="484" cy="366" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="353" cy="367" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="300" cy="372" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="253" cy="395" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="512" cy="408" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="181" cy="430" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="864" cy="213" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="650" cy="221" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="761" cy="281" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="849" cy="285" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="529" cy="294" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="425" cy="298" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="462" cy="334" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="429" cy="335" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="627" cy="336" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="812" cy="345" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="512" cy="348" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="470" cy="381" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="484" cy="383" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="368" cy="392" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="497" cy="393" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="699" cy="417" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="707" cy="208" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="752" cy="224" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="804" cy="250" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="833" cy="253" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="870" cy="264" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="674" cy="282" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="811" cy="294" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="804" cy="303" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="445" cy="306" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="794" cy="317" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="717" cy="323" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="583" cy="324" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="383" cy="361" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="384" cy="421" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="188" cy="477" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="717" cy="106" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="908" cy="176" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="1017" cy="194" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="766" cy="206" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="825" cy="229" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="752" cy="241" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="729" cy="259" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="721" cy="266" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="743" cy="285" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="753" cy="291" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="529" cy="326" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="368" cy="352" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="392" cy="363" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="481" cy="377" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="392" cy="386" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="415" cy="463" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="637" cy="514" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="945" cy="40" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="821" cy="204" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="819" cy="208" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="696" cy="212" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="621" cy="255" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="549" cy="256" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="532" cy="259" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="814" cy="293" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="435" cy="388" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="299" cy="426" r="7" fill="#9AA3AE" fill-opacity="0.55"/><circle cx="491" cy="380" r="11" fill="#2E8B7A" stroke="#FBFAF6" stroke-width="3"/><circle cx="311" cy="425" r="11" fill="#3B6FB6" stroke="#FBFAF6" stroke-width="3"/><circle cx="880" cy="186" r="11" fill="#3B6FB6" stroke="#FBFAF6" stroke-width="3"/><circle cx="445" cy="279" r="11" fill="#2E8B7A" stroke="#FBFAF6" stroke-width="3"/><circle cx="777" cy="315" r="11" fill="#E0A22B" stroke="#FBFAF6" stroke-width="3"/><circle cx="539" cy="350" r="11" fill="#2E8B7A" stroke="#FBFAF6" stroke-width="3"/><circle cx="184" cy="463" r="11" fill="#3B6FB6" stroke="#FBFAF6" stroke-width="3"/><circle cx="468" cy="291" r="11" fill="#E0A22B" stroke="#FBFAF6" stroke-width="3"/><circle cx="498" cy="298" r="11" fill="#2E8B7A" stroke="#FBFAF6" stroke-width="3"/><circle cx="657" cy="353" r="11" fill="#3B6FB6" stroke="#FBFAF6" stroke-width="3"/><circle cx="804" cy="294" r="11" fill="#3B6FB6" stroke="#FBFAF6" stroke-width="3"/><circle cx="431" cy="361" r="11" fill="#2E8B7A" stroke="#FBFAF6" stroke-width="3"/><circle cx="465" cy="383" r="11" fill="#E0A22B" stroke="#FBFAF6" stroke-width="3"/><circle cx="660" cy="229" r="11" fill="#E0A22B" stroke="#FBFAF6" stroke-width="3"/><circle cx="720" cy="335" r="11" fill="#2E8B7A" stroke="#FBFAF6" stroke-width="3"/><circle cx="696" cy="338" r="11" fill="#3B6FB6" stroke="#FBFAF6" stroke-width="3"/><circle cx="429" cy="466" r="11" fill="#3B6FB6" stroke="#FBFAF6" stroke-width="3"/><circle cx="741" cy="541" r="11" fill="#E0A22B" stroke="#FBFAF6" stroke-width="3"/><circle cx="172" cy="556" r="11" fill="#2E8B7A" stroke="#FBFAF6" stroke-width="3"/><circle cx="651" cy="233" r="11" fill="#E0A22B" stroke="#FBFAF6" stroke-width="3"/><line x1="110" y1="446" x2="1070" y2="199" stroke="#16181D" stroke-width="4" stroke-dasharray="14 10"/></svg>
+<div class="chartNote">
+<p class="big">3.6k</p><p>extra final score per point of store value</p>
+<p class="big">R² 0.31</p><p>value explains a third; stock and rating explain most of the rest</p>
+<div class="legend"><p><span class="dot" style="background:#E0A22B"></span>Apex</p><p><span class="dot" style="background:#3B6FB6"></span>Winner</p><p><span class="dot" style="background:#2E8B7A"></span>Climber</p></div>
+</div>
+</div>
+<aside>Ordinary least squares over 131 teams from 8 real games: score = 338k + 3.6k × points. The dashed line is the fit. Teams far above it ran their stores well; far below, they ran out of stock or overpaid.</aside>
+</section>
+
+<section id="corrbars">
+<p class="eyebrow">Correlation with final score · 131 real teams</p>
+<h2>What moves the score, ranked</h2>
+<div class="chartRow">
+<svg class="chart" width="1080" height="540" viewBox="0 0 1080 540" aria-label="Bar chart of Spearman correlation with final score over 131 real teams: store value +0.62, best store value +0.52, 2-zone stores +0.48, money spent +0.38, cash left after auction −0.18"><text x="500" y="68" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">Store value</text><rect x="520" y="30" width="434" height="56" rx="10" fill="#E0A22B"/><text x="970" y="68" font-size="30" font-weight="700" fill="#1D2430" font-family="Inter, Arial">+0.62</text><text x="500" y="168" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">Best store value</text><rect x="520" y="130" width="364" height="56" rx="10" fill="#E0A22B"/><text x="900" y="168" font-size="30" font-weight="700" fill="#1D2430" font-family="Inter, Arial">+0.52</text><text x="500" y="268" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">2-zone stores</text><rect x="520" y="230" width="336" height="56" rx="10" fill="#E0A22B"/><text x="872" y="268" font-size="30" font-weight="700" fill="#1D2430" font-family="Inter, Arial">+0.48</text><text x="500" y="368" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">Money spent</text><rect x="520" y="330" width="266" height="56" rx="10" fill="#E0A22B"/><text x="802" y="368" font-size="30" font-weight="700" fill="#1D2430" font-family="Inter, Arial">+0.38</text><text x="374" y="468" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">Cash left after auction</text><rect x="394" y="430" width="126" height="56" rx="10" fill="#3B6FB6"/><text x="536" y="468" font-size="30" font-weight="700" fill="#1D2430" font-family="Inter, Arial">−0.18</text><line x1="520" y1="10" x2="520" y2="530" stroke="#1D2430" stroke-width="3"/></svg>
+<div class="chartNote">
+<p>Each bar: how strongly a team’s number goes with its final score, from −1 to +1.</p>
+<p class="big">+0.62</p><p>store value, the strongest link</p>
+<p class="small">Spearman rank correlation. Final score divided by the game’s median, so games compare.</p>
+</div>
+</div>
+<aside>The same numbers as the matrix, as one bar per parameter. Everything about reach is positive; cash left after the auction is slightly negative, because cash kept idle earns nothing.</aside>
+</section>
+
+<section id="top5">
+<p class="eyebrow">From the correlations</p>
+<h2>The five parameters that matter most</h2>
+<div class="top5">
+<div class="row"><p class="n">1</p><h3>Store value</h3><p class="r">+0.62</p><p>People per store across your zones. Each point is worth about 3.6k of final score.</p></div>
+<div class="row"><p class="n">2</p><h3>Best single store</h3><p class="r">+0.52</p><p>One strong store carries the game; the second one adds on top.</p></div>
+<div class="row"><p class="n">3</p><h3>2-zone stores</h3><p class="r">+0.48</p><p>A store in two zones serves both; it goes with the best store at +0.83.</p></div>
+<div class="row"><p class="n">4</p><h3>Money spent</h3><p class="r">+0.38</p><p>Spending helps only when it buys reach: spent and cash left move at −0.57.</p></div>
+<div class="row"><p class="n">5</p><h3>Cash after the auction</h3><p class="r">−0.18</p><p>Idle cash earns nothing, but zero cash empties the shelf: Apex keeps 10%.</p></div>
+</div>
+<aside>These five became Apex’s settings: value per store, 2-zone stores first, a cap on what it pays, and a cash reserve for stock.</aside>
+</section>
+
+<section id="why">
+<p class="eyebrow">Same game, 03:43 UTC</p>
+<h2>Why Apex won, and where Winner went wrong</h2>
+<table class="vs">
+<tr><th></th><th class="apex">Apex · 3rd</th><th>Winner · 13th</th></tr>
+<tr><td class="k">Paid</td><td class="a">54k + 36k, and kept 10k for stock</td><td>92.5k + 3.4k, and kept only 4k</td></tr>
+<tr><td class="k">Store picked</td><td class="a">A 2-zone store in a zone with only 2 owners</td><td>The top store on paper, in zones with 3 and 4 owners</td></tr>
+<tr><td class="k">First 50 ticks</td><td class="a">Shelves stocked, rating held near 3.0</td><td>Empty shelf from tick 1, rating 3.0 to 2.09</td></tr>
+<tr><td class="k">Customers</td><td class="a">482 at the start, 504 at the end</td><td>413 at the start, 424 at the end</td></tr>
+<tr><td class="k">Final score</td><td class="a">1.90M</td><td>1.26M</td></tr>
+</table>
+<p class="note">The lesson: pay for reach you will keep, not for the top spot, and never leave the shelf empty in the first ticks.</p>
+<aside>Selling prices were almost the same for both bots. The gap came from the auction: too much paid for one crowded store, too little cash left for stock, and an empty shelf that cost rating every tick.</aside>
+</section>
+
+<section id="final">
+<p class="eyebrow">Final strategy · Apex v3</p>
+<h2>Balanced, not just a sniper</h2>
+<table class="vs">
+<tr><th>Setting</th><th class="apex">Value in Apex v3</th><th>Why it worked</th></tr>
+<tr><td class="k">First store cap</td><td class="a">At most 85% of start cash, 68% on flat maps</td><td>Paid 54k where Winner paid 92.5k for less reach</td></tr>
+<tr><td class="k">Cash kept for stock</td><td class="a">10% of start cash, never under 8k</td><td>An empty shelf costs 0.04 rating every tick</td></tr>
+<tr><td class="k">Store value</td><td class="a">Zone people ÷ stores in the zone, 2-zone stores first</td><td>Value tracked score: each point ≈ 3.6k net worth</td></tr>
+<tr><td class="k">When to bid</td><td class="a">Full amount in the last ~1.2 s, tuned to server speed</td><td>Rivals cannot answer, so no price war</td></tr>
+<tr><td class="k">Supply</td><td class="a">Stock from tick 1, nothing left waiting in queue</td><td>Empty-shelf ticks fell from 10% to 3%</td></tr>
+<tr><td class="k">Price</td><td class="a">Ramps toward what customers will pay</td><td>Same prices as ours: the auction decided the result</td></tr>
+</table>
+<p class="note">Apex v2 finished 3rd of 19 twice; Apex v3 finished 6th of 18 with 2.05M, its best net worth.</p>
+<aside>All values come from the CFG and cap logic in apex_bot.py. The evidence column comes from 131 real teams over 8 games and from our 03:43 UTC game, where Apex and Winner met on the same map.</aside>
+</section>
+
+<section id="bench">
+<p class="eyebrow">Benchmark · latest Apex v3, 40 simulated games</p>
+<h2>Close in simulation, Apex ahead live</h2>
+<div class="chartRow">
+<svg class="chart" width="1054" height="509" viewBox="0 0 1160 560" aria-label="Benchmark over 40 simulated games: share of games in the top 7, mean rank and median net worth per bot"><text x="200" y="64" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">Counter</text><rect x="220" y="28" width="527" height="56" rx="10" fill="#9AA3AE"/><text x="763" y="66" font-size="26" fill="#1D2430" font-family="Inter, Arial"><tspan font-weight="600">85%</tspan> · rank 5.0 · 2.18M</text><text x="200" y="172" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">Apex v3</text><rect x="220" y="136" width="480" height="56" rx="10" fill="#E0A22B"/><text x="716" y="174" font-size="26" fill="#1D2430" font-family="Inter, Arial"><tspan font-weight="600">78%</tspan> · rank 6.2 · 2.01M</text><text x="200" y="280" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">Winner</text><rect x="220" y="244" width="465" height="56" rx="10" fill="#3B6FB6"/><text x="701" y="282" font-size="26" fill="#1D2430" font-family="Inter, Arial"><tspan font-weight="600">75%</tspan> · rank 5.7 · 2.10M</text><text x="200" y="388" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">Climber</text><rect x="220" y="352" width="326" height="56" rx="10" fill="#9AA3AE"/><text x="562" y="390" font-size="26" fill="#1D2430" font-family="Inter, Arial"><tspan font-weight="600">52%</tspan> · rank 7.6 · 1.42M</text><text x="200" y="496" text-anchor="end" font-size="28" font-weight="600" fill="#1D2430" font-family="Inter, Arial">Learner</text><rect x="220" y="460" width="202" height="56" rx="10" fill="#9AA3AE"/><text x="438" y="498" font-size="26" fill="#1D2430" font-family="Inter, Arial"><tspan font-weight="600">32%</tspan> · rank 9.4 · 1.45M</text></svg>
+<div class="chartNote">
+<p>How we ranked: each simulated game has 20 bots, placed 1st to 20th by final net worth.</p><p><b>Top 7</b> = share of the 40 games a bot finished 1st to 7th. <b>Rank</b> = its average place, lower is better. Last number = its median final net worth.</p>
+<p class="small">20 teams, 500 ticks, half on the real map and half on random maps. Rivals are our own catalog bots, which bid less sharply than real teams.</p>
+<p>Live, Apex finished 3rd twice while Winner finished 13th: the simulator misses the real auction’s price pressure.</p>
+</div>
+</div>
+<aside>Our simulator compares variants but does not reproduce the real lobby. That is why every change was confirmed or rolled back on the real server.</aside>
+</section>
+
+<section id="live" class="light">
+<p class="eyebrow">Live results · real server, 6 December (UTC)</p>
+<h2>Apex in every real game it played</h2>
+<svg class="chart" width="1580" height="540" viewBox="0 0 1580 540" aria-label="Apex final place in each real-server game, UTC time and final net worth: 00:30 8th 2.00M, 01:00 8th 1.50M, 01:38 7th 1.64M, 02:03 16th 1.08M, 02:43 8th 0.38M short game, 02:56 8th 0.49M short game, 03:19 3rd 2.03M, 03:43 3rd 1.94M, 04:14 7th 1.71M, 07:06 6th of 18 2.05M with Apex v3"><rect x="65" y="152" width="100" height="288" rx="10" fill="#E0A22B"/><text x="115" y="138" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">8th</text><text x="115" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">00:30</text><text x="115" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">2.00M</text><rect x="215" y="152" width="100" height="288" rx="10" fill="#E0A22B"/><text x="265" y="138" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">8th</text><text x="265" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">01:00</text><text x="265" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">1.50M</text><rect x="365" y="128" width="100" height="312" rx="10" fill="#E0A22B"/><text x="415" y="114" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">7th</text><text x="415" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">01:38</text><text x="415" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">1.64M</text><rect x="515" y="344" width="100" height="96" rx="10" fill="#E0A22B"/><text x="565" y="330" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">16th</text><text x="565" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">02:03</text><text x="565" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">1.08M</text><rect x="665" y="152" width="100" height="288" rx="10" fill="#F2D49A"/><text x="715" y="138" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">8th</text><text x="715" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">02:43</text><text x="715" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">0.38M</text><rect x="815" y="152" width="100" height="288" rx="10" fill="#F2D49A"/><text x="865" y="138" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">8th</text><text x="865" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">02:56</text><text x="865" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">0.49M</text><rect x="965" y="32" width="100" height="408" rx="10" fill="#E0A22B"/><text x="1015" y="18" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">3rd</text><text x="1015" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">03:19</text><text x="1015" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">2.03M</text><rect x="1115" y="32" width="100" height="408" rx="10" fill="#E0A22B"/><text x="1165" y="18" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">3rd</text><text x="1165" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">03:43</text><text x="1165" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">1.94M</text><rect x="1265" y="128" width="100" height="312" rx="10" fill="#E0A22B"/><text x="1315" y="114" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">7th</text><text x="1315" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">04:14</text><text x="1315" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">1.71M</text><rect x="1415" y="104" width="100" height="336" rx="10" fill="#9A6512"/><text x="1465" y="90" text-anchor="middle" font-size="32" font-weight="700" fill="#1D2430" font-family="Space Grotesk, Arial">6th</text><text x="1465" y="480" text-anchor="middle" font-size="26" font-weight="600" fill="#1D2430" font-family="Inter, Arial">07:06</text><text x="1465" y="516" text-anchor="middle" font-size="24" fill="#4A5260" font-family="Inter, Arial">2.05M</text><line x1="30" y1="440" x2="1540" y2="440" stroke="#1D2430" stroke-width="2"/></svg>
+<div class="legend" style="flex-direction:row; gap:40px; margin-top:8px">
+<p><span class="dot" style="background:#E0A22B"></span>Apex v2, 19 teams</p>
+<p><span class="dot" style="background:#F2D49A"></span>short game, stopped early</p>
+<p><span class="dot" style="background:#9A6512"></span>Apex v3, 18 teams</p>
+<p>Taller bar = better place</p>
+</div>
+<aside>Taken from the game summaries in runs/live on main. Our other bots in the same games: Winner’s best was 4th with 2.28M at 00:36; Climber’s best was 6th at 03:43. Games that ended in the lobby or with restarts are left out.</aside>
+</section>
+
+<section id="next" class="loops">
+<p class="eyebrow">Next</p>
+<h2>Deterministic today, learned tomorrow</h2>
+<div class="cols">
+<div class="card"><p class="tag yes">1 · Data</p><h3>Every game is logged</h3><p>What each bot saw, chose and sent, in every real game: ready-made training data.</p></div>
+<div class="card"><p class="tag yes">2 · Experts</p><h3>Our rule bots teach</h3><p>Apex, Winner and Climber each become one expert network, learned from their own games.</p></div>
+<div class="card win"><p class="tag yes">3 · Router</p><h3>Pick per moment</h3><p>A small router picks the expert for each map and phase: the mixture of experts we parked.</p></div>
+</div>
+<aside>We close the loop: idea 1 comes back, trained on the real games idea 2 played.</aside>
+</section>
+
+<section id="thanks" class="dark" data-transition="fade">
+<svg class="comb" viewBox="0 0 720 1120" aria-label="Honeycomb pattern"><polygon points="101,5 101,75 40,110 -21,75 -21,5 40,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="222,5 222,75 161,110 101,75 101,5 161,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="343,5 343,75 282,110 222,75 222,5 282,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="464,5 464,75 404,110 343,75 343,5 404,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="586,5 586,75 525,110 464,75 464,5 525,-30" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="161,110 161,180 101,215 40,180 40,110 101,75" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="282,110 282,180 222,215 161,180 161,110 222,75" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="404,110 404,180 343,215 282,180 282,110 343,75" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="525,110 525,180 464,215 404,180 404,110 464,75" fill="#F2B33D" fill-opacity="0.85"/><polygon points="646,110 646,180 586,215 525,180 525,110 586,75" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="101,215 101,285 40,320 -21,285 -21,215 40,180" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="222,215 222,285 161,320 101,285 101,215 161,180" fill="#F2B33D" fill-opacity="0.85"/><polygon points="343,215 343,285 282,320 222,285 222,215 282,180" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="464,215 464,285 404,320 343,285 343,215 404,180" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="586,215 586,285 525,320 464,285 464,215 525,180" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="161,320 161,390 101,425 40,390 40,320 101,285" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="282,320 282,390 222,425 161,390 161,320 222,285" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="404,320 404,390 343,425 282,390 282,320 343,285" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="525,320 525,390 464,425 404,390 404,320 464,285" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="646,320 646,390 586,425 525,390 525,320 586,285" fill="#F2B33D" fill-opacity="0.85"/><polygon points="101,425 101,495 40,530 -21,495 -21,425 40,390" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="222,425 222,495 161,530 101,495 101,425 161,390" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="343,425 343,495 282,530 222,495 222,425 282,390" fill="#F2B33D" fill-opacity="0.85"/><polygon points="464,425 464,495 404,530 343,495 343,425 404,390" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="586,425 586,495 525,530 464,495 464,425 525,390" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="161,530 161,600 101,635 40,600 40,530 101,495" fill="#F2B33D" fill-opacity="0.85"/><polygon points="282,530 282,600 222,635 161,600 161,530 222,495" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="404,530 404,600 343,635 282,600 282,530 343,495" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="525,530 525,600 464,635 404,600 404,530 464,495" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="646,530 646,600 586,635 525,600 525,530 586,495" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="101,635 101,705 40,740 -21,705 -21,635 40,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="222,635 222,705 161,740 101,705 101,635 161,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="343,635 343,705 282,740 222,705 222,635 282,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="464,635 464,705 404,740 343,705 343,635 404,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="586,635 586,705 525,740 464,705 464,635 525,600" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="161,740 161,810 101,845 40,810 40,740 101,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="282,740 282,810 222,845 161,810 161,740 222,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="404,740 404,810 343,845 282,810 282,740 343,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="525,740 525,810 464,845 404,810 404,740 464,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/><polygon points="646,740 646,810 586,845 525,810 525,740 586,705" fill="none" stroke="#F2B33D" stroke-opacity="0.35" stroke-width="3"/></svg>
+<div class="coverText">
+<p class="eyebrow">SAP Hackathon · HackItAll 2026</p>
+<h1 class="teamName">Thank you</h1>
+<p class="lede">Team UPBee</p>
+<p class="sub">Questions are welcome.</p>
+</div>
+<aside>Thank you. We are happy to take questions.</aside>
+</section>
+
+</body></html>
