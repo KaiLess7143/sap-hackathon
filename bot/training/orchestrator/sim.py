@@ -70,9 +70,30 @@ def game(job):
             "features": feats, "fallback": getattr(bot, "fallback_reason", None)}
 
 
+def safe_game(job):
+    import signal
+
+    def boom(*_):
+        raise TimeoutError
+    signal.signal(signal.SIGALRM, boom)
+    signal.alarm(90)
+    try:
+        return game(job)
+    except Exception as exc:  # noqa: BLE001 - a hung or failing game is dropped, not fatal
+        print("DROPPED", job, repr(exc)[:200], flush=True)
+        return None
+    finally:
+        signal.alarm(0)
+
+
 def run(jobs, workers):
+    out = []
     with Pool(workers) as p:
-        return p.map(game, jobs, chunksize=1)
+        for i, r in enumerate(p.imap(safe_game, jobs, chunksize=1)):
+            out.append(r)
+            if i % 25 == 0:
+                print(f"{i}/{len(jobs)}", flush=True)
+    return [r for r in out if r]
 
 
 def cmd_sweep(a):
