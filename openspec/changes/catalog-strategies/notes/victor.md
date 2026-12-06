@@ -42,3 +42,12 @@ Use `--mode final` in the official game. Commit `runs/orchestrator_memory.json` 
 1. **Review the auction logic** in `counter` against your findings: snipe offset, scarcity rule and the `richest+1` cap.
 2. **Play practice rounds** with `--mode practice` before 08:00 EET, and send the logs (`runs/live/`).
 3. **Report wrong opponent profiles.** If the real opponents behave unlike our simulated field, tell us which bot styles they look like.
+
+## Update 06:10 EET: final `counter`
+In the final eval (150 games, 20 teams, 500 ticks, real map), `counter` ranks 2.55 on average, against 2.67 for `winner` and 3.65 for `apex`. DNQ was 0%. Full table: `notes/counter-bot.md`.
+
+For the official game, run `counter` directly: `python -m bot.training.play_live --bot rule:counter ...`. The exception is a lobby of 8 teams or fewer, where `apex` was better (2.25 vs 2.59).
+
+Things to check against the real server:
+- Our final bid lands max(40 ms, RTT p99 + 20) before the deadline.
+- 2-zone stores sold for about 60k in the practice games.
