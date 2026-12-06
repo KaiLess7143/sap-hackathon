@@ -1,0 +1,24 @@
+08:27:46 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/577710056636/scratchpad/wt-live/bot/training/play_live.py", line 298, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/577710056636/scratchpad/wt-live/bot/training/live.py", line 209, in on_auction
+    self.public_memory.observe_auction_poll(self.open_rounds)
+  File "/tmp/claude-1000/s/577710056636/scratchpad/wt-live/bot/training/simulator/public_memory.py", line 36, in observe_auction_poll
+    self.bids[high.team_id].append(high.amount)
+    ~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: -1
+
+08:29:49 event auction
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/577710056636/scratchpad/wt-live/bot/training/play_live.py", line 298, in run
+    if engine.on_auction(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/577710056636/scratchpad/wt-live/bot/training/live.py", line 209, in on_auction
+    self.public_memory.observe_auction_poll(self.open_rounds)
+  File "/tmp/claude-1000/s/577710056636/scratchpad/wt-live/bot/training/simulator/public_memory.py", line 36, in observe_auction_poll
+    self.bids[high.team_id].append(high.amount)
+    ~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: -1
+

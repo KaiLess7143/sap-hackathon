@@ -1,0 +1,7 @@
+LIVE 08:23:31 start bot=rule:apex team=Q Jumper server=https://sap-hackathon-2026.durlea.com game=practice starterlike dir=runs/live/20261206T062331Z-apex-Q_Jumper
+LIVE 08:23:34 parameters revision=main-baseline overrides={}
+LIVE 08:23:36 rtt ms: median=68.3 p99=117.8 -> snipe delta=138 ms
+LIVE 08:23:36 model load 0 ms; agent=ApexBot
+LIVE 08:23:36 open bidding no_snipe=True avoid=[10, 11, 12]
+LIVE 08:23:36 team=Q Jumper phase=FINISHED teams={'Q Jumper': 0, 'Byte M3 Pro': 1, 'Byte M3 Pro 2': 2, 'Byte M3 Pro 3': 3, 'Byte M3 Pro 4': 4, 'Byte M3 Pro 5': 5, 'Distilled Diana 1': 6, 'Distilled Erikobot 2': 7, 'Distilled Stefan 1': 8, 'Durlea-3': 9, 'Echipa 13': 10, 'Echipa 14': 11, 'Rival Leader': 12, 'Wildcard2': 13, 'g3': 14, 'g4a': 15, 'γ': 16, 'π': 17, 'φ': 18}
+LIVE 08:23:36 done outcome=finished decisions=0 errors=0 summary=runs/live/20261206T062331Z-apex-Q_Jumper/summary.md

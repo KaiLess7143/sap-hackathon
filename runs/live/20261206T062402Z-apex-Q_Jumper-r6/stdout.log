@@ -1,0 +1,10 @@
+LIVE 08:50:11 start bot=rule:apex team=Q Jumper server=https://sap-hackathon-2026.durlea.com game=practice starterlike dir=runs/live/20261206T062402Z-apex-Q_Jumper-r6
+LIVE 08:50:14 parameters revision=main-baseline overrides={}
+LIVE 08:50:16 rtt ms: median=67.4 p99=509.9 -> snipe delta=530 ms
+LIVE 08:50:16 model load 0 ms; agent=ApexBot
+LIVE 08:50:16 open bidding no_snipe=True avoid=[]
+LIVE 08:50:16 team=Q Jumper phase=PLAYING teams={'Q Jumper': 0, 'Distilled Diana 1': 1, 'Distilled Diana 2': 2, 'Distilled Diana 3': 3, 'Distilled Erikobot 2': 4, 'Distilled Stefan 1': 5, 'Distilled Stefan 2': 6, 'Distilled Stefan 3': 7, 'Durlea-3': 8, 'Ioan 1': 9, 'Ioan 2': 10, 'Wildcard2': 11, 'g3': 12, 'g4a': 13, 'γ': 14, 'λ': 15, 'ξ': 16, 'π': 17, 'φ': 18}
+LIVE 08:50:16 tick=480 decision 1.4 ms (primary)
+LIVE 08:50:16 playing tick=480 action=None sent=0 66 ms
+LIVE 08:50:16 NEW GAME detected (tick went backwards 480 -> 478): exiting for a fresh process
+LIVE 08:50:16 done outcome=restart needed: tick went backwards 480 -> 478 decisions=1 errors=0 summary=runs/live/20261206T062402Z-apex-Q_Jumper-r6/summary.md

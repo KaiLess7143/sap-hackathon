@@ -1,0 +1,24 @@
+{
+  "bot": "rule:apex",
+  "agent": "ApexBot",
+  "revision": "main-baseline",
+  "baseline": {
+    "buffer": 1.07,
+    "timing": "snipe",
+    "snipe_ms": 1200,
+    "max_stores": 2,
+    "first_max": 0.85,
+    "working_cash_fraction": 0.1,
+    "cycle": true
+  },
+  "overrides": {},
+  "effective": {
+    "buffer": 1.07,
+    "timing": "snipe",
+    "snipe_ms": 1200,
+    "max_stores": 2,
+    "first_max": 0.85,
+    "working_cash_fraction": 0.1,
+    "cycle": true
+  }
+}

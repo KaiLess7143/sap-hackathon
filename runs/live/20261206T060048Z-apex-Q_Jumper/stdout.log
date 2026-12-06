@@ -1,0 +1,1170 @@
+LIVE 08:00:48 start bot=rule:apex team=Q Jumper server=https://sap-hackathon-2026.durlea.com game=practice starterlike dir=runs/live/20261206T060048Z-apex-Q_Jumper
+LIVE 08:00:51 parameters revision=main-baseline overrides={}
+LIVE 08:00:52 rtt ms: median=58.2 p99=115.4 -> snipe delta=135 ms
+LIVE 08:00:52 model load 0 ms; agent=ApexBot
+LIVE 08:00:52 open bidding no_snipe=True avoid=[9, 10, 11]
+LIVE 08:00:52 team=Q Jumper phase=LOBBY teams={'Q Jumper': 0, 'Byte M3 Pro': 1, 'Byte M3 Pro 2': 2, 'Byte M3 Pro 3': 3, 'Byte M3 Pro 4': 4, 'Byte M3 Pro 5': 5, 'Distilled Diana 1': 6, 'Distilled Erikobot 2': 7, 'Distilled Stefan 1': 8, 'Echipa 13': 9, 'Echipa 14': 10, 'Rival Leader': 11, 'g3': 12, 'g4a': 13, 'ph0en1x': 14, 'ph0en1x 2': 15, 'ph0en1x 3': 16, 'αζ': 17, 'γ': 18, 'φ': 19}
+LIVE 08:01:11 auction tick=0 action={'store': 31, 'amount': None, 'round': 961, 'sent': False} sent=0 3 ms
+LIVE 08:01:20 bid round=962 amount=1 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 3400'}
+LIVE 08:01:20 auction tick=0 action={'store': 35, 'amount': 1, 'round': 962, 'ok': False} sent=1 113 ms
+LIVE 08:01:20 ERROR event auction: KeyError(-1)
+LIVE 08:01:21 auction tick=0 action={'store': 35, 'amount': None, 'round': 962, 'sent': False} sent=0 1 ms
+LIVE 08:01:30 auction tick=0 action={'store': 17, 'amount': None, 'round': 963, 'sent': False} sent=0 0 ms
+LIVE 08:01:31 auction tick=0 action={'store': 17, 'amount': None, 'round': 963, 'sent': False} sent=0 0 ms
+LIVE 08:01:40 auction tick=0 action={'store': 22, 'amount': None, 'round': 964, 'sent': False} sent=0 1 ms
+LIVE 08:01:41 auction tick=0 action={'store': 22, 'amount': None, 'round': 964, 'sent': False} sent=0 1 ms
+LIVE 08:02:01 bid round=966 amount=1 -> 200 
+LIVE 08:02:01 auction tick=0 action={'store': 32, 'amount': 1, 'round': 966, 'ok': True} sent=1 93 ms
+LIVE 08:02:02 bid round=966 amount=2502 -> 200 
+LIVE 08:02:02 auction tick=0 action={'store': 32, 'amount': 2502, 'round': 966, 'ok': True} sent=1 69 ms
+LIVE 08:02:02 tick=0 price store=Outpost 505 63 -> 200 
+LIVE 08:02:11 auction tick=0 action={'store': 2, 'amount': None, 'round': 967, 'sent': False} sent=0 0 ms
+LIVE 08:02:12 auction tick=0 action={'store': 2, 'amount': None, 'round': 967, 'sent': False} sent=0 0 ms
+LIVE 08:02:21 auction tick=0 action={'store': 25, 'amount': None, 'round': 968, 'sent': False} sent=0 1 ms
+LIVE 08:02:22 auction tick=0 action={'store': 25, 'amount': None, 'round': 968, 'sent': False} sent=0 0 ms
+LIVE 08:02:31 auction tick=0 action={'store': 11, 'amount': None, 'round': 969, 'sent': False} sent=0 0 ms
+LIVE 08:02:31 auction tick=0 action={'store': 11, 'amount': None, 'round': 969, 'sent': False} sent=0 0 ms
+LIVE 08:02:32 auction tick=0 action={'store': 11, 'amount': None, 'round': 969, 'sent': False} sent=0 0 ms
+LIVE 08:02:43 bid round=970 amount=42496 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 52959'}
+LIVE 08:02:43 auction tick=0 action={'store': 30, 'amount': 42496, 'round': 970, 'ok': False} sent=1 81 ms
+LIVE 08:02:43 ERROR event auction: KeyError(-1)
+LIVE 08:03:02 auction tick=0 action={'store': 33, 'amount': None, 'round': 972, 'sent': False} sent=0 1 ms
+LIVE 08:03:03 auction tick=0 action={'store': 33, 'amount': None, 'round': 972, 'sent': False} sent=0 0 ms
+LIVE 08:03:03 auction tick=0 action={'store': 33, 'amount': None, 'round': 972, 'sent': False} sent=0 0 ms
+LIVE 08:03:03 auction tick=0 action={'store': 33, 'amount': None, 'round': 972, 'sent': False} sent=0 0 ms
+LIVE 08:03:12 auction tick=0 action={'store': 19, 'amount': None, 'round': 973, 'sent': False} sent=0 1 ms
+LIVE 08:03:13 auction tick=0 action={'store': 19, 'amount': None, 'round': 973, 'sent': False} sent=0 0 ms
+LIVE 08:03:23 auction tick=0 action={'store': 20, 'amount': None, 'round': 974, 'sent': False} sent=0 0 ms
+LIVE 08:03:33 auction tick=0 action={'store': 5, 'amount': None, 'round': 975, 'sent': False} sent=0 0 ms
+LIVE 08:03:34 auction tick=0 action={'store': 5, 'amount': None, 'round': 975, 'sent': False} sent=0 0 ms
+LIVE 08:03:43 auction tick=0 action={'store': 9, 'amount': None, 'round': 976, 'sent': False} sent=0 0 ms
+LIVE 08:03:43 auction tick=0 action={'store': 9, 'amount': None, 'round': 976, 'sent': False} sent=0 0 ms
+LIVE 08:03:44 auction tick=0 action={'store': 9, 'amount': None, 'round': 976, 'sent': False} sent=0 0 ms
+LIVE 08:03:44 auction tick=0 action={'store': 9, 'amount': None, 'round': 976, 'sent': False} sent=0 0 ms
+LIVE 08:03:53 auction tick=0 action={'store': 14, 'amount': None, 'round': 977, 'sent': False} sent=0 1 ms
+LIVE 08:03:54 auction tick=0 action={'store': 14, 'amount': None, 'round': 977, 'sent': False} sent=0 0 ms
+LIVE 08:04:03 auction tick=0 action={'store': 6, 'amount': None, 'round': 978, 'sent': False} sent=0 3 ms
+LIVE 08:04:05 auction tick=0 action={'store': 6, 'amount': None, 'round': 978, 'sent': False} sent=0 1 ms
+LIVE 08:04:14 auction tick=0 action={'store': 3, 'amount': None, 'round': 979, 'sent': False} sent=0 2 ms
+LIVE 08:04:15 auction tick=0 action={'store': 3, 'amount': None, 'round': 979, 'sent': False} sent=0 0 ms
+LIVE 08:04:24 bid round=980 amount=1 -> 400 {'code': 'BID_TOO_LOW', 'error': 'Bid must exceed current high bid of 1500'}
+LIVE 08:04:24 auction tick=0 action={'store': 15, 'amount': 1, 'round': 980, 'ok': False} sent=1 139 ms
+LIVE 08:04:24 ERROR event auction: KeyError(-1)
+LIVE 08:04:25 bid round=980 amount=29287 -> 200 
+LIVE 08:04:25 auction tick=0 action={'store': 15, 'amount': 29287, 'round': 980, 'ok': True} sent=1 90 ms
+LIVE 08:04:26 tick=0 price store=Outpost 488 63 -> 200 
+LIVE 08:04:34 auction tick=0 action={'store': 16, 'amount': None, 'round': 981, 'sent': False} sent=0 0 ms
+LIVE 08:04:35 auction tick=0 action={'store': 16, 'amount': None, 'round': 981, 'sent': False} sent=0 0 ms
+LIVE 08:04:44 auction tick=0 action={'store': 39, 'amount': None, 'round': 982, 'sent': False} sent=0 0 ms
+LIVE 08:04:46 auction tick=0 action={'store': 39, 'amount': None, 'round': 982, 'sent': False} sent=0 0 ms
+LIVE 08:04:55 auction tick=0 action={'store': 21, 'amount': None, 'round': 983, 'sent': False} sent=0 0 ms
+LIVE 08:04:56 auction tick=0 action={'store': 21, 'amount': None, 'round': 983, 'sent': False} sent=0 0 ms
+LIVE 08:05:05 auction tick=0 action={'store': 7, 'amount': None, 'round': 984, 'sent': False} sent=0 0 ms
+LIVE 08:05:05 auction tick=0 action={'store': 7, 'amount': None, 'round': 984, 'sent': False} sent=0 0 ms
+LIVE 08:05:06 auction tick=0 action={'store': 7, 'amount': None, 'round': 984, 'sent': False} sent=0 0 ms
+LIVE 08:05:15 auction tick=0 action={'store': 23, 'amount': None, 'round': 985, 'sent': False} sent=0 0 ms
+LIVE 08:05:16 auction tick=0 action={'store': 23, 'amount': None, 'round': 985, 'sent': False} sent=0 0 ms
+LIVE 08:05:25 auction tick=0 action={'store': 29, 'amount': None, 'round': 986, 'sent': False} sent=0 1 ms
+LIVE 08:05:25 auction tick=0 action={'store': 29, 'amount': None, 'round': 986, 'sent': False} sent=0 0 ms
+LIVE 08:05:35 auction tick=0 action={'store': 18, 'amount': None, 'round': 987, 'sent': False} sent=0 0 ms
+LIVE 08:05:46 auction tick=0 action={'store': 4, 'amount': None, 'round': 988, 'sent': False} sent=0 0 ms
+LIVE 08:05:46 auction tick=0 action={'store': 4, 'amount': None, 'round': 988, 'sent': False} sent=0 0 ms
+LIVE 08:05:47 auction tick=0 action={'store': 4, 'amount': None, 'round': 988, 'sent': False} sent=0 0 ms
+LIVE 08:05:56 auction tick=0 action={'store': 36, 'amount': None, 'round': 989, 'sent': False} sent=0 0 ms
+LIVE 08:05:56 auction tick=0 action={'store': 36, 'amount': None, 'round': 989, 'sent': False} sent=0 0 ms
+LIVE 08:05:57 auction tick=0 action={'store': 36, 'amount': None, 'round': 989, 'sent': False} sent=0 0 ms
+LIVE 08:05:57 auction tick=0 action={'store': 36, 'amount': None, 'round': 989, 'sent': False} sent=0 0 ms
+LIVE 08:06:06 auction tick=0 action={'store': 13, 'amount': None, 'round': 990, 'sent': False} sent=0 0 ms
+LIVE 08:06:06 auction tick=0 action={'store': 13, 'amount': None, 'round': 990, 'sent': False} sent=0 0 ms
+LIVE 08:06:07 auction tick=0 action={'store': 13, 'amount': None, 'round': 990, 'sent': False} sent=0 0 ms
+LIVE 08:06:07 auction tick=0 action={'store': 13, 'amount': None, 'round': 990, 'sent': False} sent=0 0 ms
+LIVE 08:06:07 auction tick=0 action={'store': 13, 'amount': None, 'round': 990, 'sent': False} sent=0 0 ms
+LIVE 08:06:16 auction tick=0 action={'store': 38, 'amount': None, 'round': 991, 'sent': False} sent=0 0 ms
+LIVE 08:06:17 auction tick=0 action={'store': 38, 'amount': None, 'round': 991, 'sent': False} sent=0 0 ms
+LIVE 08:06:18 auction tick=0 action={'store': 38, 'amount': None, 'round': 991, 'sent': False} sent=0 0 ms
+LIVE 08:06:18 auction tick=0 action={'store': 38, 'amount': None, 'round': 991, 'sent': False} sent=0 0 ms
+LIVE 08:06:27 auction tick=0 action={'store': 34, 'amount': None, 'round': 992, 'sent': False} sent=0 0 ms
+LIVE 08:06:27 auction tick=0 action={'store': 34, 'amount': None, 'round': 992, 'sent': False} sent=0 0 ms
+LIVE 08:06:28 auction tick=0 action={'store': 34, 'amount': None, 'round': 992, 'sent': False} sent=0 0 ms
+LIVE 08:06:37 auction tick=0 action={'store': 24, 'amount': None, 'round': 993, 'sent': False} sent=0 0 ms
+LIVE 08:06:37 auction tick=0 action={'store': 24, 'amount': None, 'round': 993, 'sent': False} sent=0 0 ms
+LIVE 08:06:38 auction tick=0 action={'store': 24, 'amount': None, 'round': 993, 'sent': False} sent=0 0 ms
+LIVE 08:06:47 auction tick=0 action={'store': 8, 'amount': None, 'round': 994, 'sent': False} sent=0 0 ms
+LIVE 08:06:47 auction tick=0 action={'store': 8, 'amount': None, 'round': 994, 'sent': False} sent=0 0 ms
+LIVE 08:06:48 auction tick=0 action={'store': 8, 'amount': None, 'round': 994, 'sent': False} sent=0 0 ms
+LIVE 08:06:57 auction tick=0 action={'store': 26, 'amount': None, 'round': 995, 'sent': False} sent=0 0 ms
+LIVE 08:06:58 auction tick=0 action={'store': 26, 'amount': None, 'round': 995, 'sent': False} sent=0 0 ms
+LIVE 08:06:58 auction tick=0 action={'store': 26, 'amount': None, 'round': 995, 'sent': False} sent=0 0 ms
+LIVE 08:07:07 auction tick=0 action={'store': 27, 'amount': None, 'round': 996, 'sent': False} sent=0 0 ms
+LIVE 08:07:08 auction tick=0 action={'store': 27, 'amount': None, 'round': 996, 'sent': False} sent=0 0 ms
+LIVE 08:07:08 auction tick=0 action={'store': 27, 'amount': None, 'round': 996, 'sent': False} sent=0 0 ms
+LIVE 08:07:09 auction tick=0 action={'store': 27, 'amount': None, 'round': 996, 'sent': False} sent=0 0 ms
+LIVE 08:07:18 auction tick=0 action={'store': 28, 'amount': None, 'round': 997, 'sent': False} sent=0 1 ms
+LIVE 08:07:18 auction tick=0 action={'store': 28, 'amount': None, 'round': 997, 'sent': False} sent=0 0 ms
+LIVE 08:07:19 auction tick=0 action={'store': 28, 'amount': None, 'round': 997, 'sent': False} sent=0 0 ms
+LIVE 08:07:28 auction tick=0 action={'store': 37, 'amount': None, 'round': 998, 'sent': False} sent=0 0 ms
+LIVE 08:07:28 auction tick=0 action={'store': 37, 'amount': None, 'round': 998, 'sent': False} sent=0 0 ms
+LIVE 08:07:29 auction tick=0 action={'store': 37, 'amount': None, 'round': 998, 'sent': False} sent=0 0 ms
+LIVE 08:07:38 auction tick=0 action={'store': 0, 'amount': None, 'round': 999, 'sent': False} sent=0 0 ms
+LIVE 08:07:39 auction tick=0 action={'store': 0, 'amount': None, 'round': 999, 'sent': False} sent=0 0 ms
+LIVE 08:07:48 auction tick=0 action={'store': 10, 'amount': None, 'round': 1000, 'sent': False} sent=0 0 ms
+LIVE 08:07:50 auction tick=0 action={'store': 10, 'amount': None, 'round': 1000, 'sent': False} sent=0 1 ms
+LIVE 08:07:50 auction tick=0 action={'store': 10, 'amount': None, 'round': 1000, 'sent': False} sent=0 0 ms
+LIVE 08:07:51 tick=1 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 165, 'offeredPrice': 19, 'durationTicks': 11} -> 200 
+LIVE 08:07:51 tick=1 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 121, 'offeredPrice': 19, 'durationTicks': 11} -> 200 
+LIVE 08:07:51 tick=1 decision 127.6 ms (primary)
+LIVE 08:07:51 playing tick=1 action=None sent=2 190 ms
+LIVE 08:07:53 tick=2 price store=Outpost 488 35 -> 200 
+LIVE 08:07:53 tick=2 price store=Outpost 505 35 -> 200 
+LIVE 08:07:53 tick=2 decision 133.1 ms (primary)
+LIVE 08:07:53 playing tick=2 action=None sent=2 221 ms
+LIVE 08:07:55 tick=3 price store=Outpost 488 34 -> 200 
+LIVE 08:07:55 tick=3 decision 62.8 ms (primary)
+LIVE 08:07:55 playing tick=3 action=None sent=1 152 ms
+LIVE 08:07:57 tick=4 price store=Outpost 488 33 -> 200 
+LIVE 08:07:57 tick=4 price store=Outpost 505 36 -> 200 
+LIVE 08:07:57 tick=4 decision 131.8 ms (primary)
+LIVE 08:07:57 playing tick=4 action=None sent=2 222 ms
+LIVE 08:07:59 tick=5 decision 0.1 ms (primary)
+LIVE 08:07:59 playing tick=5 action=None sent=0 86 ms
+LIVE 08:08:01 tick=6 decision 0.2 ms (primary)
+LIVE 08:08:01 playing tick=6 action=None sent=0 87 ms
+LIVE 08:08:03 tick=7 decision 0.2 ms (primary)
+LIVE 08:08:03 playing tick=7 action=None sent=0 88 ms
+LIVE 08:08:05 tick=8 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 15, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:05 tick=8 decision 66.7 ms (primary)
+LIVE 08:08:05 playing tick=8 action=None sent=1 154 ms
+LIVE 08:08:07 tick=9 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 1, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:07 tick=9 decision 64.8 ms (primary)
+LIVE 08:08:07 playing tick=9 action=None sent=1 156 ms
+LIVE 08:08:09 tick=10 price store=Outpost 505 35 -> 200 
+LIVE 08:08:09 tick=10 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 153, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:09 tick=10 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 28, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:09 tick=10 decision 193.2 ms (primary)
+LIVE 08:08:09 playing tick=10 action=None sent=3 279 ms
+LIVE 08:08:11 tick=11 cancel 74125 -> 200 
+LIVE 08:08:11 tick=11 cancel 74128 -> 200 
+LIVE 08:08:11 tick=11 price store=Outpost 505 38 -> 200 
+LIVE 08:08:11 tick=11 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 14} -> 200 
+LIVE 08:08:11 tick=11 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 81, 'offeredPrice': 19, 'durationTicks': 14} -> 200 
+LIVE 08:08:11 tick=11 decision 324.1 ms (primary)
+LIVE 08:08:11 playing tick=11 action=None sent=5 396 ms
+LIVE 08:08:13 tick=12 decision 0.1 ms (primary)
+LIVE 08:08:13 playing tick=12 action=None sent=0 80 ms
+LIVE 08:08:15 tick=13 decision 0.3 ms (primary)
+LIVE 08:08:15 playing tick=13 action=None sent=0 78 ms
+LIVE 08:08:17 tick=14 decision 0.3 ms (primary)
+LIVE 08:08:17 playing tick=14 action=None sent=0 80 ms
+LIVE 08:08:19 tick=15 price store=Outpost 488 35 -> 200 
+LIVE 08:08:19 tick=15 price store=Outpost 505 37 -> 200 
+LIVE 08:08:19 tick=15 decision 152.4 ms (primary)
+LIVE 08:08:19 playing tick=15 action=None sent=2 426 ms
+LIVE 08:08:21 tick=16 price store=Outpost 488 36 -> 200 
+LIVE 08:08:21 tick=16 price store=Outpost 505 36 -> 200 
+LIVE 08:08:21 tick=16 decision 159.1 ms (primary)
+LIVE 08:08:21 playing tick=16 action=None sent=2 255 ms
+LIVE 08:08:23 tick=17 price store=Outpost 488 37 -> 200 
+LIVE 08:08:23 tick=17 price store=Outpost 505 35 -> 200 
+LIVE 08:08:23 tick=17 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:23 tick=17 decision 198.6 ms (primary)
+LIVE 08:08:23 playing tick=17 action=None sent=3 275 ms
+LIVE 08:08:25 tick=18 price store=Outpost 488 38 -> 200 
+LIVE 08:08:25 tick=18 decision 70.1 ms (primary)
+LIVE 08:08:25 playing tick=18 action=None sent=1 168 ms
+LIVE 08:08:27 tick=19 price store=Outpost 488 39 -> 200 
+LIVE 08:08:27 tick=19 decision 66.8 ms (primary)
+LIVE 08:08:27 playing tick=19 action=None sent=1 143 ms
+LIVE 08:08:29 tick=20 price store=Outpost 505 33 -> 200 
+LIVE 08:08:29 tick=20 decision 66.0 ms (primary)
+LIVE 08:08:29 playing tick=20 action=None sent=1 141 ms
+LIVE 08:08:31 tick=21 price store=Outpost 488 40 -> 200 
+LIVE 08:08:31 tick=21 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 9, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:31 tick=21 decision 127.8 ms (primary)
+LIVE 08:08:31 playing tick=21 action=None sent=2 216 ms
+LIVE 08:08:33 tick=22 decision 1.1 ms (primary)
+LIVE 08:08:33 playing tick=22 action=None sent=0 85 ms
+LIVE 08:08:35 tick=23 price store=Outpost 505 36 -> 200 
+LIVE 08:08:35 tick=23 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 43, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:35 tick=23 decision 131.4 ms (primary)
+LIVE 08:08:35 playing tick=23 action=None sent=2 223 ms
+LIVE 08:08:37 tick=24 cancel 74393 -> 200 
+LIVE 08:08:37 tick=24 cancel 74399 -> 200 
+LIVE 08:08:37 tick=24 price store=Outpost 488 39 -> 200 
+LIVE 08:08:37 tick=24 price store=Outpost 505 32 -> 200 
+LIVE 08:08:37 tick=24 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 47, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:37 tick=24 decision 304.2 ms (primary)
+LIVE 08:08:37 playing tick=24 action=None sent=5 374 ms
+LIVE 08:08:39 tick=25 price store=Outpost 488 37 -> 200 
+LIVE 08:08:39 tick=25 decision 67.3 ms (primary)
+LIVE 08:08:39 playing tick=25 action=None sent=1 161 ms
+LIVE 08:08:41 tick=26 decision 0.1 ms (primary)
+LIVE 08:08:41 playing tick=26 action=None sent=0 62 ms
+LIVE 08:08:43 tick=27 cancel 74310 -> 200 
+LIVE 08:08:43 tick=27 decision 70.4 ms (primary)
+LIVE 08:08:43 playing tick=27 action=None sent=1 142 ms
+LIVE 08:08:45 tick=28 cancel 74330 -> 200 
+LIVE 08:08:45 tick=28 price store=Outpost 488 35 -> 200 
+LIVE 08:08:45 tick=28 price store=Outpost 505 31 -> 200 
+LIVE 08:08:45 tick=28 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 13, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:45 tick=28 decision 254.0 ms (primary)
+LIVE 08:08:45 playing tick=28 action=None sent=4 327 ms
+LIVE 08:08:47 tick=29 cancel 74363 -> 200 
+LIVE 08:08:47 tick=29 cancel 74370 -> 200 
+LIVE 08:08:47 tick=29 price store=Outpost 488 34 -> 200 
+LIVE 08:08:47 tick=29 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 28, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:47 tick=29 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 18, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:47 tick=29 decision 328.7 ms (primary)
+LIVE 08:08:47 playing tick=29 action=None sent=5 404 ms
+LIVE 08:08:49 tick=30 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 64, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:08:49 tick=30 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 84, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:08:49 tick=30 decision 135.6 ms (primary)
+LIVE 08:08:49 playing tick=30 action=None sent=2 223 ms
+LIVE 08:08:51 tick=31 decision 0.3 ms (primary)
+LIVE 08:08:51 playing tick=31 action=None sent=0 77 ms
+LIVE 08:08:53 tick=32 decision 0.1 ms (primary)
+LIVE 08:08:53 playing tick=32 action=None sent=0 86 ms
+LIVE 08:08:55 tick=33 decision 0.2 ms (primary)
+LIVE 08:08:55 playing tick=33 action=None sent=0 81 ms
+LIVE 08:08:57 tick=34 price store=Outpost 488 33 -> 200 
+LIVE 08:08:57 tick=34 decision 73.4 ms (primary)
+LIVE 08:08:57 playing tick=34 action=None sent=1 160 ms
+LIVE 08:08:59 tick=35 decision 0.1 ms (primary)
+LIVE 08:08:59 playing tick=35 action=None sent=0 81 ms
+LIVE 08:09:01 tick=36 cancel 74548 -> 200 
+LIVE 08:09:01 tick=36 decision 59.6 ms (primary)
+LIVE 08:09:01 playing tick=36 action=None sent=1 122 ms
+LIVE 08:09:03 tick=37 price store=Outpost 488 32 -> 200 
+LIVE 08:09:03 tick=37 decision 63.1 ms (primary)
+LIVE 08:09:03 playing tick=37 action=None sent=1 157 ms
+LIVE 08:09:05 tick=38 price store=Outpost 488 31 -> 200 
+LIVE 08:09:05 tick=38 decision 71.0 ms (primary)
+LIVE 08:09:05 playing tick=38 action=None sent=1 162 ms
+LIVE 08:09:07 tick=39 price store=Outpost 505 33 -> 200 
+LIVE 08:09:07 tick=39 decision 62.9 ms (primary)
+LIVE 08:09:07 playing tick=39 action=None sent=1 151 ms
+LIVE 08:09:09 tick=40 cancel 74637 -> 200 
+LIVE 08:09:09 tick=40 price store=Outpost 505 34 -> 200 
+LIVE 08:09:09 tick=40 decision 127.7 ms (primary)
+LIVE 08:09:09 playing tick=40 action=None sent=2 222 ms
+LIVE 08:09:11 tick=41 price store=Outpost 505 33 -> 200 
+LIVE 08:09:11 tick=41 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 20, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:09:11 tick=41 decision 137.3 ms (primary)
+LIVE 08:09:11 playing tick=41 action=None sent=2 220 ms
+LIVE 08:09:13 tick=42 cancel 74694 -> 200 
+LIVE 08:09:13 tick=42 price store=Outpost 505 32 -> 200 
+LIVE 08:09:13 tick=42 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 88, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:09:13 tick=42 decision 179.9 ms (primary)
+LIVE 08:09:13 playing tick=42 action=None sent=3 242 ms
+LIVE 08:09:15 tick=43 cancel 74710 -> 200 
+LIVE 08:09:15 tick=43 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 17, 'offeredPrice': 19, 'durationTicks': 35} -> 200 
+LIVE 08:09:15 tick=43 decision 134.2 ms (primary)
+LIVE 08:09:15 playing tick=43 action=None sent=2 219 ms
+LIVE 08:09:17 tick=44 decision 0.7 ms (primary)
+LIVE 08:09:17 playing tick=44 action=None sent=0 89 ms
+LIVE 08:09:19 tick=45 decision 0.1 ms (primary)
+LIVE 08:09:19 playing tick=45 action=None sent=0 82 ms
+LIVE 08:09:21 tick=46 price store=Outpost 488 32 -> 200 
+LIVE 08:09:21 tick=46 decision 74.5 ms (primary)
+LIVE 08:09:21 playing tick=46 action=None sent=1 160 ms
+LIVE 08:09:23 tick=47 cancel 74783 -> 200 
+LIVE 08:09:23 tick=47 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 18, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:09:23 tick=47 decision 113.4 ms (primary)
+LIVE 08:09:23 playing tick=47 action=None sent=2 182 ms
+LIVE 08:09:25 tick=48 cancel 74807 -> 200 
+LIVE 08:09:25 tick=48 cancel 74810 -> 200 
+LIVE 08:09:25 tick=48 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 36, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:09:25 tick=48 decision 182.2 ms (primary)
+LIVE 08:09:25 playing tick=48 action=None sent=3 245 ms
+LIVE 08:09:27 tick=49 cancel 74824 -> 200 
+LIVE 08:09:27 tick=49 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 51, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:09:27 tick=49 decision 126.8 ms (primary)
+LIVE 08:09:27 playing tick=49 action=None sent=2 246 ms
+LIVE 08:09:29 tick=50 decision 0.5 ms (primary)
+LIVE 08:09:29 playing tick=50 action=None sent=0 86 ms
+LIVE 08:09:31 tick=51 decision 0.1 ms (primary)
+LIVE 08:09:31 playing tick=51 action=None sent=0 90 ms
+LIVE 08:09:33 tick=52 decision 0.1 ms (primary)
+LIVE 08:09:33 playing tick=52 action=None sent=0 86 ms
+LIVE 08:09:35 tick=53 decision 0.2 ms (primary)
+LIVE 08:09:35 playing tick=53 action=None sent=0 89 ms
+LIVE 08:09:37 tick=54 decision 0.1 ms (primary)
+LIVE 08:09:37 playing tick=54 action=None sent=0 79 ms
+LIVE 08:09:39 tick=55 decision 0.1 ms (primary)
+LIVE 08:09:39 playing tick=55 action=None sent=0 87 ms
+LIVE 08:09:41 tick=56 decision 0.2 ms (primary)
+LIVE 08:09:41 playing tick=56 action=None sent=0 103 ms
+LIVE 08:09:43 tick=57 decision 0.1 ms (primary)
+LIVE 08:09:43 playing tick=57 action=None sent=0 87 ms
+LIVE 08:09:45 tick=58 decision 0.2 ms (primary)
+LIVE 08:09:45 playing tick=58 action=None sent=0 92 ms
+LIVE 08:09:47 tick=59 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 16, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:09:47 tick=59 decision 73.0 ms (primary)
+LIVE 08:09:47 playing tick=59 action=None sent=1 164 ms
+LIVE 08:09:49 tick=60 cancel 75040 -> 200 
+LIVE 08:09:49 tick=60 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 42, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:09:49 tick=60 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 49, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:09:49 tick=60 decision 199.4 ms (primary)
+LIVE 08:09:49 playing tick=60 action=None sent=3 284 ms
+LIVE 08:09:51 tick=61 cancel 75066 -> 200 
+LIVE 08:09:51 tick=61 decision 84.5 ms (primary)
+LIVE 08:09:51 playing tick=61 action=None sent=1 174 ms
+LIVE 08:09:53 tick=62 decision 0.1 ms (primary)
+LIVE 08:09:53 playing tick=62 action=None sent=0 89 ms
+LIVE 08:09:55 tick=63 decision 0.2 ms (primary)
+LIVE 08:09:55 playing tick=63 action=None sent=0 154 ms
+LIVE 08:09:57 tick=64 cancel 74830 -> 200 
+LIVE 08:09:57 tick=64 decision 148.1 ms (primary)
+LIVE 08:09:57 playing tick=64 action=None sent=1 287 ms
+LIVE 08:09:59 tick=65 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 23, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:09:59 tick=65 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 26, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:10:00 tick=65 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 18, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:10:00 tick=65 decision 234.7 ms (primary)
+LIVE 08:10:00 playing tick=65 action=None sent=3 356 ms
+LIVE 08:10:01 tick=66 cancel 75146 -> 200 
+LIVE 08:10:01 tick=66 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 32, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:10:01 tick=66 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 7, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:10:02 tick=66 contract {'supplierId': 89, 'storeId': 496, 'quantityPerTick': 31, 'offeredPrice': 21, 'durationTicks': 35} -> 200 
+LIVE 08:10:02 tick=66 decision 268.7 ms (primary)
+LIVE 08:10:02 playing tick=66 action=None sent=4 349 ms
+LIVE 08:10:03 tick=67 cancel 75163 -> 200 
+LIVE 08:10:03 tick=67 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 38, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:10:03 tick=67 decision 191.5 ms (primary)
+LIVE 08:10:03 playing tick=67 action=None sent=2 299 ms
+LIVE 08:10:05 tick=68 cancel 75187 -> 200 
+LIVE 08:10:05 tick=68 decision 84.7 ms (primary)
+LIVE 08:10:05 playing tick=68 action=None sent=1 164 ms
+LIVE 08:10:07 tick=69 decision 0.2 ms (primary)
+LIVE 08:10:07 playing tick=69 action=None sent=0 98 ms
+LIVE 08:10:09 tick=70 decision 0.2 ms (primary)
+LIVE 08:10:09 playing tick=70 action=None sent=0 75 ms
+LIVE 08:10:11 tick=71 decision 0.2 ms (primary)
+LIVE 08:10:11 playing tick=71 action=None sent=0 88 ms
+LIVE 08:10:13 tick=72 decision 0.2 ms (primary)
+LIVE 08:10:13 playing tick=72 action=None sent=0 80 ms
+LIVE 08:10:15 tick=73 decision 0.6 ms (primary)
+LIVE 08:10:15 playing tick=73 action=None sent=0 102 ms
+LIVE 08:10:17 tick=74 decision 0.3 ms (primary)
+LIVE 08:10:17 playing tick=74 action=None sent=0 77 ms
+LIVE 08:10:19 tick=75 decision 0.2 ms (primary)
+LIVE 08:10:19 playing tick=75 action=None sent=0 83 ms
+LIVE 08:10:21 tick=76 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 16, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:10:21 tick=76 decision 69.7 ms (primary)
+LIVE 08:10:21 playing tick=76 action=None sent=1 164 ms
+LIVE 08:10:23 tick=77 cancel 75077 -> 200 
+LIVE 08:10:23 tick=77 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 16, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:10:23 tick=77 decision 158.6 ms (primary)
+LIVE 08:10:23 playing tick=77 action=None sent=2 250 ms
+LIVE 08:10:25 tick=78 cancel 75346 -> 200 
+LIVE 08:10:25 tick=78 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 42, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:10:25 tick=78 decision 135.2 ms (primary)
+LIVE 08:10:25 playing tick=78 action=None sent=2 225 ms
+LIVE 08:10:27 tick=79 cancel 75353 -> 200 
+LIVE 08:10:27 tick=79 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 9, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:10:27 tick=79 decision 155.0 ms (primary)
+LIVE 08:10:27 playing tick=79 action=None sent=2 250 ms
+LIVE 08:10:29 tick=80 decision 0.3 ms (primary)
+LIVE 08:10:29 playing tick=80 action=None sent=0 92 ms
+LIVE 08:10:31 tick=81 decision 0.2 ms (primary)
+LIVE 08:10:31 playing tick=81 action=None sent=0 82 ms
+LIVE 08:10:33 tick=82 decision 0.2 ms (primary)
+LIVE 08:10:33 playing tick=82 action=None sent=0 142 ms
+LIVE 08:10:35 tick=83 decision 0.1 ms (primary)
+LIVE 08:10:35 playing tick=83 action=None sent=0 92 ms
+LIVE 08:10:37 tick=84 cancel 75434 -> 200 
+LIVE 08:10:37 tick=84 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 31, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:10:37 tick=84 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 3, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:10:38 tick=84 contract {'supplierId': 91, 'storeId': 496, 'quantityPerTick': 27, 'offeredPrice': 21, 'durationTicks': 35} -> 200 
+LIVE 08:10:38 tick=84 decision 269.1 ms (primary)
+LIVE 08:10:38 playing tick=84 action=None sent=4 347 ms
+LIVE 08:10:39 tick=85 cancel 75446 -> 200 
+LIVE 08:10:39 tick=85 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 3, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:10:39 tick=85 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 38, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:10:39 tick=85 decision 177.5 ms (primary)
+LIVE 08:10:39 playing tick=85 action=None sent=3 267 ms
+LIVE 08:10:41 tick=86 cancel 75461 -> 200 
+LIVE 08:10:41 tick=86 decision 69.3 ms (primary)
+LIVE 08:10:41 playing tick=86 action=None sent=1 154 ms
+LIVE 08:10:43 tick=87 decision 0.2 ms (primary)
+LIVE 08:10:43 playing tick=87 action=None sent=0 93 ms
+LIVE 08:10:45 tick=88 decision 0.1 ms (primary)
+LIVE 08:10:45 playing tick=88 action=None sent=0 93 ms
+LIVE 08:10:47 tick=89 decision 0.4 ms (primary)
+LIVE 08:10:47 playing tick=89 action=None sent=0 94 ms
+LIVE 08:10:49 tick=90 decision 0.1 ms (primary)
+LIVE 08:10:49 playing tick=90 action=None sent=0 91 ms
+LIVE 08:10:51 tick=91 decision 0.2 ms (primary)
+LIVE 08:10:51 playing tick=91 action=None sent=0 85 ms
+LIVE 08:10:53 tick=92 decision 0.1 ms (primary)
+LIVE 08:10:53 playing tick=92 action=None sent=0 93 ms
+LIVE 08:10:55 tick=93 decision 0.2 ms (primary)
+LIVE 08:10:55 playing tick=93 action=None sent=0 106 ms
+LIVE 08:10:57 tick=94 cancel 75354 -> 200 
+LIVE 08:10:57 tick=94 decision 107.7 ms (primary)
+LIVE 08:10:57 playing tick=94 action=None sent=1 201 ms
+LIVE 08:10:59 tick=95 cancel 75537 -> 200 
+LIVE 08:10:59 tick=95 decision 85.5 ms (primary)
+LIVE 08:10:59 playing tick=95 action=None sent=1 178 ms
+LIVE 08:11:01 tick=96 cancel 75549 -> 200 
+LIVE 08:11:01 tick=96 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 95, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:11:02 tick=96 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 8, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:11:02 tick=96 decision 255.3 ms (primary)
+LIVE 08:11:02 playing tick=96 action=None sent=3 352 ms
+LIVE 08:11:03 tick=97 cancel 75558 -> 200 
+LIVE 08:11:03 tick=97 decision 77.9 ms (primary)
+LIVE 08:11:03 playing tick=97 action=None sent=1 162 ms
+LIVE 08:11:05 tick=98 cancel 75577 -> 200 
+LIVE 08:11:05 tick=98 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 19, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:11:05 tick=98 decision 139.4 ms (primary)
+LIVE 08:11:05 playing tick=98 action=None sent=2 233 ms
+LIVE 08:11:07 tick=99 cancel 75435 -> 200 
+LIVE 08:11:07 tick=99 cancel 75436 -> 200 
+LIVE 08:11:07 tick=99 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 3, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:11:08 tick=99 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 13, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:11:08 tick=99 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 9, 'offeredPrice': 20, 'durationTicks': 35} -> 200 
+LIVE 08:11:08 tick=99 decision 334.7 ms (primary)
+LIVE 08:11:08 playing tick=99 action=None sent=5 427 ms
+LIVE 08:11:09 tick=100 cancel 75448 -> 200 
+LIVE 08:11:09 tick=100 cancel 75449 -> 200 
+LIVE 08:11:09 tick=100 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 50, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:11:09 tick=100 decision 210.4 ms (primary)
+LIVE 08:11:09 playing tick=100 action=None sent=3 292 ms
+LIVE 08:11:11 tick=101 decision 0.4 ms (primary)
+LIVE 08:11:11 playing tick=101 action=None sent=0 104 ms
+LIVE 08:11:13 tick=102 cancel 75773 -> 200 
+LIVE 08:11:13 tick=102 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 8, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:11:13 tick=102 contract {'supplierId': 91, 'storeId': 496, 'quantityPerTick': 23, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 08:11:13 tick=102 contract {'supplierId': 89, 'storeId': 513, 'quantityPerTick': 19, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 08:11:13 tick=102 decision 259.1 ms (primary)
+LIVE 08:11:13 playing tick=102 action=None sent=4 346 ms
+LIVE 08:11:15 tick=103 cancel 75628 -> 200 
+LIVE 08:11:15 tick=103 decision 83.2 ms (primary)
+LIVE 08:11:15 playing tick=103 action=None sent=1 191 ms
+LIVE 08:11:17 tick=104 cancel 75639 -> 200 
+LIVE 08:11:17 tick=104 decision 71.3 ms (primary)
+LIVE 08:11:17 playing tick=104 action=None sent=1 162 ms
+LIVE 08:11:19 tick=105 decision 0.2 ms (primary)
+LIVE 08:11:19 playing tick=105 action=None sent=0 100 ms
+LIVE 08:11:21 tick=106 decision 0.2 ms (primary)
+LIVE 08:11:21 playing tick=106 action=None sent=0 99 ms
+LIVE 08:11:23 tick=107 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 15, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:11:23 tick=107 decision 76.8 ms (primary)
+LIVE 08:11:23 playing tick=107 action=None sent=1 163 ms
+LIVE 08:11:25 tick=108 decision 0.6 ms (primary)
+LIVE 08:11:25 playing tick=108 action=None sent=0 91 ms
+LIVE 08:11:27 tick=109 decision 0.2 ms (primary)
+LIVE 08:11:27 playing tick=109 action=None sent=0 96 ms
+LIVE 08:11:29 tick=110 decision 0.2 ms (primary)
+LIVE 08:11:29 playing tick=110 action=None sent=0 93 ms
+LIVE 08:11:31 tick=111 decision 0.4 ms (primary)
+LIVE 08:11:31 playing tick=111 action=None sent=0 99 ms
+LIVE 08:11:33 tick=112 decision 0.2 ms (primary)
+LIVE 08:11:33 playing tick=112 action=None sent=0 93 ms
+LIVE 08:11:35 tick=113 decision 0.2 ms (primary)
+LIVE 08:11:35 playing tick=113 action=None sent=0 92 ms
+LIVE 08:11:37 tick=114 decision 0.1 ms (primary)
+LIVE 08:11:37 playing tick=114 action=None sent=0 88 ms
+LIVE 08:11:39 tick=115 cancel 75748 -> 200 
+LIVE 08:11:39 tick=115 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 67, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:11:39 tick=115 decision 135.1 ms (primary)
+LIVE 08:11:39 playing tick=115 action=None sent=2 222 ms
+LIVE 08:11:41 tick=116 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 18, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:11:41 tick=116 decision 66.2 ms (primary)
+LIVE 08:11:41 playing tick=116 action=None sent=1 147 ms
+LIVE 08:11:43 tick=117 decision 0.3 ms (primary)
+LIVE 08:11:43 playing tick=117 action=None sent=0 70 ms
+LIVE 08:11:45 tick=118 cancel 75632 -> 200 
+LIVE 08:11:45 tick=118 cancel 75633 -> 200 
+LIVE 08:11:45 tick=118 cancel 75781 -> 200 
+LIVE 08:11:45 tick=118 decision 201.6 ms (primary)
+LIVE 08:11:45 playing tick=118 action=None sent=3 260 ms
+LIVE 08:11:47 tick=119 cancel 75643 -> 200 
+LIVE 08:11:47 tick=119 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 21, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:11:47 tick=119 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 10, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:11:47 tick=119 decision 182.4 ms (primary)
+LIVE 08:11:47 playing tick=119 action=None sent=3 268 ms
+LIVE 08:11:49 tick=120 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 13, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:11:49 tick=120 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 13, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:11:49 tick=120 decision 135.9 ms (primary)
+LIVE 08:11:49 playing tick=120 action=None sent=2 222 ms
+LIVE 08:11:51 tick=121 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 13, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:11:51 tick=121 decision 82.9 ms (primary)
+LIVE 08:11:51 playing tick=121 action=None sent=1 167 ms
+LIVE 08:11:53 tick=122 decision 0.4 ms (primary)
+LIVE 08:11:53 playing tick=122 action=None sent=0 97 ms
+LIVE 08:11:55 tick=123 decision 0.3 ms (primary)
+LIVE 08:11:55 playing tick=123 action=None sent=0 82 ms
+LIVE 08:11:57 tick=124 decision 0.2 ms (primary)
+LIVE 08:11:57 playing tick=124 action=None sent=0 87 ms
+LIVE 08:11:59 tick=125 decision 0.2 ms (primary)
+LIVE 08:11:59 playing tick=125 action=None sent=0 69 ms
+LIVE 08:12:01 tick=126 cancel 75852 -> 200 
+LIVE 08:12:01 tick=126 decision 64.5 ms (primary)
+LIVE 08:12:01 playing tick=126 action=None sent=1 149 ms
+LIVE 08:12:03 tick=127 decision 0.2 ms (primary)
+LIVE 08:12:03 playing tick=127 action=None sent=0 89 ms
+LIVE 08:12:05 tick=128 decision 0.2 ms (primary)
+LIVE 08:12:05 playing tick=128 action=None sent=0 85 ms
+LIVE 08:12:07 tick=129 decision 0.2 ms (primary)
+LIVE 08:12:07 playing tick=129 action=None sent=0 90 ms
+LIVE 08:12:09 tick=130 cancel 75750 -> 200 
+LIVE 08:12:09 tick=130 decision 73.1 ms (primary)
+LIVE 08:12:09 playing tick=130 action=None sent=1 160 ms
+LIVE 08:12:11 tick=131 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 9, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:11 tick=131 decision 76.0 ms (primary)
+LIVE 08:12:11 playing tick=131 action=None sent=1 163 ms
+LIVE 08:12:13 tick=132 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 6, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:13 tick=132 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 19, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:12:13 tick=132 decision 149.2 ms (primary)
+LIVE 08:12:13 playing tick=132 action=None sent=2 237 ms
+LIVE 08:12:15 tick=133 cancel 75782 -> 200 
+LIVE 08:12:15 tick=133 cancel 75783 -> 200 
+LIVE 08:12:15 tick=133 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 50, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:16 tick=133 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 29, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:12:16 tick=133 decision 285.8 ms (primary)
+LIVE 08:12:16 playing tick=133 action=None sent=4 364 ms
+LIVE 08:12:17 tick=134 cancel 75923 -> 200 
+LIVE 08:12:17 tick=134 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 21, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:17 tick=134 decision 152.7 ms (primary)
+LIVE 08:12:17 playing tick=134 action=None sent=2 222 ms
+LIVE 08:12:19 tick=135 cancel 75930 -> 200 
+LIVE 08:12:19 tick=135 decision 73.5 ms (primary)
+LIVE 08:12:19 playing tick=135 action=None sent=1 160 ms
+LIVE 08:12:21 tick=136 decision 0.2 ms (primary)
+LIVE 08:12:21 playing tick=136 action=None sent=0 94 ms
+LIVE 08:12:23 tick=137 decision 0.3 ms (primary)
+LIVE 08:12:23 playing tick=137 action=None sent=0 66 ms
+LIVE 08:12:25 tick=138 cancel 75950 -> 200 
+LIVE 08:12:25 tick=138 decision 78.4 ms (primary)
+LIVE 08:12:25 playing tick=138 action=None sent=1 170 ms
+LIVE 08:12:27 tick=139 cancel 75958 -> 200 
+LIVE 08:12:27 tick=139 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 39, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:27 tick=139 decision 146.7 ms (primary)
+LIVE 08:12:27 playing tick=139 action=None sent=2 232 ms
+LIVE 08:12:29 tick=140 cancel 75964 -> 200 
+LIVE 08:12:29 tick=140 decision 76.5 ms (primary)
+LIVE 08:12:29 playing tick=140 action=None sent=1 167 ms
+LIVE 08:12:31 tick=141 decision 0.2 ms (primary)
+LIVE 08:12:31 playing tick=141 action=None sent=0 95 ms
+LIVE 08:12:33 tick=142 decision 0.2 ms (primary)
+LIVE 08:12:33 playing tick=142 action=None sent=0 97 ms
+LIVE 08:12:35 tick=143 decision 0.2 ms (primary)
+LIVE 08:12:35 playing tick=143 action=None sent=0 103 ms
+LIVE 08:12:37 tick=144 decision 0.2 ms (primary)
+LIVE 08:12:37 playing tick=144 action=None sent=0 95 ms
+LIVE 08:12:39 tick=145 decision 0.2 ms (primary)
+LIVE 08:12:39 playing tick=145 action=None sent=0 90 ms
+LIVE 08:12:41 tick=146 decision 0.3 ms (primary)
+LIVE 08:12:41 playing tick=146 action=None sent=0 94 ms
+LIVE 08:12:43 tick=147 decision 0.2 ms (primary)
+LIVE 08:12:43 playing tick=147 action=None sent=0 85 ms
+LIVE 08:12:45 tick=148 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 20, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:45 tick=148 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 33, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:12:45 tick=148 decision 137.2 ms (primary)
+LIVE 08:12:45 playing tick=148 action=None sent=2 217 ms
+LIVE 08:12:47 tick=149 cancel 75794 -> 200 
+LIVE 08:12:47 tick=149 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 8, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:12:47 tick=149 decision 130.6 ms (primary)
+LIVE 08:12:47 playing tick=149 action=None sent=2 219 ms
+LIVE 08:12:49 tick=150 cancel 76056 -> 200 
+LIVE 08:12:49 tick=150 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 20, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:49 tick=150 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 5, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:12:49 tick=150 decision 196.8 ms (primary)
+LIVE 08:12:49 playing tick=150 action=None sent=3 284 ms
+LIVE 08:12:51 tick=151 cancel 75818 -> 200 
+LIVE 08:12:51 tick=151 cancel 75821 -> 200 
+LIVE 08:12:51 tick=151 cancel 75822 -> 200 
+LIVE 08:12:52 tick=151 cancel 76067 -> 200 
+LIVE 08:12:52 tick=151 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:52 tick=151 decision 340.3 ms (primary)
+LIVE 08:12:52 playing tick=151 action=None sent=5 427 ms
+LIVE 08:12:53 tick=152 cancel 76080 -> 200 
+LIVE 08:12:53 tick=152 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 44, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:53 tick=152 decision 127.0 ms (primary)
+LIVE 08:12:53 playing tick=152 action=None sent=2 213 ms
+LIVE 08:12:55 tick=153 cancel 76086 -> 200 
+LIVE 08:12:55 tick=153 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 45, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:12:55 tick=153 decision 121.5 ms (primary)
+LIVE 08:12:55 playing tick=153 action=None sent=2 205 ms
+LIVE 08:12:57 tick=154 price store=Outpost 488 33 -> 200 
+LIVE 08:12:57 tick=154 price store=Outpost 505 33 -> 200 
+LIVE 08:12:57 tick=154 decision 117.5 ms (primary)
+LIVE 08:12:57 playing tick=154 action=None sent=2 187 ms
+LIVE 08:12:59 tick=155 decision 0.1 ms (primary)
+LIVE 08:12:59 playing tick=155 action=None sent=0 89 ms
+LIVE 08:13:01 tick=156 decision 0.4 ms (primary)
+LIVE 08:13:01 playing tick=156 action=None sent=0 88 ms
+LIVE 08:13:03 tick=157 decision 0.2 ms (primary)
+LIVE 08:13:03 playing tick=157 action=None sent=0 86 ms
+LIVE 08:13:05 tick=158 cancel 76119 -> 200 
+LIVE 08:13:05 tick=158 decision 68.3 ms (primary)
+LIVE 08:13:05 playing tick=158 action=None sent=1 168 ms
+LIVE 08:13:07 tick=159 decision 0.1 ms (primary)
+LIVE 08:13:07 playing tick=159 action=None sent=0 58 ms
+LIVE 08:13:09 tick=160 decision 0.1 ms (primary)
+LIVE 08:13:09 playing tick=160 action=None sent=0 100 ms
+LIVE 08:13:11 tick=161 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 16, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:11 tick=161 decision 69.0 ms (primary)
+LIVE 08:13:11 playing tick=161 action=None sent=1 151 ms
+LIVE 08:13:13 tick=162 decision 0.4 ms (primary)
+LIVE 08:13:13 playing tick=162 action=None sent=0 140 ms
+LIVE 08:13:15 tick=163 decision 0.1 ms (primary)
+LIVE 08:13:15 playing tick=163 action=None sent=0 101 ms
+LIVE 08:13:17 tick=164 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:17 tick=164 decision 59.7 ms (primary)
+LIVE 08:13:17 playing tick=164 action=None sent=1 145 ms
+LIVE 08:13:19 tick=165 decision 0.3 ms (primary)
+LIVE 08:13:19 playing tick=165 action=None sent=0 84 ms
+LIVE 08:13:21 tick=166 decision 0.2 ms (primary)
+LIVE 08:13:21 playing tick=166 action=None sent=0 87 ms
+LIVE 08:13:23 tick=167 cancel 76203 -> 200 
+LIVE 08:13:23 tick=167 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 26, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:23 tick=167 decision 132.1 ms (primary)
+LIVE 08:13:23 playing tick=167 action=None sent=2 225 ms
+LIVE 08:13:25 tick=168 cancel 75953 -> 200 
+LIVE 08:13:25 tick=168 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 29, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:25 tick=168 decision 140.3 ms (primary)
+LIVE 08:13:25 playing tick=168 action=None sent=2 238 ms
+LIVE 08:13:27 tick=169 cancel 75959 -> 200 
+LIVE 08:13:27 tick=169 cancel 76233 -> 200 
+LIVE 08:13:27 tick=169 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 13, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:28 tick=169 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 11, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:13:28 tick=169 decision 261.6 ms (primary)
+LIVE 08:13:28 playing tick=169 action=None sent=4 347 ms
+LIVE 08:13:29 tick=170 cancel 76245 -> 200 
+LIVE 08:13:29 tick=170 decision 70.3 ms (primary)
+LIVE 08:13:29 playing tick=170 action=None sent=1 157 ms
+LIVE 08:13:31 tick=171 cancel 76255 -> 200 
+LIVE 08:13:31 tick=171 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 34, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:31 tick=171 decision 135.2 ms (primary)
+LIVE 08:13:31 playing tick=171 action=None sent=2 221 ms
+LIVE 08:13:33 tick=172 cancel 76259 -> 200 
+LIVE 08:13:33 tick=172 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 54, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:33 tick=172 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 3, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:13:33 tick=172 decision 200.1 ms (primary)
+LIVE 08:13:33 playing tick=172 action=None sent=3 282 ms
+LIVE 08:13:35 tick=173 decision 0.7 ms (primary)
+LIVE 08:13:35 playing tick=173 action=None sent=0 85 ms
+LIVE 08:13:37 tick=174 decision 0.2 ms (primary)
+LIVE 08:13:37 playing tick=174 action=None sent=0 90 ms
+LIVE 08:13:39 tick=175 decision 0.3 ms (primary)
+LIVE 08:13:39 playing tick=175 action=None sent=0 89 ms
+LIVE 08:13:41 tick=176 decision 0.2 ms (primary)
+LIVE 08:13:41 playing tick=176 action=None sent=0 91 ms
+LIVE 08:13:43 tick=177 decision 0.2 ms (primary)
+LIVE 08:13:43 playing tick=177 action=None sent=0 97 ms
+LIVE 08:13:45 tick=178 decision 0.2 ms (primary)
+LIVE 08:13:45 playing tick=178 action=None sent=0 89 ms
+LIVE 08:13:47 tick=179 decision 0.2 ms (primary)
+LIVE 08:13:47 playing tick=179 action=None sent=0 84 ms
+LIVE 08:13:49 tick=180 cancel 76329 -> 200 
+LIVE 08:13:49 tick=180 decision 74.3 ms (primary)
+LIVE 08:13:49 playing tick=180 action=None sent=1 166 ms
+LIVE 08:13:51 tick=181 cancel 76070 -> 200 
+LIVE 08:13:51 tick=181 decision 71.1 ms (primary)
+LIVE 08:13:51 playing tick=181 action=None sent=1 159 ms
+LIVE 08:13:53 tick=182 cancel 76081 -> 200 
+LIVE 08:13:53 tick=182 decision 72.4 ms (primary)
+LIVE 08:13:53 playing tick=182 action=None sent=1 163 ms
+LIVE 08:13:55 tick=183 cancel 76340 -> 200 
+LIVE 08:13:55 tick=183 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 24, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:55 tick=183 decision 143.9 ms (primary)
+LIVE 08:13:55 playing tick=183 action=None sent=2 238 ms
+LIVE 08:13:57 tick=184 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 1, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:57 tick=184 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 22, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:13:57 tick=184 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 21, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:13:57 tick=184 decision 188.6 ms (primary)
+LIVE 08:13:57 playing tick=184 action=None sent=3 280 ms
+LIVE 08:13:59 tick=185 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 2, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:13:59 tick=185 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 23, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:13:59 tick=185 decision 120.0 ms (primary)
+LIVE 08:13:59 playing tick=185 action=None sent=2 193 ms
+LIVE 08:14:01 tick=186 cancel 76354 -> 200 
+LIVE 08:14:01 tick=186 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 20, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:01 tick=186 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 9, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:14:01 tick=186 decision 198.8 ms (primary)
+LIVE 08:14:01 playing tick=186 action=None sent=3 263 ms
+LIVE 08:14:03 tick=187 cancel 76364 -> 200 
+LIVE 08:14:03 tick=187 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 13, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:03 tick=187 decision 126.6 ms (primary)
+LIVE 08:14:03 playing tick=187 action=None sent=2 211 ms
+LIVE 08:14:05 tick=188 cancel 76371 -> 200 
+LIVE 08:14:05 tick=188 decision 62.7 ms (primary)
+LIVE 08:14:05 playing tick=188 action=None sent=1 133 ms
+LIVE 08:14:07 tick=189 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 22, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:07 tick=189 decision 75.9 ms (primary)
+LIVE 08:14:07 playing tick=189 action=None sent=1 163 ms
+LIVE 08:14:09 tick=190 cancel 76386 -> 200 
+LIVE 08:14:09 tick=190 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 63, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:09 tick=190 decision 127.1 ms (primary)
+LIVE 08:14:09 playing tick=190 action=None sent=2 220 ms
+LIVE 08:14:11 tick=191 cancel 76397 -> 200 
+LIVE 08:14:11 tick=191 decision 76.6 ms (primary)
+LIVE 08:14:11 playing tick=191 action=None sent=1 167 ms
+LIVE 08:14:13 tick=192 decision 0.2 ms (primary)
+LIVE 08:14:13 playing tick=192 action=None sent=0 87 ms
+LIVE 08:14:15 tick=193 decision 0.2 ms (primary)
+LIVE 08:14:15 playing tick=193 action=None sent=0 90 ms
+LIVE 08:14:17 tick=194 decision 0.2 ms (primary)
+LIVE 08:14:17 playing tick=194 action=None sent=0 85 ms
+LIVE 08:14:19 tick=195 decision 0.1 ms (primary)
+LIVE 08:14:19 playing tick=195 action=None sent=0 70 ms
+LIVE 08:14:21 tick=196 decision 0.3 ms (primary)
+LIVE 08:14:21 playing tick=196 action=None sent=0 109 ms
+LIVE 08:14:23 tick=197 cancel 76209 -> 200 
+LIVE 08:14:23 tick=197 decision 74.1 ms (primary)
+LIVE 08:14:23 playing tick=197 action=None sent=1 166 ms
+LIVE 08:14:25 tick=198 cancel 76216 -> 200 
+LIVE 08:14:25 tick=198 decision 75.9 ms (primary)
+LIVE 08:14:25 playing tick=198 action=None sent=1 163 ms
+LIVE 08:14:27 tick=199 cancel 76234 -> 200 
+LIVE 08:14:27 tick=199 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 22, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:27 tick=199 decision 140.7 ms (primary)
+LIVE 08:14:27 playing tick=199 action=None sent=2 244 ms
+LIVE 08:14:29 tick=200 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 7, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:29 tick=200 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 17, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:14:29 tick=200 decision 125.8 ms (primary)
+LIVE 08:14:29 playing tick=200 action=None sent=2 191 ms
+LIVE 08:14:31 tick=201 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 19, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:31 tick=201 decision 70.5 ms (primary)
+LIVE 08:14:31 playing tick=201 action=None sent=1 164 ms
+LIVE 08:14:33 tick=202 cancel 76509 -> 200 
+LIVE 08:14:33 tick=202 decision 78.8 ms (primary)
+LIVE 08:14:33 playing tick=202 action=None sent=1 165 ms
+LIVE 08:14:35 tick=203 cancel 76515 -> 200 
+LIVE 08:14:35 tick=203 decision 73.0 ms (primary)
+LIVE 08:14:35 playing tick=203 action=None sent=1 162 ms
+LIVE 08:14:37 tick=204 cancel 76525 -> 200 
+LIVE 08:14:37 tick=204 decision 79.7 ms (primary)
+LIVE 08:14:37 playing tick=204 action=None sent=1 165 ms
+LIVE 08:14:39 tick=205 cancel 76536 -> 200 
+LIVE 08:14:39 tick=205 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 35, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:39 tick=205 decision 137.2 ms (primary)
+LIVE 08:14:39 playing tick=205 action=None sent=2 240 ms
+LIVE 08:14:41 tick=206 cancel 76547 -> 200 
+LIVE 08:14:41 tick=206 decision 82.8 ms (primary)
+LIVE 08:14:41 playing tick=206 action=None sent=1 170 ms
+LIVE 08:14:43 tick=207 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 10, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:14:43 tick=207 contract {'supplierId': 91, 'storeId': 513, 'quantityPerTick': 2, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 08:14:43 tick=207 decision 128.0 ms (primary)
+LIVE 08:14:43 playing tick=207 action=None sent=2 215 ms
+LIVE 08:14:45 tick=208 cancel 76568 -> 200 
+LIVE 08:14:45 tick=208 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 3, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:45 tick=208 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 69, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:14:45 tick=208 decision 186.1 ms (primary)
+LIVE 08:14:45 playing tick=208 action=None sent=3 246 ms
+LIVE 08:14:47 tick=209 cancel 76575 -> 200 
+LIVE 08:14:47 tick=209 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 8, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:47 tick=209 decision 145.6 ms (primary)
+LIVE 08:14:47 playing tick=209 action=None sent=2 243 ms
+LIVE 08:14:49 tick=210 decision 0.3 ms (primary)
+LIVE 08:14:49 playing tick=210 action=None sent=0 87 ms
+LIVE 08:14:51 tick=211 decision 0.3 ms (primary)
+LIVE 08:14:51 playing tick=211 action=None sent=0 100 ms
+LIVE 08:14:53 tick=212 cancel 76739 -> 200 
+LIVE 08:14:53 tick=212 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 67, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:14:53 tick=212 decision 145.5 ms (primary)
+LIVE 08:14:53 playing tick=212 action=None sent=2 232 ms
+LIVE 08:14:55 tick=213 decision 0.3 ms (primary)
+LIVE 08:14:55 playing tick=213 action=None sent=0 89 ms
+LIVE 08:14:57 tick=214 decision 0.2 ms (primary)
+LIVE 08:14:57 playing tick=214 action=None sent=0 86 ms
+LIVE 08:14:59 tick=215 decision 0.2 ms (primary)
+LIVE 08:14:59 playing tick=215 action=None sent=0 88 ms
+LIVE 08:15:01 tick=216 decision 0.2 ms (primary)
+LIVE 08:15:01 playing tick=216 action=None sent=0 90 ms
+LIVE 08:15:03 tick=217 decision 0.3 ms (primary)
+LIVE 08:15:03 playing tick=217 action=None sent=0 201 ms
+LIVE 08:15:05 tick=218 cancel 76372 -> 200 
+LIVE 08:15:05 tick=218 cancel 76654 -> 200 
+LIVE 08:15:05 tick=218 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 19, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:05 tick=218 decision 200.3 ms (primary)
+LIVE 08:15:05 playing tick=218 action=None sent=3 286 ms
+LIVE 08:15:07 tick=219 cancel 76664 -> 200 
+LIVE 08:15:07 tick=219 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 34, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:07 tick=219 decision 139.6 ms (primary)
+LIVE 08:15:07 playing tick=219 action=None sent=2 211 ms
+LIVE 08:15:09 tick=220 cancel 76676 -> 200 
+LIVE 08:15:09 tick=220 decision 61.0 ms (primary)
+LIVE 08:15:09 playing tick=220 action=None sent=1 122 ms
+LIVE 08:15:11 tick=221 cancel 76399 -> 200 
+LIVE 08:15:11 tick=221 decision 62.1 ms (primary)
+LIVE 08:15:11 playing tick=221 action=None sent=1 160 ms
+LIVE 08:15:13 tick=222 decision 0.1 ms (primary)
+LIVE 08:15:13 playing tick=222 action=None sent=0 86 ms
+LIVE 08:15:15 tick=223 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 35, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:15 tick=223 decision 55.8 ms (primary)
+LIVE 08:15:15 playing tick=223 action=None sent=1 144 ms
+LIVE 08:15:17 tick=224 cancel 76708 -> 200 
+LIVE 08:15:17 tick=224 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:17 tick=224 decision 149.2 ms (primary)
+LIVE 08:15:17 playing tick=224 action=None sent=2 240 ms
+LIVE 08:15:19 tick=225 decision 0.3 ms (primary)
+LIVE 08:15:19 playing tick=225 action=None sent=0 83 ms
+LIVE 08:15:21 tick=226 decision 0.2 ms (primary)
+LIVE 08:15:21 playing tick=226 action=None sent=0 134 ms
+LIVE 08:15:23 tick=227 cancel 76735 -> 200 
+LIVE 08:15:23 tick=227 decision 64.5 ms (primary)
+LIVE 08:15:23 playing tick=227 action=None sent=1 127 ms
+LIVE 08:15:25 tick=228 cancel 76742 -> 200 
+LIVE 08:15:25 tick=228 decision 148.4 ms (primary)
+LIVE 08:15:25 playing tick=228 action=None sent=1 232 ms
+LIVE 08:15:27 tick=229 decision 0.3 ms (primary)
+LIVE 08:15:27 playing tick=229 action=None sent=0 85 ms
+LIVE 08:15:29 tick=230 decision 0.1 ms (primary)
+LIVE 08:15:29 playing tick=230 action=None sent=0 69 ms
+LIVE 08:15:31 tick=231 cancel 76755 -> 200 
+LIVE 08:15:31 tick=231 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 66, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:31 tick=231 decision 143.4 ms (primary)
+LIVE 08:15:31 playing tick=231 action=None sent=2 232 ms
+LIVE 08:15:33 tick=232 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 19, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:33 tick=232 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 8, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:15:33 tick=232 decision 144.0 ms (primary)
+LIVE 08:15:33 playing tick=232 action=None sent=2 233 ms
+LIVE 08:15:35 tick=233 cancel 76516 -> 200 
+LIVE 08:15:35 tick=233 cancel 76517 -> 200 
+LIVE 08:15:35 tick=233 decision 135.4 ms (primary)
+LIVE 08:15:35 playing tick=233 action=None sent=2 215 ms
+LIVE 08:15:37 tick=234 cancel 76528 -> 200 
+LIVE 08:15:37 tick=234 decision 69.7 ms (primary)
+LIVE 08:15:37 playing tick=234 action=None sent=1 157 ms
+LIVE 08:15:39 tick=235 cancel 76537 -> 200 
+LIVE 08:15:39 tick=235 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 10, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:39 tick=235 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 33, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:15:39 tick=235 decision 203.8 ms (primary)
+LIVE 08:15:39 playing tick=235 action=None sent=3 285 ms
+LIVE 08:15:41 tick=236 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 10, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:41 tick=236 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 18, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:15:41 tick=236 decision 135.2 ms (primary)
+LIVE 08:15:41 playing tick=236 action=None sent=2 219 ms
+LIVE 08:15:43 tick=237 cancel 76777 -> 200 
+LIVE 08:15:43 tick=237 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 24, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:43 tick=237 decision 141.9 ms (primary)
+LIVE 08:15:43 playing tick=237 action=None sent=2 216 ms
+LIVE 08:15:45 tick=238 cancel 76781 -> 200 
+LIVE 08:15:45 tick=238 decision 68.0 ms (primary)
+LIVE 08:15:45 playing tick=238 action=None sent=1 160 ms
+LIVE 08:15:47 tick=239 decision 0.2 ms (primary)
+LIVE 08:15:47 playing tick=239 action=None sent=0 76 ms
+LIVE 08:15:49 tick=240 decision 0.2 ms (primary)
+LIVE 08:15:49 playing tick=240 action=None sent=0 86 ms
+LIVE 08:15:51 tick=241 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 3, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:51 tick=241 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 32, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:15:51 tick=241 decision 121.6 ms (primary)
+LIVE 08:15:51 playing tick=241 action=None sent=2 184 ms
+LIVE 08:15:53 tick=242 cancel 76809 -> 200 
+LIVE 08:15:53 tick=242 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 15, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:15:53 tick=242 decision 133.9 ms (primary)
+LIVE 08:15:53 playing tick=242 action=None sent=2 229 ms
+LIVE 08:15:55 tick=243 cancel 76824 -> 200 
+LIVE 08:15:55 tick=243 decision 68.0 ms (primary)
+LIVE 08:15:55 playing tick=243 action=None sent=1 172 ms
+LIVE 08:15:57 tick=244 decision 0.3 ms (primary)
+LIVE 08:15:57 playing tick=244 action=None sent=0 90 ms
+LIVE 08:15:59 tick=245 decision 1.0 ms (primary)
+LIVE 08:15:59 playing tick=245 action=None sent=0 92 ms
+LIVE 08:16:01 tick=246 decision 0.2 ms (primary)
+LIVE 08:16:01 playing tick=246 action=None sent=0 93 ms
+LIVE 08:16:03 tick=247 decision 0.2 ms (primary)
+LIVE 08:16:03 playing tick=247 action=None sent=0 89 ms
+LIVE 08:16:05 tick=248 decision 0.2 ms (primary)
+LIVE 08:16:05 playing tick=248 action=None sent=0 86 ms
+LIVE 08:16:07 tick=249 cancel 76667 -> 200 
+LIVE 08:16:07 tick=249 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 13, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:16:07 tick=249 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 6, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:16:07 tick=249 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 60, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:16:07 tick=249 decision 248.8 ms (primary)
+LIVE 08:16:07 playing tick=249 action=None sent=4 314 ms
+LIVE 08:16:09 tick=250 cancel 76878 -> 200 
+LIVE 08:16:09 tick=250 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 24, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:16:09 tick=250 decision 122.7 ms (primary)
+LIVE 08:16:09 playing tick=250 action=None sent=2 202 ms
+LIVE 08:16:11 tick=251 cancel 76883 -> 200 
+LIVE 08:16:11 tick=251 decision 61.2 ms (primary)
+LIVE 08:16:11 playing tick=251 action=None sent=1 152 ms
+LIVE 08:16:13 tick=252 decision 0.2 ms (primary)
+LIVE 08:16:13 playing tick=252 action=None sent=0 87 ms
+LIVE 08:16:15 tick=253 decision 0.2 ms (primary)
+LIVE 08:16:15 playing tick=253 action=None sent=0 77 ms
+LIVE 08:16:17 tick=254 cancel 76901 -> 200 
+LIVE 08:16:17 tick=254 decision 72.1 ms (primary)
+LIVE 08:16:17 playing tick=254 action=None sent=1 146 ms
+LIVE 08:16:19 tick=255 cancel 76914 -> 200 
+LIVE 08:16:19 tick=255 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 15, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:16:19 tick=255 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 35, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:16:20 tick=255 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 12, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:16:20 tick=255 decision 397.5 ms (primary)
+LIVE 08:16:20 playing tick=255 action=None sent=4 482 ms
+LIVE 08:16:21 tick=256 cancel 76725 -> 200 
+LIVE 08:16:21 tick=256 cancel 76726 -> 200 
+LIVE 08:16:22 tick=256 cancel 76926 -> 200 
+LIVE 08:16:22 tick=256 decision 251.2 ms (primary)
+LIVE 08:16:22 playing tick=256 action=None sent=3 342 ms
+LIVE 08:16:23 tick=257 decision 0.2 ms (primary)
+LIVE 08:16:23 playing tick=257 action=None sent=0 96 ms
+LIVE 08:16:25 tick=258 decision 0.2 ms (primary)
+LIVE 08:16:25 playing tick=258 action=None sent=0 99 ms
+LIVE 08:16:27 tick=259 decision 0.2 ms (primary)
+LIVE 08:16:27 playing tick=259 action=None sent=0 85 ms
+LIVE 08:16:29 tick=260 cancel 76948 -> 200 
+LIVE 08:16:29 tick=260 decision 80.9 ms (primary)
+LIVE 08:16:29 playing tick=260 action=None sent=1 185 ms
+LIVE 08:16:31 tick=261 cancel 76963 -> 200 
+LIVE 08:16:32 tick=261 price store=Outpost 488 34 -> 200 
+LIVE 08:16:32 tick=261 price store=Outpost 505 34 -> 200 
+LIVE 08:16:32 tick=261 decision 250.0 ms (primary)
+LIVE 08:16:32 playing tick=261 action=None sent=3 395 ms
+LIVE 08:16:33 tick=262 decision 0.2 ms (primary)
+LIVE 08:16:33 playing tick=262 action=None sent=0 100 ms
+LIVE 08:16:35 tick=263 decision 0.2 ms (primary)
+LIVE 08:16:35 playing tick=263 action=None sent=0 84 ms
+LIVE 08:16:37 tick=264 decision 0.2 ms (primary)
+LIVE 08:16:37 playing tick=264 action=None sent=0 85 ms
+LIVE 08:16:39 tick=265 decision 0.2 ms (primary)
+LIVE 08:16:39 playing tick=265 action=None sent=0 75 ms
+LIVE 08:16:41 tick=266 decision 0.2 ms (primary)
+LIVE 08:16:41 playing tick=266 action=None sent=0 91 ms
+LIVE 08:16:43 tick=267 decision 0.1 ms (primary)
+LIVE 08:16:43 playing tick=267 action=None sent=0 79 ms
+LIVE 08:16:45 tick=268 cancel 77016 -> 200 
+LIVE 08:16:45 tick=268 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 15, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:16:45 tick=268 decision 136.4 ms (primary)
+LIVE 08:16:45 playing tick=268 action=None sent=2 230 ms
+LIVE 08:16:47 tick=269 cancel 77030 -> 200 
+LIVE 08:16:47 tick=269 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 18, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:16:47 tick=269 decision 126.9 ms (primary)
+LIVE 08:16:47 playing tick=269 action=None sent=2 214 ms
+LIVE 08:16:49 tick=270 decision 0.3 ms (primary)
+LIVE 08:16:49 playing tick=270 action=None sent=0 84 ms
+LIVE 08:16:51 tick=271 decision 0.3 ms (primary)
+LIVE 08:16:51 playing tick=271 action=None sent=0 97 ms
+LIVE 08:16:53 tick=272 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 9, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:16:53 tick=272 decision 59.3 ms (primary)
+LIVE 08:16:53 playing tick=272 action=None sent=1 132 ms
+LIVE 08:16:55 tick=273 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 20, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:16:55 tick=273 decision 67.2 ms (primary)
+LIVE 08:16:55 playing tick=273 action=None sent=1 151 ms
+LIVE 08:16:57 tick=274 cancel 77073 -> 200 
+LIVE 08:16:57 tick=274 decision 71.6 ms (primary)
+LIVE 08:16:57 playing tick=274 action=None sent=1 162 ms
+LIVE 08:16:59 tick=275 decision 0.1 ms (primary)
+LIVE 08:16:59 playing tick=275 action=None sent=0 58 ms
+LIVE 08:17:01 tick=276 decision 0.1 ms (primary)
+LIVE 08:17:01 playing tick=276 action=None sent=0 85 ms
+LIVE 08:17:03 tick=277 decision 0.2 ms (primary)
+LIVE 08:17:03 playing tick=277 action=None sent=0 87 ms
+LIVE 08:17:05 tick=278 decision 0.3 ms (primary)
+LIVE 08:17:05 playing tick=278 action=None sent=0 93 ms
+LIVE 08:17:07 tick=279 decision 0.9 ms (primary)
+LIVE 08:17:07 playing tick=279 action=None sent=0 104 ms
+LIVE 08:17:09 tick=280 decision 0.1 ms (primary)
+LIVE 08:17:09 playing tick=280 action=None sent=0 97 ms
+LIVE 08:17:11 tick=281 cancel 76885 -> 200 
+LIVE 08:17:11 tick=281 decision 69.1 ms (primary)
+LIVE 08:17:11 playing tick=281 action=None sent=1 157 ms
+LIVE 08:17:13 tick=282 decision 0.1 ms (primary)
+LIVE 08:17:13 playing tick=282 action=None sent=0 56 ms
+LIVE 08:17:15 tick=283 decision 0.2 ms (primary)
+LIVE 08:17:15 playing tick=283 action=None sent=0 94 ms
+LIVE 08:17:17 tick=284 cancel 76902 -> 200 
+LIVE 08:17:17 tick=284 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 13, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:17 tick=284 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 27, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:17:17 tick=284 decision 196.6 ms (primary)
+LIVE 08:17:17 playing tick=284 action=None sent=3 293 ms
+LIVE 08:17:19 tick=285 cancel 76915 -> 200 
+LIVE 08:17:19 tick=285 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 18, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:19 tick=285 decision 143.6 ms (primary)
+LIVE 08:17:19 playing tick=285 action=None sent=2 225 ms
+LIVE 08:17:21 tick=286 decision 0.4 ms (primary)
+LIVE 08:17:21 playing tick=286 action=None sent=0 87 ms
+LIVE 08:17:23 tick=287 cancel 77135 -> 200 
+LIVE 08:17:23 tick=287 decision 69.3 ms (primary)
+LIVE 08:17:23 playing tick=287 action=None sent=1 143 ms
+LIVE 08:17:25 tick=288 cancel 77139 -> 200 
+LIVE 08:17:25 tick=288 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:25 tick=288 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:25 tick=288 decision 176.1 ms (primary)
+LIVE 08:17:25 playing tick=288 action=None sent=3 247 ms
+LIVE 08:17:27 tick=289 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 23, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:27 tick=289 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 1, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:17:27 tick=289 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 8, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:17:27 tick=289 decision 186.2 ms (primary)
+LIVE 08:17:27 playing tick=289 action=None sent=3 255 ms
+LIVE 08:17:29 tick=290 cancel 76951 -> 200 
+LIVE 08:17:29 tick=290 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 9, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:29 tick=290 decision 123.0 ms (primary)
+LIVE 08:17:29 playing tick=290 action=None sent=2 207 ms
+LIVE 08:17:31 tick=291 cancel 77165 -> 200 
+LIVE 08:17:31 tick=291 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 20, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:17:31 tick=291 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 8, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:17:31 tick=291 decision 214.8 ms (primary)
+LIVE 08:17:31 playing tick=291 action=None sent=3 291 ms
+LIVE 08:17:33 tick=292 cancel 77177 -> 200 
+LIVE 08:17:33 tick=292 decision 63.3 ms (primary)
+LIVE 08:17:33 playing tick=292 action=None sent=1 151 ms
+LIVE 08:17:35 tick=293 decision 0.2 ms (primary)
+LIVE 08:17:35 playing tick=293 action=None sent=0 112 ms
+LIVE 08:17:37 tick=294 decision 0.2 ms (primary)
+LIVE 08:17:37 playing tick=294 action=None sent=0 86 ms
+LIVE 08:17:39 tick=295 decision 0.2 ms (primary)
+LIVE 08:17:39 playing tick=295 action=None sent=0 84 ms
+LIVE 08:17:41 tick=296 decision 0.2 ms (primary)
+LIVE 08:17:41 playing tick=296 action=None sent=0 90 ms
+LIVE 08:17:43 tick=297 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:43 tick=297 decision 73.0 ms (primary)
+LIVE 08:17:43 playing tick=297 action=None sent=1 169 ms
+LIVE 08:17:45 tick=298 cancel 77017 -> 200 
+LIVE 08:17:45 tick=298 cancel 77018 -> 200 
+LIVE 08:17:45 tick=298 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:45 tick=298 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 34, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:46 tick=298 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 6, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:17:46 tick=298 decision 302.4 ms (primary)
+LIVE 08:17:46 playing tick=298 action=None sent=5 385 ms
+LIVE 08:17:47 tick=299 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 8, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:17:47 tick=299 decision 65.9 ms (primary)
+LIVE 08:17:47 playing tick=299 action=None sent=1 151 ms
+LIVE 08:17:49 tick=300 decision 0.4 ms (primary)
+LIVE 08:17:49 playing tick=300 action=None sent=0 70 ms
+LIVE 08:17:51 tick=301 decision 0.2 ms (primary)
+LIVE 08:17:51 playing tick=301 action=None sent=0 82 ms
+LIVE 08:17:53 tick=302 decision 0.2 ms (primary)
+LIVE 08:17:53 playing tick=302 action=None sent=0 93 ms
+LIVE 08:17:55 tick=303 cancel 77255 -> 200 
+LIVE 08:17:55 tick=303 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 32, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:17:55 tick=303 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 8, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:17:55 tick=303 contract {'supplierId': 91, 'storeId': 496, 'quantityPerTick': 20, 'offeredPrice': 21, 'durationTicks': 50} -> 200 
+LIVE 08:17:55 tick=303 decision 261.3 ms (primary)
+LIVE 08:17:55 playing tick=303 action=None sent=4 347 ms
+LIVE 08:17:57 tick=304 cancel 77076 -> 200 
+LIVE 08:17:57 tick=304 cancel 77077 -> 200 
+LIVE 08:17:58 tick=304 cancel 77264 -> 200 
+LIVE 08:17:58 tick=304 decision 205.2 ms (primary)
+LIVE 08:17:58 playing tick=304 action=None sent=3 293 ms
+LIVE 08:17:59 tick=305 decision 0.2 ms (primary)
+LIVE 08:17:59 playing tick=305 action=None sent=0 67 ms
+LIVE 08:18:01 tick=306 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 16, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:01 tick=306 decision 72.9 ms (primary)
+LIVE 08:18:01 playing tick=306 action=None sent=1 144 ms
+LIVE 08:18:03 tick=307 cancel 77278 -> 200 
+LIVE 08:18:03 tick=307 cancel 77279 -> 200 
+LIVE 08:18:03 tick=307 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 22, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:04 tick=307 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 20, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:04 tick=307 decision 265.6 ms (primary)
+LIVE 08:18:04 playing tick=307 action=None sent=4 352 ms
+LIVE 08:18:05 tick=308 cancel 77282 -> 200 
+LIVE 08:18:05 tick=308 decision 75.2 ms (primary)
+LIVE 08:18:05 playing tick=308 action=None sent=1 162 ms
+LIVE 08:18:07 tick=309 cancel 77295 -> 200 
+LIVE 08:18:07 tick=309 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 10, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:07 tick=309 decision 134.4 ms (primary)
+LIVE 08:18:07 playing tick=309 action=None sent=2 220 ms
+LIVE 08:18:09 tick=310 decision 0.4 ms (primary)
+LIVE 08:18:09 playing tick=310 action=None sent=0 92 ms
+LIVE 08:18:11 tick=311 decision 0.3 ms (primary)
+LIVE 08:18:11 playing tick=311 action=None sent=0 85 ms
+LIVE 08:18:13 tick=312 decision 0.2 ms (primary)
+LIVE 08:18:13 playing tick=312 action=None sent=0 72 ms
+LIVE 08:18:15 tick=313 decision 0.1 ms (primary)
+LIVE 08:18:15 playing tick=313 action=None sent=0 57 ms
+LIVE 08:18:17 tick=314 decision 0.3 ms (primary)
+LIVE 08:18:17 playing tick=314 action=None sent=0 99 ms
+LIVE 08:18:19 tick=315 decision 0.1 ms (primary)
+LIVE 08:18:19 playing tick=315 action=None sent=0 60 ms
+LIVE 08:18:21 tick=316 cancel 77352 -> 200 
+LIVE 08:18:21 tick=316 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 23, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:21 tick=316 decision 204.5 ms (primary)
+LIVE 08:18:21 playing tick=316 action=None sent=2 305 ms
+LIVE 08:18:23 tick=317 cancel 77365 -> 200 
+LIVE 08:18:23 tick=317 cancel 77366 -> 200 
+LIVE 08:18:24 tick=317 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 14, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:24 tick=317 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 18, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:24 tick=317 decision 285.6 ms (primary)
+LIVE 08:18:24 playing tick=317 action=None sent=4 370 ms
+LIVE 08:18:25 tick=318 decision 0.4 ms (primary)
+LIVE 08:18:25 playing tick=318 action=None sent=0 69 ms
+LIVE 08:18:27 tick=319 decision 0.2 ms (primary)
+LIVE 08:18:27 playing tick=319 action=None sent=0 100 ms
+LIVE 08:18:29 tick=320 decision 0.2 ms (primary)
+LIVE 08:18:29 playing tick=320 action=None sent=0 98 ms
+LIVE 08:18:31 tick=321 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 20, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:31 tick=321 decision 71.2 ms (primary)
+LIVE 08:18:31 playing tick=321 action=None sent=1 155 ms
+LIVE 08:18:33 tick=322 cancel 77409 -> 200 
+LIVE 08:18:33 tick=322 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 13, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:33 tick=322 contract {'supplierId': 86, 'storeId': 496, 'quantityPerTick': 7, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:18:33 tick=322 decision 178.6 ms (primary)
+LIVE 08:18:33 playing tick=322 action=None sent=3 247 ms
+LIVE 08:18:35 tick=323 decision 0.3 ms (primary)
+LIVE 08:18:35 playing tick=323 action=None sent=0 61 ms
+LIVE 08:18:37 tick=324 decision 0.3 ms (primary)
+LIVE 08:18:37 playing tick=324 action=None sent=0 122 ms
+LIVE 08:18:39 tick=325 cancel 77423 -> 200 
+LIVE 08:18:39 tick=325 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 21, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:39 tick=325 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 20, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:39 tick=325 decision 199.1 ms (primary)
+LIVE 08:18:39 playing tick=325 action=None sent=3 293 ms
+LIVE 08:18:41 tick=326 cancel 77425 -> 200 
+LIVE 08:18:41 tick=326 cancel 77426 -> 200 
+LIVE 08:18:41 tick=326 decision 154.0 ms (primary)
+LIVE 08:18:41 playing tick=326 action=None sent=2 240 ms
+LIVE 08:18:43 tick=327 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 12, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:43 tick=327 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 10, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:43 tick=327 decision 165.1 ms (primary)
+LIVE 08:18:43 playing tick=327 action=None sent=2 306 ms
+LIVE 08:18:45 tick=328 cancel 77435 -> 200 
+LIVE 08:18:45 tick=328 decision 74.4 ms (primary)
+LIVE 08:18:45 playing tick=328 action=None sent=1 167 ms
+LIVE 08:18:47 tick=329 decision 0.2 ms (primary)
+LIVE 08:18:47 playing tick=329 action=None sent=0 83 ms
+LIVE 08:18:49 tick=330 decision 0.8 ms (primary)
+LIVE 08:18:49 playing tick=330 action=None sent=0 90 ms
+LIVE 08:18:51 tick=331 decision 0.2 ms (primary)
+LIVE 08:18:51 playing tick=331 action=None sent=0 86 ms
+LIVE 08:18:53 tick=332 decision 0.2 ms (primary)
+LIVE 08:18:53 playing tick=332 action=None sent=0 85 ms
+LIVE 08:18:55 tick=333 cancel 77257 -> 200 
+LIVE 08:18:55 tick=333 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 18, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:55 tick=333 decision 162.7 ms (primary)
+LIVE 08:18:55 playing tick=333 action=None sent=2 244 ms
+LIVE 08:18:57 tick=334 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 23, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:57 tick=334 decision 67.9 ms (primary)
+LIVE 08:18:57 playing tick=334 action=None sent=1 163 ms
+LIVE 08:18:59 tick=335 cancel 77461 -> 200 
+LIVE 08:18:59 tick=335 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 20, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:18:59 tick=335 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 4, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:19:00 tick=335 contract {'supplierId': 86, 'storeId': 513, 'quantityPerTick': 14, 'offeredPrice': 20, 'durationTicks': 50} -> 200 
+LIVE 08:19:00 tick=335 decision 266.9 ms (primary)
+LIVE 08:19:00 playing tick=335 action=None sent=4 352 ms
+LIVE 08:19:01 tick=336 cancel 77468 -> 200 
+LIVE 08:19:01 tick=336 cancel 77469 -> 200 
+LIVE 08:19:01 tick=336 decision 145.6 ms (primary)
+LIVE 08:19:01 playing tick=336 action=None sent=2 230 ms
+LIVE 08:19:03 tick=337 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 8, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:19:03 tick=337 decision 62.3 ms (primary)
+LIVE 08:19:03 playing tick=337 action=None sent=1 144 ms
+LIVE 08:19:05 tick=338 cancel 77284 -> 200 
+LIVE 08:19:05 tick=338 cancel 77285 -> 200 
+LIVE 08:19:05 tick=338 decision 133.5 ms (primary)
+LIVE 08:19:05 playing tick=338 action=None sent=2 213 ms
+LIVE 08:19:07 tick=339 contract {'supplierId': 88, 'storeId': 496, 'quantityPerTick': 31, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:19:07 tick=339 contract {'supplierId': 88, 'storeId': 513, 'quantityPerTick': 8, 'offeredPrice': 19, 'durationTicks': 20} -> 200 
+LIVE 08:19:07 tick=339 decision 142.0 ms (primary)
+LIVE 08:19:07 playing tick=339 action=None sent=2 227 ms
+LIVE 08:19:07 stream lost: stream closed
+LIVE 08:19:14 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:19:20 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:19:26 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:19:32 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:19:38 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:19:44 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:19:50 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:19:56 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:20:02 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:20:08 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:20:14 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:20:20 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:20:26 stream lost: <HTTPError 530: '<none>'>
+LIVE 08:20:33 stream lost: <HTTPError 502: 'Bad Gateway'>
+LIVE 08:23:08 auction tick=0 action={'store': 32, 'amount': None, 'round': 1002, 'sent': False} sent=0 1 ms
+LIVE 08:23:09 bid round=1002 amount=95000 -> 200 
+LIVE 08:23:09 auction tick=0 action={'store': 32, 'amount': 95000, 'round': 1002, 'ok': True} sent=1 104 ms
+LIVE 08:23:17 done outcome=finished decisions=436 errors=3 summary=runs/live/20261206T060048Z-apex-Q_Jumper/summary.md

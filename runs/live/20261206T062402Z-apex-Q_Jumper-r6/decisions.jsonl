@@ -1,0 +1,1 @@
+{"ts": 1796539816658, "kind": "playing", "tick": 480, "phase": "PLAYING", "obs": {"tick": 480, "phase": "PLAYING", "balance": 1494506, "stores": [11, 30], "contracts": 5, "open_rounds": [], "net_worth": 1532652}, "action": null, "sent": [], "agent": "primary", "reason": null, "total_ms": 65.9, "compute_ms": 1.6, "deadline_margin_ms": null}
