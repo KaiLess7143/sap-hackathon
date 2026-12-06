@@ -48,8 +48,9 @@ async function poll(){try{const r=await fetch('/api/status',{cache:'no-store'});
 
 
 class LiveSnapshot:
-    def __init__(self, directory: Path, team: str, bot_pid: int, playing_ticks: int):
+    def __init__(self, directory: Path, team: str, bot_pid: int, playing_ticks: int, follow_dirs=()):
         self.directory, self.team, self.bot_pid, self.playing_ticks = directory, team, bot_pid, playing_ticks
+        self.follow_dirs = tuple(follow_dirs)
         self.positions = {}
         self.lock = threading.Lock()
         self.state = {}
@@ -59,6 +60,21 @@ class LiveSnapshot:
         self.event_tick = None
         self.actions = deque(maxlen=18)
         self.history = deque(maxlen=600)
+
+    def _follow_latest(self):
+        candidates = [self.directory]
+        for root in self.follow_dirs:
+            if root.is_dir():
+                candidates.extend(path for path in root.iterdir() if path.is_dir() and (path / 'events.jsonl').is_file())
+        latest = max(candidates, key=lambda path: path.stat().st_mtime if path.exists() else -1)
+        if latest == self.directory:
+            return
+        self.directory = latest
+        self.positions.clear()
+        self.state, self.decision, self.board = {}, {}, []
+        self.event_phase, self.event_tick = None, None
+        self.actions.clear()
+        self.history.clear()
 
     def _lines(self, filename):
         path = self.directory / filename
@@ -78,6 +94,7 @@ class LiveSnapshot:
 
     def snapshot(self):
         with self.lock:
+            self._follow_latest()
             for row in self._lines('http.jsonl'):
                 if row.get('method') == 'GET' and row.get('path') == '/game/state' and row.get('status') == 200 and isinstance(row.get('reply'), dict):
                     self.state = row['reply']
@@ -114,15 +131,15 @@ class LiveSnapshot:
             rank = next((i + 1 for i, row in enumerate(self.board) if row.get('teamName') == self.team), None)
             phase = self.event_phase if self.event_phase == 'FINISHED' else self.decision.get('phase') or self.event_phase or self.state.get('phase')
             tick = self.event_tick if phase == 'FINISHED' else self.decision.get('tick')
-            return {'team': self.team, 'game': self.state.get('gameName'), 'map_id': self.state.get('mapId'),
+            return {'team': self.team, 'game': self.state.get('gameName'), 'run': self.directory.name, 'map_id': self.state.get('mapId'),
                     'phase': phase, 'tick': tick, 'playing_ticks': self.playing_ticks,
                     'cash': obs.get('balance'), 'worth': obs.get('net_worth'), 'contracts': obs.get('contracts'),
                     'stores': stores, 'rank': rank, 'board': self.board, 'history': list(self.history),
                     'actions': list(self.actions), 'bot_alive': Path(f'/proc/{self.bot_pid}').exists()}
 
 
-def serve(directory: Path, team: str, bot_pid: int, playing_ticks: int, host: str, port: int):
-    state = LiveSnapshot(directory, team, bot_pid, playing_ticks)
+def serve(directory: Path, team: str, bot_pid: int, playing_ticks: int, host: str, port: int, follow_dirs=()):
+    state = LiveSnapshot(directory, team, bot_pid, playing_ticks, follow_dirs)
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -157,5 +174,6 @@ if __name__ == '__main__':
     parser.add_argument('--playing-ticks', type=int, default=500)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8787)
+    parser.add_argument('--follow-dir', type=Path, action='append', default=[], help='switch to a newer game log directory')
     args = parser.parse_args()
-    serve(args.logs, args.team, args.bot_pid, args.playing_ticks, args.host, args.port)
+    serve(args.logs, args.team, args.bot_pid, args.playing_ticks, args.host, args.port, args.follow_dir)

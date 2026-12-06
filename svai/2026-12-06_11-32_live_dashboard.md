@@ -26,3 +26,5 @@ tmux kill-session -t spicerush_dashboard
 ```
 
 Codul panoului este `scripts/live_match_dashboard.py`. Procesul jocului rămâne în sesiunea separată `spicerush_final_r1`.
+
+Actualizare 11:44 EET: prima partidă s-a încheiat. Panoul urmărește acum automat directorul de loguri al pachetului Apex v2 pentru partida următoare și va schimba afișajul când apar noile loguri. Clientul nou este în sesiunea `spicerush_final_r2`.
