@@ -1,0 +1,11 @@
+{
+  "primary": "rule:winner",
+  "winner_source_commit": "0ce04176426d64b23718156caff37f4d89020953",
+  "source_file": "bot/training/simulator/live_styles.py",
+  "durlea_run": "20261206T003605Z-winner",
+  "durlea_result": {"rank": 4, "teams": 19, "score": 2283991, "final_tick": 500},
+  "mutable_live_params_disabled": true,
+  "http_reuse": false,
+  "default_ticks": 500,
+  "notes": "Winner algorithm source is byte-identical to the 0ce0417 checkout. Client and launcher are from the hardened final release. Launch only after the Apex client exits; one stream per team."
+}
