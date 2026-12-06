@@ -33,3 +33,10 @@ Am verificat și ultimul handover de pe `main`. KaiLess a notat că Winner a pl�
 - PR: [#16](https://github.com/KaiLess7143/sap-hackathon/pull/16)
 - Cerere Colab: `runs/requests/20261206-0332-jerry-winner-real-games.md`
 - Rulare: neîncepută; așteaptă ca cererea să ajungă pe `main`.
+
+## Verificare pentru joc Java vizibil — 2026-12-06 04:02 EET
+
+- Nu am pornit jocul. În acest mediu nu există proces Java; portul 8080 este ocupat de un proces Python din alt proiect.
+- Nu am control de interfață grafică pentru fereastra Java. Pot rula clientul botului prin HTTP și urmări logurile dacă serverul este accesibil din acest mediu.
+- Pentru o partidă locală de 500 de tick-uri, serverul Java trebuie pornit pe un endpoint accesibil. Scriptul local existent creează o partidă nouă de 20 de echipe și pornește procesele bot; nu l-am lansat peste serviciul existent.
+- Commitul KaiLess `7070497` schimbă licitația live Winner. Evaluatorul de pe `main` încă are variante `second_open` care nu afectează noua cale live; rezultatele acelei ablații nu trebuie interpretate ca test al noii licitații.
