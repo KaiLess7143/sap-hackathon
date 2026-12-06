@@ -34,6 +34,7 @@ class Climber(CatalogBot):
                                    # that one to 1.15, which cost about a tenth of the net worth here)
                cushion=0.6,        # ticks of demand that may stay on the shelf before orders shrink
                harvest=0.08,       # last share of the game: stop paying for rating
+               shield_empty=True,  # price at R on an empty shelf
                lift_step=0.0,      # in-game price search: change per tick (0: off)
                lift_band=0.2,      # rating this far under the target pulls the price back down
                lift_max=1.0,       # highest multiplier over the read zone average
@@ -138,7 +139,9 @@ class Climber(CatalogBot):
             available = stock + arriving
             if cfg["shield"]:
                 if available <= 0:
-                    price = math.ceil(R)
+                    # an empty shelf sells nothing at any price; on the real server a price far over the zone
+                    # average costs ~0.05 rating per tick on top (game 03:19 UTC: 52-62 for 12 ticks, -0.28)
+                    price = math.ceil(R) if cfg["shield_empty"] else normal
                 elif available < demand:
                     while price < R and _willing(engine, customers, price) > available:
                         price += 1
@@ -213,8 +216,9 @@ class Winner(Climber):
                timing="snipe")
     # search on the realistic-auction test (tuned/winner_500.json): net worth 1.89 M -> 2.11 M there
     CFG.update(
-               start_price=0.60,   # sim: with under=0, +4.1% (was 0.5127)
-               under=0.0,      # real games: top teams sell at 33-39, winner sat at 26-30 (sim: +4%)
+               start_price=0.5127,  # 0.60 started over the zone average: rating slope 0.0006/tick at t25-100
+               under=0.0614,      # back: with under=0 the real rating climbed at 0.0036/tick, 0.005-0.0064 before
+               shield_empty=False,
                over=0.0558,
                target_rating=4.5828,
                harvest=0.1121,
@@ -246,6 +250,11 @@ class Winner(Climber):
                wait_ratio=1.5,    # skip a first store while one this much better (and in the top) is to come
                twin_share=0.85,   # a store still to come worth this share of the one on sale is its twin
                twin_frac=0.925,   # top store with a twin to come: beats the fixed 90k-92k bidders, not a war
+               alike_share=0.9,   # a store at least this share of the one on sale is a substitute
+               alike_min=5,       # with this many substitutes still to come, a non-top first store
+               alike_frac=0.65,   # is worth at most this share of the cash
+               weak_second=0.6,   # second store under this share of a good store's worth: only in the last
+               weak_wait=10,      # this many rounds (better ones still go cheap later)
                profile_games=3,   # trust a team's recorded top bid after this many real games
                profile_margin=0.03,  # over a recorded top bid that was not a fixed amount
                lift_step=0.005,   # in-game price search on (sim +0.5%; real games: rating stuck at 5.0 = margin given away)
@@ -412,6 +421,11 @@ class Winner(Climber):
                 frac = cfg["good_frac"]  # real games: good stores went for 74k-92k of 100k
                 if worth >= cfg["elite_share"] * values[0]:
                     frac = cfg["elite_frac"]
+                # Many stores almost as good still to come (flat map): some of them go cheap. Game 03:19 UTC:
+                # we paid 86.8k for value 264 while Echipa 14 got 240 for 62k and κ 244 for 9.4k.
+                alike = sum(self._worth(engine, s) >= cfg["alike_share"] * worth for s in remaining)
+                if alike >= cfg["alike_min"]:
+                    frac = min(frac, cfg["alike_frac"])
             elif better == 0 or len(remaining) <= max(10, 1.2 * storeless):
                 frac = cfg["anchor_frac"] * min(1.0, worth / good)
             else:
@@ -421,12 +435,15 @@ class Winner(Climber):
         if len(remaining) < sum(not t.owned_stores for t in engine.teams.values()):
             return 0, False  # leave the last stores to teams that have none
         last = len(remaining) <= 3  # last chance for a second store: take any
-        zones = set(engine.map.stores[sid].zone_ids)
-        overlap = any(zones & set(engine.map.stores[s].zone_ids) for s in owned)
-        if overlap and not last:
-            return 0, False  # two of ours in one zone split the same customers
+        # A weak second store fills the slot early; in real games 2-zone stores still went for 2-650
+        # in the second half of the auction (game 03:19 UTC: Outpost 10, value 93, at 1,500 in round 7;
+        # Outpost 07, value 200, sold for 50 in round 21). A shared zone is no reason to skip: customers
+        # split by rating, so a second store of ours in the zone takes from the rivals, not from ours.
+        storeless = sum(not t.owned_stores for t in engine.teams.values())  # they get the last stores
+        if not last and worth < cfg["weak_second"] * good and len(remaining) > cfg["weak_wait"] + storeless:
+            return 0, False
         if last:
-            frac = cfg["second_frac"] * (0.5 if overlap else 1.0)
+            frac = cfg["second_frac"]
         elif len(remaining) > cfg["late_rounds"]:
             frac = 0.03
         elif worth >= good:

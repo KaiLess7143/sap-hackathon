@@ -73,6 +73,19 @@ class LiveStylesTest(unittest.TestCase):
             bot._lift_for(engine, sid)
         self.assertEqual(bot._lift[sid], 1.0)
 
+    def test_winner_keeps_the_second_slot_for_a_better_cheap_store(self):
+        engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
+                        starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
+        bot = STYLES["winner"](0)
+        stores = sorted((s.id for s in engine.map.stores if s.zone_ids), key=lambda s: bot._worth(engine, s))
+        first, weak = stores[-1], stores[0]
+        engine.store_owner[first] = 0
+        for team in engine.teams.values():
+            team.owned_stores = {first} if team.id == 0 else {99}  # everyone has a store
+        rest = set(stores[1:-1])
+        self.assertEqual(bot._cap(engine, type("Round", (), {"store_id": weak}), {first}, rest), (0, False))
+        self.assertGreater(bot._cap(engine, type("Round", (), {"store_id": weak}), {first}, set(stores[1:3]))[0], 0)
+
     def test_winner_bids_for_a_second_store_on_the_last_round(self):
         engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
                         starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
@@ -117,9 +130,9 @@ class LiveStylesTest(unittest.TestCase):
             if tid != 0:
                 team.balance = 9_000  # everyone already paid for a store
         self.assertEqual(self._bid_at(engine, bot, 350), 61_500)  # nobody can send more: leader + step
-        bot.rival_names[7] = "Distilled Stefan 1"  # four real games, always exactly 90000
+        bot.rival_names[7] = "π"  # six real games, never over exactly 70000
         engine.teams[7].balance = 100_000
-        self.assertEqual(self._bid_at(engine, bot, 340), 90_001)
+        self.assertEqual(self._bid_at(engine, bot, 340), 70_001)
         bot.rival_names[7] = "nobody we know"  # unknown name: all its cash, so the cap
         self.assertEqual(self._bid_at(engine, bot, 330), 92_500)
 

@@ -69,3 +69,18 @@ Agentul lui Kayus se poate opri din cauza limitei. Tot ce trebuie ca să continu
   doar 0,12 s înainte de final.
 - Antrenarea de pe laptop e încă în curs (gata pe la 05:10). A100 / căutarea ta separată: nu am o decizie de la
   Kayus.
+
+## 2026-12-06 05:40: testul „Winner V2” a rulat o versiune veche
+
+Kayus nu e mulțumit de testul din `svai/2026-12-06_05-26_winner_v2_live_results.md`: a rulat `eb4730c`,
+adică winner de dinainte de schimbările de licitație și preț. Rezultatul (locul 3/20) nu descrie
+winner-ul de acum și nu trebuia raportat ca „V2”/„Current” fără commitul exact și fără să verifici că e ultimul.
+
+Winner-ul de acum e pe `main` după `fe09dd6`, `9320f99`, `966ca5f` (și commitul care urmează la ~05:45):
+așteaptă top 3, plafon 92,5k, ultimul răspuns după profilul rivalilor (`bot/training/simulator/team_profiles.json`),
+`under=0`, preț care urcă în meci; urmează: plafon 65k pe hărți plate și fără al doilea magazin slab devreme.
+
+Te rugăm: `git pull --rebase origin main`, apoi repetă jocul local cu același seed de mai multe ori,
+în pereche cu versiunea veche, și scrie commitul exact în raport. Pentru HTTP 429 (`BID_RATE_LIMITED`):
+trimite-ne runda, ora și ms rămase, să vedem dacă apare și cu codul nou (pas la ~1,5 s, ultimul la 0,35 s,
+pauza de 500 ms + 20 ms rezervă).

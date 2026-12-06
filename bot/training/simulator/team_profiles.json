@@ -119,17 +119,17 @@
 "Distilled Stefan 1": {
 "games": 4,
 "max_bid": 90000,
-"fixed": true
+"fixed": false
 },
 "Distilled Stefan 2": {
 "games": 4,
 "max_bid": 90000,
-"fixed": true
+"fixed": false
 },
 "Distilled Stefan 3": {
 "games": 4,
 "max_bid": 90000,
-"fixed": true
+"fixed": false
 },
 "Echipa 14": {
 "games": 8,
@@ -261,5 +261,6 @@
 "max_bid": 65000,
 "fixed": true
 }
-}
+},
+"_note": "Distilled Stefan: not fixed (bid 1.12 x the high bid on lower stores, 90000 on top stores)"
 }
