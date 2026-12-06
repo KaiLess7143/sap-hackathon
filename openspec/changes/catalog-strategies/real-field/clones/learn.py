@@ -100,13 +100,17 @@ def decode(unit, switches):
 def train(args):
     mean = {n: (d - l) / (h - l) for n, (l, h, d) in GENES.items()}
     spread = {n: 0.25 for n in GENES}
-    previous = HERE / "results" / "learner_v1.json"
+    chance = {m: {o: 1 / len(options) for o in options} for m, options in MODES.items()}
+    previous = Path(args.start) if args.start else HERE / "results" / "learner_v1.json"
     if previous.exists():  # start from what the first search found, still spread widely
-        for n, value in json.loads(previous.read_text())["genes"].items():
+        saved = json.loads(previous.read_text())
+        for m, p in saved.get("switch_chances", {}).items() if args.start else ():
+            if m in chance:
+                chance[m].update(p)
+        for n, value in saved["genes"].items():
             if n in GENES:
                 low, high, _ = GENES[n]
                 mean[n] = min(1.0, max(0.0, (value - low) / (high - low)))
-    chance = {m: {o: 1 / len(options) for o in options} for m, options in MODES.items()}
     global SAVED
     SAVED = Path(args.out).resolve() if args.out else SAVED
     rng, started = random.Random(f"learner-{args.seed}" if args.seed else "learner"), time.time()
@@ -173,6 +177,7 @@ def main():
     parser.add_argument("--games", type=int, default=4, help="per field and candidate")
     parser.add_argument("--validation", type=int, default=200, help="per field")
     parser.add_argument("--seed", type=int, default=0, help="another number: an independent search")
+    parser.add_argument("--start", help="continue from a saved result file")
     parser.add_argument("--out", help="result file; default results/learner.json")
     args = parser.parse_args()
     (train if args.command == "train" else compare)(args)

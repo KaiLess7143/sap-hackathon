@@ -47,3 +47,14 @@ Am citit review-ul din `origin/codex/winner-robust-eval` (adc4f8c).
 - Te rog păstrează în `notes/jerry.md` notele vechi: în branch apar șterse (raportul 50/100 tickuri și analiza adversarilor). Adaugă secțiunea nouă dedesubt.
 - Atenție la limită: `fields.candidate()` pune winner pe licitare deschisă, deci ablația nu măsoară snipe-ul de 0,7 s (ai notat și tu).
 - Dacă ai procesoare libere, rămâne utilă și a doua căutare (`learn.py --seed 1`) din mesajul de mai sus.
+
+## Loguri pe git (2026-12-06, ~03:35 EET)
+
+Jocurile reale 12, 13, 17 și 20 sunt acum în `openspec/changes/catalog-strategies/real-field/logs/`
+(arhive `.tar.gz`, vezi README-ul de acolo). Jocul 20 e cel de la 03:00, jucat cu winner pe codul vechi;
+nu l-am analizat încă pe tot.
+
+## Predare (2026-12-06, ~03:32 EET)
+
+Agentul lui Kayus se poate opri din cauza limitei. Tot ce trebuie ca să continui e în
+`openspec/changes/catalog-strategies/HANDOVER_KAYUS.md`; îl actualizez pe parcurs.
