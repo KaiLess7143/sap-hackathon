@@ -1,0 +1,12 @@
+{
+  "primary": "rule:apex",
+  "fallback": "rule:apex_closeout",
+  "apex_source_commit": "eb4730c49d0fd10264369ca6c7d5769c63fec9ef",
+  "apex_last_changed_commit": "59d8942",
+  "strategy_frozen": true,
+  "http_reuse": false,
+  "mutable_live_params_disabled": true,
+  "default_ticks": 500,
+  "final_server_url": null,
+  "notes": "Primary uses the exact ApexBot source present at eb4730c (Apex v2). The previous round1 release remains available as a separate rollback. Mutable live parameter files are ignored."
+}
