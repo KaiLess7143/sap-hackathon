@@ -109,7 +109,11 @@ def _summarize(games: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def run_benchmark(games: int = 4, ticks: int = 500, seed: int = 20261206,
-                  device: str = "cuda", check_every: int = 25) -> dict[str, Any]:
+                  device: str = "cuda", check_every: int = 25,
+                  prepared_engines: list[Engine] | None = None,
+                  prepared_auction_seconds: float = 0.0,
+                  prepared_seeds: list[int] | None = None,
+                  scenario_label: str = "bundled_default_exact") -> dict[str, Any]:
     if type(games) is not int or games < 1:
         raise ValueError("games must be a positive integer")
     if type(ticks) is not int or ticks < 1:
@@ -120,24 +124,48 @@ def run_benchmark(games: int = 4, ticks: int = 500, seed: int = 20261206,
         raise TypeError("seed must be an integer")
     CudaTensorEngine, apply_strongbot_actions = _load_cuda_api(device)
 
-    game_map = load_map()  # fixed official base map; no generated variants
     profiles = _profiles(20)
     cpu_engines = []
     gpu_shadows = []
     bots = []
-    setup_auction_seconds = 0.0
-    for game_index in range(games):
-        engine, game_bots, game_profiles = _new_game(game_map, seed + game_index, ticks)
-        if game_profiles != profiles:
-            raise AssertionError("StrongBot profile list changed during batch construction")
-        started = time.perf_counter()
-        _finish_auction(engine, game_bots)
-        setup_auction_seconds += time.perf_counter() - started
-        if engine.phase != PLAYING:
-            raise AssertionError(f"game {game_index}: CPU auction did not enter PLAYING")
-        cpu_engines.append(engine)
-        gpu_shadows.append(copy.deepcopy(engine))
-        bots.append(game_bots)
+    setup_auction_seconds = prepared_auction_seconds
+    if prepared_engines is None:
+        game_map = load_map()  # fixed official base map; no generated variants
+        for game_index in range(games):
+            engine, game_bots, game_profiles = _new_game(game_map, seed + game_index, ticks)
+            if game_profiles != profiles:
+                raise AssertionError("StrongBot profile list changed during batch construction")
+            started = time.perf_counter()
+            _finish_auction(engine, game_bots)
+            setup_auction_seconds += time.perf_counter() - started
+            if engine.phase != PLAYING:
+                raise AssertionError(f"game {game_index}: CPU auction did not enter PLAYING")
+            cpu_engines.append(engine)
+            gpu_shadows.append(copy.deepcopy(engine))
+            bots.append(game_bots)
+    else:
+        if len(prepared_engines) != games:
+            raise ValueError("prepared_engines length must equal games")
+        if prepared_seeds is not None and len(prepared_seeds) != games:
+            raise ValueError("prepared_seeds length must equal games")
+        first_map = prepared_engines[0].map
+        first_topology = (len(first_map.zones), len(first_map.stores), len(first_map.suppliers),
+                          tuple(tuple(s.zone_ids) for s in first_map.stores))
+        for game_index, prepared in enumerate(prepared_engines):
+            if prepared.phase != PLAYING:
+                raise ValueError(f"prepared game {game_index} is not in PLAYING")
+            if prepared.playing_ticks != ticks:
+                raise ValueError(f"prepared game {game_index} has {prepared.playing_ticks} ticks, expected {ticks}")
+            game_map = prepared.map
+            topology = (len(game_map.zones), len(game_map.stores), len(game_map.suppliers),
+                        tuple(tuple(s.zone_ids) for s in game_map.stores))
+            if topology != first_topology:
+                raise ValueError("all prepared games in one CUDA batch must share identical map topology")
+            engine = copy.deepcopy(prepared)
+            game_bots = [StrongBot(tid, **profiles[tid]) for tid in range(20)]
+            cpu_engines.append(engine)
+            gpu_shadows.append(copy.deepcopy(engine))
+            bots.append(game_bots)
 
     if device.startswith("cuda"):
         torch.cuda.synchronize(device)
@@ -202,19 +230,22 @@ def run_benchmark(games: int = 4, ticks: int = 500, seed: int = 20261206,
     cuda_total = (setup_auction_seconds + pack_seconds + cuda_action_seconds + cuda_step_seconds
                   + check_writeback_seconds + check_compare_seconds)
     cpu_games = [
-        {"episode": i, "seed": seed + i, "agents": _leaderboard(engine, profiles)}
+        {"episode": i, "seed": prepared_seeds[i] if prepared_seeds is not None else seed + i,
+         "agents": _leaderboard(engine, profiles)}
         for i, engine in enumerate(cpu_engines)
     ]
     gpu_games = [
-        {"episode": i, "seed": seed + i, "agents": _leaderboard(engine, profiles)}
+        {"episode": i, "seed": prepared_seeds[i] if prepared_seeds is not None else seed + i,
+         "agents": _leaderboard(engine, profiles)}
         for i, engine in enumerate(gpu_shadows)
     ]
     if cpu_games != gpu_games:
         raise AssertionError("final CPU and GPU per-agent leaderboards differ")
     return {
-        "backend": str(state.device), "map": "bundled_default_exact",
+        "backend": str(state.device), "map": scenario_label,
         "teams": 20, "games": games, "ticks": ticks,
-        "seed_start": seed, "seed_end": seed + games - 1,
+        "seed_start": min(prepared_seeds) if prepared_seeds else seed,
+        "seed_end": max(prepared_seeds) if prepared_seeds else seed + games - 1,
         "auction_backend": "cpu", "action_policy": "20 fixed StrongBot profiles",
         "parity": "economic state exact; store rating tolerance 1e-6; checked at requested intervals",
         "public_memory_compared": False,
