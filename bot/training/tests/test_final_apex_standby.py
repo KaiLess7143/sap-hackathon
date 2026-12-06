@@ -16,6 +16,12 @@ spec.loader.exec_module(standby)
 
 
 class StandbyTests(unittest.TestCase):
+    def test_winner_keeps_snipe_timing(self):
+        args = SimpleNamespace(bot='winner', ticks=500, expected_team='UPBeee')
+        self.assertNotIn('--no-snipe', standby.game_command(args, 'https://example.test'))
+        args.bot = 'apex'
+        self.assertIn('--no-snipe', standby.game_command(args, 'https://example.test'))
+
     def test_frozen_fallback_ignores_mutable_parameters(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'apex.json'

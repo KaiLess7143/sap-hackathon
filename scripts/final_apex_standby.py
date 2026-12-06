@@ -131,6 +131,16 @@ def resume_current_game(client):
     wait_for_auction(client)
 
 
+def game_command(args, server):
+    command = [sys.executable, '-u', '-m', 'bot.training.play_live', '--bot', f'rule:{args.bot}',
+               '--server', server, '--playing-ticks', str(args.ticks), '--team', args.expected_team]
+    # Winner's tested Durlea source uses timing="snipe". --no-snipe would
+    # override that setting in configure_open_bidding.
+    if args.bot != 'winner':
+        command.append('--no-snipe')
+    return command
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bot', required=True)
@@ -158,9 +168,7 @@ def main():
         wait_for_auction(client)
     # exec closes the standby SSE and replaces all its threads. The account lock
     # stays inherited by the single game process.
-    command = [sys.executable, '-u', '-m', 'bot.training.play_live', '--bot', f'rule:{args.bot}',
-               '--server', server, '--playing-ticks', str(args.ticks), '--team', args.expected_team,
-               '--no-snipe']
+    command = game_command(args, server)
     os.chdir(ROOT)
     os.execvpe(sys.executable, command, os.environ.copy())
     lock.close()
