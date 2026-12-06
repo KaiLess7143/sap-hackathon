@@ -44,3 +44,13 @@ a lost store costs far more than the saved price). The learner stays in the code
 | c7 | second_frac 0.2 | 300 | +0.35 +-0.39 | -117k |
 | c7 | late_rounds 22 | 300 | -0.19 +-0.37 | +10k (n.s.) |
 | c8 | playing params (supply 1.06 / cushion 1.0 / under 0.02 / over 0.1) | 300 | +0.25..+0.40 each | -75..-102k (all worse: Winner's tuned values stay) |
+
+## Robustness (counter = winner + step_frac 2.0, learner off). avg rank among teams in the game / DNQ% / mean NW
+| field | n | counter | winner | apex |
+|---|---|---|---|---|
+| aggressive pool (high_bidder, value_aggr, sloppy, secure_first, queue_jumper_t500, winner, apex, playbot_smart, two_store, adaptive_inc), 20 teams | 120 | 2.36 / 0% / 3.09M | 3.52 / 0% / 2.89M | 5.03 / 0% / 2.43M |
+| 8 teams, all styles | 120 | 2.59 / 0% / 2.32M | 2.95 / 0% / 2.22M | 2.25 / 0% / 2.45M |
+| 14 teams, all styles | 120 | 2.61 / 0% / 1.84M | 2.99 / 0% / 1.75M | 3.28 / 0% / 1.71M |
+| 20 teams, 250 ticks | 120 | 3.52 / 0% / 657k | 5.05 / 0% / 582k | 5.87 / 0% / 540k |
+| 20 teams, 5 of 10 pool slots are counter clones (counter vs winner only) | 120 | 9.07 / 0% / 716k | 11.38 / 0% / 511k | - |
+Apex wins the 8-team field (stores are plentiful there); counter wins everywhere with 14+ teams.
