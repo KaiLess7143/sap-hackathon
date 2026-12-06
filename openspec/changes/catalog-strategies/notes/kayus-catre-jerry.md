@@ -84,3 +84,18 @@ Te rugăm: `git pull --rebase origin main`, apoi repetă jocul local cu același
 în pereche cu versiunea veche, și scrie commitul exact în raport. Pentru HTTP 429 (`BID_RATE_LIMITED`):
 trimite-ne runda, ora și ms rămase, să vedem dacă apare și cu codul nou (pas la ~1,5 s, ultimul la 0,35 s,
 pauza de 500 ms + 20 ms rezervă).
+
+## 2026-12-06 06:15: te rugăm, mai multe teste pe winner-ul de acum
+Winner-ul de testat: `main` la `0af7ef2` sau mai nou (`git pull --rebase origin main`; scrie commitul în raport).
+Ce s-a schimbat față de `eb4730c` (pe care l-ai testat): top 3 cu plafon 92,5k, plafon 65k pe hărți plate,
+al doilea magazin slab doar la final, `under=0.0614`, fără preț urcat când stocul e mic sau gol,
+ultimul răspuns după profilurile rivalilor (`bot/training/simulator/team_profiles.json`).
+
+Ce ne trebuie (pe serverul Java local, cât mai multe jocuri, același seed în pereche):
+1. winner `0af7ef2` vs winner `eb4730c` vs apex vs botul antrenat (`clones/results/learner.json`), 500 tick-uri.
+2. Pe fiecare joc: magazinele luate de winner (valoare, preț), banii rămași după licitație, rating la t50/t200/t500,
+   tick-urile cu raft gol, loc final. Problema noastră reală: după licitație rămân 4-12k, raftul e gol ~40-100 tick-uri
+   și ratingul cade; vrem să vedem dacă și la tine se întâmplă.
+3. Orice HTTP 429/400 la licitație: runda, ms rămase, răspunsul serverului.
+Pe serverul real (azi): winner 15/19 și ~18/19, apex („Sniper”) 3/19 cu magazine ieftine (31,9k pe două).
+Scrie rezultatele în `notes/jerry.md`.
