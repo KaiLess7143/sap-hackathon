@@ -44,3 +44,14 @@ Winner V2 a trimis oferte incrementale acceptate (HTTP 200), de exemplu 13.880 �
 - Rezultatul complet al serverului Java: `runs/results/20261206-0514-jerry-winner-v2/local_java_game4.json`.
 - Logul local al Winner este în `/tmp/winner-live-v2/winner.log`.
 - Este un singur joc live; pentru alegerea versiunii câștigătoare trebuie repetate jocurile pe mai multe seed-uri și comparate pereche.
+
+## De ce a terminat Adaptive Snipe T500 V2 înaintea lui Winner
+
+Nu l-a depășit pe Winner în aceleași licitații. Adaptive Snipe T500 a trimis oferte sub oferta curentă și a primit HTTP 400 în ambele licitații pe care Winner le-a câștigat:
+
+- Runda 77, Gazelle Supply Counter (store ID 15): Winner a ridicat oferta până la 34.500 și a câștigat. Diana urcase la 33.000, iar Adaptive Incremental la 24.697. Adaptive Snipe T500 a încercat 15.398 după ce oferta curentă ajunsese la 24.697; serverul a respins-o.
+- Runda 81, Cinder Night Market (store ID 8): Value Aggressive a urcat la 12.000, apoi Winner a câștigat cu 13.500. Adaptive Snipe T500 a încercat 2.667 după ce oferta curentă ajunsese la 9.450; serverul a respins-o.
+
+Adaptive Snipe T500 a luat apoi alte două magazine ieftine în runde târzii: Badlands Spice Vault (store ID 20) cu 50 și Malachite Salt Shop (store ID 24) cu 50. Totalul plătit pentru cele două a fost 100. A mai trimis 1.009 pentru Mirage Trading Post, dar Champion a urcat ulterior la 85.000 și a câștigat acea licitație.
+
+Deci avantajul observat a venit din faptul că a ajuns la două magazine ieftine și a generat venituri de 6.653.833; Winner a plătit 48.000 pentru cele două magazine ale sale și a generat venituri de 3.146.148. Este dovada unui rezultat dintr-un singur joc, nu încă o regulă generală.
