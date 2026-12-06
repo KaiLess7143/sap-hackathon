@@ -15,6 +15,50 @@ Written 2026-12-06 by Kayus's agent. Background: `SIMULATION_LESSONS.md`.
    available, contracts of 50 ticks cancelled and replaced very often, supplier premium 0-2, most bid in
    the last second. Our old bots there served only 47-53% of ticks.
 
+## Correction after game 13 (a game the copies had not seen) — read this first
+
+The 0.95 rank correlation below was **in sample**: the copies were adjusted against that same game.
+On game 13 (`clones/heldout.py`, output in `clones/results/heldout_game13.txt`):
+
+| check | result |
+|---|---|
+| copies built from game 13, ranking game 13 (method not adjusted for it) | rank correlation **0.58**, median error 31% |
+| copies built from game 12, the 7 teams present in both games | rank correlation **0.04**, median error 31% |
+| our `climber` among copies of game 13 | simulated 1.19M, real 1.10M |
+| our `winner` (old rule) among copies of game 13 | simulated 1.34M, real **0.83M**, below 80% of the simulated games |
+
+So the simulation compares two versions of a bot reasonably, but it does **not** predict a team's money
+or place. Teams change their bots between games, and the copy does not react to us.
+
+## Game 13 (practice base, 500 ticks, 20 teams; reservation price 64.3)
+
+Engine replay: exact for all 20 teams, as in game 12.
+
+| | top 4 (Diana 1, Diana 2, Andrei, Diana 3) | our two bots |
+|---|---|---|
+| stores | one of the best, 88-91k, plus one for 500-3,800 | 59k + 205; 351 + 249 |
+| price, ticks 0-10 | 57-61 | 32-41 |
+| price, ticks 10-60 | 40-46 | 33-35 |
+| price, ticks 60-250 | 27-32 | 28-31 |
+| price, from tick 400 | 40-42 | 39-41 |
+| ticks with the shelf served | 100% | 96-100% |
+| stock available / demand | 1.3-2.0 | 1.0-2.6 |
+| contract length | 48-50 ticks, about 90% cancelled and replaced | 50 ticks, 26-33% cancelled |
+
+The Diana teams also opened high in game 12 (about 54 in the first ticks). That opening high helps them is
+a **hypothesis**; it has not been tested on its own.
+
+## How to simulate more realistically
+
+1. Keep the engine; it is exact on two games. Improve only the rivals.
+2. After each recorded game: `gamedump.py FOLDER` (engine check), then
+   `profiles.py FOLDER clones/profiles_game<N>.json`.
+3. Test on the newest game **before** using it to adjust the copies, and report that number.
+4. Not done yet: draw rivals from the profiles of all recorded games together (40+ behaviours), vary the
+   copies' prices and aggressiveness more widely, and let some of them react to our price.
+5. Report the spread over games (for example the 10th and 90th percentile), not one number.
+6. Choose settings that are good in **every** field, not the best in one.
+
 ## Use these, not the old tests
 
 All from the repo root, python with numpy and pyyaml (`bot/training/.venv/bin/python` on Kayus's Mac).
@@ -63,6 +107,6 @@ The first checks the engine against the game, the second rewrites `clones/profil
 
 - The copies come from **one** game, so scores against them are optimistic about what we know.
 - A copy follows its team's price by game stage and rating; it does not react to us.
-- Rank correlation 0.95 was reached after fixing the copies against that same game. The weakest
+- The rank correlation 0.95 was reached after fixing the copies against that same game. The weakest
   teams still earn more as copies than they did (e.g. 24k real, 286k copied).
-- Nothing here is checked on a held-out real game yet.
+- Checked on one held-out game (13): see the correction at the top.

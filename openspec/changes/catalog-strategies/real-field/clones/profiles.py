@@ -1,6 +1,6 @@
 """What every team of a recorded game did, as numbers -> profiles.json + a table.
 
-    python -I profiles.py FOLDER"""
+    python -I profiles.py FOLDER [OUT.json]      # default: profiles.json"""
 from __future__ import annotations
 
 import json
@@ -108,7 +108,7 @@ def extract(folder):
 
 if __name__ == "__main__":
     dump, profiles, R = extract(sys.argv[1])
-    (HERE / "profiles.json").write_text(json.dumps({"R": R, "map": dump.snapshot, "ticks": dump.ticks, "teams": profiles}))
+    (Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "profiles.json").write_text(json.dumps({"R": R, "map": dump.snapshot, "ticks": dump.ticks, "teams": profiles}))
     print(f"reservation price {R:.1f}")
     print(f"{'team':14} {'net':>9} {'stores (rank:price)':28} {'p0-10':>6} {'p10-60':>6} {'p60-250':>7} {'p400+':>6} {'served':>6} {'cover':>5} {'dur':>4} {'prem':>4} {'cancel':>6} {'bid_left':>8}")
     for name, p in sorted(profiles.items(), key=lambda x: -x[1]["net_worth"]):

@@ -241,3 +241,9 @@ let that happen. `real-field/calibrated.py` does. With it the fixed `winner` get
 New test setup built from a full recording of a real game: `real-field/clones/` (one simulated rival per
 real team). Please judge bots with `clones/fields.py` rather than the older scripts; the guide lists the
 rules and the limits. If you have other full recordings, say which: `profiles.py` can read them.
+
+## 2026-12-06 02:30 — correction: the clone simulation does not predict an unseen game (Patrick, Jerry)
+
+The 0.95 rank correlation was in sample. On game 13: 0.58 with copies of that game, 0.04 for teams copied
+from game 12. Details, game 13 statistics and how to improve: top of `real-field/TESTING_GUIDE.md`.
+Treat any setting tuned on these fields as unproven until it is tried in a real game.

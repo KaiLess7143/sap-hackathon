@@ -1,0 +1,37 @@
+
+copies of game 13 itself (in sample)
+  Diana 1        real  2,532,588   sim median   1,632,614   80% of games   1,259,931 ..   2,186,528
+  Diana 2        real  2,322,022   sim median   1,648,186   80% of games   1,137,609 ..   2,227,890
+  Andrei         real  1,967,968   sim median   1,723,286   80% of games   1,274,479 ..   2,323,037
+  Diana 3        real  1,942,699   sim median   1,269,671   80% of games     947,075 ..   1,945,620
+  Stefan 1       real  1,529,364   sim median   1,236,106   80% of games     870,779 ..   1,755,480
+  Bot 2          real  1,401,414   sim median   1,366,496   80% of games   1,018,470 ..   2,001,356
+  Stefan 2       real  1,395,370   sim median     746,197   80% of games     448,053 ..   1,199,032
+  Erikobot-2     real  1,358,551   sim median   1,521,818   80% of games   1,008,544 ..   2,115,326
+  Bot 1          real  1,229,364   sim median   1,098,874   80% of games     937,593 ..   1,423,409
+  Echipa 14      real  1,097,828   sim median   1,248,752   80% of games     855,258 ..   1,967,190
+  Byte M3 Pro    real  1,024,010   sim median   1,439,186   80% of games   1,096,095 ..   2,097,798
+  Bot 5          real  1,006,007   sim median   1,209,626   80% of games     839,194 ..   1,752,253
+  Byte M3 Pro 2  real  1,001,544   sim median   1,396,230   80% of games     996,425 ..   2,083,352
+  Bot 4          real    967,758   sim median   1,238,284   80% of games     771,995 ..   1,903,956
+  Bot 8          real    960,007   sim median     718,694   80% of games     509,609 ..   1,195,505
+  Erikobot-1     real    827,359   sim median   2,011,961   80% of games   1,347,807 ..   2,722,788
+  Echipa 13      real    826,159   sim median   1,192,630   80% of games     882,625 ..   1,980,363
+  Bot 3          real    773,512   sim median   1,022,521   80% of games     651,691 ..   1,540,548
+  Bot 6          real     72,262   sim median     505,012   80% of games     249,480 ..     844,931
+  Bot 7          real     19,463   sim median      36,266   80% of games       3,183 ..      70,658
+  rank correlation 0.58, median error 31%
+
+copies from game 12, 7 shared teams (held out)
+  Diana 1        real  2,532,588   sim median   1,331,804   80% of games     985,414 ..   2,107,244
+  Diana 2        real  2,322,022   sim median   2,095,676   80% of games   1,353,668 ..   2,982,022
+  Diana 3        real  1,942,699   sim median   1,069,039   80% of games     865,074 ..   1,538,532
+  Stefan 1       real  1,529,364   sim median   1,532,674   80% of games   1,225,914 ..   2,196,662
+  Stefan 2       real  1,395,370   sim median   1,556,307   80% of games   1,239,552 ..   2,356,288
+  Byte M3 Pro    real  1,024,010   sim median   1,758,754   80% of games   1,191,284 ..   2,491,464
+  Byte M3 Pro 2  real  1,001,544   sim median   1,310,080   80% of games   1,072,228 ..   2,038,595
+  rank correlation 0.04, median error 31%
+
+our real bots among copies of game 13
+  Echipa 14      real  1,097,828   sim median   1,186,138   80% of games     887,316 ..   1,579,758
+  Echipa 13      real    826,159   sim median   1,342,546   80% of games     971,219 ..   2,174,568
