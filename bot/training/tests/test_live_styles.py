@@ -135,6 +135,8 @@ class LiveStylesTest(unittest.TestCase):
         self.assertEqual(self._bid_at(engine, bot, 340), 70_001)
         bot.rival_names[7] = "nobody we know"  # unknown name: all its cash, so the cap
         self.assertEqual(self._bid_at(engine, bot, 330), 92_500)
+        bot.rival_names[7] = "Sniper"  # our own apex bot: not a threat
+        self.assertEqual(self._bid_at(engine, bot, 320), 61_500)
 
     def test_winner_stops_at_the_cap_and_when_it_leads(self):
         engine, bot, auction = self._live_round(high=(5, 92_000))

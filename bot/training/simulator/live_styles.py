@@ -255,6 +255,7 @@ class Winner(Climber):
                alike_frac=0.65,   # is worth at most this share of the cash
                weak_second=0.6,   # second store under this share of a good store's worth: only in the last
                weak_wait=10,      # this many rounds (better ones still go cheap later)
+               own_teams=("Echipa 13", "Echipa 14", "Sniper"),  # our bots on the server: winner, climber, apex
                profile_games=3,   # trust a team's recorded top bid after this many real games
                profile_margin=0.03,  # over a recorded top bid that was not a fixed amount
                lift_step=0.005,   # in-game price search on (sim +0.5%; real games: rating stuck at 5.0 = margin given away)
@@ -372,6 +373,8 @@ class Winner(Climber):
         for tid, team in engine.teams.items():
             if tid == self.team_id or len(team.owned_stores) >= engine.max_stores_per_team:
                 continue
+            if tid in getattr(self, "avoid_teams", ()) or names.get(tid) in cfg["own_teams"]:
+                continue  # our own other bots do not snipe us
             limit = team.balance
             known = profiles.get(names.get(tid))
             if known and known["games"] >= cfg["profile_games"]:
