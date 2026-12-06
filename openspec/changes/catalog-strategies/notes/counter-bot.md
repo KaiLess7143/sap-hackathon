@@ -1,0 +1,30 @@
+# counter bot: results log
+
+Eval: `python -m bot.training.counter_eval --focus A,B,... --games N --out F.jsonl` (real map, 500 ticks, 20 teams,
+focus bots in random seats, rest drawn from ALL STYLES incl. playbot_smart/naive, same seed = same field). Stats:
+`python -m bot.training.counter_stats F.jsonl BASE`. Spec `counter@k=v+k=v` overrides CFG. Rank is among all 20 teams.
+Noise: `counter@learn=false` is bit-identical to `winner` yet differs by +0.43 +-0.38 rank at n=300, so differences
+under ~0.5 rank / 100k net worth are not detectable at 300 games.
+
+## Baselines (120 games, 7 focus bots)
+| bot | avg rank | DNQ% | mean NW |
+|---|---|---|---|
+| winner | 1.88 | 0 | 3.21M |
+| apex | 3.17 | 0 | 2.77M |
+| climber | 6.50 | 0 | 2.12M |
+| bargain_hunter_t500 | 8.62 | 0 | 1.70M |
+| adaptive_snipe_t500 | 9.09 | 0 | 1.64M |
+| rival_reader | 9.57 | 0 | 1.57M |
+| champion | 10.79 | 0 | 1.39M |
+Winner is the strongest bot, so counter is built on it (the adaptive_snipe plan was dropped).
+Note: no "smart" mode exists in upstream playbot; `playbot_smart` / `playbot_naive` are approximations.
+
+## Experiments
+| run | change vs winner | n | d_rank (95% CI) | d_NW |
+|---|---|---|---|---|
+| c3 | learner margin 0.06 conf 0.3 | 200 | +0.75 +-0.43 (worse) | -196k |
+| c3 | learner margin 0.3 conf 0.6 | 200 | -0.34 +-0.35 | +52k |
+| c4 | learner margin 0.3 conf 0.6 | 300 | +0.31 +-0.40 | -89k |
+| c4 | learner margin 0.6 conf 0.6 | 300 | +0.35 +-0.37 | -114k |
+| c4 | null clone (learn=false) | 300 | +0.43 +-0.38 | -87k |
+| c4 | step_frac 0.1 | 300 | +2.19 +-0.42 (much worse) | -518k |
