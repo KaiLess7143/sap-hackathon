@@ -1,0 +1,10 @@
+{
+  "primary": "rule:apex_closeout",
+  "fallback": "rule:apex",
+  "patrick_strategy_commit": "222d43ed3adc6afa195ff5d2f832dbd3db81a46a",
+  "strategy_frozen": true,
+  "http_reuse": false,
+  "default_ticks": 500,
+  "final_server_url": null,
+  "notes": "Fallback Apex source is byte-for-byte identical to Patrick commit 222d43e. Frozen source verification runs before launch."
+}
