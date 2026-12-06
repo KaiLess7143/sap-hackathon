@@ -4,8 +4,10 @@ from pathlib import Path
 import queue
 import subprocess
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
+from bot.training.live_params import apply_live_params
 
 ROOT = Path(__file__).resolve().parents[3]
 spec = importlib.util.spec_from_file_location('standby', ROOT / 'scripts/final_apex_standby.py')
@@ -14,6 +16,18 @@ spec.loader.exec_module(standby)
 
 
 class StandbyTests(unittest.TestCase):
+    def test_frozen_fallback_ignores_mutable_parameters(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'apex.json'
+            path.write_text('{"bot":"rule:apex","parameters":{"first_max":0.85}}')
+            bot = SimpleNamespace(cfg={'first_max': 0.70})
+            logs = Mock()
+            logs.dir = directory
+            with patch.dict(os.environ, {'SPICERUSH_FINAL_LOCKED_PARAMS': '1'}):
+                result = apply_live_params(bot, 'rule:apex', str(path), logs)
+            self.assertEqual(bot.cfg['first_max'], 0.70)
+            self.assertEqual(result['overrides'], {})
+
     def test_explicit_server_required(self):
         env = dict(os.environ)
         env.pop('SERVER', None)

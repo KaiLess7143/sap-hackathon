@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
 
 
@@ -37,9 +38,13 @@ def apply_live_params(bot, spec, filename, logs):
     cfg = getattr(agent, "cfg", {})
     baseline = dict(cfg)
     applied, revision = {}, "main-baseline"
+    # A frozen final release must ignore mutable parameter files, including
+    # runs/live-params/<bot>.json, which is intentionally outside Git.
+    if os.environ.get("SPICERUSH_FINAL_LOCKED_PARAMS") == "1":
+        filename = None
     if not filename and spec in LIMITS:
         candidate = Path("runs/live-params", spec.partition(":")[2] + ".json")
-        if candidate.is_file():
+        if os.environ.get("SPICERUSH_FINAL_LOCKED_PARAMS") != "1" and candidate.is_file():
             filename = candidate
     if filename:
         try:

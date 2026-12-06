@@ -12,4 +12,5 @@ cd "$ROOT"
 sha256sum --quiet -c releases/final-r1.sha256
 # Use the validated REST client for the first round.
 export SPICERUSH_REUSE_HTTP=0
+export SPICERUSH_FINAL_LOCKED_PARAMS=1
 exec bash scripts/play_final_apex.sh "$BOT" "${2:-500}"
