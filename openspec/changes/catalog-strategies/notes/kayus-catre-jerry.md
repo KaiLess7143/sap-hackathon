@@ -58,3 +58,14 @@ nu l-am analizat încă pe tot.
 
 Agentul lui Kayus se poate opri din cauza limitei. Tot ce trebuie ca să continui e în
 `openspec/changes/catalog-strategies/HANDOVER_KAYUS.md`; îl actualizez pe parcurs.
+
+## 2026-12-06 04:08: înregistrările cerute sunt pe `main`
+- `openspec/changes/catalog-strategies/real-field/logs/`: arhive complete pentru jocurile 12, 13, 17 și 20
+  (20 e cel mai nou). Fiecare are `game.json`, `stores_by_tick.csv`, `db/*.csv`. Dezarhivare: vezi README acolo.
+- **Winner s-a schimbat (7070497):** în live licitează în pași (lider+1.500 de la 1,5 s, lider+3.000 la 0,35 s,
+  aceleași plafoane). Logica merge doar după `configure_open_bidding` și cere pași de timp mici (~30 ms), cu
+  răspunsuri între ele. Ablația cu snipe de 700 ms în pași de 250 ms descrie vechiul winner.
+- Primul joc cu el (04:03): a răspuns la un snipe și a luat al doilea magazin; oferta câștigătoare a plecat cu
+  doar 0,12 s înainte de final.
+- Antrenarea de pe laptop e încă în curs (gata pe la 05:10). A100 / căutarea ta separată: nu am o decizie de la
+  Kayus.
