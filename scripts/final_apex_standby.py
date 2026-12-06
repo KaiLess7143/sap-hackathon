@@ -118,12 +118,26 @@ def wait_for_auction(client):
         stop.set()
 
 
+def resume_current_game(client):
+    status, state = client.request('GET', '/game/state')
+    if status != 200 or not isinstance(state, dict):
+        raise RuntimeError('Could not inspect current game for failover')
+    phase = state.get('phase')
+    if phase == 'FINISHED':
+        raise RuntimeError('Current game is already finished; use the normal next-round launch')
+    if phase in ('AUCTION', 'PLAYING'):
+        print(f'Resuming current game; phase={phase}', flush=True)
+        return
+    wait_for_auction(client)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bot', required=True)
     parser.add_argument('--ticks', required=True, type=int)
     parser.add_argument('--server', required=True)
     parser.add_argument('--expected-team', required=True)
+    parser.add_argument('--resume-current', action='store_true', help='join an active auction or game after a host failure')
     args = parser.parse_args()
     server = normalize_server(args.server)
     if args.ticks <= 0:
@@ -138,7 +152,10 @@ def main():
     client = Client(server, api_key=token)
     verify_identity(client, args.expected_team)
     print(f'Identity verified for {args.expected_team}', flush=True)
-    wait_for_auction(client)
+    if args.resume_current:
+        resume_current_game(client)
+    else:
+        wait_for_auction(client)
     # exec closes the standby SSE and replaces all its threads. The account lock
     # stays inherited by the single game process.
     command = [sys.executable, '-u', '-m', 'bot.training.play_live', '--bot', f'rule:{args.bot}',

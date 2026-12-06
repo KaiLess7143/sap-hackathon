@@ -54,6 +54,15 @@ class StandbyTests(unittest.TestCase):
         standby.wait_for_auction(client)
         client.request.assert_called_once_with('GET', '/game/state')
 
+    def test_resume_current_game_joins_playing_but_rejects_finished(self):
+        client = Mock()
+        client.request.return_value = (200, {'phase': 'PLAYING'})
+        standby.resume_current_game(client)
+        client.request.assert_called_once_with('GET', '/game/state')
+        client.request.return_value = (200, {'phase': 'FINISHED'})
+        with self.assertRaises(RuntimeError):
+            standby.resume_current_game(client)
+
     def test_singleton_scoped_server_team(self):
         with tempfile.TemporaryDirectory() as directory:
             first = standby.acquire_lock('https://a.test', 'team', directory)
