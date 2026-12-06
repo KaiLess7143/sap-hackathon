@@ -170,6 +170,33 @@ def summarize(args, logs, client, bot, engine, counts, board, outcome, started) 
     return logs.scrub("\n".join(lines) + "\n")
 
 
+class GameWatch:
+    """Spots a server restart / new game inside a running process (state would be stale)."""
+
+    def __init__(self, state: dict | None = None):
+        self.ident = self._ident(state)
+        self.max_tick, self.seen_playing = -1, False
+
+    @staticmethod
+    def _ident(state):
+        return (state.get("gameName"), state.get("mapId")) if state else None
+
+    def check(self, phase, tick, state=None, auction_open=False) -> str | None:
+        new = self._ident(state)
+        if self.ident and new and new != self.ident:
+            return f"game identity changed {self.ident} -> {new}"
+        if phase == PLAYING:
+            self.seen_playing = True
+        elif self.seen_playing and (phase in ("LOBBY", AUCTION) or auction_open) and phase != FINISHED:
+            return f"phase {phase} after PLAYING"
+        if tick is not None:
+            # A reconnect can replay a slightly older tick; only a big drop means a new game.
+            if tick < self.max_tick - 20:
+                return f"tick went backwards {self.max_tick} -> {tick}"
+            self.max_tick = max(self.max_tick, tick)
+        return None
+
+
 def run(args, client_cls=LoggingClient) -> int:
     from .live import make_bot  # lazy: keeps `import play_live` cheap; torch only for moe:/expert:
     from .live_v6 import call_prepare, configure_open_bidding
@@ -239,6 +266,12 @@ def run(args, client_cls=LoggingClient) -> int:
         logs.say(f"open bidding no_snipe={no_snipe} avoid={sorted(avoid)}")
         engine.ensure_shield_prices()
         logs.say(f"team={engine.me} phase={engine.phase} teams={engine.team_index}")
+        try:
+            watch = GameWatch(client.get("/game/state"))
+        except Exception as exc:  # noqa: BLE001
+            logs.error("game identity", exc)
+            watch = GameWatch()
+        restart = []
 
         def decide(kind, fn):
             """Run one bot decision with an observation / timing record; never raises."""
@@ -275,46 +308,70 @@ def run(args, client_cls=LoggingClient) -> int:
             return None, None  # the actions are the writes recorded in `sent`
 
         acted_tick = -1
+        restart_exit = False
         while engine.phase != FINISHED and not quit_flag.is_set():
             try:
                 event, data = events.get(timeout=bot.wake_in(engine) if hasattr(bot, "wake_in") else 0.2)
             except queue.Empty:
                 event, data = None, None
-            try:
-                if event == "_connected":
-                    engine.sync_state()
-                    engine.ensure_shield_prices()
-                elif event == "_disconnected":
-                    logs.say(f"stream lost: {data}")
-                elif event == "auction":
-                    if engine.on_auction(data):
-                        engine.sync_state()
+            batch = [(event, data)]
+            while engine.phase == AUCTION:  # freshest high bid: apply every queued SSE event before deciding
+                try:
+                    batch.append(events.get_nowait())
+                except queue.Empty:
+                    break
+            saw_contracts = any(e == "contracts" for e, _ in batch)
+            for event, data in batch:
+                try:
+                    if event == "_connected":
+                        st = client.get("/game/state")
+                        why = watch.check(st["phase"], int(st["tick"]), st)
+                        if why:
+                            restart.append(why)
+                        engine.sync_state(st)
                         engine.ensure_shield_prices()
-                elif event == "tick":
-                    engine.on_tick(data)
-                    if engine.phase == PLAYING and acted_tick < 0:
-                        engine.sync_state()
-                        engine.ensure_shield_prices()
-                elif event == "zone-stats":
-                    engine.on_zone_stats(data)
-                elif event == "market":
-                    engine.on_market(data)
-                elif event == "contracts":
-                    engine.on_contracts(data)
-            except Exception as exc:  # noqa: BLE001
-                counts["errors"] += 1
-                logs.error(f"event {event}", exc)
+                    elif event == "_disconnected":
+                        logs.say(f"stream lost: {data}")
+                    elif event == "auction":
+                        if data and data.get("status") == "OPEN" and watch.seen_playing:
+                            restart.append("auction round OPEN after PLAYING")
+                        if engine.on_auction(data):
+                            engine.sync_state()
+                            engine.ensure_shield_prices()
+                    elif event == "tick":
+                        engine.on_tick(data)
+                        if engine.phase == PLAYING and acted_tick < 0:
+                            engine.sync_state()
+                            engine.ensure_shield_prices()
+                    elif event == "zone-stats":
+                        engine.on_zone_stats(data)
+                    elif event == "market":
+                        engine.on_market(data)
+                    elif event == "contracts":
+                        engine.on_contracts(data)
+                except Exception as exc:  # noqa: BLE001
+                    counts["errors"] += 1
+                    logs.error(f"event {event}", exc)
             engine.now_ms = now_ms()
+            if getattr(engine, "map_mismatch", False) and not restart:
+                restart.append("stores not on the loaded map (map changed)")
+            why = watch.check(engine.phase, engine.tick) if not restart else restart[0]
+            if why:
+                logs.say(f"NEW GAME detected ({why}): exiting for a fresh process")
+                outcome = f"restart needed: {why}"
+                restart_exit = True
+                break
             if engine.phase == AUCTION and engine.open_rounds:
                 last = engine._last_bid_attempt.get(engine.team_id, 0)  # noqa: SLF001
                 if (bot.auction_due(engine) if hasattr(bot, "auction_due")
                         else engine.now_ms - last >= engine.rules.auction_bid_cooldown_ms):
                     decide("auction", auction_step)
             # `contracts` is the last event of a tick: the mirror is complete.
-            elif engine.phase == PLAYING and event == "contracts" and engine.tick > acted_tick:
+            elif engine.phase == PLAYING and saw_contracts and engine.tick > acted_tick:
                 acted_tick = engine.tick
                 decide("playing", playing_step)
-        outcome = "finished" if engine.phase == FINISHED else "interrupted by signal"
+        if not restart_exit:
+            outcome = "finished" if engine.phase == FINISHED else "interrupted by signal"
     except KeyboardInterrupt:
         outcome = "interrupted before the game started"
     except BaseException as exc:  # noqa: BLE001 - always leave a summary
@@ -344,7 +401,7 @@ def run(args, client_cls=LoggingClient) -> int:
             logs.close()
             for sig, handler in old.items():
                 signal.signal(sig, handler)
-    return 0 if outcome == "finished" else 1
+    return 0 if outcome == "finished" else 3 if outcome.startswith("restart needed") else 1
 
 
 def main(argv=None) -> None:

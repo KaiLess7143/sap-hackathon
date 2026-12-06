@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import json
 import math
+from pathlib import Path
 import statistics
 from typing import Iterable
 
@@ -11,6 +13,20 @@ import numpy as np
 from .engine import AUCTION, Engine
 from .rules import java_round
 from .strong_bot import StrongBot
+
+_TEAM_PROFILES: dict | None = None
+
+
+def _load_team_profiles() -> dict:
+    """Load cached team bid profiles from team_profiles.json next to this file."""
+    global _TEAM_PROFILES
+    if _TEAM_PROFILES is None:
+        try:
+            data = json.loads(Path(__file__).with_name("team_profiles.json").read_text())
+            _TEAM_PROFILES = data["teams"]
+        except (OSError, ValueError, KeyError):
+            _TEAM_PROFILES = {}
+    return _TEAM_PROFILES
 
 
 def _customers_for_rating(engine: Engine, sid: int, rating_override: float | None = None) -> list[int]:
@@ -58,11 +74,18 @@ def _best_price(engine: Engine, customers: list[int], unit_cost: float, cap: int
     )
 
 
+_V2 = True  # live-auction v2: bigger first-store cap on top 2-zone stores, firmer last-stage bids
+_CAPF = 0.70  # sim: 0.5/0.6/0.7 -> calibrated rank 3.75/3.67/3.33 (baseline 2.42)
+
+
 class ApexBot(StrongBot):
     """Competition bot with live timed sniping, kappa-ramp pricing, and zero-QUEUED supply."""
 
     CFG = dict(
         buffer=1.07,
+        # Sim sweeps: cap 2.0/x1.15 cost ~3 ranks; 1.25/x1.05 halves stockouts at rank parity.
+        stock_mult_max=1.25,
+        stock_mult_up=1.05,
         timing="snipe",
         snipe_ms=1200,
         max_stores=2,
@@ -95,6 +118,10 @@ class ApexBot(StrongBot):
         self._looked: set[tuple[int, str, int]] = set()
         self._last_seen_now_ms: int | None = None
         self._est_step_ms: int = 1000
+        self._stock_mult: dict[int, float] = {}
+        self._last_demand: dict[int, int] = {}
+        self._prev_avail: dict[int, int] = {}
+        self._surplus_run: dict[int, int] = {}
 
     def prepare(self, engine: Engine, client=None) -> None:
         """Enable 2-stage live timed sniping when invoked by the live client."""
@@ -133,11 +160,34 @@ class ApexBot(StrongBot):
             return "fallback"
         if left <= 0:
             return None
-        if left <= 380:
+        if left <= 240:
             return "last"
-        if 940 <= left <= 1550:
+        if 820 <= left <= 1300:
             return "step"
         return None
+
+    def _rival_threat(self, engine: Engine) -> int:
+        """Max remaining bid capacity across non-disqualified rival teams."""
+        names = getattr(self, "rival_names", None) or {}
+        profiles = _load_team_profiles()
+        own_names = ("Echipa 13", "Echipa 14", "Sniper", "Q Jumper", "Rival Leader")
+        top = 0
+        for tid, tm in engine.teams.items():
+            if (
+                tid == self.team_id
+                or tm.disqualified
+                or len(tm.owned_stores) >= engine.max_stores_per_team
+                or tid in self.avoid_teams
+                or names.get(tid) in own_names
+            ):
+                continue
+            limit = int(tm.balance)
+            known = profiles.get(names.get(tid))
+            if known and known.get("games", 0) >= 3:
+                cap = int(known["max_bid"]) if known.get("fixed") else int(known["max_bid"] * 1.03)
+                limit = min(limit, cap)
+            top = max(top, limit)
+        return top
 
     def auction_due(self, engine: Engine) -> bool:
         """True when cooldown is clear and a live-auction stage has an unseen high-bid state."""
@@ -218,7 +268,7 @@ class ApexBot(StrongBot):
 
         if not owned:
             dnq_danger = rem_total <= storeless + 3
-            last_chance = rem_total <= storeless
+            last_chance = rem_total <= storeless and progress >= 0.25  # never in the first rounds
 
             def _apply_dnq_floors(cap_val: int) -> int:
                 if dnq_danger:
@@ -235,11 +285,17 @@ class ApexBot(StrongBot):
                 cap = min(int(first_max * start_bal * h_scale), int(v * 260 * h_scale), budget)
                 return _apply_dnq_floors(cap), dnq_danger, last_chance, True
 
+            late = progress >= 2 / 3 or rem_good_2z == 0
+            if _V2 and is_2z and sid in getattr(self, "_top2z", ()):
+                cap = min(budget, int(_CAPF * start_bal * h_scale), int(v * 330 * h_scale))
+                return _apply_dnq_floors(cap), dnq_danger, last_chance, True
             if v >= good_v or (is_2z and v >= 0.82 * median_2z_v):
                 # Skip-for-far-better: save Slot 1 for elite/multizone (6z/7z) anchors when safe.
                 if rem_total > storeless + 4 and any(
                     store_vals[rem_sid] >= 1.45 * v for rem_sid in unclosed_sids if rem_sid != sid
                 ):
+                    if _V2 and not late:
+                        return 0, dnq_danger, last_chance, False
                     has_mega_ahead = any(
                         store_vals[rem_sid] >= 1.60 * v for rem_sid in unclosed_sids if rem_sid != sid
                     )
@@ -268,7 +324,7 @@ class ApexBot(StrongBot):
                 return max(0, cap), dnq_danger, last_chance, False
             # Cheap Slot 1 backup: win an uncontested decent store for <= 8% cash, saving ~92k+ for Slot 2.
             backup_thresh = min(0.38 * max_v, 0.65 * good_v)
-            if v >= backup_thresh and rem_2z < storeless:
+            if v >= backup_thresh and rem_2z < storeless and (late or not _V2):
                 return min(budget, int(0.08 * start_bal * h_scale)), dnq_danger, last_chance, False
             if rem_2z >= 2:
                 return 0, dnq_danger, last_chance, False
@@ -345,6 +401,12 @@ class ApexBot(StrongBot):
         else:
             cap = min(budget, int(0.45 * start_bal * h_scale), int(mv * 240 * h_scale))
             is_prio = is_2z and v >= good_v and cap > 8_000
+            if _V2 and not is_2z and progress < 0.8:
+                zid = next(iter(zones))
+                strong = sum(1 for o in engine.map.zones[zid].store_ids if engine.store_owner[o] not in (-1, self.team_id))
+                if strong >= 3:
+                    cap = min(cap, int(0.06 * start_bal * h_scale))
+                    is_prio = False
 
         # g5 micro-bargain stealer: steal uncontested non-overlapping stores for <= $800 even if budget == 0.
         if balance >= 5_000:
@@ -428,11 +490,18 @@ class ApexBot(StrongBot):
         working_cap = max(8_000, int(self.cfg["working_cash_fraction"] * engine.starting_balance))
         is_open = self.open_bidding or self.cfg.get("timing") == "open"
         balance = team.balance
+        fine_clock = (not self.live_auction) and (not is_open) and (self._est_step_ms <= 100)
         if not self.live_auction and not is_open:
-            snipe_ms = min(int(self.cfg["snipe_ms"]), max(350, int(self._est_step_ms * 1.15)))
+            if fine_clock:
+                snipe_ms = min(int(self.cfg["snipe_ms"]), max(150, int(self._est_step_ms * 2.5)))
+            else:
+                snipe_ms = min(int(self.cfg["snipe_ms"]), max(350, int(self._est_step_ms * 1.15)))
         else:
             snipe_ms = int(self.cfg["snipe_ms"])
 
+        if _V2:
+            two_z = sorted((s.id for s in eligible if len(s.zone_ids) >= 2), key=lambda i: -store_vals[i])
+            self._top2z = set(two_z[:5])
         best = None
         for auction in rounds:
             time_left_ms = auction.ends_at_ms - engine.now_ms
@@ -491,19 +560,28 @@ class ApexBot(StrongBot):
             if cap < min_bid:
                 continue
 
+            is_top3_anchor = (not owned) and (store_vals.get(sid, 0.0) >= top3_v)
             seal_bid = is_priority or rem_total <= 3 or last_chance
             if stage == "step":
-                if seal_bid:
+                if is_top3_anchor or last_chance:
                     continue
-                bid = min(cap, min_bid if current_bid == 0 else current_bid + 1200)
+                bid = min(cap, max(min_bid, current_bid + 1200) if current_bid > 0 else min_bid)
             elif stage == "last":
-                if seal_bid:
+                if last_chance or rem_total <= 2:
                     bid = cap
+                elif _V2 and (is_priority or is_top3_anchor):
+                    bid = min(cap, max(min_bid, int(current_bid * 1.3), current_bid + 5000, self._rival_threat(engine) + 1))
+                elif is_top3_anchor:
+                    bid = min(cap, max(min_bid, current_bid + 2500, self._rival_threat(engine) + 1))
                 else:
-                    step = max(1, int(current_bid * 0.08) + 50)
-                    bid = min(cap, max(min_bid, current_bid + step))
+                    bid = min(cap, max(min_bid, current_bid + 2500, int(current_bid * 1.08) + 300))
             elif not is_open:
-                if seal_bid:
+                if fine_clock:
+                    if last_chance:
+                        bid = cap
+                    else:
+                        bid = min(cap, max(min_bid, current_bid + 1500, int(current_bid * 1.05) + 100))
+                elif seal_bid:
                     bid = cap
                 else:
                     step = max(1, int(current_bid * 0.08) + 50)
@@ -652,7 +730,7 @@ class ApexBot(StrongBot):
         # 1. Empty-store / critical-shortage shield (avoid frequent R spikes that crater rating).
         if available <= 0:
             chosen = r_ceil if engine.tick <= 3 else base_target
-        elif available < 0.50 * _willing(engine, customers, p_opt) and curr_rating >= 3.2:
+        elif available < _willing(engine, customers, base_target):
             p = base_target
             while p < r_ceil and _willing(engine, customers, p) > available:
                 p += 1
@@ -692,6 +770,26 @@ class ApexBot(StrongBot):
         cap_tier = next_tier if next_tier == supplier.price_per_unit + 1 else next_tier - 1
         return min(supplier.price_per_unit + premium, cap_tier)
 
+    def _update_stock_mult(self, engine: Engine, sid: int) -> None:
+        """Self-correct the stock buffer: grow on observed shortages, decay on sustained surplus."""
+        stock = engine.store_stock[sid]
+        if sid not in self._prev_avail:
+            return
+        m = self._stock_mult.get(sid, 1.0)
+        last_d = self._last_demand.get(sid, 0)
+        shortage = stock <= 0 or (last_d > 0 and stock < 0.25 * last_d)
+
+        if shortage:
+            m = min(float(self.cfg["stock_mult_max"]), m * float(self.cfg["stock_mult_up"]))
+            self._surplus_run[sid] = 0
+        elif last_d > 0 and stock > 1.5 * last_d:
+            self._surplus_run[sid] = self._surplus_run.get(sid, 0) + 1
+            if self._surplus_run[sid] >= 3:
+                m = max(1.0, m * 0.95)
+        else:
+            self._surplus_run[sid] = 0
+        self._stock_mult[sid] = m
+
     def _last_delivery(self, contract, ticks: int) -> int:
         if self.cfg["cycle"] and contract.duration_ticks >= 10 and contract.end_tick <= ticks - 1:
             return contract.end_tick - 1
@@ -714,6 +812,9 @@ class ApexBot(StrongBot):
 
         team = engine.teams[self.team_id]
         tiers = sorted({s.price_per_unit for s in engine.map.suppliers})
+        # Suppliers where our own order sat QUEUED >=2 ticks are saturated (others fill the capacity): spill over.
+        stuck = {c.supplier_id for c in live
+                 if c.status == "QUEUED" and c.submitted_tick is not None and t >= c.submitted_tick + 2}
         d_limit = min(d_max, 35 if t < 100 else d_max)
         horizon = min(T, t + d_limit)
         penalty = engine.rules.contract_cancel_penalty_percent / 100.0
@@ -727,7 +828,9 @@ class ApexBot(StrongBot):
             if demand <= 0:
                 continue
             shelf = engine.map.stores[sid].shelf_capacity
-            target_stock = min(int(0.80 * shelf), math.ceil(demand * float(self.cfg["buffer"])))
+            self._last_demand[sid] = demand
+            mult = self._stock_mult.get(sid, 1.0)
+            target_stock = min(int(0.80 * shelf), math.ceil(demand * float(self.cfg["buffer"]) * mult))
 
             scheduled: dict[int, int] = {}
             for c in live:
@@ -792,7 +895,7 @@ class ApexBot(StrongBot):
                 (
                     self._offered_price(engine, s, reserved, tiers)
                     for s in engine.map.suppliers
-                    if self._bad_suppliers.get(s.id, -1) < t
+                    if self._bad_suppliers.get(s.id, -1) < t and s.id not in stuck
                     and (s.capacity_per_tick - engine.supplier_used_capacity[s.id] - reserved[s.id]) >= 1
                 ),
                 default=engine._min_supplier_price + 1,
@@ -853,12 +956,12 @@ class ApexBot(StrongBot):
                             offered = s.price_per_unit
                         else:
                             continue
-                    candidates.append((offered, free_cap < remaining_qty, -free_cap, s.id, s, free_cap, d_eff))
+                    candidates.append((s.id in stuck, offered, free_cap < remaining_qty, -free_cap, s.id, s, free_cap, d_eff))
 
                 if not candidates:
                     break
                 candidates.sort()
-                offered, _, _, _, supplier, free_cap, d_eff = candidates[0]
+                _, offered, _, _, _, supplier, free_cap, d_eff = candidates[0]
                 take = min(remaining_qty, free_cap)
                 if offered * take * d_eff > team.balance:
                     take = team.balance // (offered * d_eff)
@@ -897,6 +1000,7 @@ class ApexBot(StrongBot):
         for sid in sorted(team.owned_stores):
             customers = _customers_for_rating(engine, sid)
             curr_rating = engine.store_rating[sid]
+            self._update_stock_mult(engine, sid)
             eff_rating = min(3.0, curr_rating * 1.25) if curr_rating < 2.0 else curr_rating
             customers_supply = customers if eff_rating == curr_rating else _customers_for_rating(
                 engine, sid, rating_override=eff_rating
@@ -927,6 +1031,7 @@ class ApexBot(StrongBot):
             if chosen != engine.store_price[sid]:
                 engine.set_price(self.team_id, sid, int(chosen))
 
+            self._prev_avail[sid] = int(available)
             self._prev_rating[sid] = curr_rating
             self._prev_price[sid] = int(chosen)
             self._prev_shielded[sid] = chosen >= R

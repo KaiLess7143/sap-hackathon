@@ -28,7 +28,7 @@ class PublicMemory:
     def observe_auction_poll(self, rounds) -> None:
         for auction in rounds:
             high = auction.high_bid
-            if high is None:
+            if high is None or high.team_id not in self.bids:
                 continue
             marker = (high.team_id, high.amount, high.timestamp_ms)
             if self._seen_round_high.get(auction.id) != marker:
