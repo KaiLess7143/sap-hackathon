@@ -17,13 +17,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 RF = ROOT / "openspec/changes/catalog-strategies/real-field"
 sys.path[:0] = [str(RF), str(ROOT)]
+from bot.training.simulator.rival_styles import STYLES  # noqa: E402,I001  (first: avoids a circular import)
 import calibrated  # noqa: E402
 from real_bidders import play  # noqa: E402
 from bot.training.orchestrator import features as F, memory as M, pool as P  # noqa: E402
 from bot.training.orchestrator.bot import OrchestratorBot  # noqa: E402
 from bot.training.simulator.engine import Engine  # noqa: E402
 from bot.training.simulator.map_loader import load_runtime_map  # noqa: E402
-from bot.training.simulator.rival_styles import STYLES  # noqa: E402
 from bot.training.simulator.rules import GameRules  # noqa: E402
 
 MAP = json.loads((RF / "map.json").read_text())
@@ -108,6 +108,31 @@ def cmd_eval(a):
                   f"net {st.mean(r['net'] for r in rs):10,.0f}" + (f" picks {sorted(set(r['plan'] for r in rs))}" if w == "orchestrator" else ""))
 
 
+def cmd_ingest(a):
+    """Finished live games in runs/live/*/summary.md -> records (plan = the bot's rule name)."""
+    import re
+    recs = []
+    for d in sorted(Path(a.live).glob("2026*")):
+        try:
+            txt = (d / "summary.md").read_text()
+            if "outcome: finished" not in txt:
+                continue
+            bot = re.search(r"bot: rule:(\w+)", txt).group(1)
+            rank, teams = map(int, re.search(r"rank: (\d+) of (\d+)", txt).groups())
+            score = int(re.search(r"final score: (\d+)", txt).group(1))
+            T = int(re.search(r'"playing_ticks": (\d+)', (d / "events.jsonl").read_text()).group(1))
+            board = json.loads(re.search(r"```\n(\[.*?\])\n```", txt, re.S).group(1))
+            engine = Engine(load_runtime_map(MAP), list(range(teams)), starting_balance=100_000, playing_ticks=T)
+            recs.append(M.make_record("live", F.game_features(engine), bot, rank, teams, score, True,
+                                      [r["teamName"] for r in board], game_id=d.name))
+        except Exception as exc:  # noqa: BLE001
+            print("skip", d.name, repr(exc))
+    d = M.load(a.memory) if Path(a.memory).exists() else {"version": 1, "records": []}
+    d["records"] += recs
+    M.atomic_write(a.memory, d)
+    print(f"ingested {len(recs)} live records -> {a.memory}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -117,5 +142,6 @@ if __name__ == "__main__":
     e.add_argument("--games", type=int, default=40); e.add_argument("--teams", type=int, default=20)
     e.add_argument("--experts", default=",".join(P.POOL)); e.add_argument("--out", default="eval.json")
     e.add_argument("--workers", type=int, default=os.cpu_count())
+    i = sub.add_parser("ingest"); i.add_argument("--live", default="runs/live"); i.add_argument("--memory", required=True)
     a = ap.parse_args()
-    {"sweep": cmd_sweep, "eval": cmd_eval}[a.cmd](a)
+    {"sweep": cmd_sweep, "eval": cmd_eval, "ingest": cmd_ingest}[a.cmd](a)
