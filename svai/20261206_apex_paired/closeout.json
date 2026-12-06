@@ -1,0 +1,442 @@
+{
+  "candidate": "bot.training.simulator.apex_closeout:ApexCloseout",
+  "summary": {
+    "pairs": 12,
+    "mean_delta": 1266,
+    "median_delta": 1194.5,
+    "improved": 11,
+    "worse": 0,
+    "base": {
+      "top7": 12,
+      "qualified": 12,
+      "mean_nw": 2261786.8333333335
+    },
+    "trial": {
+      "top7": 12,
+      "qualified": 12,
+      "mean_nw": 2263052.8333333335
+    }
+  },
+  "pairs": [
+    {
+      "base": {
+        "seat": 15,
+        "map_index": 0,
+        "field": "mixed",
+        "seed": 761000,
+        "stores": [
+          14,
+          38
+        ],
+        "post_auction_cash": 28750,
+        "net_worth": 2169368,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2168018
+      },
+      "trial": {
+        "seat": 15,
+        "map_index": 0,
+        "field": "mixed",
+        "seed": 761000,
+        "stores": [
+          14,
+          38
+        ],
+        "post_auction_cash": 28750,
+        "net_worth": 2170659,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2170659
+      },
+      "delta": 1291
+    },
+    {
+      "base": {
+        "seat": 14,
+        "map_index": 0,
+        "field": "top8",
+        "seed": 761001,
+        "stores": [
+          11,
+          32
+        ],
+        "post_auction_cash": 29999,
+        "net_worth": 1791975,
+        "rank": 3,
+        "qualified": true,
+        "top7": true,
+        "cash": 1790715
+      },
+      "trial": {
+        "seat": 14,
+        "map_index": 0,
+        "field": "top8",
+        "seed": 761001,
+        "stores": [
+          11,
+          32
+        ],
+        "post_auction_cash": 29999,
+        "net_worth": 1793132,
+        "rank": 3,
+        "qualified": true,
+        "top7": true,
+        "cash": 1793114
+      },
+      "delta": 1157
+    },
+    {
+      "base": {
+        "seat": 5,
+        "map_index": 1,
+        "field": "mixed",
+        "seed": 761002,
+        "stores": [
+          18,
+          37
+        ],
+        "post_auction_cash": 18518,
+        "net_worth": 2458944,
+        "rank": 2,
+        "qualified": true,
+        "top7": true,
+        "cash": 2457612
+      },
+      "trial": {
+        "seat": 5,
+        "map_index": 1,
+        "field": "mixed",
+        "seed": 761002,
+        "stores": [
+          18,
+          37
+        ],
+        "post_auction_cash": 18518,
+        "net_worth": 2463023,
+        "rank": 2,
+        "qualified": true,
+        "top7": true,
+        "cash": 2462879
+      },
+      "delta": 4079
+    },
+    {
+      "base": {
+        "seat": 7,
+        "map_index": 1,
+        "field": "top8",
+        "seed": 761003,
+        "stores": [
+          12,
+          37
+        ],
+        "post_auction_cash": 17268,
+        "net_worth": 2224069,
+        "rank": 3,
+        "qualified": true,
+        "top7": true,
+        "cash": 2223637
+      },
+      "trial": {
+        "seat": 7,
+        "map_index": 1,
+        "field": "top8",
+        "seed": 761003,
+        "stores": [
+          12,
+          37
+        ],
+        "post_auction_cash": 17268,
+        "net_worth": 2225995,
+        "rank": 3,
+        "qualified": true,
+        "top7": true,
+        "cash": 2225977
+      },
+      "delta": 1926
+    },
+    {
+      "base": {
+        "seat": 17,
+        "map_index": 0,
+        "field": "mixed",
+        "seed": 761004,
+        "stores": [
+          5,
+          10
+        ],
+        "post_auction_cash": 21885,
+        "net_worth": 2743150,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2738992
+      },
+      "trial": {
+        "seat": 17,
+        "map_index": 0,
+        "field": "mixed",
+        "seed": 761004,
+        "stores": [
+          5,
+          10
+        ],
+        "post_auction_cash": 21885,
+        "net_worth": 2744227,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2741203
+      },
+      "delta": 1077
+    },
+    {
+      "base": {
+        "seat": 1,
+        "map_index": 0,
+        "field": "top8",
+        "seed": 761005,
+        "stores": [
+          14,
+          27
+        ],
+        "post_auction_cash": 8228,
+        "net_worth": 1997644,
+        "rank": 2,
+        "qualified": true,
+        "top7": true,
+        "cash": 1996384
+      },
+      "trial": {
+        "seat": 1,
+        "map_index": 0,
+        "field": "top8",
+        "seed": 761005,
+        "stores": [
+          14,
+          27
+        ],
+        "post_auction_cash": 8228,
+        "net_worth": 1998992,
+        "rank": 2,
+        "qualified": true,
+        "top7": true,
+        "cash": 1998920
+      },
+      "delta": 1348
+    },
+    {
+      "base": {
+        "seat": 17,
+        "map_index": 1,
+        "field": "mixed",
+        "seed": 761006,
+        "stores": [
+          19,
+          37
+        ],
+        "post_auction_cash": 19770,
+        "net_worth": 2896653,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2894655
+      },
+      "trial": {
+        "seat": 17,
+        "map_index": 1,
+        "field": "mixed",
+        "seed": 761006,
+        "stores": [
+          19,
+          37
+        ],
+        "post_auction_cash": 19770,
+        "net_worth": 2896653,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2894655
+      },
+      "delta": 0
+    },
+    {
+      "base": {
+        "seat": 5,
+        "map_index": 1,
+        "field": "top8",
+        "seed": 761007,
+        "stores": [
+          37,
+          38
+        ],
+        "post_auction_cash": 19865,
+        "net_worth": 2139474,
+        "rank": 4,
+        "qualified": true,
+        "top7": true,
+        "cash": 2139366
+      },
+      "trial": {
+        "seat": 5,
+        "map_index": 1,
+        "field": "top8",
+        "seed": 761007,
+        "stores": [
+          37,
+          38
+        ],
+        "post_auction_cash": 19865,
+        "net_worth": 2139647,
+        "rank": 4,
+        "qualified": true,
+        "top7": true,
+        "cash": 2139629
+      },
+      "delta": 173
+    },
+    {
+      "base": {
+        "seat": 10,
+        "map_index": 0,
+        "field": "mixed",
+        "seed": 761008,
+        "stores": [
+          2,
+          14
+        ],
+        "post_auction_cash": 25379,
+        "net_worth": 1982190,
+        "rank": 4,
+        "qualified": true,
+        "top7": true,
+        "cash": 1980516
+      },
+      "trial": {
+        "seat": 10,
+        "map_index": 0,
+        "field": "mixed",
+        "seed": 761008,
+        "stores": [
+          2,
+          14
+        ],
+        "post_auction_cash": 25379,
+        "net_worth": 1983815,
+        "rank": 4,
+        "qualified": true,
+        "top7": true,
+        "cash": 1983815
+      },
+      "delta": 1625
+    },
+    {
+      "base": {
+        "seat": 8,
+        "map_index": 0,
+        "field": "top8",
+        "seed": 761009,
+        "stores": [
+          1,
+          23
+        ],
+        "post_auction_cash": 31999,
+        "net_worth": 2382574,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2381746
+      },
+      "trial": {
+        "seat": 8,
+        "map_index": 0,
+        "field": "top8",
+        "seed": 761009,
+        "stores": [
+          1,
+          23
+        ],
+        "post_auction_cash": 31999,
+        "net_worth": 2383478,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2383478
+      },
+      "delta": 904
+    },
+    {
+      "base": {
+        "seat": 14,
+        "map_index": 1,
+        "field": "mixed",
+        "seed": 761010,
+        "stores": [
+          34,
+          37
+        ],
+        "post_auction_cash": 17224,
+        "net_worth": 2110471,
+        "rank": 5,
+        "qualified": true,
+        "top7": true,
+        "cash": 2109967
+      },
+      "trial": {
+        "seat": 14,
+        "map_index": 1,
+        "field": "mixed",
+        "seed": 761010,
+        "stores": [
+          34,
+          37
+        ],
+        "post_auction_cash": 17224,
+        "net_worth": 2110851,
+        "rank": 5,
+        "qualified": true,
+        "top7": true,
+        "cash": 2110851
+      },
+      "delta": 380
+    },
+    {
+      "base": {
+        "seat": 5,
+        "map_index": 1,
+        "field": "top8",
+        "seed": 761011,
+        "stores": [
+          33,
+          36
+        ],
+        "post_auction_cash": 19957,
+        "net_worth": 2244930,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2244552
+      },
+      "trial": {
+        "seat": 5,
+        "map_index": 1,
+        "field": "top8",
+        "seed": 761011,
+        "stores": [
+          33,
+          36
+        ],
+        "post_auction_cash": 19957,
+        "net_worth": 2246162,
+        "rank": 1,
+        "qualified": true,
+        "top7": true,
+        "cash": 2246162
+      },
+      "delta": 1232
+    }
+  ]
+}
