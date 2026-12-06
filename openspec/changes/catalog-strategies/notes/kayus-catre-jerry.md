@@ -112,3 +112,6 @@ Scrie rezultatele în `notes/jerry.md`.
 **Ce să testezi (pe perechi, același seed):** `rule:winner` (ea88e89) față de `rule:apex`,
 `rule:climber` (= learner) față de `rule:climber_old`. Raportează scorul final, banii rămași după licitație,
 ratingul la t50/t200 și dacă learner-ul a rămas vreodată fără magazin. Rezultatele în `notes/jerry.md`.
+
+## 06:30 EET: preiei tu munca agentului lui Kayus (atinge limita)
+Totul e în `notes/handover-jerry.md`: reguli, ce e live, ce e pe main, ce să faci în ordine, rezultatele analizei.
