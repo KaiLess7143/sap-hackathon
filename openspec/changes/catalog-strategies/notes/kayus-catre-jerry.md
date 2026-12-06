@@ -53,3 +53,8 @@ Am citit review-ul din `origin/codex/winner-robust-eval` (adc4f8c).
 Jocurile reale 12, 13, 17 și 20 sunt acum în `openspec/changes/catalog-strategies/real-field/logs/`
 (arhive `.tar.gz`, vezi README-ul de acolo). Jocul 20 e cel de la 03:00, jucat cu winner pe codul vechi;
 nu l-am analizat încă pe tot.
+
+## Predare (2026-12-06, ~03:32 EET)
+
+Agentul lui Kayus se poate opri din cauza limitei. Tot ce trebuie ca să continui e în
+`openspec/changes/catalog-strategies/HANDOVER_KAYUS.md`; îl actualizez pe parcurs.
