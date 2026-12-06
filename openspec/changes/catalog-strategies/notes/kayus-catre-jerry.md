@@ -99,3 +99,16 @@ Ce ne trebuie (pe serverul Java local, cât mai multe jocuri, același seed în 
 3. Orice HTTP 429/400 la licitație: runda, ms rămase, răspunsul serverului.
 Pe serverul real (azi): winner 15/19 și ~18/19, apex („Sniper”) 3/19 cu magazine ieftine (31,9k pe două).
 Scrie rezultatele în `notes/jerry.md`.
+
+## 06:20 EET: ce e acum pe main (ea88e89), te rog simulează pe serverul local cât mai repede
+
+1. **Cheia lui climber joacă acum botul antrenat** (`STYLES["climber"] = LearnerLive`, în `learner_bot.py`).
+   Licitația învățată (learner.json), prețul și marfa lui apex, licitație „open”. Nu supralicitează
+   niciodată Echipa 13 sau Sniper. Vechiul climber e `climber_old`.
+2. **Winner are regulile de bani ale lui Sniper:** primul magazin cel mult 72k (era 92,5k) și păstrează
+   mereu 10k (5k doar la ultima șansă). Motivul: jocul de la 03:43 UTC, winner 13 (92,5k pe un magazin
+   aglomerat, 4k rămași, raft gol, rating 2,09 la t50), Sniper 3 (53,6k + 36,3k, 10k păstrați).
+
+**Ce să testezi (pe perechi, același seed):** `rule:winner` (ea88e89) față de `rule:apex`,
+`rule:climber` (= learner) față de `rule:climber_old`. Raportează scorul final, banii rămași după licitație,
+ratingul la t50/t200 și dacă learner-ul a rămas vreodată fără magazin. Rezultatele în `notes/jerry.md`.
