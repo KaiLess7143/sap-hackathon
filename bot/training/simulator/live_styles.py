@@ -12,7 +12,9 @@ Imported at the bottom of rival_styles; adds its bots to STYLES.
 """
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 
 from bot.training.simulator.engine import AUCTION, Engine
 from bot.training.simulator.rival_styles import (STYLES, BargainHunterT500, CatalogBot, QueueJumperT500, RivalReader,
@@ -244,6 +246,8 @@ class Winner(Climber):
                wait_ratio=1.5,    # skip a first store while one this much better (and in the top) is to come
                twin_share=0.85,   # a store still to come worth this share of the one on sale is its twin
                twin_frac=0.925,   # top store with a twin to come: beats the fixed 90k-92k bidders, not a war
+               profile_games=3,   # trust a team's recorded top bid after this many real games
+               profile_margin=0.03,  # over a recorded top bid that was not a fixed amount
                lift_step=0.005,   # in-game price search on (sim +0.5%; real games: rating stuck at 5.0 = margin given away)
                lift_max=1.3)
 
@@ -319,7 +323,14 @@ class Winner(Climber):
             # The last answer on a top store is the whole cap: a sniper after it (0.2 s, fixed 90k/92k)
             # cannot be answered any more, so leader + step would lose to anyone between the two.
             top_last = stage == "last" and not owned and self._is_top(engine, auction.store_id)
-            amount = cap if secure or top_last else max(minimum, min(cap, current + step))
+            if secure:
+                amount = cap
+            elif top_last:
+                # just over the most any rival that can still buy may send after us (its cash, or the most it
+                # ever bid on the real server), never over the cap
+                amount = min(cap, max(minimum, current + step, self._threat(engine) + 1))
+            else:
+                amount = max(minimum, min(cap, current + step))
             return auction.store_id, int(amount)
         return rounds[0].store_id, None
 
@@ -342,6 +353,22 @@ class Winner(Climber):
             return sid, amount
         cap, _ = self._cap(engine, auction, owned, remaining)
         return sid, max(amount, int(share * cap))
+
+    def _threat(self, engine: Engine) -> int:
+        """Highest bid a rival may still send in this round: its cash, capped by the most it ever bid in
+        the recorded real games (exactly, for teams with a fixed bid; +3% otherwise). Teams with few games
+        on record or unknown names count with all their cash."""
+        cfg, names, profiles = self.cfg, getattr(self, "rival_names", None) or {}, _team_profiles()
+        top = 0
+        for tid, team in engine.teams.items():
+            if tid == self.team_id or len(team.owned_stores) >= engine.max_stores_per_team:
+                continue
+            limit = team.balance
+            known = profiles.get(names.get(tid))
+            if known and known["games"] >= cfg["profile_games"]:
+                limit = min(limit, known["max_bid"] if known["fixed"] else known["max_bid"] * (1 + cfg["profile_margin"]))
+            top = max(top, int(limit))
+        return top
 
     def _is_top(self, engine: Engine, sid: int) -> bool:
         if not self.cfg["top_n"]:
@@ -417,6 +444,20 @@ class RivalReaderLive(Climber):
     """rival_reader's bidding with the Climber's price and supply."""
 
     CFG = dict(Climber.CFG, secure_frac=RivalReader.CFG["secure_frac"], jump_when_securing=False)
+
+
+_PROFILES: dict | None = None
+
+
+def _team_profiles() -> dict:
+    """team name -> {games, max_bid, fixed}, from team_profiles.json next to this file ({} if missing)."""
+    global _PROFILES
+    if _PROFILES is None:
+        try:
+            _PROFILES = json.loads(Path(__file__).with_name("team_profiles.json").read_text())["teams"]
+        except (OSError, ValueError, KeyError):
+            _PROFILES = {}
+    return _PROFILES
 
 
 def _bids_like(parent) -> dict:

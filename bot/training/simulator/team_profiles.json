@@ -1,0 +1,265 @@
+{
+"_source": "real-server auctions, games 12/13/17/20 + live 2026-12-06 01:38-02:56 UTC; highest bid each team ever placed",
+"teams": {
+"Andrei": {
+"games": 1,
+"max_bid": 88029,
+"fixed": false
+},
+"Andrei 20%": {
+"games": 1,
+"max_bid": 73940,
+"fixed": false
+},
+"Andrei 30%": {
+"games": 1,
+"max_bid": 83282,
+"fixed": false
+},
+"Andrei 5%": {
+"games": 1,
+"max_bid": 62513,
+"fixed": true
+},
+"Andrei 70%": {
+"games": 1,
+"max_bid": 67209,
+"fixed": false
+},
+"Bot 1": {
+"games": 1,
+"max_bid": 4374,
+"fixed": false
+},
+"Bot 2": {
+"games": 1,
+"max_bid": 35750,
+"fixed": false
+},
+"Bot 3": {
+"games": 1,
+"max_bid": 70000,
+"fixed": false
+},
+"Bot 4": {
+"games": 1,
+"max_bid": 65000,
+"fixed": true
+},
+"Bot 5": {
+"games": 1,
+"max_bid": 76000,
+"fixed": true
+},
+"Bot 6": {
+"games": 1,
+"max_bid": 55000,
+"fixed": true
+},
+"Bot 7": {
+"games": 1,
+"max_bid": 38457,
+"fixed": true
+},
+"Bot 8": {
+"games": 1,
+"max_bid": 45173,
+"fixed": false
+},
+"Byte M3 Pro": {
+"games": 3,
+"max_bid": 55490,
+"fixed": false
+},
+"Byte M3 Pro 2": {
+"games": 2,
+"max_bid": 69737,
+"fixed": false
+},
+"Diana 1": {
+"games": 4,
+"max_bid": 88039,
+"fixed": false
+},
+"Diana 2": {
+"games": 4,
+"max_bid": 88088,
+"fixed": false
+},
+"Diana 3": {
+"games": 4,
+"max_bid": 93417,
+"fixed": false
+},
+"Distilled Diana 1": {
+"games": 4,
+"max_bid": 83558,
+"fixed": false
+},
+"Distilled Diana 2": {
+"games": 4,
+"max_bid": 79695,
+"fixed": true
+},
+"Distilled Diana 3": {
+"games": 4,
+"max_bid": 80157,
+"fixed": false
+},
+"Distilled Erikobot 1": {
+"games": 2,
+"max_bid": 34638,
+"fixed": false
+},
+"Distilled Erikobot 2": {
+"games": 2,
+"max_bid": 20838,
+"fixed": false
+},
+"Distilled Stefan 1": {
+"games": 4,
+"max_bid": 90000,
+"fixed": true
+},
+"Distilled Stefan 2": {
+"games": 4,
+"max_bid": 90000,
+"fixed": true
+},
+"Distilled Stefan 3": {
+"games": 4,
+"max_bid": 90000,
+"fixed": true
+},
+"Echipa 14": {
+"games": 8,
+"max_bid": 76520,
+"fixed": false
+},
+"Erikobot-1": {
+"games": 5,
+"max_bid": 92000,
+"fixed": true
+},
+"Erikobot-2": {
+"games": 5,
+"max_bid": 71613,
+"fixed": false
+},
+"Ioan 1": {
+"games": 1,
+"max_bid": 59936,
+"fixed": false
+},
+"Ioan 2": {
+"games": 1,
+"max_bid": 65424,
+"fixed": false
+},
+"Octabot 3": {
+"games": 1,
+"max_bid": 45851,
+"fixed": true
+},
+"Octabot 4": {
+"games": 1,
+"max_bid": 47393,
+"fixed": false
+},
+"Q Jumper": {
+"games": 1,
+"max_bid": 57375,
+"fixed": false
+},
+"Rival Leader": {
+"games": 1,
+"max_bid": 57999,
+"fixed": true
+},
+"Sniper": {
+"games": 7,
+"max_bid": 72000,
+"fixed": false
+},
+"Stefan 1": {
+"games": 3,
+"max_bid": 77827,
+"fixed": false
+},
+"Stefan 2": {
+"games": 3,
+"max_bid": 81067,
+"fixed": false
+},
+"Stefan 3": {
+"games": 1,
+"max_bid": 85230,
+"fixed": false
+},
+"Wildcard1": {
+"games": 1,
+"max_bid": 89027,
+"fixed": false
+},
+"Wildcard2": {
+"games": 4,
+"max_bid": 87000,
+"fixed": false
+},
+"α": {
+"games": 3,
+"max_bid": 85506,
+"fixed": false
+},
+"αZ": {
+"games": 5,
+"max_bid": 87296,
+"fixed": false
+},
+"αZero": {
+"games": 2,
+"max_bid": 95013,
+"fixed": false
+},
+"β": {
+"games": 4,
+"max_bid": 85106,
+"fixed": false
+},
+"γ": {
+"games": 6,
+"max_bid": 50000,
+"fixed": false
+},
+"κ": {
+"games": 5,
+"max_bid": 82256,
+"fixed": false
+},
+"λ": {
+"games": 4,
+"max_bid": 17674,
+"fixed": false
+},
+"ξ": {
+"games": 3,
+"max_bid": 72362,
+"fixed": false
+},
+"π": {
+"games": 6,
+"max_bid": 70000,
+"fixed": true
+},
+"φ": {
+"games": 3,
+"max_bid": 76000,
+"fixed": true
+},
+"ω": {
+"games": 1,
+"max_bid": 65000,
+"fixed": true
+}
+}
+}

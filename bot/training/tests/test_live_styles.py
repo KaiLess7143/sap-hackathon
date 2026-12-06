@@ -110,6 +110,19 @@ class LiveStylesTest(unittest.TestCase):
         self.assertIsNone(self._bid_at(engine, bot, 600))  # waiting for the last answer
         self.assertEqual(self._bid_at(engine, bot, 350), 92_500)  # top store: the last answer is the cap
 
+    def test_winner_last_bid_on_a_top_store_reads_the_rivals(self):
+        engine, bot, _ = self._live_round(high=(5, 60_000))
+        bot.rival_names = {i: f"t{i}" for i in engine.teams}
+        for tid, team in engine.teams.items():
+            if tid != 0:
+                team.balance = 9_000  # everyone already paid for a store
+        self.assertEqual(self._bid_at(engine, bot, 350), 61_500)  # nobody can send more: leader + step
+        bot.rival_names[7] = "Distilled Stefan 1"  # four real games, always exactly 90000
+        engine.teams[7].balance = 100_000
+        self.assertEqual(self._bid_at(engine, bot, 340), 90_001)
+        bot.rival_names[7] = "nobody we know"  # unknown name: all its cash, so the cap
+        self.assertEqual(self._bid_at(engine, bot, 330), 92_500)
+
     def test_winner_stops_at_the_cap_and_when_it_leads(self):
         engine, bot, auction = self._live_round(high=(5, 92_000))
         self.assertEqual(self._bid_at(engine, bot, 350), 92_500)
