@@ -74,6 +74,13 @@ def _best_price(engine: Engine, customers: list[int], unit_cost: float, cap: int
     )
 
 
+def must_win_amount(balance: int, current_high: int, last_round: bool, floor: int = 10_000) -> int:
+    """Insurance bid when we own no store near auction end: outbid by max(1000, 15%), or everything on the last round."""
+    if last_round:
+        return balance - 5_000
+    return min(balance - 5_000, max(current_high + max(1_000, int(0.15 * current_high)), floor))
+
+
 _V2 = True  # live-auction v2: bigger first-store cap on top 2-zone stores, firmer last-stage bids
 _CAPF = 0.70  # sim: 0.5/0.6/0.7 -> calibrated rank 3.75/3.67/3.33 (baseline 2.42)
 
@@ -502,6 +509,24 @@ class ApexBot(StrongBot):
         if _V2:
             two_z = sorted((s.id for s in eligible if len(s.zone_ids) >= 2), key=lambda i: -store_vals[i])
             self._top2z = set(two_z[:5])
+        must_win = None
+        if not owned and progress >= 0.25 and (rem_total <= 3 or progress >= 0.85):
+            # Guarantee at least one store: never finish the auction storeless because caps were too low.
+            for auction in rounds:
+                left = auction.ends_at_ms - engine.now_ms
+                high = auction.high_bid
+                if (auction.ends_at_ms > 0 and left <= 0) or (high is not None and high.team_id == self.team_id):
+                    continue
+                if self.live_auction:
+                    if self._live_stage(engine, auction) not in ("last", "fallback"):
+                        continue
+                elif auction.ends_at_ms > 0 and left > 2500:
+                    continue
+                cur = high.amount if high else 0
+                amt = min(must_win_amount(balance, cur, rem_total <= 1), engine.rules.auction_max_bid, balance)
+                if amt >= max(engine.rules.auction_min_bid, cur + 1):
+                    must_win = (auction.store_id, int(amt), cur)
+                    break
         best = None
         for auction in rounds:
             time_left_ms = auction.ends_at_ms - engine.now_ms
@@ -613,6 +638,8 @@ class ApexBot(StrongBot):
             if best is None or key > best[0]:
                 best = (key, sid, bid)
 
+        if must_win and (not best or best[2] <= must_win[2]):  # normal strategy cannot win this round
+            return must_win[0], must_win[1]
         return (best[1], best[2]) if best else passed
 
     # ----------------------------------------------------------------- playing
