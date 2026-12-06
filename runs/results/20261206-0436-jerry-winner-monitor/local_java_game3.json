@@ -1,0 +1,946 @@
+{
+  "game_id": 3,
+  "results": {
+    "game": {
+      "gameId": 3,
+      "gameName": "Winner live monitor - 20 distinct bots",
+      "status": "FINISHED",
+      "startingBalance": 100000,
+      "tickIntervalMs": 500,
+      "playingTicks": 500,
+      "auctionRoundDurationSeconds": 10,
+      "currentTick": 500,
+      "createdAt": "2026-12-06T02:50:55.639803Z",
+      "startedAt": "2026-12-06T02:55:04.343463Z",
+      "finishedAt": "2026-12-06T02:59:14.472378Z",
+      "mapId": 1,
+      "mapName": "Default",
+      "participatingTeams": [
+        {
+          "teamId": 50,
+          "name": "Winner Current",
+          "active": true
+        },
+        {
+          "teamId": 51,
+          "name": "Diana",
+          "active": true
+        },
+        {
+          "teamId": 52,
+          "name": "Apex",
+          "active": true
+        },
+        {
+          "teamId": 53,
+          "name": "Playbot Smart",
+          "active": true
+        },
+        {
+          "teamId": 54,
+          "name": "Sniper",
+          "active": true
+        },
+        {
+          "teamId": 55,
+          "name": "Sniper T500",
+          "active": true
+        },
+        {
+          "teamId": 56,
+          "name": "Adaptive Snipe",
+          "active": true
+        },
+        {
+          "teamId": 57,
+          "name": "Adaptive Snipe T500",
+          "active": true
+        },
+        {
+          "teamId": 58,
+          "name": "Adaptive Incremental",
+          "active": true
+        },
+        {
+          "teamId": 59,
+          "name": "Monopoly Hunter",
+          "active": true
+        },
+        {
+          "teamId": 60,
+          "name": "BigZone Fighter",
+          "active": true
+        },
+        {
+          "teamId": 61,
+          "name": "Rival Reader",
+          "active": true
+        },
+        {
+          "teamId": 62,
+          "name": "Queue Jumper T500",
+          "active": true
+        },
+        {
+          "teamId": 63,
+          "name": "Bargain Hunter T500",
+          "active": true
+        },
+        {
+          "teamId": 64,
+          "name": "Two Store",
+          "active": true
+        },
+        {
+          "teamId": 65,
+          "name": "Value Aggressive",
+          "active": true
+        },
+        {
+          "teamId": 66,
+          "name": "Cash Fortress",
+          "active": true
+        },
+        {
+          "teamId": 67,
+          "name": "Zone Portfolio",
+          "active": true
+        },
+        {
+          "teamId": 68,
+          "name": "Champion",
+          "active": true
+        },
+        {
+          "teamId": 69,
+          "name": "Secure First",
+          "active": true
+        }
+      ],
+      "auctionPollIntervalMs": 250,
+      "auctionBidCooldownMs": 500,
+      "auctionMaxStoresPerTeam": 2,
+      "auctionMinBid": 1,
+      "auctionMaxBid": 1000000,
+      "contractCancelPenaltyPercent": 20,
+      "maxContractDurationFraction": 0.1,
+      "initialRating": 3.0,
+      "minRating": 0.5,
+      "maxRating": 5.0,
+      "demandPerCustomer": 1.5,
+      "fulfillmentTarget": 0.8,
+      "fulfillmentRewardScale": 0.02,
+      "stockoutPenaltyScale": 0.05,
+      "ratingDeltaScale": 0.05,
+      "demandElasticityK": 3.0,
+      "publicStoreVisibility": false,
+      "exposeQueuedDemand": false,
+      "spectatorPriceVisibility": true,
+      "playerStoreRevenueVisibility": false,
+      "playerStoreRevenueSummaryVisibility": false,
+      "playerSupplierAssociationsVisibility": false,
+      "competitionLabel": null
+    },
+    "resultsAvailable": true,
+    "standings": [
+      {
+        "rank": 1,
+        "teamId": 52,
+        "teamName": "Apex",
+        "active": true,
+        "finalScore": 1370343,
+        "balance": 1369497,
+        "totalRevenue": 2773912,
+        "inventoryValue": 846,
+        "contractRefundValue": 0,
+        "ownedStores": 2
+      },
+      {
+        "rank": 2,
+        "teamId": 61,
+        "teamName": "Rival Reader",
+        "active": true,
+        "finalScore": 1292202,
+        "balance": 1285977,
+        "totalRevenue": 2801706,
+        "inventoryValue": 828,
+        "contractRefundValue": 5397,
+        "ownedStores": 2
+      },
+      {
+        "rank": 3,
+        "teamId": 57,
+        "teamName": "Adaptive Snipe T500",
+        "active": true,
+        "finalScore": 1111924,
+        "balance": 1103837,
+        "totalRevenue": 2830509,
+        "inventoryValue": 2196,
+        "contractRefundValue": 5891,
+        "ownedStores": 2
+      },
+      {
+        "rank": 4,
+        "teamId": 50,
+        "teamName": "Winner Current",
+        "active": true,
+        "finalScore": 1022210,
+        "balance": 1020446,
+        "totalRevenue": 2091744,
+        "inventoryValue": 1764,
+        "contractRefundValue": 0,
+        "ownedStores": 1
+      },
+      {
+        "rank": 5,
+        "teamId": 54,
+        "teamName": "Sniper",
+        "active": true,
+        "finalScore": 1018830,
+        "balance": 1014824,
+        "totalRevenue": 2038856,
+        "inventoryValue": 288,
+        "contractRefundValue": 3718,
+        "ownedStores": 1
+      },
+      {
+        "rank": 6,
+        "teamId": 63,
+        "teamName": "Bargain Hunter T500",
+        "active": true,
+        "finalScore": 997557,
+        "balance": 986158,
+        "totalRevenue": 2193385,
+        "inventoryValue": 6696,
+        "contractRefundValue": 4703,
+        "ownedStores": 2
+      },
+      {
+        "rank": 7,
+        "teamId": 60,
+        "teamName": "BigZone Fighter",
+        "active": true,
+        "finalScore": 902660,
+        "balance": 895837,
+        "totalRevenue": 2675479,
+        "inventoryValue": 1224,
+        "contractRefundValue": 5599,
+        "ownedStores": 1
+      },
+      {
+        "rank": 8,
+        "teamId": 62,
+        "teamName": "Queue Jumper T500",
+        "active": true,
+        "finalScore": 885395,
+        "balance": 880126,
+        "totalRevenue": 1967678,
+        "inventoryValue": 792,
+        "contractRefundValue": 4477,
+        "ownedStores": 1
+      },
+      {
+        "rank": 9,
+        "teamId": 65,
+        "teamName": "Value Aggressive",
+        "active": true,
+        "finalScore": 840624,
+        "balance": 833111,
+        "totalRevenue": 2114176,
+        "inventoryValue": 3204,
+        "contractRefundValue": 4309,
+        "ownedStores": 2
+      },
+      {
+        "rank": 10,
+        "teamId": 51,
+        "teamName": "Diana",
+        "active": true,
+        "finalScore": 834263,
+        "balance": 830537,
+        "totalRevenue": 1703343,
+        "inventoryValue": 3726,
+        "contractRefundValue": 0,
+        "ownedStores": 1
+      },
+      {
+        "rank": 11,
+        "teamId": 58,
+        "teamName": "Adaptive Incremental",
+        "active": true,
+        "finalScore": 791451,
+        "balance": 785725,
+        "totalRevenue": 1916557,
+        "inventoryValue": 2214,
+        "contractRefundValue": 3512,
+        "ownedStores": 2
+      },
+      {
+        "rank": 12,
+        "teamId": 69,
+        "teamName": "Secure First",
+        "active": true,
+        "finalScore": 637210,
+        "balance": 634818,
+        "totalRevenue": 1311661,
+        "inventoryValue": 288,
+        "contractRefundValue": 2104,
+        "ownedStores": 1
+      },
+      {
+        "rank": 13,
+        "teamId": 68,
+        "teamName": "Champion",
+        "active": true,
+        "finalScore": 553255,
+        "balance": 551817,
+        "totalRevenue": 1192881,
+        "inventoryValue": 126,
+        "contractRefundValue": 1312,
+        "ownedStores": 1
+      },
+      {
+        "rank": 14,
+        "teamId": 53,
+        "teamName": "Playbot Smart",
+        "active": true,
+        "finalScore": 326730,
+        "balance": 323623,
+        "totalRevenue": 697389,
+        "inventoryValue": 2232,
+        "contractRefundValue": 875,
+        "ownedStores": 1
+      },
+      {
+        "rank": 15,
+        "teamId": 64,
+        "teamName": "Two Store",
+        "active": true,
+        "finalScore": 237752,
+        "balance": 236680,
+        "totalRevenue": 467579,
+        "inventoryValue": 432,
+        "contractRefundValue": 640,
+        "ownedStores": 1
+      },
+      {
+        "rank": 16,
+        "teamId": 59,
+        "teamName": "Monopoly Hunter",
+        "active": true,
+        "finalScore": 149306,
+        "balance": 148401,
+        "totalRevenue": 253042,
+        "inventoryValue": 684,
+        "contractRefundValue": 221,
+        "ownedStores": 1
+      },
+      {
+        "rank": 17,
+        "teamId": 67,
+        "teamName": "Zone Portfolio",
+        "active": true,
+        "finalScore": 120569,
+        "balance": 24618,
+        "totalRevenue": 1162170,
+        "inventoryValue": 6786,
+        "contractRefundValue": 89165,
+        "ownedStores": 1
+      },
+      {
+        "rank": 18,
+        "teamId": 55,
+        "teamName": "Sniper T500",
+        "active": true,
+        "finalScore": 100000,
+        "balance": 100000,
+        "totalRevenue": 0,
+        "inventoryValue": 0,
+        "contractRefundValue": 0,
+        "ownedStores": 0
+      },
+      {
+        "rank": 18,
+        "teamId": 56,
+        "teamName": "Adaptive Snipe",
+        "active": true,
+        "finalScore": 100000,
+        "balance": 100000,
+        "totalRevenue": 0,
+        "inventoryValue": 0,
+        "contractRefundValue": 0,
+        "ownedStores": 0
+      },
+      {
+        "rank": 20,
+        "teamId": 66,
+        "teamName": "Cash Fortress",
+        "active": true,
+        "finalScore": 0,
+        "balance": 0,
+        "totalRevenue": 0,
+        "inventoryValue": 0,
+        "contractRefundValue": 0,
+        "ownedStores": 1
+      }
+    ],
+    "stores": [
+      {
+        "storeId": 1,
+        "storeName": "Goldsand Trading Post",
+        "ownerTeamId": 63,
+        "ownerTeamName": "Bargain Hunter T500",
+        "rating": 3.736963343145681,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 265
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 41
+          }
+        ]
+      },
+      {
+        "storeId": 2,
+        "storeName": "Dustveil Trade Depot",
+        "ownerTeamId": 51,
+        "ownerTeamName": "Diana",
+        "rating": 5.0,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 207
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 42
+          }
+        ]
+      },
+      {
+        "storeId": 3,
+        "storeName": "Addax Dry Goods",
+        "ownerTeamId": 62,
+        "ownerTeamName": "Queue Jumper T500",
+        "rating": 5.0,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 44
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 41
+          }
+        ]
+      },
+      {
+        "storeId": 4,
+        "storeName": "Sandgrouse Caravan Market",
+        "ownerTeamId": 57,
+        "ownerTeamName": "Adaptive Snipe T500",
+        "rating": 5.0,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 32
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 42
+          }
+        ]
+      },
+      {
+        "storeId": 5,
+        "storeName": "Aloe Water Market",
+        "ownerTeamId": 50,
+        "ownerTeamName": "Winner Current",
+        "rating": 4.878921734401587,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 98
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 42
+          }
+        ]
+      },
+      {
+        "storeId": 6,
+        "storeName": "Sunstone Trading Post",
+        "ownerTeamId": 65,
+        "ownerTeamName": "Value Aggressive",
+        "rating": 4.124582685533108,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 130
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 43
+          }
+        ]
+      },
+      {
+        "storeId": 7,
+        "storeName": "Juniper Water Market",
+        "ownerTeamId": 52,
+        "ownerTeamName": "Apex",
+        "rating": 5.0,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 0
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 41
+          }
+        ]
+      },
+      {
+        "storeId": 8,
+        "storeName": "Cinder Night Market",
+        "ownerTeamId": 59,
+        "ownerTeamName": "Monopoly Hunter",
+        "rating": 0.5017591973244148,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 38
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 44
+          }
+        ]
+      },
+      {
+        "storeId": 9,
+        "storeName": "White Cliff Caravan Market",
+        "ownerTeamId": 61,
+        "ownerTeamName": "Rival Reader",
+        "rating": 5.0,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 27
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 43
+          }
+        ]
+      },
+      {
+        "storeId": 10,
+        "storeName": "Ginger Salt Shop",
+        "ownerTeamId": 67,
+        "ownerTeamName": "Zone Portfolio",
+        "rating": 4.492109053127481,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 377
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 42
+          }
+        ]
+      },
+      {
+        "storeId": 11,
+        "storeName": "Basalt Outfitter",
+        "ownerTeamId": 63,
+        "ownerTeamName": "Bargain Hunter T500",
+        "rating": 4.893690005634364,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 107
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 41
+          }
+        ]
+      },
+      {
+        "storeId": 12,
+        "storeName": "Duneshade Trade Depot",
+        "ownerTeamId": 64,
+        "ownerTeamName": "Two Store",
+        "rating": 2.0584978274168715,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 24
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 41
+          }
+        ]
+      },
+      {
+        "storeId": 13,
+        "storeName": "Ashfall Waystation",
+        "ownerTeamId": 57,
+        "ownerTeamName": "Adaptive Snipe T500",
+        "rating": 5.0,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 90
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 41
+          }
+        ]
+      },
+      {
+        "storeId": 14,
+        "storeName": "Gazelle Water Market",
+        "ownerTeamId": 53,
+        "ownerTeamName": "Playbot Smart",
+        "rating": 1.4312621299624222,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 124
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 43
+          }
+        ]
+      },
+      {
+        "storeId": 15,
+        "storeName": "Gazelle Supply Counter",
+        "ownerTeamId": 69,
+        "ownerTeamName": "Secure First",
+        "rating": 4.492075780058189,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 16
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 43
+          }
+        ]
+      },
+      {
+        "storeId": 16,
+        "storeName": "Heat Haze Provision House",
+        "ownerTeamId": 66,
+        "ownerTeamName": "Cash Fortress",
+        "rating": 2.96,
+        "inventory": [],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 65
+          }
+        ]
+      },
+      {
+        "storeId": 17,
+        "storeName": "Mesquite Market Hall",
+        "ownerTeamId": 52,
+        "ownerTeamName": "Apex",
+        "rating": 4.999570338317151,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 47
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 40
+          }
+        ]
+      },
+      {
+        "storeId": 18,
+        "storeName": "Sandfire Exchange",
+        "ownerTeamId": 61,
+        "ownerTeamName": "Rival Reader",
+        "rating": 5.0,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 19
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 42
+          }
+        ]
+      },
+      {
+        "storeId": 19,
+        "storeName": "Creosote Dry Goods",
+        "ownerTeamId": 68,
+        "ownerTeamName": "Champion",
+        "rating": 1.56918184180328,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 7
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 41
+          }
+        ]
+      },
+      {
+        "storeId": 20,
+        "storeName": "Badlands Spice Vault",
+        "ownerTeamId": 60,
+        "ownerTeamName": "BigZone Fighter",
+        "rating": 5.0,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 68
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 43
+          }
+        ]
+      },
+      {
+        "storeId": 21,
+        "storeName": "Mirage Trading Post",
+        "ownerTeamId": 65,
+        "ownerTeamName": "Value Aggressive",
+        "rating": 3.508241508676685,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 48
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 41
+          }
+        ]
+      },
+      {
+        "storeId": 22,
+        "storeName": "Mesa Salt Shop",
+        "ownerTeamId": 58,
+        "ownerTeamName": "Adaptive Incremental",
+        "rating": 2.4611627524564823,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 8
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 43
+          }
+        ]
+      },
+      {
+        "storeId": 23,
+        "storeName": "Gazelle Trading Post",
+        "ownerTeamId": 58,
+        "ownerTeamName": "Adaptive Incremental",
+        "rating": 3.333113272072751,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 115
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 43
+          }
+        ]
+      },
+      {
+        "storeId": 24,
+        "storeName": "Malachite Salt Shop",
+        "ownerTeamId": 54,
+        "ownerTeamName": "Sniper",
+        "rating": 3.36357399140773,
+        "inventory": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "quantity": 16
+          }
+        ],
+        "prices": [
+          {
+            "productCategory": "PRODUCE",
+            "qualityTier": "STANDARD",
+            "price": 42
+          }
+        ]
+      }
+    ],
+    "suppliers": [
+      {
+        "supplierId": 1,
+        "supplierName": "Amber Supply Cooperative",
+        "productCategory": "PRODUCE",
+        "qualityTier": "STANDARD",
+        "capacityPerTick": 746,
+        "usedCapacity": 87
+      },
+      {
+        "supplierId": 2,
+        "supplierName": "Sandfire Spice Company",
+        "productCategory": "PRODUCE",
+        "qualityTier": "STANDARD",
+        "capacityPerTick": 593,
+        "usedCapacity": 315
+      },
+      {
+        "supplierId": 3,
+        "supplierName": "Lantern Carriers",
+        "productCategory": "PRODUCE",
+        "qualityTier": "STANDARD",
+        "capacityPerTick": 724,
+        "usedCapacity": 538
+      },
+      {
+        "supplierId": 4,
+        "supplierName": "Mirage Caravan",
+        "productCategory": "PRODUCE",
+        "qualityTier": "STANDARD",
+        "capacityPerTick": 621,
+        "usedCapacity": 371
+      },
+      {
+        "supplierId": 5,
+        "supplierName": "Saltglass Supply Cooperative",
+        "productCategory": "PRODUCE",
+        "qualityTier": "STANDARD",
+        "capacityPerTick": 757,
+        "usedCapacity": 63
+      },
+      {
+        "supplierId": 6,
+        "supplierName": "Dawnfire Caravan",
+        "productCategory": "PRODUCE",
+        "qualityTier": "STANDARD",
+        "capacityPerTick": 793,
+        "usedCapacity": 0
+      },
+      {
+        "supplierId": 7,
+        "supplierName": "Frankincense Trade Combine",
+        "productCategory": "PRODUCE",
+        "qualityTier": "STANDARD",
+        "capacityPerTick": 793,
+        "usedCapacity": 0
+      }
+    ]
+  }
+}

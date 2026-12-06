@@ -60,11 +60,33 @@ patch afectează doar pornirile viitoare; procesul deja pornit nu se reîncarcă
 cu fluxul vechi. Următorul joc trebuie să confirme în log că Winner trimite ofertele incrementale la
 fereastra de 1.5 s și răspunsul final la 350 ms.
 
+## Rezultatul final al jocului Java, game ID 3 — 04:59 EET
+
+| Loc | Bot | Net worth | Venit | Magazine |
+|---:|---|---:|---:|---:|
+| 1 | Apex | 1,370,343 | 2,773,912 | 2 |
+| 2 | Rival Reader | 1,292,202 | 2,801,706 | 2 |
+| 3 | Adaptive Snipe T500 | 1,111,924 | 2,830,509 | 2 |
+| 4 | Winner Current | 1,022,210 | 2,091,744 | 1 |
+| 5 | Sniper | 1,018,830 | 2,038,856 | 1 |
+| 6 | Bargain Hunter T500 | 997,557 | 2,193,385 | 2 |
+
+Winner a închis pe locul 4, la 348k sub Apex și cu un singur magazin. În runda 56 pentru al doilea
+magazin, Winner a ofertat 1,140 cu circa 1.08 s rămase; Value Aggressive a ridicat la 11,969 și a câștigat.
+Winner nu a mai răspuns. Asta e exact situația pentru care fluxul live în pași mici trebuie să fie activ.
+
+Runda 52 arată același timing: Winner a ofertat 89k cu aproximativ 1.09 s înainte de închidere și a câștigat
+Aloe Water Market. Cu 11k rămași, a pierdut licitația pentru al doilea magazin. Prin urmare jocul verifică
+concurența live și snipe-rii, dar **nu** verifică noul Winner în pași, fiindcă procesul a pornit înainte de patch-ul
+`play_live.py`.
+
+Rezultatul complet e păstrat în `runs/results/20261206-0436-jerry-winner-monitor/local_java_game3.json`.
+
 ## Următorii pași
 
 1. Las game ID 3 să se încheie; nu îl întrerup.
-2. La final compar rezultatul Winner cu ceilalți 19 și extrag HTTP status, valoarea magazinelor, prețul,
-   venituri și timing-ul fiecărei oferte acceptate.
+2. Am comparat rezultatul Winner cu ceilalți 19; HTTP/auction timings rămân în logurile temporare locale,
+   iar clasamentul final e în JSON-ul din `runs/results/`.
 3. La următoarea pornire folosesc codul corectat și verific separat dacă snipe-rii se contralicitează în
    fereastra finală; nu deduc latența din simulatorul Python.
 
