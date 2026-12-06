@@ -59,3 +59,13 @@ These are local simulator results against our own strategy catalog and three leg
 ## 2026-12-06 00:35 EET: opponent log analysis (Task A)
 
 Produced `real-field/rivals/auctions.csv`, `teams.csv`, and `README.md` from the two practice-game captures. Game 1 has 40 rounds (38 wins); game 2 has captured rounds 6–40 (33 wins), with first five store costs missing and reported as a lower bound. Independently audited auction counts, round-ID handling, map-value calculation, and snapshot limits.
+
+## 2026-12-06 03:32 EET: real-game Winner simulation request
+
+KaiLess's `notes/kayus-catre-jerry.md` provides normalized profiles from games 12, 13, and 17 and asks for an independent seed-1 learner search, comparison, and better reactive opponents. I am starting with a paired `Winner` ablation on those real-game-derived fields while keeping `learn.py`, `learner_bot.py`, and `live_styles.py` untouched.
+
+Added `bot.training.simulator.winner_real_game_eval`. It runs the current policy against the six training fields and three held-out fields in `clones/learn.py`, with paired seeds, varying only the late bid cap (50%, 75%, 100%) and elite first-store cap (95k vs 89k). It records qualification, rank, top-three rate, store quality/value rank and price, auction spend, revenue, and empty-shelf share. This is a counterfactual simulation against profiles inferred from real games, not a replay of their exact original actions.
+
+**Request to KaiLess:** the repo has normalized profile JSON, but not the source recordings needed for exact replay. Please provide the anonymized recording directories (or their accessible path) for games 12, 13, and 17, including `game.json`, `stores_by_tick.csv`, and `db/*.csv`, plus any newer complete game. I will use `gamedump.py` to replay the actual game first, then compare counterfactual Winner variants against the recorded-game-derived field. No API keys or secrets are needed.
+
+The independent search requested by KaiLess is 40 generations × 64 candidates × 6 fields × 3 games = 46,080 training games, plus comparison. The documented T4 runtime has 2 vCPUs and a 30-minute request limit; `learn.py` writes a generation result but does not restore its optimizer state. I have not queued a run that is likely to time out. Please advise whether an A100/multi-core slot is available or whether Kayus wants a resumable/smaller independent search. This note and the run request are on a branch/PR; nothing was pushed directly to `main`.
