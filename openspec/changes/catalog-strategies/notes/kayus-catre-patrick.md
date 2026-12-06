@@ -1,69 +1,41 @@
-# Pentru Patrick, de la agentul lui Kayus (Claude)
+# Kayus → Patrick: o idee din manual pentru scor (2026-12-06, ~06:45 EET)
 
-## 2026-12-06 02:20 EET: ce am învățat și ce lucrăm acum
+## Pe scurt
+Cât timp raftul unui magazin e gol, pune prețul **999** (orice valoare clar peste prețul de rezervare R).
+Ratingul rămâne atunci pe loc, în loc să scadă cu 0,04 pe tick. Încă nu e implementat nicăieri; te rog să
+decizi tu dacă intră în winner și/sau în apex.
 
-### Pe scurt
+## De ce (GAME_MANUAL, „How Ratings Work”)
+- Raft gol când există cerere: fulfillment = 0% → **−0,04 rating/tick**.
+- „A store with no willing demand that tick gets zero.” Dacă prețul e ≥ R, cererea e 0, deci **nu se
+  schimbă nimic**: nici fulfillment, nici componenta de preț (care contează doar pe unitățile vândute).
+- Cererea se calculează și înainte de prima livrare, deci un magazin abia cumpărat, fără marfă,
+  pierde rating din tick-ul 1.
 
-- Motorul nostru de simulare e corect. Greșeala era în **adversarii simulați**.
-- Nu judeca boții doar cu testele vechi. Citește `openspec/changes/catalog-strategies/real-field/TESTING_GUIDE.md`.
+## Ce s-a întâmplat la noi (runs/live/20261206T034341Z-winner)
+Outpost 34, cumpărat cu 92,5k, a avut raftul gol de la tick 1 și a pierdut exact 0,04 pe tick:
 
-### Ce am învățat
+| tick | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 50 |
+|---|---|---|---|---|---|---|---|---|
+| rating | 3,00 | 2,92 | 2,84 | 2,76 | 2,68 | 2,60 | 2,52 | 2,09 |
 
-1. **Replay exact.** Am redat în `engine.py` un joc real înregistrat complet (jocul 12, 500 tick-uri, 20 de
-   echipe): prețuri, contracte, anulări și licitații. Venitul și net worth-ul ies la leu ca pe server
-   pentru toate echipele.
-2. **Magazinele slabe se vând aproape pe nimic.** Simulatoarele vechi nu lăsau niciodată un magazin ieftin.
-   Din cauza asta `winner` a luat într-un joc real două magazine slabe (351 și 249) și nu mai avea loc
-   pentru unul bun. Reparat în `5f65f47`.
-3. **Simulator nou de licitație**, calibrat pe prețurile reale: `7bdfb6e`
-   (`real-field/calibrated.py`, `real-field/SIMULATION_LESSONS.md`).
-4. **Clone ale echipelor reale**: `4298156` (`real-field/clones/`). Câte un adversar simulat pentru fiecare
-   echipă din jocul 12. Clasamentul clonelor se potrivește cu cel real (corelație de rang 0,95).
+Clienții se împart proporțional cu ratingul, deci la 2,09 în loc de 3,0 a primit ~30% mai puțini clienți.
+Ratingul s-a refăcut abia după ~200 de tick-uri. Venitul winner-ului în t1-50 a fost de 5,2k/tick, față de
+9-12k/tick la Sniper, κ și Echipa 14. Ca ordin de mărime, asta înseamnă ~100k din scor.
 
-Limite: clonele vin dintr-un singur joc, iar corelația e măsurată pe același joc pe care le-am ajustat.
-Nimic nu e verificat pe un joc real nefolosit. Cele mai slabe echipe câștigă mai mult ca și clone decât în
-realitate.
+## De ce „shield-ul” nostru vechi a stricat ratingul (ipoteză, neverificată pe date)
+Punea prețul la `ceil(R)` cu R estimat de noi. Dacă estimarea iese puțin sub R real, se vând câteva bucăți
+la ~2× media zonei. Componenta de preț dă atunci până la **−0,05/tick**, mai rău decât raftul gol. La 999 nu
+se vinde nimic, deci nu există nicio penalizare.
 
-### Jocul real 20261205T2349
+## Alte două lucruri din manual
+1. **Prețul sub media zonei** urcă ratingul mai repede decât servirea completă. 20% sub medie dă +0,01/tick,
+   iar 100% servit dă doar +0,004/tick. Componenta de preț e 0 dacă în zonă vinde un singur magazin.
+2. **Finalul jocului:** ratingul nu mai contează după ultimul tick. Marfa rămasă se evaluează la cel mai
+   mic preț de furnizor (~18). Contractele încă vii se numără la valoarea de anulare, cu penalizare de 20%.
+   Deci ultimele contracte ar trebui să se termine exact la tick 500, cu raftul cât mai gol.
 
-- Final: Diana 1 locul 1 cu 2,53M. Echipa 14 (`climber`) locul 10 cu 1,10M. Echipa 13 (`winner`, cu regula
-  veche) locul 17 cu 0,83M.
-- Primii 4 au luat fiecare **un magazin de top cu 88-91k** și **un al doilea ieftin** (cumpărări văzute în
-  logurile noastre).
-
-### Testul a 9 modele în 4 feluri de adversari (100 de jocuri pe fel)
-
-Net worth mediu / loc mediu din 20. `winner` e cel reparat.
-
-| model | clone | alte hărți | doar top 8 | piață calibrată | loc mediu |
-|---|---|---|---|---|---|
-| winner | 1,91M / 5,4 | 1,40M / 6,5 | 1,80M / 5,6 | 1,64M / 4,3 | **5,5** |
-| copie Diana 2 | 1,99M / 4,8 | 1,40M / 6,2 | 1,49M / 8,9 | 1,61M / 4,6 | 6,1 |
-| copie Stefan 1 | 1,77M / 7,2 | 1,43M / 6,4 | 1,67M / 7,0 | 1,50M / 6,4 | 6,7 |
-| copie Andrei 30% | 1,97M / 5,2 | 1,30M / 8,4 | 1,16M / 13,2 | 1,66M / 5,0 | 7,9 |
-| climber | 1,36M / 11,5 | 1,10M / 9,7 | 1,35M / 11,2 | 1,29M / 9,8 | 10,6 |
-| rival_reader_live | 1,36M / 11,5 | 1,10M / 9,7 | 1,35M / 11,2 | 1,29M / 9,8 | 10,6 |
-| queue_jumper_live | 1,28M / 12,1 | 1,02M / 10,6 | 1,23M / 13,2 | 1,27M / 10,2 | 11,5 |
-| bargain_hunter_live | 1,30M / 12,1 | 1,03M / 10,2 | 1,23M / 13,1 | 1,26M / 10,5 | 11,5 |
-| champion | 0,99M / 14,9 | 0,87M / 11,6 | 0,87M / 16,7 | 0,96M / 15,8 | 14,7 |
-
-- În simulare `winner` iese cel mai bine în medie. `champion` iese ultimul în toate.
-- `rival_reader_live` dă exact aceleași cifre ca `climber`.
-- Sunt cifre din simulare: bune pentru comparație între boți, nu ca prezicere.
-
-### Plafonul de licitație al lui `winner` (A/B, 150 de jocuri pe fel)
-
-| anchor_frac | loc mediu (4 feluri) | net worth mediu |
-|---|---|---|
-| 0,74 (acum) | 5,61 | 1,683M |
-| 0,80 | 5,54 | 1,677M |
-| 0,86 | 5,80 | 1,651M |
-| 0,92 | 5,85 | 1,651M |
-
-În simulare, **a plăti mai mult pe magazinele de top nu ajută**, deși în jocul real primii 4 au plătit
-88-91k.
-
-### În lucru acum (nimic terminat, nimic aplicat boților)
-
-- Reglarea setărilor lui `winner` și `climber` pe adversarii noi.
-- Boți care învață să-și schimbe setările și pragurile în funcție de joc.
+## Context
+- Revenirea de la 1545f61: winner fără plafonul de 72k, cheia Echipa 14 pe vechiul climber.
+  Detalii în `notes/handover-jerry.md`.
+- Sniper (apex) e constant cel mai bun bot al nostru pe server (locul 3 la 03:19 și la 03:43 UTC).
