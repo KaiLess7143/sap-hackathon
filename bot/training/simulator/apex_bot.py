@@ -66,6 +66,8 @@ class ApexBot(StrongBot):
         timing="snipe",
         snipe_ms=1200,
         max_stores=2,
+        first_max=0.72,
+        working_cash_fraction=0.10,
         cycle=True,
     )
 
@@ -162,7 +164,7 @@ class ApexBot(StrongBot):
             dnq_danger = rem_total <= storeless + 3
             last_chance = rem_total <= storeless
             if not has_any_2z:
-                cap = min(int(0.72 * start_bal * h_scale), int(v * 260 * h_scale), budget)
+                cap = min(int(self.cfg["first_max"] * start_bal * h_scale), int(v * 260 * h_scale), budget)
                 if dnq_danger:
                     cap = max(cap, min(budget, int(v * 300 * h_scale), int(0.55 * start_bal * h_scale)))
                 if last_chance:
@@ -171,7 +173,7 @@ class ApexBot(StrongBot):
             if is_2z:
                 if v >= anchor_thresh or rem_good_2z < 2 or dnq_danger:
                     v_cap = max(int(v * 230 * h_scale), int(0.68 * start_bal * rel_v * h_scale))
-                    cap = min(int(0.72 * start_bal * h_scale), v_cap, budget)
+                    cap = min(int(self.cfg["first_max"] * start_bal * h_scale), v_cap, budget)
                     if dnq_danger:
                         cap = max(cap, min(budget, int(v * 300 * h_scale), int(0.55 * start_bal * h_scale)))
                     if last_chance:
@@ -259,7 +261,7 @@ class ApexBot(StrongBot):
 
         t_eff = max(120, engine.playing_ticks)
         h_scale = min(1.0, (t_eff / 250.0) ** 0.55)
-        working_cap = max(8_000, int(0.10 * engine.starting_balance))
+        working_cap = max(8_000, int(self.cfg["working_cash_fraction"] * engine.starting_balance))
         balance = team.balance
         snipe_ms = int(self.cfg["snipe_ms"])
 

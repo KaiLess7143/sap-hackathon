@@ -1,0 +1,10 @@
+{
+  "bot": "rule:winner",
+  "team": "Echipa 14",
+  "revision": "winner-balanced-20261206T0445Z",
+  "parameters": {
+    "first_max": 0.8,
+    "keep": 15000
+  },
+  "reason": "User requested Winner variant on Echipa 14; 80 percent first-store ceiling and 15k reserve, experimental, next game only."
+}

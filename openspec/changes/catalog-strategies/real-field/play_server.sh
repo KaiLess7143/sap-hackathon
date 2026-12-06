@@ -20,8 +20,11 @@ SERVER="${SERVER:-https://sap-hackathon-2026.durlea.com}"
 trap 'exit 130' INT TERM
 while true; do
   if PYTHONPATH=. "$PY" -u openspec/changes/catalog-strategies/real-field/wait_game.py "$SERVER"; then
+    params=()
+    params_file="${SPICERUSH_PARAMS_FILE:-runs/live-params/$1.json}"
+    [ ! -f "$params_file" ] || params=(--params-file "$params_file")
     PYTHONPATH=. "$PY" -u -m bot.training.play_live --bot "rule:$1" --server "$SERVER" \
-      --playing-ticks "$2" --no-snipe --avoid-teams "${3:-}"
+      --playing-ticks "$2" --no-snipe --avoid-teams "${3:-}" "${params[@]}"
   fi
   echo "$(date +%T) again in 10 s (Ctrl-C to stop)"
   sleep 10

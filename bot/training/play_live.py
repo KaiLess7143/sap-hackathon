@@ -211,11 +211,17 @@ def run(args, client_cls=LoggingClient) -> int:
             raise RuntimeError("could not initialise the engine")
         if args.team and engine.me != args.team:
             logs.error(f"team mismatch: server says {engine.me!r}, --team is {args.team!r}")
+        from .live_params import resolve_live_assignment
+        args.bot, assignment_file = resolve_live_assignment(args.bot, engine.me, logs)
+        if assignment_file:
+            args.params_file = assignment_file
         if args.bot == "orchestrator":
             from .orchestrator.bot import OrchestratorBot
             bot = OrchestratorBot(engine.team_id, args.memory, args.mode)
         else:
             bot = make_bot(args.bot, engine.team_id, None, engine.map, args.fallback, log=lambda m: logs.say(m))
+        from .live_params import apply_live_params
+        apply_live_params(bot, args.bot, getattr(args, "params_file", None), logs)
         if hasattr(bot, "prepare"):
             try:
                 call_prepare(bot, engine, client)
@@ -346,6 +352,7 @@ def main(argv=None) -> None:
     p.add_argument("--bot", default="rule:champion", help="rule:<style> (no torch), moe:<ckpt>, expert:<ckpt>")
     p.add_argument("--server", required=True, help="base URL of the game server")
     p.add_argument("--team", default="", help="team name; only checked against /teams/me")
+    p.add_argument("--params-file", help="validated auction parameters; read once before each game")
     p.add_argument("--key", help="API key (or env SPICERUSH_API_KEY)")
     p.add_argument("--game", default="", help="game id; recorded in the logs only")
     p.add_argument("--memory", default="runs/orchestrator_memory.json", help="orchestrator memory JSON")

@@ -1,0 +1,397 @@
+{
+  "kind": "calibrated simulator research, not live server",
+  "seeds": "810000..810019 paired across variants",
+  "commit_base": "1f554e1",
+  "candidate": "Winner keep=10000 only; other defaults unchanged",
+  "limits": "Only auctions calibrated. Does not reproduce live incremental timing or guarantee real top7. Data used to calibrate opponents are not heldout.",
+  "runtime_seconds": 39.531424966000486,
+  "results": {
+    "winner": {
+      "games": 20,
+      "mean_net": 1143767.15,
+      "median_net": 1104138.0,
+      "mean_rank": 12.85,
+      "top7": 3,
+      "raw": [
+        {
+          "net": 1107364,
+          "rank": 15,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1395176,
+          "rank": 10,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 924339,
+          "rank": 14,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1172212,
+          "rank": 12,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 920241,
+          "rank": 17,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1433712,
+          "rank": 9,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1369056,
+          "rank": 2,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 485908,
+          "rank": 20,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 694988,
+          "rank": 20,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 715190,
+          "rank": 19,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1296193,
+          "rank": 10,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 945362,
+          "rank": 18,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1100912,
+          "rank": 12,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1226902,
+          "rank": 12,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 2140416,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1198375,
+          "rank": 14,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 972250,
+          "rank": 14,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 935805,
+          "rank": 17,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1968351,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 872591,
+          "rank": 20,
+          "weak_only": false,
+          "weak_first": false
+        }
+      ]
+    },
+    "winner_keep10k": {
+      "games": 20,
+      "mean_net": 1109256.45,
+      "median_net": 1059608.0,
+      "mean_rank": 13.75,
+      "top7": 2,
+      "raw": [
+        {
+          "net": 841416,
+          "rank": 16,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1042071,
+          "rank": 20,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 597963,
+          "rank": 18,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1273539,
+          "rank": 12,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1019042,
+          "rank": 14,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1206331,
+          "rank": 13,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 901800,
+          "rank": 16,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 875922,
+          "rank": 20,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 694988,
+          "rank": 20,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 962591,
+          "rank": 17,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1133042,
+          "rank": 12,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 753502,
+          "rank": 19,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1135997,
+          "rank": 11,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 877960,
+          "rank": 19,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 2105640,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1247231,
+          "rank": 13,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1150138,
+          "rank": 9,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1077145,
+          "rank": 16,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1865910,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1422901,
+          "rank": 8,
+          "weak_only": false,
+          "weak_first": false
+        }
+      ]
+    },
+    "apex": {
+      "games": 20,
+      "mean_net": 1876490.7,
+      "median_net": 1731626.5,
+      "mean_rank": 3.65,
+      "top7": 17,
+      "raw": [
+        {
+          "net": 1383848,
+          "rank": 7,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 2541099,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1319470,
+          "rank": 7,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 2344835,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1230095,
+          "rank": 8,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1754598,
+          "rank": 4,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1791293,
+          "rank": 2,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1920733,
+          "rank": 3,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1557835,
+          "rank": 4,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 2727067,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1570481,
+          "rank": 2,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 2188749,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1127865,
+          "rank": 11,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 2796218,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1708655,
+          "rank": 2,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 2630272,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1283077,
+          "rank": 9,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1600585,
+          "rank": 6,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 1693385,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        },
+        {
+          "net": 2359654,
+          "rank": 1,
+          "weak_only": false,
+          "weak_first": false
+        }
+      ]
+    }
+  }
+}

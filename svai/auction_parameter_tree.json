@@ -1,0 +1,150 @@
+{
+  "generated_at_local": "2026-12-06T06:43:56+02:00",
+  "source": "runs/live/*/summary.md, events.jsonl, http.jsonl; complete finished 500-tick games only",
+  "complete_shared_games": 9,
+  "observations": {
+    "winner": {
+      "games": 8,
+      "top7_count": 2,
+      "top7_rate": 25.0,
+      "median_rank": 13.0,
+      "median_score": 1046370.0,
+      "median_auction_spend": 89988.5,
+      "median_inferred_cash_after_auction": 10011.5,
+      "median_store_count": 2.0,
+      "two_stores_value_at_least_50_count": 6,
+      "two_stores_value_at_least_50_top7_count": 2,
+      "store_value_percentile_median": 47.5,
+      "store_value_percentile_p25_p75": [
+        13.12,
+        88.75
+      ]
+    },
+    "apex": {
+      "games": 8,
+      "top7_count": 3,
+      "top7_rate": 37.5,
+      "median_rank": 8.0,
+      "median_score": 1569185.0,
+      "median_auction_spend": 51198.5,
+      "median_inferred_cash_after_auction": 48801.5,
+      "median_store_count": 2.0,
+      "two_stores_value_at_least_50_count": 7,
+      "two_stores_value_at_least_50_top7_count": 3,
+      "store_value_percentile_median": 62.5,
+      "store_value_percentile_p25_p75": [
+        28.75,
+        70.62
+      ]
+    },
+    "climber": {
+      "games": 8,
+      "top7_count": 1,
+      "top7_rate": 12.5,
+      "median_rank": 11.0,
+      "median_score": 1248833.0,
+      "median_auction_spend": 43636.0,
+      "median_inferred_cash_after_auction": 56364.0,
+      "median_store_count": 2.0,
+      "two_stores_value_at_least_50_count": 8,
+      "two_stores_value_at_least_50_top7_count": 1,
+      "store_value_percentile_median": 50.0,
+      "store_value_percentile_p25_p75": [
+        33.12,
+        70.62
+      ]
+    }
+  },
+  "parameter_tree": {
+    "label": "conservative observational candidates; not validated improvements",
+    "objective": "top-7 finish while acquiring two productive stores and retaining 10k-30k inferred post-auction float",
+    "map_scaling": "Use each map's store-value percentile (value=sum(zone population / stores in zone)); do not use fixed population cutoffs.",
+    "nodes": [
+      {
+        "if": {
+          "owned_stores": 0,
+          "store_map_percentile": [
+            55,
+            85
+          ]
+        },
+        "candidate": {
+          "first_bid_cap_share_start_cash": [
+            0.6,
+            0.75
+          ],
+          "reserve_for_second_store_and_float_share_start_cash": [
+            0.25,
+            0.4
+          ]
+        },
+        "evidence": "Hypothesis inspired by the requested balanced two-store plan; observational logs cannot establish causal benefit."
+      },
+      {
+        "if": {
+          "owned_stores": 0,
+          "store_map_percentile": [
+            85,
+            100
+          ],
+          "remaining_comparable_stores": 0
+        },
+        "candidate": {
+          "first_bid_cap_share_start_cash": [
+            0.7,
+            0.85
+          ],
+          "hard_minimum_operating_float": [
+            10000,
+            30000
+          ]
+        },
+        "evidence": "Allow a map-relative premium only when few substitutes remain; validate on held-out games."
+      },
+      {
+        "if": {
+          "owned_stores": 1,
+          "store_map_percentile": [
+            45,
+            85
+          ]
+        },
+        "candidate": {
+          "second_bid_cap": "current_balance minus 10k-30k operating float",
+          "prefer_late_snipe": true
+        },
+        "evidence": "Matches the user's late-snipe preference; no causal claim."
+      },
+      {
+        "if": {
+          "owned_stores": 1,
+          "store_map_percentile": [
+            0,
+            45
+          ],
+          "rounds_remaining": {
+            "gt": 10
+          }
+        },
+        "candidate": {
+          "do_not_raise_first_store_cap": true,
+          "wait_for_map_relative_substitute": true
+        },
+        "evidence": "Avoid spending the second-store budget to defend a weak first asset."
+      }
+    ],
+    "safety": {
+      "single_dimension_per_candidate": true,
+      "preserve_baseline": true,
+      "change_one_auction_budget_dimension_at_a_time": true,
+      "required_evaluation": "paired seeds in calibrated, passive, aggressive, and real-game-replay fields; report top-7 share, rank distribution, productive two-store rate, and inferred float",
+      "minimum_evidence_before_live": "at least 100 paired games per field plus an untouched held-out real game"
+    }
+  },
+  "limits": [
+    "One game appears once even when three bot logs captured it.",
+    "Inferred post-auction cash = starting balance minus closed winning bids; balance snapshots after auction are not consistently recorded.",
+    "Game outcomes are observational and opponents/maps differ; this report cannot attribute rank changes to one parameter.",
+    "Games with zero scores, unfinished summaries, non-500-tick configurations, or no final board are excluded."
+  ]
+}

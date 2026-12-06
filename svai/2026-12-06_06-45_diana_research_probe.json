@@ -1,0 +1,133 @@
+{
+  "kind": "calibrated simulator research, not live server",
+  "variant": "existing Diana (Winner auction variants + Apex supply/pricing), not a one-parameter test",
+  "seeds": "810000..810019 paired with baseline probe",
+  "games": 20,
+  "runtime_seconds": 13.546912264006096,
+  "mean_net": 1889189.05,
+  "median_net": 1902832.5,
+  "mean_rank": 2.4,
+  "top7": 18,
+  "raw": [
+    {
+      "net": 1565202,
+      "rank": 4,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1661476,
+      "rank": 5,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1605510,
+      "rank": 3,
+      "weak_only": false,
+      "weak_first": true
+    },
+    {
+      "net": 2300487,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1648935,
+      "rank": 2,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 2343468,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1913365,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 2195352,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1361824,
+      "rank": 8,
+      "weak_only": false,
+      "weak_first": true
+    },
+    {
+      "net": 2093750,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1361404,
+      "rank": 8,
+      "weak_only": false,
+      "weak_first": true
+    },
+    {
+      "net": 2098609,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1472524,
+      "rank": 2,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 2200334,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1578517,
+      "rank": 3,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 2563165,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1892300,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": true
+    },
+    {
+      "net": 2014078,
+      "rank": 2,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 1860123,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    },
+    {
+      "net": 2053358,
+      "rank": 1,
+      "weak_only": false,
+      "weak_first": false
+    }
+  ]
+}
