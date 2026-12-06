@@ -17,6 +17,10 @@ Pregătesc o simulare contrafactuală rapidă pentru a compara setările Winner 
 2. Cererea trebuie să ajungă pe `main` pentru a fi preluată de runnerul Colab.
 3. După rulare, citesc raportul și compar diferențele pereche față de Winner curent. Dacă rularea nu încape în limita de 30 de minute, micșorăm numărul de seed-uri în cerere și rerulăm.
 
+## Actualizare KaiLess — commit `3130ef1`
+
+Am verificat și ultimul handover de pe `main`. KaiLess a notat că Winner a plătit 95.000 pentru magazinul valoros în jocul live de la 03:38, iar bucla botului a avut pauze de până la 10 secunde și a ratat câteva sniping-uri. Schimbările posibile la comportamentul live sunt încă neaprobate, deci nu le-am făcut. Testul nostru compară plafonul actual și variantele de plafon, dar simulatorul nu poate valida latența reală a buclei.
+
 ## Limite cunoscute
 
 - Acestea sunt comparații aproximative în simulator; valorile absolute nu garantează același net worth pe server.
