@@ -69,3 +69,12 @@ Apoi:
 
 Cheia o scrie Kayus (sau cine pornește) la promptul ascuns. **Înainte**, winner de pe laptopul lui Kayus trebuie
 oprit: aceeași cheie nu joacă de pe două mașini. Agentul lui Kayus nu are voie să intre pe svpc (blocat).
+
+## 2026-12-06 03:45: problemă în jocul live (runs/live/20261206T013818Z-*)
+- winner a luat Outpost 425 (cel mai bun, valoare 339/339) cu 95.000; liderul avea 90.000. Nu e eroare:
+  `open_share=1.0` oferă tot plafonul. Posibilă schimbare, neaprobată: lider + pas mic, limitat la plafon.
+- Bucla botului se oprește până la 10 s (winner, climber și apex la fel: câte 21 de pauze >2 s), deși
+  așteaptă 0,2 s. Se trezește doar la evenimente, deci snipe-ul de 0,7 s ratează runde (404, 416).
+  Cauza probabilă, neverificată: macOS încetinește timerele proceselor din fundal (App Nap). Pe un
+  server Linux sau cu fereastra în față ar trebui să dispară. Reparație posibilă în `live_styles.py`
+  (`wake_in` = 0 în licitație + `auction_due`), neaprobată.
