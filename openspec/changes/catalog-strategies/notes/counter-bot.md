@@ -54,3 +54,11 @@ a lost store costs far more than the saved price). The learner stays in the code
 | 20 teams, 250 ticks | 120 | 3.52 / 0% / 657k | 5.05 / 0% / 582k | 5.87 / 0% / 540k |
 | 20 teams, 5 of 10 pool slots are counter clones (counter vs winner only) | 120 | 9.07 / 0% / 716k | 11.38 / 0% / 511k | - |
 Apex wins the 8-team field (stores are plentiful there); counter wins everywhere with 14+ teams.
+
+## Auction shape (base = counter, n=300)
+| change | d_rank | d_NW |
+|---|---|---|
+| anchor_top 0.3 | -0.73 +-0.39 | +118k |
+| anchor_top 0.12 | +0.18 +-0.46 | -8k |
+| timing=open | +0.08 +-0.44 | +16k |
+| snipe_ms 2100 | 0.00 +-0.46 | +30k |
