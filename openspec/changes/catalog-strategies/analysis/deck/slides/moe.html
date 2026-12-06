@@ -1,0 +1,19 @@
+<section id="moe">
+<p class="eyebrow">Idea 1 · the mixture of experts</p>
+<h2>The plan, and where it stopped</h2>
+<div class="flow">
+<div class="step"><p class="n">1</p><h3>Strategy bots</h3><p>14 independent rule bots, each with its own auction, supply and price style.</p></div>
+<svg class="arrow" viewBox="0 0 40 40" aria-label="then"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="#9A6512" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="step"><p class="n">2</p><h3>MLP experts</h3><p>One small network per strategy, trained to imitate its bot on recorded games.</p></div>
+<svg class="arrow" viewBox="0 0 40 40" aria-label="then"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="#9A6512" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="step"><p class="n">3</p><h3>Router</h3><p>A gate that mixes the experts and picks one for each part of the game.</p></div>
+<svg class="arrow" viewBox="0 0 40 40" aria-label="then"><path d="M6 20h24M22 11l9 9-9 9" fill="none" stroke="#9A6512" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="step"><p class="n">4</p><h3>Reinforcement</h3><p>Fine-tune the whole mixture by playing against simulated rivals.</p></div>
+</div>
+<div class="stop">
+<div><p class="num">≤ 0.5×</p><p>what an imitation expert earned, next to the bot it copied</p></div>
+<div><p class="num">T4 only</p><p>no larger GPU could be allocated for training in time</p></div>
+<div><p class="num">~12 h</p><p>left before the freeze, too little to fix the experts</p></div>
+</div>
+<aside>The experts never reached their teachers, so a router over weak experts could not beat a single good rule bot. We parked it and moved everything to rules.</aside>
+</section>
