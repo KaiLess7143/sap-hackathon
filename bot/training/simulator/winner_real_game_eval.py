@@ -1,4 +1,4 @@
-"""Paired Winner ablation on simulator fields built from real games 12, 13, and 17.
+"""Paired Winner ablation on simulator fields built from real games 12, 13, 17, and 20.
 
 Run through the Colab GPU runner (the simulation itself is CPU-bound):
 
@@ -7,6 +7,7 @@ Run through the Colab GPU runner (the simulation itself is CPU-bound):
 The field definitions, clone profiles, and replay engine come from
 ``real-field/clones/learn.py``. This is a counterfactual simulation against
 real-game-derived profiles, not an exact replay of the server's original bids.
+Game 20's profiles are extracted from its committed raw archive when selected.
 The field runner invokes Winner's 700ms snipe in 250ms virtual steps; it cannot
 validate real network latency or guarantee the server receives the bid in time.
 """
@@ -19,6 +20,8 @@ import math
 import random
 import statistics
 import sys
+import tarfile
+import tempfile
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
@@ -34,6 +37,8 @@ REAL_FIELD = (Path(__file__).resolve().parents[3] / "openspec" / "changes" /
               "catalog-strategies" / "real-field")
 CLONE_DIR = REAL_FIELD / "clones"
 _LEARN = None
+_GAME20 = None
+_GAME20_TEMP = None
 
 
 def _load_learn():
@@ -51,11 +56,40 @@ def _load_learn():
     return module
 
 
+def _load_game20() -> dict[str, Any]:
+    """Extract game 20's committed raw recording and build its opponent profiles."""
+    global _GAME20, _GAME20_TEMP
+    if _GAME20 is not None:
+        return _GAME20
+    archive_path = REAL_FIELD / "logs" / "20261206-030035-game20-practice-base.tar.gz"
+    _GAME20_TEMP = tempfile.TemporaryDirectory(prefix="spicerush-game20-")
+    root = Path(_GAME20_TEMP.name).resolve()
+    with tarfile.open(archive_path, "r:gz") as archive:
+        for member in archive.getmembers():
+            target = (root / member.name).resolve()
+            if target != root and root not in target.parents:
+                raise ValueError(f"unsafe path in game 20 archive: {member.name}")
+        archive.extractall(root)
+    game_json = next(root.rglob("game.json"), None)
+    if game_json is None:
+        raise FileNotFoundError("game.json is missing from the game 20 archive")
+    spec = importlib.util.spec_from_file_location("spicerush_game20_profiles", CLONE_DIR / "profiles.py")
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load profile extractor from {CLONE_DIR}")
+    profiles_module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = profiles_module
+    spec.loader.exec_module(profiles_module)
+    dump, teams, reservation = profiles_module.extract(game_json.parent)
+    _GAME20 = {"R": reservation, "map": dump.snapshot, "ticks": dump.ticks, "teams": teams}
+    return _GAME20
+
+
 def _game(job: tuple[str, str, int]) -> dict[str, Any]:
     field, variant, seed = job
     learn = _load_learn()
     settings = VARIANTS[variant]
-    rng = random.Random(f"{field}-{seed}")
+    source_field = "game17" if field == "game20" else field
+    rng = random.Random(f"{source_field}-{seed}")
     candidate_team = rng.randrange(20)
     holder: dict[str, Any] = {}
     original_contender = learn.contender
@@ -92,13 +126,18 @@ def _game(job: tuple[str, str, int]) -> dict[str, Any]:
         finally:
             engine.step_tick = original_step
 
+    old_g17, old_t17 = learn.G17, learn.T17
+    if field == "game20":
+        learn.G17 = _load_game20()
+        learn.T17 = {name: profile for name, profile in learn.G17["teams"].items() if profile["stores"]}
     learn.contender = candidate_with_settings
     learn.C.play = capture_play
     try:
-        score, net_worth, rank = learn.game((field, "winner", seed, None))
+        score, net_worth, rank = learn.game((source_field, "winner", seed, None))
     finally:
         learn.contender = original_contender
         learn.C.play = original_play
+        learn.G17, learn.T17 = old_g17, old_t17
 
     engine = holder["engine"]
     owned = sorted(engine.teams[candidate_team].owned_stores)
@@ -192,8 +231,9 @@ def run(games: int = 20, workers: int = 2, first_seed: int = 980_000,
     learn = _load_learn()
     if any(v not in VARIANTS for v in variants) or "current" not in variants:
         raise ValueError("variants must be known and include current")
-    selected_fields = fields or tuple(learn.TRAIN + learn.UNSEEN)
-    if not selected_fields or any(field not in learn.TRAIN + learn.UNSEEN for field in selected_fields):
+    available_fields = learn.TRAIN + learn.UNSEEN + ("game20",)
+    selected_fields = fields or tuple(available_fields)
+    if not selected_fields or any(field not in available_fields for field in selected_fields):
         raise ValueError("fields must be a nonempty subset of the recorded-game fields")
     jobs = [(field, variant, seed)
             for field in selected_fields
@@ -202,7 +242,7 @@ def run(games: int = 20, workers: int = 2, first_seed: int = 980_000,
     with Pool(workers) as pool:
         rows = pool.map(_game, jobs, chunksize=2)
     grouped = {(field, variant): [r for r in rows if r["field"] == field and r["variant"] == variant]
-               for field in learn.TRAIN + learn.UNSEEN for variant in variants}
+               for field in selected_fields for variant in variants}
     report: dict[str, Any] = {
         "scope": "paired Winner policy ablation on real-game-derived fields",
         "source_fields": list(selected_fields),
@@ -211,7 +251,7 @@ def run(games: int = 20, workers: int = 2, first_seed: int = 980_000,
         "variants": VARIANTS,
         "fields": {},
         "limits": [
-            "game 12/13/17 profiles are real-game-derived opponent policies; they do not replay exact original actions",
+            "game 12/13/17/20 profiles are real-game-derived opponent policies; they do not replay exact original actions",
             "simulator fields are for paired policy comparisons and did not predict an unseen game reliably",
             "the 700ms snipe is approximated on a 250ms virtual clock; real network arrival timing remains unverified",
             "empty end-of-tick stock is reported, not a reconstruction of every shelf's within-tick stockout time",
@@ -239,7 +279,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--first-seed", type=int, default=980_000)
     parser.add_argument("--variants", default=",".join(VARIANTS))
-    parser.add_argument("--fields", help="comma-separated subset; default is all six train and three held-out fields")
+    parser.add_argument("--fields", help="comma-separated subset; default includes six train, three held-out and game20 fields")
     parser.add_argument("--json", type=Path, default=Path("runs/results/winner-real-fields/report.json"))
     args = parser.parse_args()
     selected_fields = tuple(args.fields.split(",")) if args.fields else None

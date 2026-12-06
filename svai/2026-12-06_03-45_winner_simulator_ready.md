@@ -1,0 +1,31 @@
+# Evaluator Winner pe profile din jocuri reale — 2026-12-06 03:45 EET
+
+## Obiectiv
+
+Pregătesc o simulare contrafactuală rapidă pentru a compara setările Winner pe aceleași seed-uri și în aceleași câmpuri. Folosim profilele de adversari și hărțile extrase din înregistrările reale; simulatorul nu pretinde că redă exact ofertele originale sau traficul de rețea.
+
+## Ce am făcut
+
+- Am corectat gruparea rezultatelor astfel încât câmpul `game20` să fie inclus în raport, nu doar acceptat ca argument.
+- Am actualizat descrierea evaluatorului pentru a preciza că profilele jocului 20 sunt citite din arhiva brută comisă în repo.
+- Am extins cererea Colab: 20 de seed-uri × 4 variante × 10 câmpuri = 800 de partide contrafactuale, dintre care patru câmpuri sunt pentru validare (`game13`, `rich`, `poor`, `game20`).
+- Raportul colectat conține net worth mediu și median, rang, calificare, top 3, magazine și rangul valorii lor, bani cheltuiți la licitație, venituri, rafturi goale la finalul tick-ului și momentul ofertelor câștigătoare.
+
+## Ce urmează
+
+1. Commit și push pe branch-ul PR #16, după verificarea diferențelor.
+2. Cererea trebuie să ajungă pe `main` pentru a fi preluată de runnerul Colab.
+3. După rulare, citesc raportul și compar diferențele pereche față de Winner curent. Dacă rularea nu încape în limita de 30 de minute, micșorăm numărul de seed-uri în cerere și rerulăm.
+
+## Limite cunoscute
+
+- Acestea sunt comparații aproximative în simulator; valorile absolute nu garantează același net worth pe server.
+- Sniping-ul de 700 ms este aproximat în pași virtuali de 250 ms; timpul real de sosire al ofertei nu este verificat.
+- Nu am pornit local teste sau simulări; `openspec/RUNS.md` cere ca execuția să se facă prin Colab.
+
+## Stare
+
+- Branch: `codex/real-game-winner-research`
+- PR: [#16](https://github.com/KaiLess7143/sap-hackathon/pull/16)
+- Cerere Colab: `runs/requests/20261206-0332-jerry-winner-real-games.md`
+- Rulare: neîncepută; așteaptă ca cererea să ajungă pe `main`.
