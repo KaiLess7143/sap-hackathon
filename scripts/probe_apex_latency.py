@@ -25,6 +25,8 @@ def main():
     parser.add_argument('--samples', type=int, default=12)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
+    if not os.environ.get('SPICERUSH_API_KEY'):
+        parser.error('SPICERUSH_API_KEY is required for authenticated game endpoints')
     endpoint = urllib.parse.urlsplit(args.server)
     if endpoint.scheme != 'https' or not endpoint.hostname or endpoint.username or endpoint.query:
         parser.error('server must be an HTTPS origin without credentials or query')
