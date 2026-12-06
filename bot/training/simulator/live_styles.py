@@ -213,7 +213,7 @@ class Winner(Climber):
                live_window_ms=1500,  # live: start answering this long before the end
                live_step=1500,       # raise over the leader, not the whole cap
                live_last_ms=350,     # the last answer: real snipers win with 0.2-0.6 s left, we send in 0.05-0.15 s
-               live_last_step=3000)  # nobody can be answered after it, so a bigger step
+               live_last_step=1500)  # the last answer's raise
 
     live_auction = False  # set by the live client; the simulators keep the old behaviour
 

@@ -74,7 +74,7 @@ oprit: aceeași cheie nu joacă de pe două mașini. Agentul lui Kayus nu are vo
 - Jocul 03:38: winner a dat 95.000 când liderul avea 90.000 și n-a luat al doilea magazin, deși 7 n-au avut
   nicio ofertă. **Cauza:** cu `--no-snipe`, `LiveV6Bot` întreba botul doar la deschiderea rundei și la o ofertă
   nouă. (Explicația anterioară cu „timere încetinite de macOS” a fost greșită.)
-- Acum: winner oferă lider+1.500 de la 1,5 s (răspunde dacă e depășit până la 0,87 s) și lider+3.000 la 0,35 s,
+- Acum: winner oferă lider+1.500 de la 1,5 s (răspunde dacă e depășit până la 0,87 s) și lider+1.500 la 0,35 s (era 3.000; Kayus, 04:08),
   cu aceleași plafoane. `LiveV6Bot` îi lasă lui `auction_due` / `wake_in` (`live_auction`). Diana neschimbată.
 - 36 de teste trec; verificat pe bucla `play_live` cu server simulat. **Neverificat pe serverul real.**
 - Risc: o ofertă în ultimele 0,3 s nu mai poate primi răspuns.
