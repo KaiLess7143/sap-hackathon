@@ -15,7 +15,7 @@ from bot.training.simulator.rival_styles import STYLES, CatalogBot
 
 
 class Counter(Winner):
-    CFG = dict(Winner.CFG, learn=True, margin=0.06, pad=3, conf_min=0.3)
+    CFG = dict(Winner.CFG, step_frac=2.0, learn=False, margin=0.3, pad=3, conf_min=0.6)  # step 2.0: bid the cap (c6: -1.4 rank vs 0.2578)
 
     def __init__(self, team_id: int, **over):
         super().__init__(team_id, **over)
