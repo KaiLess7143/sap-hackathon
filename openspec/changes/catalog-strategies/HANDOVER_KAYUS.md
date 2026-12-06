@@ -93,3 +93,13 @@ oprit: aceeași cheie nu joacă de pe două mașini. Agentul lui Kayus nu are vo
 - Import circular live_styles/counter_bot reparat (calea live nu era afectată).
 - În lucru: agent care verifică pe jocuri reale dacă formula de valoare a magazinului prezice venitul.
 - Rezultate jocuri: 02:03 UTC winner 5/19 (2 magazine); 02:56 UTC cu codul nou parțial (450 la 91,5k).
+
+## 2026-12-06 06:00: lecțiile jocului 03:19 UTC (comis: 966ca5f, 5b1f212)
+- Joc 03:19 UTC: winner a plătit 86,8k pe Outpost 29 (valoare 264, hartă plată), al doilea slab (93) în runda 7,
+  11,7k pentru marfă, raft gol ~100 tick-uri, rating 2,7 → 3,6; ~locul 14-15 la t351. Sniper: 341 valoare pe 31,9k, rating 4,9.
+- Pierdere estimată față de Sniper: ~1,1M zone aglomerate (licitație), ~0,33M rating lent (`under=0`, `start_price=0.60`
+  au fost o greșeală în jocul real), ~0,2M raft gol + preț la R cu raftul gol.
+- Comis: plafon 65k pe hărți plate (≥5 magazine ≥90% la fel de bune încă de venit); al doilea slab doar la final;
+  fără veto pe zonă comună; `under=0.0614`, `start_price=0.5127` înapoi; raft gol = preț normal; ultimul răspuns pe top 3
+  după profilurile rivalilor (`bot/training/simulator/team_profiles.json`). Sim: +14,4%, loc 5,6 → 4,2.
+- De făcut: valoare după cât de aglomerată va fi zona; marfă la primele tick-uri (contracte scurte pe ambele magazine).
