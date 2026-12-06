@@ -247,3 +247,12 @@ rules and the limits. If you have other full recordings, say which: `profiles.py
 The 0.95 rank correlation was in sample. On game 13: 0.58 with copies of that game, 0.04 for teams copied
 from game 12. Details, game 13 statistics and how to improve: top of `real-field/TESTING_GUIDE.md`.
 Treat any setting tuned on these fields as unproven until it is tried in a real game.
+
+## 2026-12-06 02:37 — two live problems (Patrick: please read)
+
+1. The organisers replaced the map after the bots had joined in the lobby. winner and climber kept the old
+   map and sent no bid until their play_live process was restarted. apex failed once on the same change
+   (404 on a store) and recovered. The bots should reload the map when mapId changes; not done yet.
+2. Joining in the middle of the auction, winner counted already sold stores as still to come. Fixed in
+   live_styles.Winner._cap; after the restart it bought a store of value 292 for 83,627.
+Also apex took a weak second store (2,400) with about 49k left, as winner did before 5f65f47.

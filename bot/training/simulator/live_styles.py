@@ -217,6 +217,8 @@ class Winner(Climber):
         worth = self._worth(engine, sid)
         values = sorted((self._worth(engine, s.id) for s in engine.map.stores if s.zone_ids), reverse=True)
         good = values[int(cfg["anchor_top"] * (len(values) - 1))]
+        # joining in the middle of the auction: stores sold before we arrived are not still to come
+        remaining = {s for s in remaining if engine.store_owner[s] == -1}
         if not owned:
             storeless = sum(not t.owned_stores for t in engine.teams.values())
             if len(remaining) <= 3 or len(remaining) < storeless:  # without a store there is no rank
