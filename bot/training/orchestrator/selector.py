@@ -7,6 +7,8 @@ from .features import vector
 
 LIVE_WEIGHT = 3.0  # real games count more than simulated ones
 UCB_C = 0.15
+BANDWIDTH = 0.3   # records farther than ~this in feature space barely count
+PRIOR, SHRINK = 0.5, 0.3  # far-away evidence is pulled to a neutral score
 
 
 def _dist(a, b) -> float:
@@ -23,8 +25,8 @@ def scores(features: dict, records: list, pool, k: int = 5, mode: str = "final")
         if not near:
             out[e] = 0.5 + (UCB_C * 3 if mode == "practice" else 0.0)
             continue
-        w = [(LIVE_WEIGHT if r.get("source") == "live" else 1.0) / (1.0 + _dist(q, vector(r["features"]))) for r in near]
-        s = sum(wi * r["score"] for wi, r in zip(w, near)) / sum(w)
+        w = [(LIVE_WEIGHT if r.get("source") == "live" else 1.0) * math.exp(-_dist(q, vector(r["features"])) / BANDWIDTH) for r in near]
+        s = (sum(wi * r["score"] for wi, r in zip(w, near)) + PRIOR * SHRINK) / (sum(w) + SHRINK)
         if mode == "practice":
             s += UCB_C * math.sqrt(math.log(n_all + 1) / (len(rs) + 1))
         out[e] = s
