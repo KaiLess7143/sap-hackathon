@@ -9,7 +9,14 @@ case "$1" in
 esac
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$ROOT"
-sha256sum --quiet -c releases/final-r1.sha256
+if command -v sha256sum >/dev/null 2>&1; then
+  sha256sum --quiet -c releases/final-r1.sha256
+elif command -v shasum >/dev/null 2>&1; then
+  shasum -a 256 -c releases/final-r1.sha256 >/dev/null
+else
+  echo 'Missing SHA-256 checker (sha256sum or shasum)' >&2
+  exit 2
+fi
 # Use the validated REST client for the first round.
 export SPICERUSH_REUSE_HTTP=0
 export SPICERUSH_FINAL_LOCKED_PARAMS=1
