@@ -229,3 +229,9 @@ because `Winner._cap` let it bid up to 3% of the cash on any store while it had 
 so both slots filled and it could not buy a good one (99,400 unused). Now the cap there is 0; the late and
 forced buys are unchanged. 200 simulated games (real_bidders, FAST): before 1.386 M mean, after 1.391 M,
 i.e. no difference in that field, where rivals bid on every store, so the failure almost never happens there.
+
+## 2026-12-06 02:10 — the auction simulations were wrong (Patrick, Jerry: please read)
+
+`real-field/SIMULATION_LESSONS.md`: real weak stores often sell for a few hundred, our simulators never
+let that happen. `real-field/calibrated.py` does. With it the fixed `winner` gets 1.77 M mean against
+1.32 M for the old rule (200 games). This replaces the "no difference" measurement of 01:55.
