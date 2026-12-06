@@ -39,6 +39,40 @@ class LiveStylesTest(unittest.TestCase):
         auction = type("Round", (), {"store_id": stores[0]})  # the weakest store, most still to come
         self.assertEqual(bot._cap(engine, auction, set(), set(stores[1:])), (0, False))
 
+    def test_winner_waits_for_a_top_store_and_pays_for_it(self):
+        engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
+                        starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
+        bot = STYLES["winner"](0)
+        stores = sorted((s.id for s in engine.map.stores if s.zone_ids), key=lambda s: -bot._worth(engine, s))
+        top, rest = stores[0], [s for s in stores[3:] if bot._worth(engine, stores[0]) >= 1.5 * bot._worth(engine, s)]
+        # a good but not top store while the best one is still to come: keep the cash
+        self.assertEqual(bot._cap(engine, type("Round", (), {"store_id": rest[0]}), set(), set(stores) - {rest[0]}),
+                         (0, False))
+        # the best one itself: the elite cap, or less while one almost as good is still to come
+        twin = any(bot._worth(engine, s) >= 0.85 * bot._worth(engine, top) for s in stores[1:])
+        self.assertEqual(bot._cap(engine, type("Round", (), {"store_id": top}), set(), set(stores[1:])),
+                         (92_500, False))
+        weaker = {s for s in stores if bot._worth(engine, s) < 0.85 * bot._worth(engine, top)}
+        self.assertEqual(bot._cap(engine, type("Round", (), {"store_id": top}), set(), weaker), (92_500, False))
+
+    def test_winner_raises_its_price_while_the_rating_holds(self):
+        engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
+                        starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
+        bot = STYLES["winner"](0)
+        sid = next(s.id for s in engine.map.stores if s.zone_ids)
+        if not bot.cfg["lift_step"]:
+            bot.cfg.update(lift_step=0.01, lift_max=1.3)
+        engine.store_rating[sid] = 5.0
+        for t in range(1, 6):
+            engine.tick = t
+            bot._lift_for(engine, sid)
+        self.assertAlmostEqual(bot._lift[sid], (1 + bot.cfg["lift_step"]) ** 5)
+        engine.store_rating[sid] = bot.cfg["target_rating"] - 1
+        for t in range(6, 60):
+            engine.tick = t
+            bot._lift_for(engine, sid)
+        self.assertEqual(bot._lift[sid], 1.0)
+
     def test_winner_bids_for_a_second_store_on_the_last_round(self):
         engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
                         starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
@@ -56,6 +90,7 @@ class LiveStylesTest(unittest.TestCase):
                         starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
         bot = STYLES["winner"](0)
         bot.configure_open_bidding(True, {3})
+        bot.cfg["twin_share"] = 9.0  # these tests are about the steps: no twin to wait for
         best = max((s.id for s in engine.map.stores if s.zone_ids), key=lambda s: bot._worth(engine, s))
         bid = None if high is None else SimpleNamespace(team_id=high[0], amount=high[1])
         auction = SimpleNamespace(id=1, store_id=best, ends_at_ms=100_000, high_bid=bid, status="OPEN")
@@ -76,9 +111,9 @@ class LiveStylesTest(unittest.TestCase):
         self.assertEqual(self._bid_at(engine, bot, 350), 91_500)
 
     def test_winner_stops_at_the_cap_and_when_it_leads(self):
-        engine, bot, auction = self._live_round(high=(5, 94_000))
-        self.assertEqual(self._bid_at(engine, bot, 350), 95_000)
-        auction.high_bid = SimpleNamespace(team_id=5, amount=95_000)
+        engine, bot, auction = self._live_round(high=(5, 92_000))
+        self.assertEqual(self._bid_at(engine, bot, 350), 92_500)
+        auction.high_bid = SimpleNamespace(team_id=5, amount=92_500)
         self.assertIsNone(self._bid_at(engine, bot, 300))
         auction.high_bid = SimpleNamespace(team_id=0, amount=1500)
         self.assertIsNone(self._bid_at(engine, bot, 300))

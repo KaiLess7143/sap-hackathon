@@ -32,12 +32,17 @@ class Climber(CatalogBot):
                                    # that one to 1.15, which cost about a tenth of the net worth here)
                cushion=0.6,        # ticks of demand that may stay on the shelf before orders shrink
                harvest=0.08,       # last share of the game: stop paying for rating
+               lift_step=0.0,      # in-game price search: change per tick (0: off)
+               lift_band=0.2,      # rating this far under the target pulls the price back down
+               lift_max=1.0,       # highest multiplier over the read zone average
                premium=0, headroom=0.0, cycle=False)
 
     def __init__(self, team_id: int, **over):
         super().__init__(team_id, **over)
         self._history: dict[int, list] = {}  # store -> [(tick, rating, price, fully served)]
         self._average: dict[int, float] = {}
+        self._lift: dict[int, float] = {}       # store -> price multiplier learned during the game
+        self._lift_tick: dict[int, int] = {}
 
     # ------------------------------------------------------------ price
 
@@ -64,13 +69,34 @@ class Climber(CatalogBot):
         self._average[sid] = estimate
         return estimate
 
+    def _lift_for(self, engine: Engine, sid: int) -> float:
+        """Read every tick: while the rating holds at the target and every customer was served, the
+        price creeps up; once the rating falls clearly below the target it comes back down. So the price
+        finds, during the game, the highest level the rating can carry (a rating stuck at the maximum
+        is margin given away)."""
+        cfg = self.cfg
+        lift = self._lift.get(sid, 1.0)
+        if not cfg["lift_step"] or self._lift_tick.get(sid) == engine.tick:
+            return lift
+        self._lift_tick[sid] = engine.tick
+        history = self._history.get(sid, [])
+        served = not history or history[-1][3]
+        rating = engine.store_rating[sid]
+        if rating >= cfg["target_rating"] and served:
+            lift *= 1 + cfg["lift_step"]
+        elif rating < cfg["target_rating"] - cfg["lift_band"]:
+            lift *= 1 - cfg["lift_step"]
+        lift = min(cfg["lift_max"], max(1.0, lift))
+        self._lift[sid] = lift
+        return lift
+
     def _price(self, engine: Engine, sid: int, customers: list[int]) -> int:
         cfg = self.cfg
         cost = engine._min_supplier_price
         best = _best_price(engine, customers, cost, engine.map.stores[sid].shelf_capacity)
         if not self._contested(engine, sid):
             return best
-        average = self._read_average(engine, sid)
+        average = self._read_average(engine, sid) * self._lift_for(engine, sid)
         harvesting = engine.tick >= (1 - cfg["harvest"]) * engine.playing_ticks
         if engine.store_rating[sid] >= cfg["target_rating"] or harvesting:
             price = min(best, average * (1 + cfg["over"]))
@@ -185,8 +211,8 @@ class Winner(Climber):
                timing="snipe")
     # search on the realistic-auction test (tuned/winner_500.json): net worth 1.89 M -> 2.11 M there
     CFG.update(
-               start_price=0.5127,
-               under=0.0614,
+               start_price=0.60,   # sim: with under=0, +4.1% (was 0.5127)
+               under=0.0,      # real games: top teams sell at 33-39, winner sat at 26-30 (sim: +4%)
                over=0.0558,
                target_rating=4.5828,
                harvest=0.1121,
@@ -207,13 +233,19 @@ class Winner(Climber):
                late_rounds=33,
                good_frac=0.89,    # most paid for a good first store
                elite_share=0.9,   # a store this close to the best one of the map is a winner for sure
-               elite_frac=0.95,   # and worth almost all the cash: a cheap second one is found later
+               elite_frac=0.925,  # real games: 95k never paid off; 92.5k still beats the fixed 90k and 92k bidders
                open_share=1.0,    # the one late bid on it is the whole cap
                second_open=0.5,   # same, in the last rounds (second store, or still without one)
                live_window_ms=1500,  # live: start answering this long before the end
                live_step=1500,       # raise over the leader, not the whole cap
                live_last_ms=350,     # the last answer: real snipers win with 0.2-0.6 s left, we send in 0.05-0.15 s
-               live_last_step=1500)  # the last answer's raise
+               live_last_step=1500,  # the last answer's raise
+               top_n=3,           # the best stores of the map by population share: bid elite_frac on them
+               wait_ratio=1.5,    # skip a first store while one this much better (and in the top) is to come
+               twin_share=0.85,   # a store still to come worth this share of the one on sale is its twin
+               twin_frac=0.925,   # top store with a twin to come: beats the fixed 90k-92k bidders, not a war
+               lift_step=0.005,   # in-game price search on (sim +0.5%; real games: rating stuck at 5.0 = margin given away)
+               lift_max=1.3)
 
     live_auction = False  # set by the live client; the simulators keep the old behaviour
 
@@ -330,7 +362,16 @@ class Winner(Climber):
             if len(remaining) <= 3 or len(remaining) < storeless:  # without a store there is no rank
                 return int(min(team.balance, 0.9 * start)), True
             better = sum(self._worth(engine, s) >= good for s in remaining)
-            if worth >= good:
+            top = values[min(cfg["top_n"], len(values)) - 1] if cfg["top_n"] else float("inf")
+            waiting = [s for s in remaining if self._worth(engine, s) >= max(top, cfg["wait_ratio"] * worth)]
+            if waiting:
+                frac = 0.0  # a far better store is still to come (even after a top-3 one): keep the cash for it
+            elif worth >= top:
+                # one of the best few of the map: what the top teams fight for. While one almost as good
+                # is still to come, a bidding war on this one is left to the others at twin_frac.
+                twin = any(self._worth(engine, s) >= cfg["twin_share"] * worth for s in remaining if s != sid)
+                frac = cfg["twin_frac"] if twin else cfg["elite_frac"]
+            elif worth >= good:
                 # never more than 93% of the cash: the rest pays for the first stock
                 frac = cfg["good_frac"]  # real games: good stores went for 74k-92k of 100k
                 if worth >= cfg["elite_share"] * values[0]:
