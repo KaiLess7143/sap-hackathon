@@ -1,0 +1,233 @@
+LIVE 09:25:29 start bot=rule:apex team=Q Jumper server=https://sap-hackathon-2026.durlea.com game=practice starterlike dir=runs/live/20261206T072529Z-apex-Q_Jumper
+LIVE 09:25:32 parameters revision=main-baseline overrides={}
+LIVE 09:25:33 rtt ms: median=62.1 p99=71.4 -> snipe delta=91 ms
+LIVE 09:25:33 model load 0 ms; agent=ApexBot
+LIVE 09:25:33 open bidding no_snipe=True avoid=[]
+LIVE 09:25:33 team=Q Jumper phase=LOBBY teams={'Q Jumper': 0, 'Distilled Diana 1': 1, 'Distilled Diana 2': 2, 'Distilled Diana 3': 3, 'Distilled Erikobot 2': 4, 'Distilled Stefan 1': 5, 'Distilled Stefan 2': 6, 'Distilled Stefan 3': 7, 'Durlea-3': 8, 'Wildcard2': 9, 'g3': 10, 'g4a': 11, 'γ': 12, 'λ': 13, 'ξ': 14, 'π': 15, 'φ': 16}
+LIVE 09:50:06 warning: sync_state skipped unknown storeIds=[521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560]
+LIVE 09:50:06 tick=1 decision 0.0 ms (primary)
+LIVE 09:50:06 playing tick=1 action=None sent=0 89 ms
+LIVE 09:50:08 tick=2 decision 0.0 ms (primary)
+LIVE 09:50:08 playing tick=2 action=None sent=0 170 ms
+LIVE 09:50:10 tick=3 decision 0.0 ms (primary)
+LIVE 09:50:10 playing tick=3 action=None sent=0 80 ms
+LIVE 09:50:12 tick=4 decision 0.0 ms (primary)
+LIVE 09:50:12 playing tick=4 action=None sent=0 84 ms
+LIVE 09:50:14 tick=5 decision 0.0 ms (primary)
+LIVE 09:50:14 playing tick=5 action=None sent=0 107 ms
+LIVE 09:50:16 tick=6 decision 0.0 ms (primary)
+LIVE 09:50:16 playing tick=6 action=None sent=0 97 ms
+LIVE 09:50:18 tick=7 decision 0.0 ms (primary)
+LIVE 09:50:18 playing tick=7 action=None sent=0 92 ms
+LIVE 09:50:20 tick=8 decision 0.0 ms (primary)
+LIVE 09:50:20 playing tick=8 action=None sent=0 86 ms
+LIVE 09:50:22 tick=9 decision 0.0 ms (primary)
+LIVE 09:50:22 playing tick=9 action=None sent=0 98 ms
+LIVE 09:50:24 tick=10 decision 0.0 ms (primary)
+LIVE 09:50:24 playing tick=10 action=None sent=0 96 ms
+LIVE 09:50:26 tick=11 decision 0.0 ms (primary)
+LIVE 09:50:26 playing tick=11 action=None sent=0 97 ms
+LIVE 09:50:28 tick=12 decision 0.0 ms (primary)
+LIVE 09:50:28 playing tick=12 action=None sent=0 134 ms
+LIVE 09:50:30 tick=13 decision 0.0 ms (primary)
+LIVE 09:50:30 playing tick=13 action=None sent=0 95 ms
+LIVE 09:50:32 tick=14 decision 0.0 ms (primary)
+LIVE 09:50:32 playing tick=14 action=None sent=0 128 ms
+LIVE 09:50:34 tick=15 decision 0.0 ms (primary)
+LIVE 09:50:34 playing tick=15 action=None sent=0 143 ms
+LIVE 09:50:36 tick=16 decision 0.0 ms (primary)
+LIVE 09:50:36 playing tick=16 action=None sent=0 115 ms
+LIVE 09:50:38 tick=17 decision 0.0 ms (primary)
+LIVE 09:50:38 playing tick=17 action=None sent=0 85 ms
+LIVE 09:50:40 tick=18 decision 0.0 ms (primary)
+LIVE 09:50:40 playing tick=18 action=None sent=0 233 ms
+LIVE 09:50:42 tick=19 decision 0.0 ms (primary)
+LIVE 09:50:42 playing tick=19 action=None sent=0 89 ms
+LIVE 09:50:44 tick=20 decision 0.0 ms (primary)
+LIVE 09:50:44 playing tick=20 action=None sent=0 78 ms
+LIVE 09:50:46 tick=21 decision 0.0 ms (primary)
+LIVE 09:50:46 playing tick=21 action=None sent=0 109 ms
+LIVE 09:50:48 tick=22 decision 0.0 ms (primary)
+LIVE 09:50:48 playing tick=22 action=None sent=0 85 ms
+LIVE 09:50:50 tick=23 decision 0.0 ms (primary)
+LIVE 09:50:50 playing tick=23 action=None sent=0 67 ms
+LIVE 09:50:52 tick=24 decision 0.0 ms (primary)
+LIVE 09:50:52 playing tick=24 action=None sent=0 112 ms
+LIVE 09:50:54 tick=25 decision 0.0 ms (primary)
+LIVE 09:50:54 playing tick=25 action=None sent=0 65 ms
+LIVE 09:50:56 tick=26 decision 0.0 ms (primary)
+LIVE 09:50:56 playing tick=26 action=None sent=0 85 ms
+LIVE 09:50:58 tick=27 decision 0.0 ms (primary)
+LIVE 09:50:58 playing tick=27 action=None sent=0 174 ms
+LIVE 09:51:00 tick=28 decision 0.0 ms (primary)
+LIVE 09:51:00 playing tick=28 action=None sent=0 92 ms
+LIVE 09:51:02 tick=29 decision 0.0 ms (primary)
+LIVE 09:51:02 playing tick=29 action=None sent=0 96 ms
+LIVE 09:51:04 tick=30 decision 0.0 ms (primary)
+LIVE 09:51:04 playing tick=30 action=None sent=0 109 ms
+LIVE 09:51:06 tick=31 decision 0.0 ms (primary)
+LIVE 09:51:06 playing tick=31 action=None sent=0 111 ms
+LIVE 09:51:08 tick=32 decision 0.0 ms (primary)
+LIVE 09:51:08 playing tick=32 action=None sent=0 184 ms
+LIVE 09:51:10 tick=33 decision 0.0 ms (primary)
+LIVE 09:51:10 playing tick=33 action=None sent=0 96 ms
+LIVE 09:51:12 tick=34 decision 0.0 ms (primary)
+LIVE 09:51:12 playing tick=34 action=None sent=0 126 ms
+LIVE 09:51:14 tick=35 decision 0.0 ms (primary)
+LIVE 09:51:14 playing tick=35 action=None sent=0 82 ms
+LIVE 09:51:16 tick=36 decision 0.0 ms (primary)
+LIVE 09:51:16 playing tick=36 action=None sent=0 68 ms
+LIVE 09:51:18 tick=37 decision 0.0 ms (primary)
+LIVE 09:51:18 playing tick=37 action=None sent=0 108 ms
+LIVE 09:51:20 tick=38 decision 0.0 ms (primary)
+LIVE 09:51:20 playing tick=38 action=None sent=0 170 ms
+LIVE 09:51:22 tick=39 decision 0.0 ms (primary)
+LIVE 09:51:22 playing tick=39 action=None sent=0 263 ms
+LIVE 09:51:24 tick=40 decision 0.0 ms (primary)
+LIVE 09:51:24 playing tick=40 action=None sent=0 95 ms
+LIVE 09:51:26 tick=41 decision 0.0 ms (primary)
+LIVE 09:51:26 playing tick=41 action=None sent=0 183 ms
+LIVE 09:51:28 tick=42 decision 0.0 ms (primary)
+LIVE 09:51:28 playing tick=42 action=None sent=0 120 ms
+LIVE 09:51:30 tick=43 decision 0.0 ms (primary)
+LIVE 09:51:30 playing tick=43 action=None sent=0 89 ms
+LIVE 09:51:32 tick=44 decision 0.0 ms (primary)
+LIVE 09:51:32 playing tick=44 action=None sent=0 99 ms
+LIVE 09:51:34 tick=45 decision 0.0 ms (primary)
+LIVE 09:51:34 playing tick=45 action=None sent=0 187 ms
+LIVE 09:51:36 tick=46 decision 0.0 ms (primary)
+LIVE 09:51:36 playing tick=46 action=None sent=0 97 ms
+LIVE 09:51:38 tick=47 decision 0.0 ms (primary)
+LIVE 09:51:38 playing tick=47 action=None sent=0 113 ms
+LIVE 09:51:40 tick=48 decision 0.0 ms (primary)
+LIVE 09:51:40 playing tick=48 action=None sent=0 110 ms
+LIVE 09:51:42 tick=49 decision 0.0 ms (primary)
+LIVE 09:51:42 playing tick=49 action=None sent=0 107 ms
+LIVE 09:51:44 tick=50 decision 0.0 ms (primary)
+LIVE 09:51:44 playing tick=50 action=None sent=0 99 ms
+LIVE 09:51:46 tick=51 decision 0.0 ms (primary)
+LIVE 09:51:46 playing tick=51 action=None sent=0 131 ms
+LIVE 09:51:48 tick=52 decision 0.0 ms (primary)
+LIVE 09:51:48 playing tick=52 action=None sent=0 130 ms
+LIVE 09:51:51 tick=53 decision 0.1 ms (primary)
+LIVE 09:51:51 playing tick=53 action=None sent=0 397 ms
+LIVE 09:51:52 tick=54 decision 0.0 ms (primary)
+LIVE 09:51:52 playing tick=54 action=None sent=0 125 ms
+LIVE 09:51:54 tick=55 decision 0.0 ms (primary)
+LIVE 09:51:54 playing tick=55 action=None sent=0 95 ms
+LIVE 09:51:56 tick=56 decision 0.0 ms (primary)
+LIVE 09:51:56 playing tick=56 action=None sent=0 171 ms
+LIVE 09:51:58 tick=57 decision 0.0 ms (primary)
+LIVE 09:51:58 playing tick=57 action=None sent=0 118 ms
+LIVE 09:52:00 tick=58 decision 0.0 ms (primary)
+LIVE 09:52:00 playing tick=58 action=None sent=0 84 ms
+LIVE 09:52:02 tick=59 decision 0.0 ms (primary)
+LIVE 09:52:02 playing tick=59 action=None sent=0 81 ms
+LIVE 09:52:04 tick=60 decision 0.0 ms (primary)
+LIVE 09:52:04 playing tick=60 action=None sent=0 117 ms
+LIVE 09:52:06 tick=61 decision 0.0 ms (primary)
+LIVE 09:52:06 playing tick=61 action=None sent=0 145 ms
+LIVE 09:52:08 tick=62 decision 0.0 ms (primary)
+LIVE 09:52:08 playing tick=62 action=None sent=0 116 ms
+LIVE 09:52:10 tick=63 decision 0.0 ms (primary)
+LIVE 09:52:10 playing tick=63 action=None sent=0 112 ms
+LIVE 09:52:12 tick=64 decision 0.0 ms (primary)
+LIVE 09:52:12 playing tick=64 action=None sent=0 107 ms
+LIVE 09:52:14 tick=65 decision 0.0 ms (primary)
+LIVE 09:52:14 playing tick=65 action=None sent=0 160 ms
+LIVE 09:52:16 tick=66 decision 0.0 ms (primary)
+LIVE 09:52:16 playing tick=66 action=None sent=0 121 ms
+LIVE 09:52:18 tick=67 decision 0.0 ms (primary)
+LIVE 09:52:18 playing tick=67 action=None sent=0 119 ms
+LIVE 09:52:20 tick=68 decision 0.0 ms (primary)
+LIVE 09:52:20 playing tick=68 action=None sent=0 138 ms
+LIVE 09:52:22 tick=69 decision 0.0 ms (primary)
+LIVE 09:52:22 playing tick=69 action=None sent=0 85 ms
+LIVE 09:52:24 tick=70 decision 0.0 ms (primary)
+LIVE 09:52:24 playing tick=70 action=None sent=0 97 ms
+LIVE 09:52:26 tick=71 decision 0.0 ms (primary)
+LIVE 09:52:26 playing tick=71 action=None sent=0 79 ms
+LIVE 09:52:28 tick=72 decision 0.0 ms (primary)
+LIVE 09:52:28 playing tick=72 action=None sent=0 100 ms
+LIVE 09:52:30 tick=73 decision 0.0 ms (primary)
+LIVE 09:52:30 playing tick=73 action=None sent=0 116 ms
+LIVE 09:52:32 tick=74 decision 0.0 ms (primary)
+LIVE 09:52:32 playing tick=74 action=None sent=0 97 ms
+LIVE 09:52:34 tick=75 decision 0.0 ms (primary)
+LIVE 09:52:34 playing tick=75 action=None sent=0 228 ms
+LIVE 09:52:36 tick=76 decision 0.0 ms (primary)
+LIVE 09:52:36 playing tick=76 action=None sent=0 77 ms
+LIVE 09:52:38 tick=77 decision 0.0 ms (primary)
+LIVE 09:52:38 playing tick=77 action=None sent=0 136 ms
+LIVE 09:52:40 tick=78 decision 0.0 ms (primary)
+LIVE 09:52:40 playing tick=78 action=None sent=0 142 ms
+LIVE 09:52:42 tick=79 decision 0.0 ms (primary)
+LIVE 09:52:42 playing tick=79 action=None sent=0 104 ms
+LIVE 09:52:44 tick=80 decision 0.0 ms (primary)
+LIVE 09:52:44 playing tick=80 action=None sent=0 83 ms
+LIVE 09:52:46 tick=81 decision 0.0 ms (primary)
+LIVE 09:52:46 playing tick=81 action=None sent=0 87 ms
+LIVE 09:52:48 tick=82 decision 0.0 ms (primary)
+LIVE 09:52:48 playing tick=82 action=None sent=0 146 ms
+LIVE 09:52:50 tick=83 decision 0.0 ms (primary)
+LIVE 09:52:50 playing tick=83 action=None sent=0 92 ms
+LIVE 09:52:52 tick=84 decision 0.0 ms (primary)
+LIVE 09:52:52 playing tick=84 action=None sent=0 139 ms
+LIVE 09:52:54 tick=85 decision 0.0 ms (primary)
+LIVE 09:52:54 playing tick=85 action=None sent=0 94 ms
+LIVE 09:52:56 tick=86 decision 0.0 ms (primary)
+LIVE 09:52:56 playing tick=86 action=None sent=0 73 ms
+LIVE 09:52:58 tick=87 decision 0.0 ms (primary)
+LIVE 09:52:58 playing tick=87 action=None sent=0 100 ms
+LIVE 09:53:00 tick=88 decision 0.0 ms (primary)
+LIVE 09:53:00 playing tick=88 action=None sent=0 161 ms
+LIVE 09:53:02 tick=89 decision 0.0 ms (primary)
+LIVE 09:53:02 playing tick=89 action=None sent=0 143 ms
+LIVE 09:53:04 tick=90 decision 0.0 ms (primary)
+LIVE 09:53:04 playing tick=90 action=None sent=0 73 ms
+LIVE 09:53:06 tick=91 decision 0.0 ms (primary)
+LIVE 09:53:06 playing tick=91 action=None sent=0 104 ms
+LIVE 09:53:08 tick=92 decision 0.0 ms (primary)
+LIVE 09:53:08 playing tick=92 action=None sent=0 188 ms
+LIVE 09:53:10 tick=93 decision 0.0 ms (primary)
+LIVE 09:53:10 playing tick=93 action=None sent=0 244 ms
+LIVE 09:53:12 tick=94 decision 0.0 ms (primary)
+LIVE 09:53:12 playing tick=94 action=None sent=0 213 ms
+LIVE 09:53:14 tick=95 decision 0.0 ms (primary)
+LIVE 09:53:14 playing tick=95 action=None sent=0 111 ms
+LIVE 09:53:16 tick=96 decision 0.0 ms (primary)
+LIVE 09:53:16 playing tick=96 action=None sent=0 141 ms
+LIVE 09:53:18 tick=97 decision 0.0 ms (primary)
+LIVE 09:53:18 playing tick=97 action=None sent=0 178 ms
+LIVE 09:53:20 tick=98 decision 0.0 ms (primary)
+LIVE 09:53:20 playing tick=98 action=None sent=0 321 ms
+LIVE 09:53:22 tick=99 decision 0.0 ms (primary)
+LIVE 09:53:22 playing tick=99 action=None sent=0 161 ms
+LIVE 09:53:24 tick=100 decision 0.0 ms (primary)
+LIVE 09:53:24 playing tick=100 action=None sent=0 114 ms
+LIVE 09:53:26 tick=101 decision 0.0 ms (primary)
+LIVE 09:53:26 playing tick=101 action=None sent=0 166 ms
+LIVE 09:53:28 tick=102 decision 0.0 ms (primary)
+LIVE 09:53:28 playing tick=102 action=None sent=0 86 ms
+LIVE 09:53:30 tick=103 decision 0.0 ms (primary)
+LIVE 09:53:30 playing tick=103 action=None sent=0 189 ms
+LIVE 09:53:32 tick=104 decision 0.0 ms (primary)
+LIVE 09:53:32 playing tick=104 action=None sent=0 238 ms
+LIVE 09:53:34 tick=105 decision 0.0 ms (primary)
+LIVE 09:53:34 playing tick=105 action=None sent=0 115 ms
+LIVE 09:53:36 tick=106 decision 0.0 ms (primary)
+LIVE 09:53:36 playing tick=106 action=None sent=0 161 ms
+LIVE 09:53:38 tick=107 decision 0.0 ms (primary)
+LIVE 09:53:38 playing tick=107 action=None sent=0 103 ms
+LIVE 09:53:40 tick=108 decision 0.0 ms (primary)
+LIVE 09:53:40 playing tick=108 action=None sent=0 70 ms
+LIVE 09:53:42 tick=109 decision 0.0 ms (primary)
+LIVE 09:53:42 playing tick=109 action=None sent=0 77 ms
+LIVE 09:53:44 tick=110 decision 0.0 ms (primary)
+LIVE 09:53:44 playing tick=110 action=None sent=0 75 ms
+LIVE 09:53:46 tick=111 decision 0.0 ms (primary)
+LIVE 09:53:46 playing tick=111 action=None sent=0 71 ms
+LIVE 09:53:48 tick=112 decision 0.0 ms (primary)
+LIVE 09:53:48 playing tick=112 action=None sent=0 140 ms
+LIVE 09:53:50 tick=113 decision 0.0 ms (primary)
+LIVE 09:53:50 playing tick=113 action=None sent=0 187 ms
