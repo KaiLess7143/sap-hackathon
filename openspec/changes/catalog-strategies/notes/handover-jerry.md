@@ -3,6 +3,48 @@
 Scris 2026-12-06 ~06:30 EET, commit 1f1d0f4. Freeze 08:00 EET, deadline ~11:00-11:30.
 Agentul lui Kayus atinge limita: de acum continui tu. Citește și `CLAUDE.md`, `HANDOVER_KAYUS.md`.
 
+## ACTUALIZARE 06:25 EET (1545f61): AM REVENIT, punctele 1 și 2 de mai jos NU mai sunt live
+Jocul de la 04:14 UTC a mers foarte prost cu ambele schimbări:
+- **winner (Echipa 13)**, cu plafonul de 72k, a pierdut toate magazinele bune (s-au vândut cu 77-95k).
+  La ultima șansă plafonul a limitat și regula de urgență, așa că a plătit **72k pe un singur magazin cu o zonă**.
+- **learner (Echipa 14)** a licitat „open”, a pierdut toate magazinele bune și a plătit **87,9k pe un singur
+  magazin cu o zonă**.
+- Sniper a luat 2 magazine (unul pe 2 zone) pentru 40k.
+
+**Starea de acum:** winner e ca înainte (`first_max=1.0, keep=0`, deci fără plafon), iar cheia lui climber
+joacă din nou vechiul `Climber`. Learnerul a rămas doar ca `rule:learner` și **nu se pune live**. Boții iau
+codul singuri la jocul următor.
+
+Lecții pentru viitor:
+- Nu pune un plafon fix sub prețurile lobby-ului.
+- Plafonul nu se aplică niciodată la ultima șansă.
+- Licitația „open” nu merge pe serverul real.
+- Simulatorul nu prinde nimic din toate astea.
+
+## Pentru Codex: cum preiei tu boții (cheile)
+Kayus vrea ca Codex să ruleze boții de pe mașina lui Jerry. Pașii:
+1. `git pull --rebase origin main` (cel puțin 1545f61). Verifică încărcarea: comanda de la „Verificări
+   rapide” trebuie să afișeze `['Winner', 'Climber', 'ApexBot']`.
+2. **Kayus își oprește întâi terminalele** (Ctrl-C în cele 3 `play_stay.sh`). Aceeași cheie nu are voie să
+   joace de pe două mașini deodată.
+3. Pornește câte un terminal pentru fiecare bot, din rădăcina repo-ului:
+   ```bash
+   bash openspec/changes/catalog-strategies/real-field/play_stay.sh winner 500 "Echipa 14,Sniper"
+   ```
+   ```bash
+   bash openspec/changes/catalog-strategies/real-field/play_stay.sh climber 500 "Echipa 13,Sniper"
+   ```
+   ```bash
+   bash openspec/changes/catalog-strategies/real-field/play_stay.sh apex 500 Sniper
+   ```
+   Scriptul cere cheia echipei, ascunsă, o singură dată pe terminal: Echipa 13 la winner, Echipa 14 la climber,
+   Sniper la apex. **Cheile le tastează Jerry sau Kayus. Agentul nu le scrie în fișiere, commituri, chat sau
+   loguri.** (Se poate și `SPICERUSH_API_KEY=... bash play_stay.sh ...` direct în terminal, tot de un om.)
+4. Fiecare terminal stă în lobby, joacă, apoi așteaptă singur jocul următor și încarcă la fiecare joc nou
+   codul de pe disc. Logurile ajung în `runs/live/<timp>-<bot>/`. Dacă e nevoie de `caffeinate`, pe macOS
+   scriptul îl folosește deja; pe Linux scoate-l.
+5. Serverul: `https://sap-hackathon-2026.durlea.com` (implicit în script).
+
 ## Reguli de la Kayus (obligatorii)
 - Răspunsuri în română, simplu. O întrebare primește un răspuns, nu o modificare. Acționezi doar la un „da” clar.
 - Patrick e șeful („fă ce zice Patrick”).

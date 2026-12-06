@@ -115,3 +115,9 @@ ratingul la t50/t200 și dacă learner-ul a rămas vreodată fără magazin. Rez
 
 ## 06:30 EET: preiei tu munca agentului lui Kayus (atinge limita)
 Totul e în `notes/handover-jerry.md`: reguli, ce e live, ce e pe main, ce să faci în ordine, rezultatele analizei.
+
+## 06:25 EET: AM REVENIT (1545f61). Citește întâi secțiunea de sus din `notes/handover-jerry.md`
+Jocul de la 04:14 UTC: winner (plafon 72k) a dat 72k pe un magazin cu o zonă, iar learnerul pe cheia
+Echipa 14 a dat 87,9k pe un magazin cu o zonă. Am revenit la winner fără plafon și la vechiul climber.
+Learnerul nu se pune live. Tot acolo sunt pașii pentru Codex ca să preia boții (cheile le tastează un om,
+nu agentul).
