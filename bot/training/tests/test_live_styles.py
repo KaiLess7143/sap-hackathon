@@ -43,6 +43,7 @@ class LiveStylesTest(unittest.TestCase):
         engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
                         starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
         bot = STYLES["winner"](0)
+        bot.cfg.update(first_max=0.925, keep=0)  # the step rules alone
         stores = sorted((s.id for s in engine.map.stores if s.zone_ids), key=lambda s: -bot._worth(engine, s))
         top, rest = stores[0], [s for s in stores[3:] if bot._worth(engine, stores[0]) >= 1.5 * bot._worth(engine, s)]
         # a good but not top store while the best one is still to come: keep the cash
@@ -97,13 +98,27 @@ class LiveStylesTest(unittest.TestCase):
         auction = type("Round", (), {"store_id": last})
         self.assertGreater(bot._cap(engine, auction, {first}, set())[0], 10_000)
 
+    def test_winner_pays_at_most_72k_for_a_first_store_and_keeps_10k(self):
+        engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
+                        starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
+        bot = STYLES["winner"](0)
+        stores = sorted((s.id for s in engine.map.stores if s.zone_ids), key=lambda s: -bot._worth(engine, s))
+        self.assertEqual(bot._cap(engine, type("Round", (), {"store_id": stores[0]}), set(), set(stores[1:]))[0],
+                         72_000)
+        engine.teams[0].balance = 30_000
+        engine.store_owner[stores[0]] = 0
+        engine.teams[0].owned_stores = {stores[0]}
+        cap = bot._cap(engine, type("Round", (), {"store_id": stores[5]}), {stores[0]}, set(stores[6:9]))[0]
+        self.assertLessEqual(cap, 20_000)
+
     def _live_round(self, high=None):
         """A live winner and the best store of the map on sale; set engine.now_ms to ends_at_ms - left."""
         engine = Engine(load_runtime_map(json.loads(MAP.read_text())), list(range(20)),
                         starting_balance=100_000, playing_ticks=500, rng=random.Random(1))
         bot = STYLES["winner"](0)
         bot.configure_open_bidding(True, {3})
-        bot.cfg["twin_share"] = 9.0  # these tests are about the steps: no twin to wait for
+        bot.cfg["twin_share"] = 9.0
+        bot.cfg.update(first_max=0.925, keep=0)  # these tests are about the steps: no twin to wait for
         best = max((s.id for s in engine.map.stores if s.zone_ids), key=lambda s: bot._worth(engine, s))
         bid = None if high is None else SimpleNamespace(team_id=high[0], amount=high[1])
         auction = SimpleNamespace(id=1, store_id=best, ends_at_ms=100_000, high_bid=bid, status="OPEN")

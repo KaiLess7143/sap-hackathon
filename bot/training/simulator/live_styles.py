@@ -215,6 +215,7 @@ class Winner(Climber):
                late_rounds=30,     # stores left when the second store is bought in earnest
                timing="snipe")
     # search on the realistic-auction test (tuned/winner_500.json): net worth 1.89 M -> 2.11 M there
+    CFG.update(first_max=0.72, keep=10_000)
     CFG.update(
                start_price=0.5127,  # 0.60 started over the zone average: rating slope 0.0006/tick at t25-100
                under=0.0614,      # back: with under=0 the real rating climbed at 0.0036/tick, 0.005-0.0064 before
@@ -399,6 +400,17 @@ class Winner(Climber):
                    for z in engine.map.stores[sid].zone_ids)
 
     def _cap(self, engine: Engine, auction, owned: set[int], remaining: set[int]) -> tuple[int, bool]:
+        """Sniper's money rules on top (game of 03:43 UTC: 92.5k for a crowded store and 4k left put winner
+        13th; Sniper paid at most 72k + 54k, kept 10k and ended 3rd): first store at most first_max of the
+        starting cash, always keep `keep` unless it is the last chance."""
+        cap, secure = self._cap_steps(engine, auction, owned, remaining)
+        balance, start = engine.teams[self.team_id].balance, engine.starting_balance
+        if not owned:
+            cap = min(cap, int(self.cfg["first_max"] * start))
+        keep = 5_000 if secure else self.cfg["keep"]
+        return max(0, min(cap, balance - keep)), secure
+
+    def _cap_steps(self, engine: Engine, auction, owned: set[int], remaining: set[int]) -> tuple[int, bool]:
         cfg, team = self.cfg, engine.teams[self.team_id]
         sid, start = auction.store_id, engine.starting_balance
         worth = self._worth(engine, sid)
@@ -663,25 +675,10 @@ class Diana(Winner):
         apex._decide_supply(engine, targets, live, reserved)
 
 
-class WinnerLean(Winner):
-    """Winner with Sniper's money rules (game of 03:43 UTC: winner paid 92.5k for a crowded store and kept 4k,
-    its shelves ran empty and it ended 13th; Sniper paid at most 72k + 54k, kept 10k and ended 3rd).
-    First store at most first_max of the starting cash; always keep `keep` unless it is the last chance."""
-    CFG = dict(Winner.CFG, first_max=0.72, keep=10_000)
-
-    def _cap(self, engine: Engine, auction, owned: set[int], remaining: set[int]) -> tuple[int, bool]:
-        cap, secure = super()._cap(engine, auction, owned, remaining)
-        balance, start = engine.teams[self.team_id].balance, engine.starting_balance
-        if not owned:
-            cap = min(cap, int(self.cfg["first_max"] * start))
-        keep = 5_000 if secure else self.cfg["keep"]
-        return max(0, min(cap, balance - keep)), secure
-
-
 LIVE_STYLES = {
     "climber": Climber,
     "winner": Winner,
-    "winner_lean": WinnerLean,
+    "winner_lean": Winner,  # the lean money rules are now winner itself
     "diana": Diana,
     "rival_reader_live": RivalReaderLive,
     "queue_jumper_live": QueueJumperLive,
@@ -691,3 +688,11 @@ STYLES.update(LIVE_STYLES)
 
 # counter_bot subclasses Winner; when this module is imported before rival_styles it is loaded here.
 from bot.training.simulator import counter_bot  # noqa: E402,F401
+
+# Climber's key plays the trained learner from now on (Kayus, 2026-12-06); the old climber stays as climber_old.
+STYLES["climber_old"] = Climber
+try:
+    from bot.training.simulator.learner_bot import LearnerLive  # noqa: E402
+    STYLES["climber"] = LearnerLive
+except ImportError:  # learner_bot is being imported first: it sets STYLES["climber"] itself at its end
+    pass

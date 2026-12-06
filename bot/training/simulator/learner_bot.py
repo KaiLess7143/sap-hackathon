@@ -304,8 +304,17 @@ class LearnerLive(LearnerBot):
         import json
         genes = json.loads(self.FILE.read_text())["genes"]
         super().__init__(team_id, genes={**genes, "price_mode": "apex", "bid_mode": "open"}, **over)
+        self.rival_names: dict[int, str] = {}
+
+    OWN = ("Echipa 13", "Echipa 14", "Sniper")
+
+    def decide_auction(self, engine):
+        """Open bidding must never raise against our own bots (winner, Sniper)."""
+        self.avoid_teams |= {i for i, n in self.rival_names.items() if n in self.OWN and i != self.team_id}
+        return super().decide_auction(engine)
 
 
 from bot.training.simulator.rival_styles import STYLES  # noqa: E402
 
 STYLES["learner"] = LearnerLive
+STYLES["climber"] = LearnerLive  # climber's key plays the learner (Kayus, 2026-12-06)
