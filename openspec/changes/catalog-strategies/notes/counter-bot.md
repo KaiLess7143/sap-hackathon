@@ -39,3 +39,8 @@ Note: no "smart" mode exists in upstream playbot; `playbot_smart` / `playbot_nai
 
 Decision: counter = winner + step_frac 2.0, learner off (shading bids toward a rival's estimated cap loses stores;
 a lost store costs far more than the saved price). The learner stays in the code behind `learn=true`.
+| c7 | (base = counter step 2.0) anchor_frac 0.6 | 300 | -0.29 +-0.40 | +49k (n.s.) |
+| c7 | anchor_frac 0.88 | 300 | +0.78 +-0.39 | -223k (worse) |
+| c7 | second_frac 0.2 | 300 | +0.35 +-0.39 | -117k |
+| c7 | late_rounds 22 | 300 | -0.19 +-0.37 | +10k (n.s.) |
+| c8 | playing params (supply 1.06 / cushion 1.0 / under 0.02 / over 0.1) | 300 | +0.25..+0.40 each | -75..-102k (all worse: Winner's tuned values stay) |
