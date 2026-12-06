@@ -28,3 +28,14 @@ Note: no "smart" mode exists in upstream playbot; `playbot_smart` / `playbot_nai
 | c4 | learner margin 0.6 conf 0.6 | 300 | +0.35 +-0.37 | -114k |
 | c4 | null clone (learn=false) | 300 | +0.43 +-0.38 | -87k |
 | c4 | step_frac 0.1 | 300 | +2.19 +-0.42 (much worse) | -518k |
+| c5 | step_frac 0.4 (learn off) | 300 | -0.91 +-0.39 | +211k |
+| c5 | step_frac 0.8 | 300 | -0.87 +-0.39 | +207k |
+| c5 | anchor_frac 0.85 | 300 | +0.26 +-0.41 | -85k |
+| c5 | second_frac 0.5 | 300 | +0.46 +-0.44 | -146k |
+| c6 | step_frac 0.5 | 300 | -1.09 +-0.44 | +266k |
+| c6 | step_frac 1.0 | 300 | -1.40 +-0.42 | +336k |
+| c6 | step_frac 2.0 (= bid the cap at once) | 300 | -1.46 +-0.41 | +329k |
+| c6 | step 0.5 + learner (margin 0.3, conf 0.6) | 300 | -0.78 +-0.42 | +205k (learner gives back ~0.3 rank) |
+
+Decision: counter = winner + step_frac 2.0, learner off (shading bids toward a rival's estimated cap loses stores;
+a lost store costs far more than the saved price). The learner stays in the code behind `learn=true`.
