@@ -55,3 +55,17 @@ Kayus îți dă cheia direct, nu prin git. Apoi, din rădăcina repo-ului:
     bash openspec/changes/catalog-strategies/real-field/play_stay.sh winner 500
 
 Cu aceeași cheie să nu joace două mașini în același timp.
+
+## Winner mereu pornit pe un server Linux (cerut de Kayus, 03:35)
+
+Nu e încă pornit nicăieri. Pe server, din rădăcina repo-ului (o singură dată pregătirea):
+
+    python3 -m venv bot/training/.venv && bot/training/.venv/bin/pip install numpy pyyaml
+
+Apoi:
+
+    tmux new -s winner
+    bash openspec/changes/catalog-strategies/real-field/play_server.sh winner 500
+
+Cheia o scrie Kayus (sau cine pornește) la promptul ascuns. **Înainte**, winner de pe laptopul lui Kayus trebuie
+oprit: aceeași cheie nu joacă de pe două mașini. Agentul lui Kayus nu are voie să intre pe svpc (blocat).
